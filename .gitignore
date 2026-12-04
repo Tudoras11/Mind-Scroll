@@ -6,3 +6,11 @@ keystore.properties
 # Fișiere locale de lucru
 /Mind-Scroll design.md
 *.skill
+
+# Build
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/

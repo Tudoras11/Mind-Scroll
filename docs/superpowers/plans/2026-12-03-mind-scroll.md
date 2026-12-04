@@ -104,19 +104,19 @@ Published site (built by content-cli): `index.json` = `{ "schemaVersion": 1, "ge
   - `sealed interface ParseResult<out T> { data class Ok<T>(val value: T, val skippedQuestions: Int = 0); data class Unsupported(val schemaVersion: Int); data class Invalid(val message: String) }`
   - `object ContentParser { fun parseBundle(json: String): ParseResult<TopicBundle>; fun encodeBundle(b: TopicBundle): String; fun parseIndex(json: String): ParseResult<ContentIndex>; fun parseTopicMeta(json: String); fun parseFacts(json: String): List<Fact>; fun parseQuestions(json: String): Pair<List<Question>, Int /*skipped*/> }`
 
-- [ ] **Step 1: Scaffold the Gradle project** — all modules from File Structure, version catalog, Compose + Hilt + KSP + serialization plugins, `applicationId`/`namespace` per Global Constraints. Run: `./gradlew assembleDebug` → BUILD SUCCESSFUL.
-- [ ] **Step 2: Write the failing tests** in `ContentParserTest`:
+- [x] **Step 1: Scaffold the Gradle project** — all modules from File Structure, version catalog, Compose + Hilt + KSP + serialization plugins, `applicationId`/`namespace` per Global Constraints. Run: `./gradlew assembleDebug` → BUILD SUCCESSFUL.
+- [x] **Step 2: Write the failing tests** in `ContentParserTest`:
   - `parses_all_three_question_types` — bundle with one mcq/fill/order → `Ok`, `questions.map { it::class }` == `[Mcq, Fill, Order]`, `skippedQuestions == 0`.
   - `skips_unknown_question_type` — add `{ "type": "match", ... }` → `Ok`, 3 questions, `skippedQuestions == 1`.
   - `ignores_unknown_fields` — extra `"foo": 1` on topic, fact and question → `Ok`.
   - `rejects_higher_schema_version` — `schemaVersion: 2` → `Unsupported(2)`.
   - `malformed_json_is_invalid` — `"{"` → `Invalid`.
   - `bundle_roundtrip` — `parseBundle(encodeBundle(b))` equals `Ok(b)`.
-- [ ] **Step 3: Run** `./gradlew :core:model:test` → FAIL (unresolved references).
-- [ ] **Step 4: Implement** `Content.kt` and `ContentParser.kt`. Use one `Json { ignoreUnknownKeys = true; explicitNulls = false }`; decode `questions` as `List<JsonObject>` and map on `"type"` so unknown types are counted, not thrown.
-- [ ] **Step 5: Run** `./gradlew :core:model:test` → PASS.
-- [ ] **Step 6: Add `ci.yml`** — on `pull_request` and `push` to `main`: JDK 17, Gradle cache, `./gradlew test lint`. (Task 3 appends content validation.)
-- [ ] **Step 7: Commit** `feat: scaffold project, content model and parser, CI`.
+- [x] **Step 3: Run** `./gradlew :core:model:test` → FAIL (unresolved references).
+- [x] **Step 4: Implement** `Content.kt` and `ContentParser.kt`. Use one `Json { ignoreUnknownKeys = true; explicitNulls = false }`; decode `questions` as `List<JsonObject>` and map on `"type"` so unknown types are counted, not thrown.
+- [x] **Step 5: Run** `./gradlew :core:model:test` → PASS.
+- [x] **Step 6: Add `ci.yml`** — on `pull_request` and `push` to `main`: JDK 17, Gradle cache, `./gradlew test lint`. (Task 3 appends content validation.)
+- [x] **Step 7: Commit** `feat: scaffold project, content model and parser, CI`.
 
 ### Task 2: Answer checking and contrast
 
