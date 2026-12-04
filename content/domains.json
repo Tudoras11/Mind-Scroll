@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "domains": [
+    {
+      "id": "filosofie",
+      "name": "Filosofie & literatură",
+      "emoji": "📚",
+      "order": 1
+    },
+    {
+      "id": "networking",
+      "name": "Inginerie networking",
+      "emoji": "🌐",
+      "order": 2
+    },
+    {
+      "id": "istorie",
+      "name": "Istorie",
+      "emoji": "🏛️",
+      "order": 3
+    },
+    {
+      "id": "finante",
+      "name": "Finanțe",
+      "emoji": "📈",
+      "order": 4
+    }
+  ]
+}

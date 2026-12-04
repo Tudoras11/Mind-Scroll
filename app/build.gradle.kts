@@ -46,3 +46,21 @@ dependencies {
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
 }
+
+// Conținutul din repo intră în APK ca seed (assets/seed/), ca aplicația să meargă offline de la prima pornire.
+val seedDir = layout.buildDirectory.dir("generated/seed")
+val buildSeedContent by tasks.registering(Exec::class) {
+    dependsOn(":tools:content-cli:installDist")
+    val content = rootProject.file("content")
+    val out = seedDir.get().dir("seed").asFile
+    inputs.dir(content)
+    inputs.dir(rootProject.file("tools/content-cli/build/install"))
+    outputs.dir(out)
+    doFirst { delete(out) }
+    commandLine(
+        rootProject.file("tools/content-cli/build/install/content-cli/bin/content-cli").path,
+        "build", content.path, out.path,
+    )
+}
+android.sourceSets["main"].assets.srcDir(seedDir)
+tasks.named("preBuild") { dependsOn(buildSeedContent) }

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "bgp",
+  "domainId": "networking",
+  "title": "BGP",
+  "subtitle": "Border Gateway Protocol",
+  "emoji": "🛰️",
+  "order": 1,
+  "theme": {
+    "palette": {
+      "primary": "#4FD1C5",
+      "accent": "#F6AD55",
+      "background": "#0B1220",
+      "surface": "#111A2E",
+      "onBackground": "#E2E8F0",
+      "onSurface": "#E2E8F0"
+    },
+    "font": "mono",
+    "background": {
+      "key": "terminal-packets",
+      "speed": 1.0,
+      "density": 1.0
+    },
+    "particle": "bits"
+  },
+  "attribution": [
+    "RFC 4271 – A Border Gateway Protocol 4 (BGP-4)",
+    "Documentația Cisco IOS pentru selecția căii BGP"
+  ]
+}

@@ -1,0 +1,542 @@
+{
+  "questions": [
+    {
+      "id": "bgp-q-0001",
+      "type": "mcq",
+      "prompt": "Pe ce port TCP rulează BGP?",
+      "options": [
+        "161",
+        "179",
+        "520",
+        "646"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "BGP folosește TCP 179. 520 e RIP, 646 e LDP, 161 e SNMP.",
+      "factIds": [
+        "bgp-f-0002"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "bgp-q-0002",
+      "type": "mcq",
+      "prompt": "O sesiune BGP stă în starea Active. Ce înseamnă?",
+      "options": [
+        "Sesiunea e stabilită și schimbă rute",
+        "Routerul încearcă să deschidă conexiunea TCP",
+        "S-a primit OPEN și se așteaptă KEEPALIVE",
+        "Sesiunea e oprită administrativ"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Active înseamnă că TCP nu e încă sus; rute se schimbă doar în Established.",
+      "factIds": [
+        "bgp-f-0012",
+        "bgp-f-0013"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bgp-q-0003",
+      "type": "mcq",
+      "prompt": "Ce compară primul un router Cisco când alege cea mai bună cale?",
+      "options": [
+        "LOCAL_PREF",
+        "Weight",
+        "AS_PATH",
+        "MED"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Weight, local pe router, vine înaintea LOCAL_PREF în ordinea Cisco.",
+      "factIds": [
+        "bgp-f-0018",
+        "bgp-f-0025"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bgp-q-0004",
+      "type": "mcq",
+      "prompt": "Care e valoarea implicită a LOCAL_PREF?",
+      "options": [
+        "0",
+        "100",
+        "32768",
+        "255"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "LOCAL_PREF e implicit 100; 32768 e weight-ul rutelor originate local.",
+      "factIds": [
+        "bgp-f-0019"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "bgp-q-0005",
+      "type": "mcq",
+      "prompt": "Ce trafic controlezi cu LOCAL_PREF?",
+      "options": [
+        "Traficul care iese din AS-ul tău",
+        "Traficul care intră în AS-ul tău",
+        "Doar traficul dintre doi vecini eBGP",
+        "Ordinea mesajelor UPDATE"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "LOCAL_PREF alege ieșirea din AS. Pentru intrare folosești MED, prepending sau communities.",
+      "factIds": [
+        "bgp-f-0019"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bgp-q-0006",
+      "type": "mcq",
+      "prompt": "La MED, ce valoare e preferată?",
+      "options": [
+        "Cea mai mare",
+        "Cea mai mică",
+        "Exact 100",
+        "MED nu contează la selecție"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "MED e ca un cost: mai mic înseamnă mai bun.",
+      "factIds": [
+        "bgp-f-0020"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bgp-q-0007",
+      "type": "mcq",
+      "prompt": "Cum previne BGP buclele între AS-uri?",
+      "options": [
+        "Prin TTL 1 pe sesiunile eBGP",
+        "Respinge rutele care conțin propriul AS în AS_PATH",
+        "Prin regula split horizon din iBGP",
+        "Prin MED"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "AS_PATH e lista AS-urilor traversate; dacă te vezi în ea, ruta a făcut o buclă.",
+      "factIds": [
+        "bgp-f-0005"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "bgp-q-0008",
+      "type": "mcq",
+      "prompt": "De ce cere iBGP full mesh între routere?",
+      "options": [
+        "Rutele iBGP nu se re-anunță altor vecini iBGP",
+        "Pentru că TTL-ul iBGP e 1",
+        "Pentru că iBGP nu folosește TCP",
+        "Pentru că LOCAL_PREF nu trece între vecini iBGP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Fără regula asta ar apărea bucle în interiorul AS-ului, unde AS_PATH nu se schimbă.",
+      "factIds": [
+        "bgp-f-0007"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bgp-q-0009",
+      "type": "mcq",
+      "prompt": "Ce atribute previn buclele create de route reflectors?",
+      "options": [
+        "ORIGINATOR_ID și CLUSTER_LIST",
+        "MED și ORIGIN",
+        "AS_PATH și NEXT_HOP",
+        "Weight și LOCAL_PREF"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "RFC 4456 adaugă ORIGINATOR_ID și CLUSTER_LIST tocmai pentru reflectare.",
+      "factIds": [
+        "bgp-f-0009"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "bgp-q-0010",
+      "type": "mcq",
+      "prompt": "Ce distanțe administrative au pe Cisco rutele eBGP și iBGP?",
+      "options": [
+        "20 / 200",
+        "200 / 20",
+        "110 / 120",
+        "20 / 20"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "eBGP 20, iBGP 200. De aceea un IGP bate iBGP spre același prefix.",
+      "factIds": [
+        "bgp-f-0028"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bgp-q-0011",
+      "type": "mcq",
+      "prompt": "Ce e adevărat despre Weight?",
+      "options": [
+        "E local pe router și nu se anunță",
+        "Se propagă în tot AS-ul prin iBGP",
+        "Se trimite AS-urilor vecine",
+        "E un atribut opțional tranzitiv"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Weight e proprietar Cisco și nu părăsește routerul.",
+      "factIds": [
+        "bgp-f-0018"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bgp-q-0012",
+      "type": "mcq",
+      "prompt": "De ce ai face AS_PATH prepending?",
+      "options": [
+        "Ca să descurajezi traficul de intrare pe o legătură",
+        "Ca să atragi mai mult trafic de ieșire",
+        "Ca să-ți ascunzi numărul de AS",
+        "Ca să grăbești convergența"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "O cale mai lungă e mai puțin atractivă pentru alții, deci traficul intră pe altă legătură.",
+      "factIds": [
+        "bgp-f-0022"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bgp-q-0013",
+      "type": "mcq",
+      "prompt": "Ce face community-ul NO_EXPORT?",
+      "options": [
+        "Ruta nu se anunță vecinilor eBGP",
+        "Ruta nu se anunță nimănui",
+        "Ruta e ștearsă din tabelă",
+        "Ruta primește prioritate maximă"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "NO_EXPORT ține ruta în AS (sau confederație). NO_ADVERTISE oprește orice anunț.",
+      "factIds": [
+        "bgp-f-0032"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "bgp-q-0014",
+      "type": "mcq",
+      "prompt": "De ce a funcționat deturnarea YouTube din 2008?",
+      "options": [
+        "Prefixul anunțat era mai specific",
+        "AS_PATH-ul era mai scurt",
+        "LOCAL_PREF-ul era mai mare",
+        "Weight-ul era mai mare"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Rutarea alege întâi cel mai lung prefix; atributele BGP contează abia între rute pentru același prefix.",
+      "factIds": [
+        "bgp-f-0038"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bgp-q-0015",
+      "type": "mcq",
+      "prompt": "Ce verifică Route Origin Validation cu RPKI?",
+      "options": [
+        "Dacă AS-ul de origine are dreptul să anunțe prefixul",
+        "Dacă tot AS_PATH-ul e legitim",
+        "Parola sesiunii TCP",
+        "Lățimea de bandă a legăturii"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "ROV validează doar originea; calea completă rămâne neverificată.",
+      "factIds": [
+        "bgp-f-0039"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "bgp-q-0016",
+      "type": "mcq",
+      "prompt": "O sesiune eBGP între loopback-uri nu pornește. Care e cauza probabilă?",
+      "options": [
+        "TTL-ul implicit e 1",
+        "Portul 179 e rezervat pentru iBGP",
+        "iBGP are prioritate",
+        "Loopback-urile nu pot avea adrese IP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cu TTL 1, pachetele nu trec de primul hop; ai nevoie de ebgp-multihop.",
+      "factIds": [
+        "bgp-f-0029"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bgp-q-0017",
+      "type": "mcq",
+      "prompt": "Ce extensie permite BGP să transporte IPv6 și VPNv4?",
+      "options": [
+        "MP-BGP (RFC 4760)",
+        "Confederațiile",
+        "Route reflectors",
+        "Communities"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "MP-BGP adaugă address families prin MP_REACH_NLRI și MP_UNREACH_NLRI.",
+      "factIds": [
+        "bgp-f-0036"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bgp-q-0018",
+      "type": "mcq",
+      "prompt": "Care atribut e optional non-transitive?",
+      "options": [
+        "MED",
+        "AS_PATH",
+        "ORIGIN",
+        "COMMUNITY"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "AS_PATH și ORIGIN sunt well-known mandatory; COMMUNITY e optional transitive.",
+      "factIds": [
+        "bgp-f-0017"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "bgp-q-0019",
+      "type": "mcq",
+      "prompt": "Ce valoare ORIGIN e preferată?",
+      "options": [
+        "IGP",
+        "EGP",
+        "Incomplete",
+        "Toate sunt egale"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "IGP < EGP < Incomplete; cea mai mică câștigă.",
+      "factIds": [
+        "bgp-f-0021"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bgp-q-0020",
+      "type": "fill",
+      "prompt": "Ce atribut, valabil doar în interiorul AS-ului, alege pe unde iese traficul?",
+      "answers": [
+        "LOCAL_PREF",
+        "local preference",
+        "local pref"
+      ],
+      "hint": "implicit 100",
+      "explanation": "LOCAL_PREF se schimbă între vecini iBGP și nu iese din AS.",
+      "factIds": [
+        "bgp-f-0019"
+      ]
+    },
+    {
+      "id": "bgp-q-0021",
+      "type": "fill",
+      "prompt": "Pe ce port TCP ascultă BGP?",
+      "answers": [
+        "179"
+      ],
+      "hint": null,
+      "explanation": "TCP 179.",
+      "factIds": [
+        "bgp-f-0002"
+      ]
+    },
+    {
+      "id": "bgp-q-0022",
+      "type": "fill",
+      "prompt": "Ce versiune de BGP rulează azi internetul?",
+      "answers": [
+        "BGP-4",
+        "BGP4",
+        "4"
+      ],
+      "hint": "RFC 4271",
+      "explanation": "BGP-4, definit în RFC 4271.",
+      "factIds": [
+        "bgp-f-0003"
+      ]
+    },
+    {
+      "id": "bgp-q-0023",
+      "type": "fill",
+      "prompt": "Ce mesaj BGP semnalează o eroare și închide imediat sesiunea?",
+      "answers": [
+        "NOTIFICATION"
+      ],
+      "hint": null,
+      "explanation": "NOTIFICATION închide sesiunea și retrage rutele învățate pe ea.",
+      "factIds": [
+        "bgp-f-0015"
+      ]
+    },
+    {
+      "id": "bgp-q-0024",
+      "type": "fill",
+      "prompt": "În ce stare trebuie să fie sesiunea ca să se schimbe rute?",
+      "answers": [
+        "Established"
+      ],
+      "hint": null,
+      "explanation": "Doar în Established se trimit UPDATE-uri.",
+      "factIds": [
+        "bgp-f-0012"
+      ]
+    },
+    {
+      "id": "bgp-q-0025",
+      "type": "fill",
+      "prompt": "Ce atribut listează AS-urile prin care a trecut o rută?",
+      "answers": [
+        "AS_PATH",
+        "as path"
+      ],
+      "hint": null,
+      "explanation": "AS_PATH face din BGP un protocol path-vector.",
+      "factIds": [
+        "bgp-f-0004"
+      ]
+    },
+    {
+      "id": "bgp-q-0026",
+      "type": "fill",
+      "prompt": "Ce opțiune face un router de margine să se anunțe pe sine ca next hop către vecinii iBGP?",
+      "answers": [
+        "next-hop-self"
+      ],
+      "hint": "neighbor … next-hop-…",
+      "explanation": "next-hop-self rezolvă next hop-urile externe pe care routerele interne nu le pot atinge.",
+      "factIds": [
+        "bgp-f-0023"
+      ]
+    },
+    {
+      "id": "bgp-q-0027",
+      "type": "fill",
+      "prompt": "Cum se numește routerul care re-anunță rute iBGP către clienții săi?",
+      "answers": [
+        "route reflector",
+        "RR",
+        "reflector"
+      ],
+      "hint": null,
+      "explanation": "Route reflector-ul elimină nevoia de full mesh.",
+      "factIds": [
+        "bgp-f-0009"
+      ]
+    },
+    {
+      "id": "bgp-q-0028",
+      "type": "order",
+      "prompt": "Pune în ordine primele criterii Cisco de selecție a căii:",
+      "items": [
+        "Weight mai mare",
+        "LOCAL_PREF mai mare",
+        "Rută originată local",
+        "AS_PATH mai scurt",
+        "ORIGIN mai mic",
+        "MED mai mic"
+      ],
+      "explanation": "Ordinea din documentația Cisco IOS; alți producători diferă la detalii.",
+      "factIds": [
+        "bgp-f-0025"
+      ]
+    },
+    {
+      "id": "bgp-q-0029",
+      "type": "order",
+      "prompt": "Pune în ordine criteriile de departajare Cisco de la finalul selecției:",
+      "items": [
+        "eBGP înaintea iBGP",
+        "Metrica IGP mai mică spre next hop",
+        "Cea mai veche rută eBGP",
+        "Router ID mai mic"
+      ],
+      "explanation": "Când atributele sunt egale, Cisco preferă externul, apoi cel mai apropiat next hop, apoi stabilitatea.",
+      "factIds": [
+        "bgp-f-0026"
+      ]
+    },
+    {
+      "id": "bgp-q-0030",
+      "type": "order",
+      "prompt": "Pune în ordine stările unei sesiuni care pornește fără probleme:",
+      "items": [
+        "Idle",
+        "Connect",
+        "OpenSent",
+        "OpenConfirm",
+        "Established"
+      ],
+      "explanation": "Active apare doar când prima încercare TCP eșuează.",
+      "factIds": [
+        "bgp-f-0012"
+      ]
+    },
+    {
+      "id": "bgp-q-0031",
+      "type": "order",
+      "prompt": "Pune în ordine pașii stabilirii unei sesiuni BGP:",
+      "items": [
+        "Conexiune TCP pe portul 179",
+        "Schimb de mesaje OPEN",
+        "Primul KEEPALIVE confirmă OPEN-ul",
+        "UPDATE-uri cu rute"
+      ],
+      "explanation": "TCP întâi, apoi OPEN, confirmat de KEEPALIVE; abia în Established vin UPDATE-urile.",
+      "factIds": [
+        "bgp-f-0002",
+        "bgp-f-0011"
+      ]
+    }
+  ]
+}

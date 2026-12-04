@@ -176,10 +176,10 @@ Published site (built by content-cli): `index.json` = `{ "schemaVersion": 1, "ge
 - Create: `.github/workflows/content-publish.yml`
 - Modify: `app/build.gradle.kts` — task `buildSeedContent` runs content-cli `build ../content $buildDir/generated/seed/seed` and the dir is added to `main` assets; `preBuild` depends on it.
 
-- [ ] **Step 1: Write content** and run `./gradlew :tools:content-cli:run --args="validate content"` → no errors.
-- [ ] **Step 2: Workflow** `content-publish.yml`: on `push` to `main` with `paths: [content/**, tools/**, core/model/**]` + `workflow_dispatch`; permissions `pages: write, id-token: write`; run `build content site`; `actions/upload-pages-artifact` (path `site`) → `actions/deploy-pages`. No release step. Concurrency group `pages`.
-- [ ] **Step 3: Seed wiring** — run `./gradlew :app:assembleDebug` then `unzip -l app/build/outputs/apk/debug/*.apk | grep seed/index.json` → found.
-- [ ] **Step 4: Commit** `feat: BGP sample topic, content publish workflow, seed assets`.
+- [x] **Step 1: Write content** and run `./gradlew :tools:content-cli:run --args="validate content"` → no errors.
+- [x] **Step 2: Workflow** `content-publish.yml`: on `push` to `main` with `paths: [content/**, tools/**, core/model/**]` + `workflow_dispatch`; permissions `pages: write, id-token: write`; run `build content site`; `actions/upload-pages-artifact` (path `site`) → `actions/deploy-pages`. No release step. Concurrency group `pages`.
+- [x] **Step 3: Seed wiring** — run `./gradlew :app:assembleDebug` then `unzip -l app/build/outputs/apk/debug/*.apk | grep seed/index.json` → found.
+- [x] **Step 4: Commit** `feat: BGP sample topic, content publish workflow, seed assets`.
 
 ### Task 5: SRS scheduler
 
