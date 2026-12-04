@@ -266,11 +266,11 @@ Behavior: fetch `index.json`; if `movedTo != null` → `prefs.setBaseUrl(movedTo
   - `@Serializable data class Selection(val all: Boolean = true, val domains: Set<String> = emptySet(), val topics: Set<String> = emptySet())`
   - `fun Selection.resolve(topics: List<Pair<String /*topicId*/, String /*domainId*/>>): Set<String>` — `all` → every topic (incl. future ones); otherwise topics whose domain is in `domains` (incl. future ones in that domain) ∪ `topics`.
   - `enum class TriState { ON, OFF, PARTIAL }`; `fun Selection.domainState(domainId, topicsInDomain: List<String>): TriState`
-  - `fun Selection.toggleAll() / toggleDomain(domainId, topicsInDomain) / toggleTopic(topicId, domainId, topicsInDomain): Selection` — toggling a topic inside a fully-selected domain converts the domain to explicit topics minus that one.
+  - `fun Selection.toggleAll() / toggleDomain(domainId, topicsInDomain, allDomains) / toggleTopic(topicId, domainId, topicsInDomain, allDomains): Selection` (`allDomains` is needed to go from `all` to "all minus X"; selecting every domain normalizes back to `Selection()`) — toggling a topic inside a fully-selected domain converts the domain to explicit topics minus that one.
   - `class SelectionRepository(dataStore) { val selection: Flow<Selection>; suspend fun update(f: (Selection) -> Selection) }`
-- [ ] **Step 1: Failing tests:** default resolves to all; `all` includes a topic added later; domain selection includes a later topic of that domain; toggling one topic in a full domain yields `PARTIAL`; toggling every topic off yields `OFF` and `resolve` empty; persistence round-trip.
-- [ ] **Step 2: Run** → FAIL. **Step 3: Implement.** **Step 4: Run** → PASS.
-- [ ] **Step 5: Commit** `feat: topic selection model and persistence`.
+- [x] **Step 1: Failing tests:** default resolves to all; `all` includes a topic added later; domain selection includes a later topic of that domain; toggling one topic in a full domain yields `PARTIAL`; toggling every topic off yields `OFF` and `resolve` empty; persistence round-trip.
+- [x] **Step 2: Run** → FAIL. **Step 3: Implement.** **Step 4: Run** → PASS.
+- [x] **Step 5: Commit** `feat: topic selection model and persistence`.
 
 ### Task 9: Feed composer
 

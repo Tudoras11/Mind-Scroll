@@ -1,10 +1,6 @@
 package ro.tudoras11.mindscroll.sync.di
 
 import android.content.Context
-import androidx.datastore.core.DataStore
-import androidx.datastore.preferences.core.PreferenceDataStoreFactory
-import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.preferencesDataStoreFile
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -21,10 +17,6 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object SyncModule {
     @Provides @Singleton fun okHttp() = OkHttpClient()
-
-    @Provides @Singleton
-    fun syncStore(@ApplicationContext context: Context): DataStore<Preferences> =
-        PreferenceDataStoreFactory.create { context.preferencesDataStoreFile("sync") }
 
     @Provides fun clock(): Clock = Clock.systemUTC()
 

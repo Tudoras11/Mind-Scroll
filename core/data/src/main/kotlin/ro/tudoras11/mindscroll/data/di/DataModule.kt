@@ -1,6 +1,10 @@
 package ro.tudoras11.mindscroll.data.di
 
 import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room.Room
 import dagger.Module
 import dagger.Provides
@@ -17,6 +21,11 @@ object DataModule {
     @Provides @Singleton
     fun database(@ApplicationContext context: Context): MindScrollDatabase =
         Room.databaseBuilder(context, MindScrollDatabase::class.java, MindScrollDatabase.NAME).build()
+
+    /** Un singur DataStore de preferințe pentru toată aplicația (selecție, sync, setări). */
+    @Provides @Singleton
+    fun preferences(@ApplicationContext context: Context): DataStore<Preferences> =
+        PreferenceDataStoreFactory.create { context.preferencesDataStoreFile("settings") }
 
     @Provides fun contentDao(db: MindScrollDatabase) = db.contentDao()
     @Provides fun srsDao(db: MindScrollDatabase) = db.srsDao()
