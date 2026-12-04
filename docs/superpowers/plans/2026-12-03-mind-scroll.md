@@ -216,15 +216,15 @@ Values (pin these): initial → `interval 0, ease 2.5, dueAt now, reps 0, lapses
   - `class TopicImporter(db) { suspend fun import(bundle: TopicBundle, hash: String); suspend fun importDomains(domains: List<Domain>) }` — single transaction: upsert topic, upsert facts/questions with `active = true`, set `active = false` for this topic's ids not in the bundle; never touches SRS, log or flags.
   - DAOs used later: `ContentDao.activeItemsForTopics(topicIds: Set<String>): Flow<List<…>>`, `ContentDao.topics(): Flow<List<TopicEntity>>`, `SrsDao.get(ids)`, `SrsDao.upsert(state)`, `ReviewLogDao.insert(...)`, `ReviewLogDao.between(from, to)`, `FlagDao.*`.
 
-- [ ] **Step 1: Write failing tests** (`TopicImporterTest`):
+- [x] **Step 1: Write failing tests** (`TopicImporterTest`):
   - `import_then_reimport_with_edited_text_keeps_srs` — import, write SrsState for `bgp-f-0001`, reimport with changed text → text updated, SrsState unchanged.
   - `removed_fact_becomes_inactive_and_keeps_history` — reimport without `bgp-f-0002` → `active == false`, its ReviewLog rows still present, not returned by `activeItemsForTopics`.
   - `new_question_is_added_active`.
-- [ ] **Step 2: Run** `./gradlew :core:data:testDebugUnitTest` → FAIL.
-- [ ] **Step 3: Implement** entities, DAOs, importer, Hilt module. Commit the generated `schemas/1.json`. Every future schema change adds a `Migration` plus a `MigrationTestHelper` test from the previous version.
-- [ ] **Step 3b: Guard** — add a CI step to `ci.yml`: `! grep -rn "fallbackToDestructiveMigration" --include=*.kt .` (fails the build if it appears).
-- [ ] **Step 4: Run** → PASS.
-- [ ] **Step 5: Commit** `feat: Room database and topic importer`.
+- [x] **Step 2: Run** `./gradlew :core:data:testDebugUnitTest` → FAIL.
+- [x] **Step 3: Implement** entities, DAOs, importer, Hilt module. Commit the generated `schemas/1.json`. Every future schema change adds a `Migration` plus a `MigrationTestHelper` test from the previous version.
+- [x] **Step 3b: Guard** — add a CI step to `ci.yml`: `! grep -rn "fallbackToDestructiveMigration" --include=*.kt .` (fails the build if it appears).
+- [x] **Step 4: Run** → PASS.
+- [x] **Step 5: Commit** `feat: Room database and topic importer`.
 
 ### Task 7: Content sync and seed
 

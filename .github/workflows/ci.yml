@@ -21,6 +21,8 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
+      - name: Fără migrații distructive
+        run: '! grep -rn "fallbackToDestructiveMigration" --include=*.kt .'
       - run: ./gradlew test lint
       - if: hashFiles('content/domains.json') != ''
         run: ./gradlew :tools:content-cli:run --args="validate content"
