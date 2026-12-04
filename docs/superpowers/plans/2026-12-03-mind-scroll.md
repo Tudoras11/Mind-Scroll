@@ -131,7 +131,7 @@ Published site (built by content-cli): `index.json` = `{ "schemaVersion": 1, "ge
   - `data class OrderResult(val correct: Boolean, val perItem: List<Boolean>)` (perItem[i] = user[i] == correct[i])
   - `object Contrast { fun ratio(fgHex: String, bgHex: String): Double; fun passesAA(fgHex: String, bgHex: String): Boolean /* >= 4.5 */ }`
 
-- [ ] **Step 1: Write the failing tests:**
+- [x] **Step 1: Write the failing tests:**
   - `normalize("  Ștefan cel Mare! ") == "stefan cel mare"`; `normalize("ÎNȚELEPCIUNE") == "intelepciune"`
   - `checkFill("stefan cel mare", listOf("Ștefan cel Mare")) == Exact`
   - `checkFill("constantinopol", listOf("Constantinopole")) is Tolerated` and canonical `== "Constantinopole"`
@@ -142,10 +142,10 @@ Published site (built by content-cli): `index.json` = `{ "schemaVersion": 1, "ge
   - `checkOrder(listOf("b","a","c"), listOf("a","b","c")) == OrderResult(false, listOf(false,false,true))`
   - `checkMcq(setOf(1), listOf(1))`; `!checkMcq(setOf(0,1), listOf(1))`
   - `Contrast.ratio("#000000","#FFFFFF")` ≈ 21.0 (±0.01); `!Contrast.passesAA("#777777","#888888")`
-- [ ] **Step 2: Run** `./gradlew :core:model:test` → FAIL.
-- [ ] **Step 3: Implement.** `normalize`: `java.text.Normalizer` NFD + drop `\p{Mn}`, lowercase(`Locale.ROOT`), trim edge punctuation, collapse whitespace; treat `_` and `-` as spaces. Levenshtein: classic DP. Contrast: WCAG relative luminance.
-- [ ] **Step 4: Run** → PASS.
-- [ ] **Step 5: Commit** `feat: answer checking and WCAG contrast`.
+- [x] **Step 2: Run** `./gradlew :core:model:test` → FAIL.
+- [x] **Step 3: Implement.** `normalize`: `java.text.Normalizer` NFD + drop `\p{Mn}`, lowercase(`Locale.ROOT`), trim edge punctuation, collapse whitespace; treat `_` and `-` as spaces. Levenshtein: classic DP. Contrast: WCAG relative luminance.
+- [x] **Step 4: Run** → PASS.
+- [x] **Step 5: Commit** `feat: answer checking and WCAG contrast`.
 
 ### Task 3: content-cli (validate + build site)
 
