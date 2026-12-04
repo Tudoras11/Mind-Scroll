@@ -1,0 +1,8 @@
+# Semnare — nu intră niciodată în repo
+*.jks
+*.keystore
+keystore.properties
+
+# Fișiere locale de lucru
+/Mind-Scroll design.md
+*.skill
