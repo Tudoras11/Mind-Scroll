@@ -3,17 +3,16 @@ package ro.tudoras11.mindscroll
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.ui.res.stringResource
+import androidx.activity.enableEdgeToEdge
 import dagger.hilt.android.AndroidEntryPoint
+import ro.tudoras11.mindscroll.feature.feed.FeedScreen
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        setContent {
-            MaterialTheme { Text(stringResource(R.string.app_name)) }
-        }
+        // Task 17 pune aici navigația (Feed · Quiz · Topicuri · Statistici · Setări).
+        setContent { FeedScreen(onOpenSelector = {}) }
     }
 }

@@ -338,12 +338,12 @@ Algorithm (pin):
 **Interfaces:**
 - Consumes: `FeedComposer`, `Scheduler`, `SelectionRepository`, DAOs, `AnimatedTopicTheme`, `ParticleBurst`, `Haptics`.
 - Produces:
-  - `class StudyRepository { fun candidates(selection: Set<String>): Flow<List<Candidate>>; suspend fun grade(itemId: String, topicId: String, grade: Grade, latencyMs: Long?, now: Instant); suspend fun flag(itemId: String, note: String?); suspend fun fact(id): Fact; suspend fun question(id): Question; fun topicTheme(topicId): Flow<TopicTheme> }` — `grade` with `WRONG` on a question also calls `pullForward` on its `factIds`.
-  - `FeedViewModel` exposing `StateFlow<FeedUiState>` (`items: List<FeedCardUi>` pre-fetched 3 ahead, `daily: DailyProgress`, `combo: Int`) and `onKnew(id)`, `onNew(id)`, `onAnswered(id, correct, latencyMs)`, `onFlag(id)`.
+  - `class StudyRepository { val topics: Flow<List<TopicEntity>>; fun candidates(topicIds: Set<String>): Flow<List<Candidate>>; suspend fun grade(itemId: String, topicId: String, grade: Grade, latencyMs: Long?, now: Instant); fun reviewsBetween(from, to): Flow<List<ReviewLogEntity>>; suspend fun flag(itemId: String, note: String?); suspend fun fact(id): Fact; suspend fun question(id): Question }` plus `TopicEntity.themeSpec()` and `QuestionEntity.toQuestion()` (core:data cannot depend on designsystem, so the ViewModel maps `ThemeSpec` → `TopicTheme`) — `grade` with `WRONG` on a question also calls `pullForward` on its `factIds`.
+  - `FeedViewModel` exposing `StateFlow<FeedUiState>` (`items: List<FeedCardUi>` pre-fetched 3 ahead, `daily: DailyProgress`, `combo: Int`) and `onKnew(id)`, `onNew(id)`, `onAnswered(id, correct, latencyMs)`, `onFlag(id, note)`, `onPageChanged(index)`, `refresh()`. `FeedComposer.recordWrong(session, itemId)` marks a pre-fetched quiz as wrong after the fact. Screen: `FeedScreen(onOpenSelector)` → stateless `FeedContent(state, …)`.
 - UI: `VerticalPager` (one card per page, `snapAnimationSpec = MindMotion.cardSpring`); the current page's topic drives `AnimatedTopicTheme`; `FactCard` shows emoji + topic title top, text large, tap toggles `detail`, long-press → flag bottom sheet; buttons "știam" / "nou pentru mine" with press scale micro-animation; `FeedHeader` = daily goal ring + streak + combo counter + a discreet last-sync label. Pull-to-refresh triggers `ContentSyncer.sync()`; sync errors are never shown as errors. Strings in Romanian.
-- [ ] **Step 1: Failing tests:** `onKnew` grades `KNEW_FACT` and advances; `onNew` grades `NEW_FACT`; long-press opens flag sheet and `flag` is stored; `AllCaughtUp` renders text "Ai terminat tot ce era de azi — continui cu recapitulare"; selection change rebuilds the feed; empty selection renders "Alege cel puțin un topic" with a button to the selector.
-- [ ] **Step 2: Run** → FAIL. **Step 3: Implement.** **Step 4: Run** → PASS.
-- [ ] **Step 5: Commit** `feat: feed screen`.
+- [x] **Step 1: Failing tests:** `onKnew` grades `KNEW_FACT` and advances; `onNew` grades `NEW_FACT`; long-press opens flag sheet and `flag` is stored; `AllCaughtUp` renders text "Ai terminat tot ce era de azi — continui cu recapitulare"; selection change rebuilds the feed; empty selection renders "Alege cel puțin un topic" with a button to the selector.
+- [x] **Step 2: Run** → FAIL. **Step 3: Implement.** **Step 4: Run** → PASS.
+- [x] **Step 5: Commit** `feat: feed screen`.
 
 ### Task 12: Quiz cards and feedback
 

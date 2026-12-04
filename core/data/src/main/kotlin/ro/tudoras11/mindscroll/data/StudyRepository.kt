@@ -1,0 +1,72 @@
+package ro.tudoras11.mindscroll.data
+
+import androidx.room.withTransaction
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.serialization.json.Json
+import ro.tudoras11.mindscroll.data.db.FlagEntity
+import ro.tudoras11.mindscroll.data.db.MindScrollDatabase
+import ro.tudoras11.mindscroll.data.db.QuestionEntity
+import ro.tudoras11.mindscroll.data.db.ReviewLogEntity
+import ro.tudoras11.mindscroll.data.db.TopicEntity
+import ro.tudoras11.mindscroll.data.db.toEntity
+import ro.tudoras11.mindscroll.data.db.toState
+import ro.tudoras11.mindscroll.model.Fact
+import ro.tudoras11.mindscroll.model.Question
+import ro.tudoras11.mindscroll.model.ThemeSpec
+import ro.tudoras11.mindscroll.srs.Candidate
+import ro.tudoras11.mindscroll.srs.Grade
+import ro.tudoras11.mindscroll.srs.ItemKind
+import ro.tudoras11.mindscroll.srs.Scheduler
+import java.time.Clock
+import java.time.Instant
+import javax.inject.Inject
+
+/** Legătura dintre conținut, starea SRS, istoric și semnalări, pentru feed și quiz. */
+class StudyRepository @Inject constructor(
+    private val db: MindScrollDatabase,
+    private val scheduler: Scheduler,
+    private val clock: Clock,
+) {
+    private val content = db.contentDao()
+    private val srs = db.srsDao()
+
+    val topics: Flow<List<TopicEntity>> = content.topics()
+
+    /** Itemii activi din [topicIds], ordonați după ordinea topicului, apoi după id; `state == null` ⇒ nou. */
+    fun candidates(topicIds: Set<String>): Flow<List<Candidate>> =
+        combine(content.activeItemsForTopics(topicIds), srs.observeAll(), content.topics()) { items, states, topics ->
+            val stateById = states.associateBy { it.itemId }
+            val order = topics.associate { it.id to it.order }
+            val facts = items.facts.map { Candidate(it.id, it.topicId, ItemKind.FACT, stateById[it.id]?.toState()) }
+            val questions = items.questions.map {
+                Candidate(it.id, it.topicId, ItemKind.QUESTION, stateById[it.id]?.toState(), it.toQuestion()?.factIds.orEmpty())
+            }
+            (facts + questions).sortedWith(compareBy({ order[it.topicId] ?: Int.MAX_VALUE }, { it.topicId }, { it.itemId }))
+        }
+
+    /** Un `WRONG` la o întrebare aduce înainte și faptele legate de ea. */
+    suspend fun grade(itemId: String, topicId: String, grade: Grade, latencyMs: Long?, now: Instant) = db.withTransaction {
+        val current = srs.get(listOf(itemId)).firstOrNull()?.toState() ?: scheduler.initial(itemId, now)
+        srs.upsert(scheduler.next(current, grade, now).toEntity())
+        db.reviewLogDao().insert(ReviewLogEntity(itemId = itemId, topicId = topicId, at = now, grade = grade, latencyMs = latencyMs))
+        if (grade == Grade.WRONG) {
+            val factIds = content.question(itemId)?.toQuestion()?.factIds.orEmpty()
+            srs.get(factIds).forEach { srs.upsert(scheduler.pullForward(it.toState(), now).toEntity()) }
+        }
+    }
+
+    fun reviewsBetween(from: Instant, to: Instant): Flow<List<ReviewLogEntity>> = db.reviewLogDao().between(from, to)
+
+    suspend fun flag(itemId: String, note: String?) = db.flagDao().upsert(FlagEntity(itemId, clock.instant(), note))
+
+    suspend fun fact(id: String): Fact = content.fact(id)!!.let { Fact(it.id, it.text, it.detail, source = it.source, quote = it.quote) }
+
+    suspend fun question(id: String): Question = content.question(id)!!.toQuestion()!!
+}
+
+private val json = Json { ignoreUnknownKeys = true }
+
+fun QuestionEntity.toQuestion(): Question? = runCatching { json.decodeFromString(Question.serializer(), payloadJson) }.getOrNull()
+
+fun TopicEntity.themeSpec(): ThemeSpec? = runCatching { json.decodeFromString(ThemeSpec.serializer(), themeJson) }.getOrNull()

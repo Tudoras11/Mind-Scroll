@@ -32,6 +32,9 @@ interface ContentDao {
     @Query("SELECT * FROM facts WHERE id = :id")
     suspend fun fact(id: String): FactEntity?
 
+    @Query("SELECT * FROM questions WHERE id = :id")
+    suspend fun question(id: String): QuestionEntity?
+
     @Query("SELECT * FROM facts WHERE active = 1 AND topicId IN (:topicIds)")
     fun activeFacts(topicIds: Set<String>): Flow<List<FactEntity>>
 
@@ -48,6 +51,9 @@ interface SrsDao {
     suspend fun get(ids: Collection<String>): List<SrsStateEntity>
 
     @Upsert suspend fun upsert(state: SrsStateEntity)
+
+    @Query("SELECT * FROM srs_state")
+    fun observeAll(): Flow<List<SrsStateEntity>>
 }
 
 @Dao

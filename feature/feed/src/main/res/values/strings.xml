@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="knew">știam</string>
+    <string name="new_for_me">nou pentru mine</string>
+    <string name="tap_for_detail">Atinge pentru detalii</string>
+    <string name="show_detail">Arată detaliile</string>
+    <string name="flag_card">Semnalează cardul</string>
+    <string name="flag_hint">Cardul ajunge în Setări → Carduri semnalate.</string>
+    <string name="flag_note">Ce e greșit? (opțional)</string>
+    <string name="flag_submit">Semnalează</string>
+    <string name="all_caught_up">Ai terminat tot ce era de azi — continui cu recapitulare</string>
+    <string name="empty_selection">Alege cel puțin un topic</string>
+    <string name="choose_topics">Alege topicuri</string>
+    <string name="nothing_yet">Topicurile alese nu au încă carduri.</string>
+    <string name="daily_goal">Azi: %1$d / %2$d</string>
+    <string name="synced">Sincronizat %1$s</string>
+    <string name="quiz_label">Quiz</string>
+</resources>

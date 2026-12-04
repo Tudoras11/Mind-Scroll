@@ -1,0 +1,188 @@
+package ro.tudoras11.mindscroll.feature.feed
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import ro.tudoras11.mindscroll.data.SelectionRepository
+import ro.tudoras11.mindscroll.data.StudyRepository
+import ro.tudoras11.mindscroll.data.db.TopicEntity
+import ro.tudoras11.mindscroll.data.themeSpec
+import ro.tudoras11.mindscroll.designsystem.DefaultTopicTheme
+import ro.tudoras11.mindscroll.designsystem.TopicTheme
+import ro.tudoras11.mindscroll.designsystem.toTopicTheme
+import ro.tudoras11.mindscroll.model.Fact
+import ro.tudoras11.mindscroll.model.Question
+import ro.tudoras11.mindscroll.model.resolve
+import ro.tudoras11.mindscroll.srs.Candidate
+import ro.tudoras11.mindscroll.srs.FeedComposer
+import ro.tudoras11.mindscroll.srs.FeedConfig
+import ro.tudoras11.mindscroll.srs.FeedItem
+import ro.tudoras11.mindscroll.srs.FeedSession
+import ro.tudoras11.mindscroll.srs.Grade
+import ro.tudoras11.mindscroll.sync.ContentSyncer
+import ro.tudoras11.mindscroll.sync.SyncPrefs
+import java.time.Clock
+import java.time.Instant
+import java.time.ZoneId
+import javax.inject.Inject
+import kotlin.random.Random
+
+data class TopicUi(val id: String, val title: String, val emoji: String, val theme: TopicTheme)
+
+data class FeedCardUi(
+    val key: Long,
+    val item: FeedItem,
+    val topic: TopicUi? = null,
+    val fact: Fact? = null,
+    val question: Question? = null,
+)
+
+data class DailyProgress(val done: Int = 0, val goal: Int = 20, val streak: Int = 0)
+
+data class FeedUiState(
+    val items: List<FeedCardUi> = emptyList(),
+    val daily: DailyProgress = DailyProgress(),
+    val combo: Int = 0,
+    val emptySelection: Boolean = false,
+    val lastSyncAt: Instant? = null,
+    val refreshing: Boolean = false,
+    val loading: Boolean = true,
+    /** Crește când se schimbă selecția: feed-ul o ia de la capăt. */
+    val generation: Int = 0,
+)
+
+@OptIn(ExperimentalCoroutinesApi::class)
+@HiltViewModel
+class FeedViewModel @Inject constructor(
+    private val study: StudyRepository,
+    selection: SelectionRepository,
+    private val syncer: ContentSyncer,
+    syncPrefs: SyncPrefs,
+    private val clock: Clock,
+) : ViewModel() {
+    private val composer = FeedComposer(FeedConfig(), Random.Default)
+    private val mutex = Mutex()
+    private var session = FeedSession()
+    private var candidates = emptyList<Candidate>()
+    private var topics = emptyMap<String, TopicUi>()
+    private var selected: Set<String>? = null
+    private var page = 0
+    private var nextKey = 0L
+
+    private val _state = MutableStateFlow(FeedUiState())
+    val state: StateFlow<FeedUiState> = _state.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            combine(selection.selection, study.topics, ::Pair).flatMapLatest { (sel, entities) ->
+                topics = entities.associate { it.id to it.toUi() }
+                val ids = sel.resolve(entities.map { it.id to it.domainId })
+                if (ids.isEmpty()) flowOf(ids to emptyList()) else study.candidates(ids).map { ids to it }
+            }.collect { (ids, list) -> mutex.withLock { onCandidates(ids, list) } }
+        }
+        viewModelScope.launch { syncPrefs.lastSyncAt.collect { t -> _state.update { it.copy(lastSyncAt = t) } } }
+        viewModelScope.launch {
+            // shortcut: ziua e fixată la crearea ViewModel-ului; trecerea peste miezul nopții o tratează Task 15.
+            val zone = ZoneId.systemDefault()
+            val today = clock.instant().atZone(zone).toLocalDate()
+            val from = today.atStartOfDay(zone).toInstant()
+            val to = today.plusDays(1).atStartOfDay(zone).toInstant()
+            study.reviewsBetween(from, to).collect { log -> _state.update { it.copy(daily = it.daily.copy(done = log.size)) } }
+        }
+    }
+
+    fun onPageChanged(index: Int) {
+        page = index
+        viewModelScope.launch { mutex.withLock { fill() } }
+    }
+
+    fun onKnew(itemId: String) = grade(itemId, Grade.KNEW_FACT, null)
+
+    fun onNew(itemId: String) = grade(itemId, Grade.NEW_FACT, null)
+
+    fun onAnswered(itemId: String, correct: Boolean, latencyMs: Long) {
+        _state.update { it.copy(combo = if (correct) it.combo + 1 else 0) }
+        if (!correct) viewModelScope.launch { mutex.withLock { composer.recordWrong(session, itemId) } }
+        grade(itemId, if (correct) Grade.CORRECT else Grade.WRONG, latencyMs)
+    }
+
+    fun onFlag(itemId: String, note: String?) {
+        viewModelScope.launch { study.flag(itemId, note?.takeIf { it.isNotBlank() }) }
+    }
+
+    /** Erorile de rețea nu ajung în UI: `sync()` nu aruncă. */
+    fun refresh() {
+        viewModelScope.launch {
+            _state.update { it.copy(refreshing = true) }
+            syncer.sync()
+            _state.update { it.copy(refreshing = false) }
+        }
+    }
+
+    private fun grade(itemId: String, grade: Grade, latencyMs: Long?) {
+        val topicId = _state.value.items.firstNotNullOfOrNull { card ->
+            when (val item = card.item) {
+                is FeedItem.Fact -> item.topicId.takeIf { item.itemId == itemId }
+                is FeedItem.Quiz -> item.topicId.takeIf { item.itemId == itemId }
+                else -> null
+            }
+        } ?: return
+        viewModelScope.launch { study.grade(itemId, topicId, grade, latencyMs, clock.instant()) }
+    }
+
+    private suspend fun onCandidates(ids: Set<String>, list: List<Candidate>) {
+        candidates = list
+        if (ids != selected) {
+            selected = ids
+            session = FeedSession()
+            page = 0
+            _state.update {
+                it.copy(items = emptyList(), emptySelection = ids.isEmpty(), loading = false, generation = it.generation + 1)
+            }
+        }
+        if (ids.isNotEmpty()) fill()
+    }
+
+    /** Ține mereu [AHEAD] carduri pregătite după pagina curentă. */
+    private suspend fun fill() {
+        var items = _state.value.items
+        if (items.singleOrNull()?.item == FeedItem.Empty && candidates.isNotEmpty()) items = emptyList()
+        while (items.size < page + 1 + AHEAD) {
+            val item = composer.next(clock.instant(), candidates, session)
+            if (item == FeedItem.Empty) {
+                if (items.isEmpty()) items = listOf(FeedCardUi(nextKey++, item))
+                break
+            }
+            composer.record(session, item)
+            card(item)?.let { items = items + it }
+        }
+        _state.update { it.copy(items = items, loading = false) }
+    }
+
+    /** `null` dacă itemul a dispărut între timp (conținut reimportat). */
+    private suspend fun card(item: FeedItem): FeedCardUi? = when (item) {
+        is FeedItem.Fact -> runCatching { study.fact(item.itemId) }.getOrNull()
+            ?.let { FeedCardUi(nextKey++, item, topics[item.topicId], fact = it) }
+        is FeedItem.Quiz -> runCatching { study.question(item.itemId) }.getOrNull()
+            ?.let { FeedCardUi(nextKey++, item, topics[item.topicId], question = it) }
+        else -> FeedCardUi(nextKey++, item)
+    }
+
+    private fun TopicEntity.toUi() = TopicUi(id, title, emoji, themeSpec()?.toTopicTheme() ?: DefaultTopicTheme)
+
+    private companion object {
+        const val AHEAD = 3
+    }
+}

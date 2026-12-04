@@ -73,6 +73,17 @@ class FeedComposerTest {
         assertTrue(positions.zipWithNext { a, b -> b - a - 1 }.all { it >= 5 })
     }
 
+    @Test fun wrong_recorded_later_returns_after_gap() {
+        val candidates = List(100) { fact("f$it") } + question("q1")
+        val session = FeedSession()
+        val first = run(6, candidates, session)
+        assertTrue(FeedItem.Quiz("q1", "a") in first)
+        composer.recordWrong(session, "q1")
+        val next = run(20, candidates, session)
+        val at = next.indexOf(FeedItem.Quiz("q1", "a"))
+        assertTrue(at >= 5, "q1 at $at")
+    }
+
     @Test fun exhausted_emits_AllCaughtUp_once_then_early_review() {
         val candidates = listOf(fact("later", dueInHours = 48), fact("sooner", dueInHours = 24))
         val items = run(10, candidates)

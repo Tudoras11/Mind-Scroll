@@ -13,6 +13,8 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import ro.tudoras11.mindscroll.data.TopicImporter
 import ro.tudoras11.mindscroll.data.db.MindScrollDatabase
+import ro.tudoras11.mindscroll.srs.Scheduler
+import ro.tudoras11.mindscroll.srs.Sm2Scheduler
 import javax.inject.Singleton
 
 @Module
@@ -31,5 +33,6 @@ object DataModule {
     @Provides fun srsDao(db: MindScrollDatabase) = db.srsDao()
     @Provides fun reviewLogDao(db: MindScrollDatabase) = db.reviewLogDao()
     @Provides fun flagDao(db: MindScrollDatabase) = db.flagDao()
+    @Provides fun scheduler(): Scheduler = Sm2Scheduler()
     @Provides @Singleton fun topicImporter(db: MindScrollDatabase) = TopicImporter(db)
 }

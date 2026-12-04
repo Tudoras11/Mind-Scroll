@@ -88,6 +88,11 @@ class FeedComposer(private val config: FeedConfig, private val random: Random) {
         }
     }
 
+    /** Pentru un quiz deja înregistrat (pre-încărcat), al cărui răspuns greșit vine mai târziu: revine după `wrongRetryGap` carduri de acum. */
+    fun recordWrong(session: FeedSession, itemId: String) {
+        session.wrongAt[itemId] = session.position
+    }
+
     private fun FeedSession.card(itemId: String, topicId: String) {
         shown += itemId
         position++

@@ -1,0 +1,151 @@
+package ro.tudoras11.mindscroll.feature.feed
+
+import android.content.Context
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.room.Room
+import androidx.test.core.app.ApplicationProvider
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
+import okhttp3.OkHttpClient
+import org.junit.After
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import ro.tudoras11.mindscroll.data.SelectionRepository
+import ro.tudoras11.mindscroll.data.StudyRepository
+import ro.tudoras11.mindscroll.data.TopicImporter
+import ro.tudoras11.mindscroll.data.db.MindScrollDatabase
+import ro.tudoras11.mindscroll.model.BackgroundSpec
+import ro.tudoras11.mindscroll.model.Fact
+import ro.tudoras11.mindscroll.model.Palette
+import ro.tudoras11.mindscroll.model.Selection
+import ro.tudoras11.mindscroll.model.ThemeSpec
+import ro.tudoras11.mindscroll.model.TopicBundle
+import ro.tudoras11.mindscroll.model.TopicMeta
+import ro.tudoras11.mindscroll.srs.FeedItem
+import ro.tudoras11.mindscroll.srs.Grade
+import ro.tudoras11.mindscroll.srs.Sm2Scheduler
+import ro.tudoras11.mindscroll.sync.ContentApi
+import ro.tudoras11.mindscroll.sync.ContentSyncer
+import ro.tudoras11.mindscroll.sync.SyncPrefs
+import java.io.File
+import java.time.Clock
+import java.time.Instant
+import java.time.ZoneOffset
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+
+@RunWith(RobolectricTestRunner::class)
+class FeedViewModelTest {
+    @get:Rule val tmp = TemporaryFolder()
+
+    private val now = Instant.parse("2026-12-04T10:00:00Z")
+    private val clock = Clock.fixed(now, ZoneOffset.UTC)
+    private val db = Room.inMemoryDatabaseBuilder(
+        ApplicationProvider.getApplicationContext<Context>(), MindScrollDatabase::class.java,
+    ).allowMainThreadQueries().build()
+    private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
+    private lateinit var selection: SelectionRepository
+    private lateinit var vm: FeedViewModel
+
+    private fun meta(id: String, order: Int) = TopicMeta(
+        schemaVersion = 1, id = id, domainId = "net", title = id.uppercase(), emoji = "🌐", order = order,
+        theme = ThemeSpec(Palette("#4FD1C5", "#F6AD55", "#0B1220", "#111A2E", "#E2E8F0", "#E2E8F0"), "mono", BackgroundSpec("terminal-packets")),
+    )
+
+    @Before fun setUp() = runBlocking {
+        Dispatchers.setMain(UnconfinedTestDispatcher())
+        val importer = TopicImporter(db)
+        importer.import(TopicBundle(1, meta("a", 1), List(10) { Fact("a-f-$it", "A$it") }, emptyList()), "ha")
+        importer.import(TopicBundle(1, meta("b", 2), List(10) { Fact("b-f-$it", "B$it") }, emptyList()), "hb")
+        val store = PreferenceDataStoreFactory.create(scope = scope) { File(tmp.root, "settings.preferences_pb") }
+        selection = SelectionRepository(store)
+        val prefs = SyncPrefs(store)
+        val study = StudyRepository(db, Sm2Scheduler(), clock)
+        val syncer = ContentSyncer(ContentApi(OkHttpClient()), importer, db.contentDao(), prefs, clock)
+        vm = FeedViewModel(study, selection, syncer, prefs, clock)
+    }
+
+    @After fun tearDown() = runBlocking {
+        Dispatchers.resetMain()
+        scope.coroutineContext.job.cancelAndJoin()
+        db.close()
+    }
+
+    private fun <T> StateFlow<T>.await(p: (T) -> Boolean): T =
+        runBlocking { withContext(Dispatchers.Default) { withTimeout(10_000) { first(p) } } }
+
+    private fun FeedUiState.facts() = items.mapNotNull { it.item as? FeedItem.Fact }
+
+    @Test fun prefetches_three_cards_ahead_with_topic_info() {
+        val s = vm.state.await { it.items.size >= 4 }
+        assertEquals(4, s.items.size)
+        assertEquals("A", s.items.first().topic!!.title)
+        assertEquals("A0", s.items.first().fact!!.text)
+    }
+
+    @Test fun onKnew_grades_KNEW_FACT() {
+        val id = vm.state.await { it.items.isNotEmpty() }.facts().first().itemId
+        vm.onKnew(id)
+        val log = runBlocking { withTimeout(10_000) { db.reviewLogDao().between(now, now.plusSeconds(1)).first { it.isNotEmpty() } } }
+        assertEquals(listOf(Grade.KNEW_FACT), log.map { it.grade })
+        assertEquals(1, vm.state.await { it.daily.done == 1 }.daily.done)
+    }
+
+    @Test fun onNew_grades_NEW_FACT() {
+        val id = vm.state.await { it.items.isNotEmpty() }.facts().first().itemId
+        vm.onNew(id)
+        val state = runBlocking { withTimeout(10_000) { db.srsDao().observeAll().first { it.isNotEmpty() } } }.single()
+        assertEquals(1.0, state.intervalDays)
+    }
+
+    @Test fun page_change_keeps_three_ahead() {
+        vm.state.await { it.items.size >= 4 }
+        vm.onPageChanged(5)
+        assertEquals(9, vm.state.await { it.items.size >= 9 }.items.size)
+    }
+
+    @Test fun selection_change_rebuilds_feed() {
+        val before = vm.state.await { it.items.isNotEmpty() }
+        runBlocking { selection.update { Selection(all = false, topics = setOf("b")) } }
+        val after = vm.state.await { it.generation > before.generation && it.items.isNotEmpty() }
+        assertTrue(after.facts().all { it.topicId == "b" })
+    }
+
+    @Test fun empty_selection_is_reported() {
+        vm.state.await { it.items.isNotEmpty() }
+        runBlocking { selection.update { Selection(all = false) } }
+        val s = vm.state.await { it.emptySelection }
+        assertTrue(s.items.isEmpty())
+    }
+
+    @Test fun flag_is_stored() {
+        val id = vm.state.await { it.items.isNotEmpty() }.facts().first().itemId
+        vm.onFlag(id, "greșit")
+        val flags = runBlocking { withTimeout(10_000) { db.flagDao().all().first { it.isNotEmpty() } } }
+        assertEquals(id to "greșit", flags.single().let { it.itemId to it.note })
+    }
+
+    @Test fun answers_drive_combo() {
+        vm.state.await { it.items.isNotEmpty() }
+        vm.onAnswered("x", correct = true, latencyMs = 1000)
+        vm.onAnswered("y", correct = true, latencyMs = 1000)
+        assertEquals(2, vm.state.await { it.combo == 2 }.combo)
+        vm.onAnswered("z", correct = false, latencyMs = 1000)
+        assertEquals(0, vm.state.await { it.combo == 0 }.combo)
+    }
+}
