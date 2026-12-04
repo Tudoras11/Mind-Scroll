@@ -1,0 +1,105 @@
+package ro.tudoras11.mindscroll.srs
+
+import java.time.Duration
+import java.time.Instant
+import kotlin.test.Test
+import kotlin.test.assertEquals
+
+class Sm2SchedulerTest {
+    private val s = Sm2Scheduler()
+    private val now = Instant.parse("2026-12-04T10:00:00Z")
+    private val later = now.plus(Duration.ofDays(5))
+    private val fresh = s.initial("f1", now)
+    private fun days(d: Double, from: Instant) = from.plusMillis((d * 86_400_000).toLong())
+
+    @Test fun initial_values() {
+        assertEquals(SrsState("f1", 0.0, 2.5, now, 0, 0, null), fresh)
+    }
+
+    @Test fun correct_first_is_1_day() {
+        val r = s.next(fresh, Grade.CORRECT, now)
+        assertEquals(1.0, r.intervalDays)
+        assertEquals(1, r.reps)
+        assertEquals(2.55, r.ease, 1e-9)
+        assertEquals(days(1.0, now), r.dueAt)
+        assertEquals(now, r.lastReviewedAt)
+    }
+
+    @Test fun correct_second_is_3_days() {
+        val r = s.next(s.next(fresh, Grade.CORRECT, now), Grade.CORRECT, later)
+        assertEquals(3.0, r.intervalDays)
+        assertEquals(2, r.reps)
+        assertEquals(days(3.0, later), r.dueAt)
+    }
+
+    @Test fun correct_after_two_multiplies_by_ease() {
+        val st = fresh.copy(intervalDays = 3.0, reps = 2, ease = 2.5)
+        val r = s.next(st, Grade.CORRECT, later)
+        assertEquals(7.5, r.intervalDays, 1e-9)
+        assertEquals(2.55, r.ease, 1e-9)
+        assertEquals(3, r.reps)
+        assertEquals(days(7.5, later), r.dueAt)
+    }
+
+    @Test fun wrong_resets_and_is_due_in_10_minutes() {
+        val st = fresh.copy(intervalDays = 7.5, reps = 3, lapses = 1)
+        val r = s.next(st, Grade.WRONG, later)
+        assertEquals(0.0, r.intervalDays)
+        assertEquals(0, r.reps)
+        assertEquals(2, r.lapses)
+        assertEquals(2.3, r.ease, 1e-9)
+        assertEquals(later.plus(Duration.ofMinutes(10)), r.dueAt)
+        assertEquals(later, r.lastReviewedAt)
+    }
+
+    @Test fun knew_fact_first_is_14_days() {
+        val r = s.next(fresh, Grade.KNEW_FACT, now)
+        assertEquals(14.0, r.intervalDays)
+        assertEquals(1, r.reps)
+        assertEquals(2.5, r.ease)
+        assertEquals(days(14.0, now), r.dueAt)
+    }
+
+    @Test fun knew_fact_later_multiplies_by_2_5() {
+        val r = s.next(fresh.copy(intervalDays = 4.0, reps = 2, ease = 1.8), Grade.KNEW_FACT, later)
+        assertEquals(10.0, r.intervalDays, 1e-9)
+        assertEquals(3, r.reps)
+    }
+
+    @Test fun new_fact_first_is_1_day() {
+        val r = s.next(fresh, Grade.NEW_FACT, now)
+        assertEquals(1.0, r.intervalDays)
+        assertEquals(1, r.reps)
+        assertEquals(2.5, r.ease)
+        assertEquals(days(1.0, now), r.dueAt)
+    }
+
+    @Test fun new_fact_later_multiplies_by_ease() {
+        val r = s.next(fresh.copy(intervalDays = 2.0, reps = 1, ease = 2.0), Grade.NEW_FACT, later)
+        assertEquals(4.0, r.intervalDays, 1e-9)
+        assertEquals(2, r.reps)
+        assertEquals(days(4.0, later), r.dueAt)
+    }
+
+    @Test fun pull_forward_brings_due_to_10_minutes() {
+        val st = fresh.copy(dueAt = days(30.0, now))
+        assertEquals(now.plus(Duration.ofMinutes(10)), s.pullForward(st, now).dueAt)
+    }
+
+    @Test fun pull_forward_keeps_earlier_due() {
+        val st = fresh.copy(dueAt = now.minusSeconds(60))
+        assertEquals(st, s.pullForward(st, now))
+    }
+
+    @Test fun ease_never_below_1_3() {
+        var st = fresh
+        repeat(10) { st = s.next(st, Grade.WRONG, now) }
+        assertEquals(1.3, st.ease, 1e-9)
+    }
+
+    @Test fun ease_never_above_3_0() {
+        var st = fresh
+        repeat(30) { st = s.next(st, Grade.CORRECT, now) }
+        assertEquals(3.0, st.ease, 1e-9)
+    }
+}

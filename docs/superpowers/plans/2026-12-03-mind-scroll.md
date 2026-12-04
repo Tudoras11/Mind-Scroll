@@ -196,11 +196,11 @@ Published site (built by content-cli): `index.json` = `{ "schemaVersion": 1, "ge
 
 Values (pin these): initial → `interval 0, ease 2.5, dueAt now, reps 0, lapses 0`. `CORRECT`: reps 0 → 1 d, reps 1 → 3 d, else `interval * ease`; `ease = min(3.0, ease + 0.05)`; reps+1. `WRONG`: interval 0, `dueAt = now + 10 min`, `ease = max(1.3, ease - 0.2)`, lapses+1, reps 0. `KNEW_FACT`: reps 0 → 14 d, else `interval * 2.5`; reps+1. `NEW_FACT`: reps 0 → 1 d, else `interval * ease`; reps+1. `pullForward`: `dueAt = min(dueAt, now + 10 min)`. Always `dueAt = now + interval` except where stated; `lastReviewedAt = now`.
 
-- [ ] **Step 1: Write failing tests** — one per rule above with a fixed `Instant`, plus `ease_never_below_1_3` (10 WRONGs) and `ease_never_above_3_0` (30 CORRECTs).
-- [ ] **Step 2: Run** `./gradlew :core:srs:test` → FAIL.
-- [ ] **Step 3: Implement** `Sm2Scheduler`.
-- [ ] **Step 4: Run** → PASS.
-- [ ] **Step 5: Commit** `feat: SM-2 based scheduler`.
+- [x] **Step 1: Write failing tests** — one per rule above with a fixed `Instant`, plus `ease_never_below_1_3` (10 WRONGs) and `ease_never_above_3_0` (30 CORRECTs).
+- [x] **Step 2: Run** `./gradlew :core:srs:test` → FAIL.
+- [x] **Step 3: Implement** `Sm2Scheduler`.
+- [x] **Step 4: Run** → PASS.
+- [x] **Step 5: Commit** `feat: SM-2 based scheduler`.
 
 ### Task 6: Room database and topic importer
 
