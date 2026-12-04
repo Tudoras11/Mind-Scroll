@@ -16,3 +16,5 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew test lint
+      - if: hashFiles('content/domains.json') != ''
+        run: ./gradlew :tools:content-cli:run --args="validate content"

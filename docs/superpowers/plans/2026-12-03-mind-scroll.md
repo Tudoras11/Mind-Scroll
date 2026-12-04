@@ -162,11 +162,11 @@ Published site (built by content-cli): `index.json` = `{ "schemaVersion": 1, "ge
   - CLI: `validate <contentDir>` (exit 1 and print errors if any), `build <contentDir> <outDir>` (validates first).
   - `val FONT_KEYS`, `BACKGROUND_KEYS`, `PARTICLE_KEYS` sets in `core/model/.../Catalog.kt` (values in "Content format") — the app's design system uses the same constants.
 
-- [ ] **Step 1: Write the failing tests** — `ContentValidatorTest`: valid fixture → empty list; each bad fixture yields exactly one error mentioning: duplicate id; id not matching `<topicId>-f-NNNN`; `factIds` pointing to a missing fact; unknown font key; unknown background key; contrast below AA; fact text > 280; mcq with 2 options; order with 7 items; `correct` index out of range; topic `domainId` not in `domains.json`; folder name ≠ topic id. `SiteBuilderTest`: building the valid fixture twice gives identical `hash` values; `index.topics.size` equals number of topic folders; `movedTo == null`.
-- [ ] **Step 2: Run** `./gradlew :tools:content-cli:test` → FAIL.
-- [ ] **Step 3: Implement** validator and builder (bundles encoded with `ContentParser.encodeBundle`; topics sorted by `order` then `id` for stable output).
-- [ ] **Step 4: Run** → PASS.
-- [ ] **Step 5: Commit** `feat: content-cli validator and site builder`.
+- [x] **Step 1: Write the failing tests** — `ContentValidatorTest`: valid fixture → empty list; each bad fixture yields exactly one error mentioning: duplicate id; id not matching `<topicId>-f-NNNN`; `factIds` pointing to a missing fact; unknown font key; unknown background key; contrast below AA; fact text > 280; mcq with 2 options; order with 7 items; `correct` index out of range; topic `domainId` not in `domains.json`; folder name ≠ topic id. `SiteBuilderTest`: building the valid fixture twice gives identical `hash` values; `index.topics.size` equals number of topic folders; `movedTo == null`.
+- [x] **Step 2: Run** `./gradlew :tools:content-cli:test` → FAIL.
+- [x] **Step 3: Implement** validator and builder (bundles encoded with `ContentParser.encodeBundle`; topics sorted by `order` then `id` for stable output).
+- [x] **Step 4: Run** → PASS.
+- [x] **Step 5: Commit** `feat: content-cli validator and site builder`.
 
 ### Task 4: Sample BGP topic, publishing workflow, seed assets
 

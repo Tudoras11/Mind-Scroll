@@ -1,0 +1,4 @@
+{ "questions": [
+  { "id": "mpls-q-0001", "type": "mcq", "prompt": "Care?", "options": ["a","b","c","d"], "correct": [1], "explanation": "Pentru că.", "factIds": ["mpls-f-0001"] },
+  { "id": "mpls-q-0002", "type": "fill", "prompt": "Completează", "answers": ["LOCAL_PREF"], "explanation": "Pentru că." },
+  { "id": "mpls-q-0003", "type": "order", "prompt": "Ordonează", "items": ["a","b","c"], "explanation": "Pentru că." } ] }
