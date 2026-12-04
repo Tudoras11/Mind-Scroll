@@ -4,7 +4,8 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.job
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
@@ -26,10 +27,10 @@ class SelectionRepositoryTest {
         val r1 = repo(first)
         assertEquals(Selection(), r1.selection.first())
         r1.update { Selection(all = false, domains = setOf("fil"), topics = setOf("bgp")) }
-        first.cancel()
+        first.coroutineContext.job.cancelAndJoin() // DataStore eliberează fișierul abia după ce scope-ul s-a oprit
 
         val second = CoroutineScope(Dispatchers.IO + SupervisorJob())
         assertEquals(Selection(all = false, domains = setOf("fil"), topics = setOf("bgp")), repo(second).selection.first())
-        second.cancel()
+        second.coroutineContext.job.cancelAndJoin()
     }
 }

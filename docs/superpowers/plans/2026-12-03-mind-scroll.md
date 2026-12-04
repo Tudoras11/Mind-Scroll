@@ -322,11 +322,11 @@ Algorithm (pin):
   - `@Composable fun AnimatedBackground(spec: BackgroundSpec, colors: ColorScheme, intensity: MotionIntensity, modifier: Modifier)` — `Canvas` + `withFrameNanos`/`rememberInfiniteTransition`; unknown key → `default` gradient drift.
   - `enum class MotionIntensity { FULL, REDUCED, OFF }`; `@Composable fun rememberMotionIntensity(setting: MotionIntensity): MotionIntensity` — returns `OFF` when `Settings.Global.ANIMATOR_DURATION_SCALE == 0f`.
   - `object MindMotion { val cardSpring; val pop; val shake }` (spec objects); `@Composable fun ParticleBurst(trigger: Int, style: String, color: Color)`; `class Haptics(view) { fun correct(); fun wrong(); fun celebrate() }` (respect the setting from Task 16).
-- [ ] **Step 1: Failing tests:** unknown font key → default font; unknown background key → `default` renderer; palette hex → expected `Color`; every key in `BACKGROUND_KEYS` has a renderer (catalog completeness); every key in `FONT_KEYS` resolves; `AnimatedBackground` with `OFF` draws a static frame (no infinite transition started — assert via test clock that no frames are requested).
-- [ ] **Step 2: Run** `./gradlew :core:designsystem:testDebugUnitTest` → FAIL.
-- [ ] **Step 3: Implement.** Backgrounds draw on `Canvas` only (no bitmaps, no per-frame allocations); use the reference skills `compose-animations`, `compose-performance` and `motion-design` (see SKILL.md).
-- [ ] **Step 4: Run** → PASS. Add a `@Preview` gallery screen listing all 14 backgrounds (debug only) for visual review.
-- [ ] **Step 5: Commit** `feat: design system with topic themes and animated backgrounds`.
+- [x] **Step 1: Failing tests:** unknown font key → default font; unknown background key → `default` renderer; palette hex → expected `Color`; every key in `BACKGROUND_KEYS` has a renderer (catalog completeness); every key in `FONT_KEYS` resolves; `AnimatedBackground` with `OFF` draws a static frame (no infinite transition started — assert via test clock that no frames are requested).
+- [x] **Step 2: Run** `./gradlew :core:designsystem:testDebugUnitTest` → FAIL.
+- [x] **Step 3: Implement.** Backgrounds draw on `Canvas` only (no bitmaps, no per-frame allocations); use the reference skills `compose-animations`, `compose-performance` and `motion-design` (see SKILL.md).
+- [x] **Step 4: Run** → PASS. Add a `@Preview` gallery screen listing all 14 backgrounds (debug only) for visual review.
+- [x] **Step 5: Commit** `feat: design system with topic themes and animated backgrounds`.
 
 ### Task 11: Feed screen
 
