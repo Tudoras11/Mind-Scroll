@@ -151,7 +151,7 @@ Published site (built by content-cli): `index.json` = `{ "schemaVersion": 1, "ge
 
 **Files:**
 - Create: `tools/content-cli/src/main/kotlin/.../Main.kt`, `ContentValidator.kt`, `SiteBuilder.kt`
-- Test: `tools/content-cli/src/test/kotlin/.../ContentValidatorTest.kt`, `SiteBuilderTest.kt` (fixtures under `src/test/resources/content-ok/`, `content-bad/`)
+- Test: `tools/content-cli/src/test/kotlin/.../ContentValidatorTest.kt`, `SiteBuilderTest.kt` (fixture `src/test/resources/content-ok/`; each bad case copies it and breaks one thing)
 - Modify: `.github/workflows/ci.yml` (add `./gradlew :tools:content-cli:run --args="validate content"`)
 
 **Interfaces:**
@@ -431,7 +431,7 @@ Algorithm (pin):
 
 - [ ] **Step 1: Failing test:** `versionCode("1.2.3") == 10203`; `versionCode("0.1.0") == 100`; invalid string throws.
 - [ ] **Step 2: Run** → FAIL. **Step 3: Implement** version helper (in `buildSrc` or a small included build) and wire it. **Step 4: Run** → PASS.
-- [ ] **Step 5: Workflow** `app-release.yml`: on `push` tags `v*.*.*`; decode `KEYSTORE_BASE64` to a temp file; `./gradlew test :app:assembleRelease -PappVersion=${GITHUB_REF_NAME#v}`; create a GitHub Release named the tag with the APK attached (`softprops/action-gh-release` or `gh release create`). Permissions `contents: write`. No other workflow creates releases.
+- [ ] **Step 5: Workflow** `app-release.yml`: on `push` tags `v*.*.*`; decode `KEYSTORE_BASE64` to a temp file; `./gradlew test :app:assembleRelease -PappVersion=${GITHUB_REF_NAME#v}`; create a GitHub Release named the tag with the APK attached (`softprops/action-gh-release` or `gh release create`). Permissions `contents: write`. No other workflow creates releases. The repo is SHA-256: do not use `actions/checkout`; copy the manual checkout step from `ci.yml`.
 - [ ] **Step 6: README** (Romanian): what the app is; for friends — install Obtainium, "Add app", paste `https://github.com/Tudoras11/Mind-Scroll`, install; for the owner — how to release (`git tag v1.0.0 && git push --tags`), how content publishes, link to setup in the skill.
 - [ ] **Step 7: Verify end to end:** `./gradlew test lint assembleRelease -PappVersion=0.1.0` locally with a throwaway debug keystore → APK produced; push tag `v0.1.0` → release with `Mind-Scroll-v0.1.0.apk`; Pages serves `https://tudoras11.github.io/Mind-Scroll/index.json`; install on a phone via Obtainium; airplane mode → feed works from seed; back online → sync works.
 - [ ] **Step 8: Commit** `feat: app shell, navigation, release workflow, README`.
