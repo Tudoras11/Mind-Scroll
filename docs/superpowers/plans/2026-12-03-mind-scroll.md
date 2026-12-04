@@ -243,17 +243,17 @@ Values (pin these): initial → `interval 0, ease 2.5, dueAt now, reps 0, lapses
 
 Behavior: fetch `index.json`; if `movedTo != null` → `prefs.setBaseUrl(movedTo)` and use it from the next sync; import domains; for each entry with `hash` ≠ stored hash: if `schemaVersion > SUPPORTED_SCHEMA_VERSION` → skippedUnsupported; else download, verify SHA-256 equals `hash` (mismatch → failed), parse, import. Each topic import is its own transaction, so one failure never affects others. Any network exception → return result with what succeeded; never throw to UI.
 
-- [ ] **Step 1: Write failing tests:**
+- [x] **Step 1: Write failing tests:**
   - `imports_only_changed_topics` — stored hash equal for `a`, different for `b` → `updated == ["b"]`, request count to `topics/a.json` == 0.
   - `unsupported_schema_is_skipped` — entry `schemaVersion 2` → in `skippedUnsupported`, DB unchanged.
   - `hash_mismatch_keeps_previous_content` — server returns bundle whose hash differs → `failed == ["b"]`, old facts of `b` still active.
   - `network_drop_midway_keeps_completed_topics` — server answers index + topic `a`, then socket disconnect for `b` → `a` imported, no exception.
   - `movedTo_updates_base_url`.
   - `SeedLoaderTest.loads_seed_into_empty_db_once` — second call imports nothing.
-- [ ] **Step 2: Run** `./gradlew :core:sync:testDebugUnitTest` → FAIL.
-- [ ] **Step 3: Implement.**
-- [ ] **Step 4: Run** → PASS.
-- [ ] **Step 5: Commit** `feat: content sync, seed loader, background sync`.
+- [x] **Step 2: Run** `./gradlew :core:sync:testDebugUnitTest` → FAIL.
+- [x] **Step 3: Implement.**
+- [x] **Step 4: Run** → PASS.
+- [x] **Step 5: Commit** `feat: content sync, seed loader, background sync`.
 
 ### Task 8: Topic selection
 
