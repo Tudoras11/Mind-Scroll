@@ -1,0 +1,22 @@
+{
+  "enabledPlugins": {
+    "chrisbanes-skills@chrisbanes-skills": true,
+    "compose-expert@aldefy-compose-skill": true
+  },
+  "extraKnownMarketplaces": {
+    "chrisbanes-skills": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/chrisbanes/skills.git",
+        "ref": "179a4a5f89c7f67d1bf065d92e5773847d155cc8"
+      }
+    },
+    "aldefy-compose-skill": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/aldefy/compose-skill.git",
+        "ref": "6e838c050468b8e4c1988f121033775326d38f20"
+      }
+    }
+  }
+}
