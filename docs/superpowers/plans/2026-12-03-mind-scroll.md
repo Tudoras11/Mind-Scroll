@@ -295,7 +295,7 @@ Algorithm (pin):
 4. Kind pool split: due (`state.dueAt <= now`) and new (`state == null`). If both non-empty → choose due with probability `reviewShare`. Due ordered by most overdue; new ordered by topic `order` then id (caller passes in that order).
 5. Topic run: if 2+ topics have items and the last `maxSameTopicRun` cards share a topic, exclude that topic for this pick.
 6. Nothing due or new → emit `AllCaughtUp` once per session, then early review: not-due items sorted by `dueAt` ascending.
-- [ ] **Step 1: Failing tests** (seeded `Random(42)`):
+- [x] **Step 1: Failing tests** (seeded `Random(42)`):
   - `empty_candidates_gives_Empty`
   - `quiz_appears_every_3_to_5_facts` — 200 picks over plenty of items: every gap between quizzes is within 3..5.
   - `review_share_about_70_percent` — 1000 picks with ample due and new facts → due share in 0.65..0.75.
@@ -305,8 +305,8 @@ Algorithm (pin):
   - `exhausted_emits_AllCaughtUp_once_then_early_review` — and `next` keeps returning items (no loop with nothing).
   - `topic_with_only_facts_never_requests_quiz` — no exception, only `Fact` items.
   - `quiz_prefers_question_linked_to_recent_fact`
-- [ ] **Step 2: Run** `./gradlew :core:srs:test` → FAIL. **Step 3: Implement.** **Step 4: Run** → PASS.
-- [ ] **Step 5: Commit** `feat: feed composer`.
+- [x] **Step 2: Run** `./gradlew :core:srs:test` → FAIL. **Step 3: Implement.** **Step 4: Run** → PASS.
+- [x] **Step 5: Commit** `feat: feed composer`.
 
 ### Task 10: Design system — themes, fonts, animated backgrounds, motion
 

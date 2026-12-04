@@ -1,0 +1,134 @@
+package ro.tudoras11.mindscroll.srs
+
+import java.time.Instant
+import kotlin.random.Random
+
+enum class ItemKind { FACT, QUESTION }
+
+/** `state == null` ⇒ item nou. */
+data class Candidate(
+    val itemId: String,
+    val topicId: String,
+    val kind: ItemKind,
+    val state: SrsState?,
+    val linkedFactIds: List<String> = emptyList(),
+)
+
+sealed interface FeedItem {
+    data class Fact(val itemId: String, val topicId: String) : FeedItem
+    data class Quiz(val itemId: String, val topicId: String) : FeedItem
+    data object AllCaughtUp : FeedItem
+    data object Empty : FeedItem
+}
+
+data class FeedConfig(
+    val reviewShare: Double = 0.7,
+    val maxSameTopicRun: Int = 3,
+    val quizEveryMin: Int = 3,
+    val quizEveryMax: Int = 5,
+    val wrongRetryGap: Int = 5,
+)
+
+/** Memoria unei sesiuni de feed. */
+class FeedSession {
+    internal val shown = mutableSetOf<String>()
+    internal val shownFacts = mutableSetOf<String>()
+    internal val wrongAt = mutableMapOf<String, Int>()
+    internal val recentTopics = ArrayDeque<String>()
+    internal var position = 0
+    internal var factsSinceQuiz = 0
+    internal var quizTarget: Int? = null
+    internal var caughtUpShown = false
+}
+
+class FeedComposer(private val config: FeedConfig, private val random: Random) {
+
+    fun next(now: Instant, candidates: List<Candidate>, session: FeedSession): FeedItem {
+        if (candidates.isEmpty()) return FeedItem.Empty
+        var pool = candidates.filter { it.itemId !in session.shown || session.retryReady(it) }
+        if (pool.isEmpty()) {
+            // S-a arătat tot în sesiune: o rundă nouă, ca feed-ul să nu rămână niciodată gol.
+            session.shown.clear()
+            pool = candidates
+        }
+        var fresh = pool.filter { it.isNewOrDue(now) || session.retryReady(it) }
+        if (fresh.isEmpty()) {
+            if (!session.caughtUpShown) {
+                session.caughtUpShown = true
+                return FeedItem.AllCaughtUp
+            }
+            fresh = pool // early review
+        }
+        val picks = withoutRunTopic(fresh, session)
+        val questions = picks.filter { it.kind == ItemKind.QUESTION }
+        val facts = picks.filter { it.kind == ItemKind.FACT }
+        val wantQuiz = session.factsSinceQuiz >= session.target()
+        return if ((wantQuiz && questions.isNotEmpty()) || facts.isEmpty()) {
+            pickQuestion(questions, now, session).let { FeedItem.Quiz(it.itemId, it.topicId) }
+        } else {
+            pickFact(facts, now).let { FeedItem.Fact(it.itemId, it.topicId) }
+        }
+    }
+
+    fun record(session: FeedSession, item: FeedItem, wrong: Boolean = false) {
+        when (item) {
+            is FeedItem.Fact -> {
+                session.shownFacts += item.itemId
+                session.factsSinceQuiz++
+                session.card(item.itemId, item.topicId)
+            }
+            is FeedItem.Quiz -> {
+                if (wrong) session.wrongAt[item.itemId] = session.position else session.wrongAt.remove(item.itemId)
+                session.factsSinceQuiz = 0
+                session.quizTarget = null
+                session.card(item.itemId, item.topicId)
+            }
+            FeedItem.AllCaughtUp -> session.caughtUpShown = true
+            FeedItem.Empty -> Unit
+        }
+    }
+
+    private fun FeedSession.card(itemId: String, topicId: String) {
+        shown += itemId
+        position++
+        recentTopics.addLast(topicId)
+        if (recentTopics.size > config.maxSameTopicRun) recentTopics.removeFirst()
+    }
+
+    private fun FeedSession.target() =
+        quizTarget ?: random.nextInt(config.quizEveryMin, config.quizEveryMax + 1).also { quizTarget = it }
+
+    private fun FeedSession.retryReady(c: Candidate) =
+        wrongAt[c.itemId]?.let { position - it - 1 >= config.wrongRetryGap } ?: false
+
+    private fun Candidate.isNewOrDue(now: Instant) = state == null || !state.dueAt.isAfter(now)
+
+    /** Cu 2+ topicuri disponibile, topicul ultimelor `maxSameTopicRun` carduri e exclus la alegerea asta. */
+    private fun withoutRunTopic(items: List<Candidate>, session: FeedSession): List<Candidate> {
+        val recent = session.recentTopics
+        if (recent.size < config.maxSameTopicRun || recent.distinct().size != 1) return items
+        val others = items.filter { it.topicId != recent.first() }
+        return others.ifEmpty { items }
+    }
+
+    private fun pickQuestion(qs: List<Candidate>, now: Instant, session: FeedSession): Candidate {
+        qs.firstOrNull { session.retryReady(it) }?.let { return it }
+        val due = qs.filter { it.state != null && !it.state.dueAt.isAfter(now) }.sortedBy { it.state!!.dueAt }
+        return due.firstOrNull { q -> q.linkedFactIds.any { it in session.shownFacts } }
+            ?: due.firstOrNull()
+            ?: qs.firstOrNull { it.state == null }
+            ?: qs.minBy { it.state!!.dueAt }
+    }
+
+    private fun pickFact(facts: List<Candidate>, now: Instant): Candidate {
+        val due = facts.filter { it.state != null && !it.state.dueAt.isAfter(now) }
+        val new = facts.filter { it.state == null }
+        return when {
+            due.isNotEmpty() && new.isNotEmpty() ->
+                if (random.nextDouble() < config.reviewShare) due.minBy { it.state!!.dueAt } else new.first()
+            due.isNotEmpty() -> due.minBy { it.state!!.dueAt }
+            new.isNotEmpty() -> new.first()
+            else -> facts.minBy { it.state!!.dueAt }
+        }
+    }
+}
