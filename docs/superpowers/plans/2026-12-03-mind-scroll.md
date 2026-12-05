@@ -383,9 +383,9 @@ Algorithm (pin):
 - Consumes: `StudyRepository`, `QuizCard`, selection.
 - Produces: `QuizSessionViewModel(source: QuizSource)` where `sealed interface QuizSource { data object Selection; data class Mistakes(val ids: List<String>) }`; session length 10 (fewer if not enough); order: due questions first, then new, then weakest.
 - Result screen: score, per-topic breakdown, "Reia greșelile" button, celebration when ≥ 80%.
-- [ ] **Step 1: Failing tests:** session caps at 10; fewer available → session of that size; `Mistakes` source uses exactly those ids; result counts correct answers; every answer is graded through `StudyRepository.grade`.
-- [ ] **Step 2–4:** FAIL → implement → PASS.
-- [ ] **Step 5: Commit** `feat: quiz-only mode`.
+- [x] **Step 1: Failing tests:** session caps at 10; fewer available → session of that size; `Mistakes` source uses exactly those ids; result counts correct answers; every answer is graded through `StudyRepository.grade`.
+- [x] **Step 2–4:** FAIL → implement → PASS.
+- [x] **Step 5: Commit** `feat: quiz-only mode`.
 
 ### Task 15: Stats, history, daily goal, streak, mastery
 

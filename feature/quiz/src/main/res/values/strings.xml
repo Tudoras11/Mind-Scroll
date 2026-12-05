@@ -13,4 +13,12 @@
     <string name="move_up">Mută mai sus</string>
     <string name="move_down">Mută mai jos</string>
     <string name="scroll_on">Derulează pentru cardul următor</string>
+    <string name="question_n_of">Întrebarea %1$d din %2$d</string>
+    <string name="next">Următoarea</string>
+    <string name="see_result">Vezi rezultatul</string>
+    <string name="close">Închide</string>
+    <string name="no_questions">Topicurile alese nu au întrebări.</string>
+    <string name="score">%1$d / %2$d</string>
+    <string name="excellent">Excelent! 🎉</string>
+    <string name="retry_mistakes">Reia greșelile</string>
 </resources>
