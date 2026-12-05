@@ -54,6 +54,11 @@ interface SrsDao {
 
     @Query("SELECT * FROM srs_state")
     fun observeAll(): Flow<List<SrsStateEntity>>
+
+    @Insert suspend fun insertAll(states: List<SrsStateEntity>)
+
+    @Query("DELETE FROM srs_state")
+    suspend fun clear()
 }
 
 @Dao
@@ -65,6 +70,11 @@ interface ReviewLogDao {
 
     @Query("SELECT * FROM review_log ORDER BY at")
     fun all(): Flow<List<ReviewLogEntity>>
+
+    @Insert suspend fun insertAll(entries: List<ReviewLogEntity>)
+
+    @Query("DELETE FROM review_log")
+    suspend fun clear()
 }
 
 @Dao
@@ -76,4 +86,9 @@ interface FlagDao {
 
     @Query("SELECT * FROM flags ORDER BY at DESC")
     fun all(): Flow<List<FlagEntity>>
+
+    @Insert suspend fun insertAll(flags: List<FlagEntity>)
+
+    @Query("DELETE FROM flags")
+    suspend fun clear()
 }

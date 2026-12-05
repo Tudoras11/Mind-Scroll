@@ -45,7 +45,7 @@ import ro.tudoras11.mindscroll.model.toggleTopic
 @Composable
 fun TopicsScreen(viewModel: TopicsViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    state?.let { TopicsContent(it, viewModel::update, rememberMotionIntensity(MotionIntensity.FULL)) }
+    state?.let { TopicsContent(it, viewModel::update, rememberMotionIntensity()) }
 }
 
 /** [onChange] primește transformarea selecției; ecranul nu ține stare proprie. */

@@ -44,4 +44,12 @@ object SyncScheduler {
         // Fără constrângere de rețea: la prima pornire offline încarcă măcar seed-ul.
         wm.enqueueUniqueWork("content-sync-start", ExistingWorkPolicy.REPLACE, OneTimeWorkRequestBuilder<SyncWorker>().build())
     }
+
+    /** „Sincronizează acum” din Setări: offline, așteaptă rețeaua în loc să arate o eroare. */
+    fun syncNow(context: Context) {
+        val connected = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
+        WorkManager.getInstance(context).enqueueUniqueWork(
+            "content-sync-now", ExistingWorkPolicy.KEEP, OneTimeWorkRequestBuilder<SyncWorker>().setConstraints(connected).build(),
+        )
+    }
 }

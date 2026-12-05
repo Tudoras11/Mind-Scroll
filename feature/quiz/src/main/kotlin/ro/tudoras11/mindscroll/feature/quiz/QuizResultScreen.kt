@@ -18,10 +18,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import ro.tudoras11.mindscroll.designsystem.Haptics
+import ro.tudoras11.mindscroll.designsystem.rememberHaptics
 import ro.tudoras11.mindscroll.designsystem.MotionIntensity
 import ro.tudoras11.mindscroll.designsystem.ParticleBurst
 
@@ -29,8 +28,7 @@ import ro.tudoras11.mindscroll.designsystem.ParticleBurst
 @Composable
 fun QuizResultScreen(state: QuizSessionState, onRetry: () -> Unit, onClose: () -> Unit, intensity: MotionIntensity) {
     val colors = MaterialTheme.colorScheme
-    val view = LocalView.current
-    val haptics = remember(view) { Haptics(view) }
+    val haptics = rememberHaptics()
     LaunchedEffect(state.celebrate) { if (state.celebrate) haptics.celebrate() }
     Box(Modifier.fillMaxSize()) {
         Column(

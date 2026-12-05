@@ -1,0 +1,123 @@
+package ro.tudoras11.mindscroll.feature.settings
+
+import android.text.format.DateUtils
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import ro.tudoras11.mindscroll.data.Settings
+import ro.tudoras11.mindscroll.designsystem.AnimatedTopicTheme
+import ro.tudoras11.mindscroll.designsystem.DefaultTopicTheme
+import ro.tudoras11.mindscroll.designsystem.MotionIntensity
+import ro.tudoras11.mindscroll.designsystem.rememberMotionIntensity
+import java.time.Instant
+
+private val GOALS = listOf(10, 20, 30, 50)
+
+@Composable
+fun SettingsScreen(onOpenFlags: () -> Unit, onOpenAbout: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val message by viewModel.message.collectAsStateWithLifecycle()
+    val exporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { it?.let(viewModel::export) }
+    val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let(viewModel::import) }
+    state?.let {
+        SettingsContent(
+            state = it,
+            message = message,
+            onChange = viewModel::update,
+            onSyncNow = viewModel::syncNow,
+            onExport = { exporter.launch("mind-scroll-progres.json") },
+            onImport = { importer.launch(arrayOf("application/json", "application/octet-stream", "text/plain")) },
+            onOpenFlags = onOpenFlags,
+            onOpenAbout = onOpenAbout,
+            intensity = rememberMotionIntensity(),
+        )
+    }
+}
+
+@Composable
+fun SettingsContent(
+    state: SettingsUiState,
+    message: String?,
+    onChange: ((Settings) -> Settings) -> Unit,
+    onSyncNow: () -> Unit,
+    onExport: () -> Unit,
+    onImport: () -> Unit,
+    onOpenFlags: () -> Unit,
+    onOpenAbout: () -> Unit,
+    intensity: MotionIntensity,
+) {
+    AnimatedTopicTheme(DefaultTopicTheme, intensity) {
+        val colors = MaterialTheme.colorScheme
+        val s = state.settings
+        Column(
+            Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineMedium, color = colors.onBackground)
+
+            Label(stringResource(R.string.daily_goal))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                GOALS.forEach { g -> FilterChip(s.dailyGoal == g, { onChange { it.copy(dailyGoal = g) } }, { Text("$g") }) }
+            }
+
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Label(stringResource(R.string.haptics), Modifier.weight(1f))
+                Switch(s.haptics, { on -> onChange { it.copy(haptics = on) } })
+            }
+
+            Label(stringResource(R.string.motion))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(MotionIntensity.FULL to R.string.motion_full, MotionIntensity.REDUCED to R.string.motion_reduced, MotionIntensity.OFF to R.string.motion_off)
+                    .forEach { (m, label) -> FilterChip(s.motion == m, { onChange { it.copy(motion = m) } }, { Text(stringResource(label)) }) }
+            }
+
+            Button(onSyncNow) { Text(stringResource(R.string.sync_now)) }
+            Text(
+                stringResource(R.string.last_sync, state.lastSyncAt?.let { formatTime(it) } ?: stringResource(R.string.never)),
+                style = MaterialTheme.typography.bodyMedium, color = colors.onBackground.copy(alpha = 0.7f),
+            )
+
+            Label(stringResource(R.string.progress))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onExport) { Text(stringResource(R.string.export)) }
+                OutlinedButton(onImport) { Text(stringResource(R.string.import_)) }
+            }
+            message?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = colors.onBackground) }
+
+            TextButton(onOpenFlags) { Text(stringResource(R.string.flags_title)) }
+            TextButton(onOpenAbout) { Text(stringResource(R.string.about_title)) }
+        }
+    }
+}
+
+@Composable
+private fun Label(text: String, modifier: Modifier = Modifier) =
+    Text(text, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground, modifier = modifier)
+
+@Composable
+private fun formatTime(at: Instant): String =
+    DateUtils.formatDateTime(LocalContext.current, at.toEpochMilli(), DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME)

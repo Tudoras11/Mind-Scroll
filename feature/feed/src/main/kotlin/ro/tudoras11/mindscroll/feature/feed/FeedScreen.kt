@@ -30,7 +30,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -38,7 +37,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import ro.tudoras11.mindscroll.designsystem.AnimatedTopicTheme
 import ro.tudoras11.mindscroll.designsystem.DefaultTopicTheme
-import ro.tudoras11.mindscroll.designsystem.Haptics
+import ro.tudoras11.mindscroll.designsystem.rememberHaptics
 import ro.tudoras11.mindscroll.designsystem.MindMotion
 import ro.tudoras11.mindscroll.designsystem.MotionIntensity
 import ro.tudoras11.mindscroll.designsystem.ParticleBurst
@@ -58,7 +57,7 @@ fun FeedScreen(onOpenSelector: () -> Unit, viewModel: FeedViewModel = hiltViewMo
         onPageChanged = viewModel::onPageChanged,
         onRefresh = viewModel::refresh,
         onOpenSelector = onOpenSelector,
-        intensity = rememberMotionIntensity(MotionIntensity.FULL),
+        intensity = rememberMotionIntensity(),
     )
 }
 
@@ -118,8 +117,8 @@ fun FeedContent(
                 }
             }
         }
-        val view = LocalView.current
-        LaunchedEffect(state.goalCelebration) { if (state.goalCelebration > 0) Haptics(view).celebrate() }
+        val haptics = rememberHaptics()
+        LaunchedEffect(state.goalCelebration) { if (state.goalCelebration > 0) haptics.celebrate() }
         ParticleBurst(state.goalCelebration, theme.particle, MaterialTheme.colorScheme.primary, Modifier.fillMaxSize(), intensity)
         flagging?.let { id ->
             FlagSheet(onDismiss = { flagging = null }, onSubmit = { note -> onFlag(id, note); flagging = null })

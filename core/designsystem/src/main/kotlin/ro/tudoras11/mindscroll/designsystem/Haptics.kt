@@ -3,8 +3,24 @@ package ro.tudoras11.mindscroll.designsystem
 import android.os.Build
 import android.view.HapticFeedbackConstants
 import android.view.View
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.platform.LocalView
 
-/** [enabled] vine din setarea de haptice (Task 16). */
+/** Setarea de vibrații, furnizată de `MainActivity`. */
+val LocalHapticsEnabled = compositionLocalOf { true }
+
+/** [Haptics] care urmează setarea curentă din [LocalHapticsEnabled]. */
+@Composable
+fun rememberHaptics(): Haptics {
+    val view = LocalView.current
+    val enabled by rememberUpdatedState(LocalHapticsEnabled.current)
+    return remember(view) { Haptics(view) { enabled } }
+}
+
 class Haptics(private val view: View, private val enabled: () -> Boolean = { true }) {
     fun correct() = perform(if (Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.VIRTUAL_KEY)
 

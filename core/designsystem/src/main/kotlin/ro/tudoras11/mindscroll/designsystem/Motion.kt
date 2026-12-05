@@ -7,14 +7,18 @@ import androidx.compose.animation.core.SpringSpec
 import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.spring
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 
-enum class MotionIntensity { FULL, REDUCED, OFF }
+typealias MotionIntensity = ro.tudoras11.mindscroll.model.MotionIntensity
+
+/** Setarea utilizatorului, furnizată de `MainActivity`. */
+val LocalMotionSetting = compositionLocalOf { MotionIntensity.FULL }
 
 /** `OFF` când animațiile de sistem sunt oprite (scara animatorului = 0), altfel setarea utilizatorului. */
 @Composable
-fun rememberMotionIntensity(setting: MotionIntensity): MotionIntensity {
+fun rememberMotionIntensity(setting: MotionIntensity = LocalMotionSetting.current): MotionIntensity {
     val context = LocalContext.current
     // shortcut: scara se citește o dată per context; o schimbare din Setări se vede la următoarea pornire.
     val scale = remember(context) {

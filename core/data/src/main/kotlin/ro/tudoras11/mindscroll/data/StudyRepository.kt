@@ -23,6 +23,8 @@ import java.time.Clock
 import java.time.Instant
 import javax.inject.Inject
 
+data class FlaggedCard(val id: String, val topic: String, val text: String, val note: String?)
+
 /** Legătura dintre conținut, starea SRS, istoric și semnalări, pentru feed și quiz. */
 class StudyRepository @Inject constructor(
     private val db: MindScrollDatabase,
@@ -65,6 +67,17 @@ class StudyRepository @Inject constructor(
     fun reviewsBetween(from: Instant, to: Instant): Flow<List<ReviewLogEntity>> = db.reviewLogDao().between(from, to)
 
     suspend fun flag(itemId: String, note: String?) = db.flagDao().upsert(FlagEntity(itemId, clock.instant(), note))
+
+    /** Cardurile semnalate, cele mai noi primele; [FlaggedCard.text] e faptul sau enunțul întrebării. */
+    val flagged: Flow<List<FlaggedCard>> = combine(db.flagDao().all(), content.topics()) { flags, topics ->
+        val titles = topics.associate { it.id to it.title }
+        flags.map { f ->
+            val fact = content.fact(f.itemId)
+            val question = if (fact == null) content.question(f.itemId) else null
+            val topicId = fact?.topicId ?: question?.topicId
+            FlaggedCard(f.itemId, titles[topicId] ?: topicId.orEmpty(), fact?.text ?: question?.toQuestion()?.prompt.orEmpty(), f.note)
+        }
+    }
 
     suspend fun fact(id: String): Fact = content.fact(id)!!.let { Fact(it.id, it.text, it.detail, source = it.source, quote = it.quote) }
 

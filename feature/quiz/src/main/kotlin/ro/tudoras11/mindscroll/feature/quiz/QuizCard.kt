@@ -21,12 +21,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
-import ro.tudoras11.mindscroll.designsystem.Haptics
+import ro.tudoras11.mindscroll.designsystem.rememberHaptics
 import ro.tudoras11.mindscroll.designsystem.MindMotion
 import ro.tudoras11.mindscroll.designsystem.MotionIntensity
 import ro.tudoras11.mindscroll.designsystem.ParticleBurst
@@ -43,8 +42,7 @@ fun QuizCard(
     label: String? = null,
     intensity: MotionIntensity = MotionIntensity.FULL,
 ) {
-    val view = LocalView.current
-    val haptics = remember(view) { Haptics(view) }
+    val haptics = rememberHaptics()
     // shortcut: latența se măsoară de la prima compunere (pager-ul poate compune pagina vecină mai devreme); de precizat dacă statisticile o cer.
     val shownAt = remember(question.id) { SystemClock.uptimeMillis() }
     var burst by remember(question.id) { mutableIntStateOf(0) }

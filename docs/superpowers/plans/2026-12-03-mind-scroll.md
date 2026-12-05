@@ -417,15 +417,16 @@ Algorithm (pin):
   - `@Serializable data class BackupFile(val version: Int = 1, val exportedAt: String, val srs: List<…>, val reviewLog: List<…>, val flags: List<…>, val selection: Selection, val settings: …)`
   - `class ProgressBackup { suspend fun export(out: OutputStream); suspend fun import(input: InputStream): ImportResult }` — import replaces progress tables in one transaction; content tables untouched; rejects `version` > 1 with a clear message.
 - UI: daily goal (10/20/30/50), haptics toggle, motion (Complet/Redus/Oprit), "Sincronizează acum" with last sync time, export/import via SAF, "Carduri semnalate" list with "Copiază lista" (text: one line per item `id — topic — text`), "Despre" with attributions from topics and font licenses.
-- [ ] **Step 1: Failing tests:** export → wipe → import restores identical SRS rows and log count; import of `version 2` returns error and changes nothing; flags list copy text format matches; toggling haptics off makes `Haptics` no-op.
-- [ ] **Step 2–4:** FAIL → implement → PASS.
-- [ ] **Step 5: Commit** `feat: settings, flags, progress backup`.
+- Implemented: `MotionIntensity` lives in `core:model` (`designsystem.MotionIntensity` is a typealias) so `Settings` can be stored and backed up. `MainActivity` provides `LocalMotionSetting` and `LocalHapticsEnabled`; `rememberMotionIntensity()` and `rememberHaptics()` read them. The daily goal shares the `daily_goal` key with `StatsPrefs`. `StudyRepository.flagged` gives `FlaggedCard(id, topic, text, note)`; the copied line ends with ` — note` when there is one. `SyncScheduler.syncNow(context)` waits for the network. `SettingsScreen(onOpenFlags, onOpenAbout)`; `FlagsScreen` and `AboutScreen` take the **same** `SettingsViewModel` (Task 17). Auto Backup keeps its defaults (DB + DataStore included).
+- [x] **Step 1: Failing tests:** export → wipe → import restores identical SRS rows and log count; import of `version 2` returns error and changes nothing; flags list copy text format matches; toggling haptics off makes `Haptics` no-op.
+- [x] **Step 2–4:** FAIL → implement → PASS.
+- [x] **Step 5: Commit** `feat: settings, flags, progress backup`.
 
 ### Task 17: Navigation, app shell, release workflow, README
 
 **Files:**
 - Modify: `app/.../MainActivity.kt`, create `app/.../MindScrollNavHost.kt` (start = feed; bottom bar or top actions: Feed · Quiz · Topicuri · Statistici · Setări)
-- Wire the screens built in Tasks 11–16: `FeedScreen(onOpenSelector)` → `TopicsScreen()`; Quiz → `QuizSessionScreen(QuizSource.Selection, onClose)`; Statistici → `StatsScreen(onOpenMistakes)`; `MistakesScreen(viewModel, onRetry, onBack)` gets the **same** `StatsViewModel` as `StatsScreen` (scope it to a shared nav graph) and `onRetry(ids)` opens `QuizSessionScreen(QuizSource.Mistakes(ids), onClose)`.
+- Wire the screens built in Tasks 11–16 (Setări → `SettingsScreen(onOpenFlags, onOpenAbout)`; `FlagsScreen`/`AboutScreen` share its `SettingsViewModel`): `FeedScreen(onOpenSelector)` → `TopicsScreen()`; Quiz → `QuizSessionScreen(QuizSource.Selection, onClose)`; Statistici → `StatsScreen(onOpenMistakes)`; `MistakesScreen(viewModel, onRetry, onBack)` gets the **same** `StatsViewModel` as `StatsScreen` (scope it to a shared nav graph) and `onRetry(ids)` opens `QuizSessionScreen(QuizSource.Mistakes(ids), onClose)`.
 - Modify: `app/build.gradle.kts` (signing config from env vars; `versionName`/`versionCode` from `-PappVersion=X.Y.Z`: code = `X*10000 + Y*100 + Z`; release APK name `Mind-Scroll-vX.Y.Z.apk`; R8 + baseline profile)
 - Create: `.github/workflows/app-release.yml`, `README.md`
 - Test: `app/src/test/.../VersionCodeTest.kt`

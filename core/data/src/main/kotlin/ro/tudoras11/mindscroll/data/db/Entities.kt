@@ -1,8 +1,17 @@
+@file:UseSerializers(InstantMillisSerializer::class)
+
 package ro.tudoras11.mindscroll.data.db
 
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import kotlinx.serialization.KSerializer
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.UseSerializers
+import kotlinx.serialization.descriptors.PrimitiveKind
+import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
+import kotlinx.serialization.encoding.Decoder
+import kotlinx.serialization.encoding.Encoder
 import ro.tudoras11.mindscroll.srs.Grade
 import ro.tudoras11.mindscroll.srs.SrsState
 import java.time.Instant
@@ -45,6 +54,7 @@ data class QuestionEntity(
     val active: Boolean,
 )
 
+@Serializable
 @Entity(tableName = "srs_state")
 data class SrsStateEntity(
     @PrimaryKey val itemId: String,
@@ -59,6 +69,7 @@ data class SrsStateEntity(
 fun SrsState.toEntity() = SrsStateEntity(itemId, intervalDays, ease, dueAt, reps, lapses, lastReviewedAt)
 fun SrsStateEntity.toState() = SrsState(itemId, intervalDays, ease, dueAt, reps, lapses, lastReviewedAt)
 
+@Serializable
 @Entity(tableName = "review_log", indices = [Index("at"), Index("itemId")])
 data class ReviewLogEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
@@ -69,5 +80,13 @@ data class ReviewLogEntity(
     val latencyMs: Long?,
 )
 
+@Serializable
 @Entity(tableName = "flags")
 data class FlagEntity(@PrimaryKey val itemId: String, val at: Instant, val note: String?)
+
+/** Pentru backup: momentele se scriu în milisecunde, ca în baza de date. */
+object InstantMillisSerializer : KSerializer<Instant> {
+    override val descriptor = PrimitiveSerialDescriptor("InstantMillis", PrimitiveKind.LONG)
+    override fun serialize(encoder: Encoder, value: Instant) = encoder.encodeLong(value.toEpochMilli())
+    override fun deserialize(decoder: Decoder): Instant = Instant.ofEpochMilli(decoder.decodeLong())
+}

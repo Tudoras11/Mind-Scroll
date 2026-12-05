@@ -46,7 +46,7 @@ import kotlin.math.roundToInt
 @Composable
 fun StatsScreen(onOpenMistakes: () -> Unit, viewModel: StatsViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    state?.let { StatsContent(it, onOpenMistakes, rememberMotionIntensity(MotionIntensity.FULL)) }
+    state?.let { StatsContent(it, onOpenMistakes, rememberMotionIntensity()) }
 }
 
 @Composable

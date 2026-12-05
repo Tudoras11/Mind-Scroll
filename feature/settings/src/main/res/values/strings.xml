@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Setări</string>
+    <string name="daily_goal">Obiectiv zilnic (carduri)</string>
+    <string name="haptics">Vibrații</string>
+    <string name="motion">Animații</string>
+    <string name="motion_full">Complet</string>
+    <string name="motion_reduced">Redus</string>
+    <string name="motion_off">Oprit</string>
+    <string name="sync_now">Sincronizează acum</string>
+    <string name="last_sync">Ultima sincronizare: %1$s</string>
+    <string name="never">niciodată</string>
+    <string name="progress">Progres</string>
+    <string name="export">Exportă</string>
+    <string name="import_">Importă</string>
+    <string name="flags_title">Carduri semnalate</string>
+    <string name="about_title">Despre</string>
+    <string name="back">Înapoi</string>
+    <string name="copy_list">Copiază lista</string>
+    <string name="no_flags">Niciun card semnalat.</string>
+    <string name="about_text">Mind-Scroll: fapte și quiz-uri pe topicurile alese, cu repetiție spațiată. Conținutul e scris cu cuvinte proprii.</string>
+    <string name="sources">Surse</string>
+    <string name="fonts">Fonturi (SIL Open Font License)</string>
+    <string name="license">Licență</string>
+</resources>

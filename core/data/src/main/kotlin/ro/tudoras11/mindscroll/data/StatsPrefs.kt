@@ -31,7 +31,8 @@ class StatsPrefs @Inject constructor(private val store: DataStore<Preferences>) 
 
     companion object {
         const val DEFAULT_GOAL = 20
-        private val GOAL = intPreferencesKey("daily_goal")
+        /** Același key îl scrie și [SettingsRepository]. */
+        internal val GOAL = intPreferencesKey("daily_goal")
         private val CELEBRATED = stringPreferencesKey("goal_celebrated_on")
         private val LEVELS = stringSetPreferencesKey("seen_levels")
     }

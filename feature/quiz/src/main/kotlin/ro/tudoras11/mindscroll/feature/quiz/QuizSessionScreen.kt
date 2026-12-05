@@ -37,7 +37,7 @@ fun QuizSessionScreen(source: QuizSource, onClose: () -> Unit, viewModel: QuizSe
         onNext = viewModel::next,
         onRetry = viewModel::retryMistakes,
         onClose = onClose,
-        intensity = rememberMotionIntensity(MotionIntensity.FULL),
+        intensity = rememberMotionIntensity(),
     )
 }
 

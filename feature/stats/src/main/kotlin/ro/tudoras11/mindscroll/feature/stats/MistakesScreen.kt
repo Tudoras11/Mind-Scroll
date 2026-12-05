@@ -30,7 +30,7 @@ import ro.tudoras11.mindscroll.designsystem.rememberMotionIntensity
 @Composable
 fun MistakesScreen(viewModel: StatsViewModel, onRetry: (List<String>) -> Unit, onBack: () -> Unit) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    MistakesContent(state?.mistakes.orEmpty(), onRetry, onBack, rememberMotionIntensity(MotionIntensity.FULL))
+    MistakesContent(state?.mistakes.orEmpty(), onRetry, onBack, rememberMotionIntensity())
 }
 
 @Composable
