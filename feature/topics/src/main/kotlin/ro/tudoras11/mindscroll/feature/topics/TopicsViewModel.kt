@@ -36,6 +36,7 @@ data class TopicRowUi(
     val isNew: Boolean,
     /** Procent, din `StatsCalculator.mastery`. */
     val mastery: Int = 0,
+    val hasCourse: Boolean = false,
 )
 
 data class DomainRowUi(val id: String, val name: String, val emoji: String, val state: TriState, val topics: List<TopicRowUi>)
@@ -57,13 +58,14 @@ fun topicsUiState(
     newTopics: Set<String>,
     unsupported: List<String>,
     mastery: Map<String, Double> = emptyMap(),
+    courses: Set<String> = emptySet(),
 ): TopicsUiState {
     val selected = selection.resolve(topics.map { it.id to it.domainId })
     val rows = domains.mapNotNull { d ->
         val ts = topics.filter { it.domainId == d.id }.ifEmpty { return@mapNotNull null }
         DomainRowUi(
             d.id, d.name, d.emoji, selection.domainState(d.id, ts.map { it.id }),
-            ts.map { TopicRowUi(it.id, it.title, it.subtitle, it.emoji, it.id in selected, due[it.id] ?: 0, it.id in newTopics, ((mastery[it.id] ?: 0.0) * 100).roundToInt()) },
+            ts.map { TopicRowUi(it.id, it.title, it.subtitle, it.emoji, it.id in selected, due[it.id] ?: 0, it.id in newTopics, ((mastery[it.id] ?: 0.0) * 100).roundToInt(), it.id in courses) },
         )
     }
     return TopicsUiState(selection.all, rows, unsupported)
@@ -87,11 +89,11 @@ class TopicsViewModel @Inject constructor(
             byTopic.mapValues { (_, cs) -> StatsCalculator.mastery(cs.map { it.state }) }
     }
 
-    private val sync = combine(syncPrefs.newTopics, syncPrefs.unsupportedTopics, ::Pair)
+    private val sync = combine(syncPrefs.newTopics, syncPrefs.unsupportedTopics, study.courseTopicIds, ::Triple)
 
     val state: StateFlow<TopicsUiState?> =
-        combine(selection.selection, study.domains, study.topics, progress, sync) { sel, domains, topics, (due, mastery), (new, unsupported) ->
-            topicsUiState(sel, domains, topics, due, new.toSet(), unsupported, mastery)
+        combine(selection.selection, study.domains, study.topics, progress, sync) { sel, domains, topics, (due, mastery), (new, unsupported, courses) ->
+            topicsUiState(sel, domains, topics, due, new.toSet(), unsupported, mastery, courses)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     fun update(f: (Selection) -> Selection) {

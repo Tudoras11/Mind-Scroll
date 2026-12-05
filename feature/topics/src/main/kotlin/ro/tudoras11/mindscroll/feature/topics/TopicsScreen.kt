@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TriStateCheckbox
 import androidx.compose.runtime.Composable
@@ -43,14 +44,19 @@ import ro.tudoras11.mindscroll.model.toggleDomain
 import ro.tudoras11.mindscroll.model.toggleTopic
 
 @Composable
-fun TopicsScreen(viewModel: TopicsViewModel = hiltViewModel()) {
+fun TopicsScreen(onOpenCourse: (String) -> Unit, viewModel: TopicsViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    state?.let { TopicsContent(it, viewModel::update, rememberMotionIntensity()) }
+    state?.let { TopicsContent(it, viewModel::update, rememberMotionIntensity(), onOpenCourse) }
 }
 
 /** [onChange] primește transformarea selecției; ecranul nu ține stare proprie. */
 @Composable
-fun TopicsContent(state: TopicsUiState, onChange: ((Selection) -> Selection) -> Unit, intensity: MotionIntensity) {
+fun TopicsContent(
+    state: TopicsUiState,
+    onChange: ((Selection) -> Selection) -> Unit,
+    intensity: MotionIntensity,
+    onOpenCourse: (String) -> Unit = {},
+) {
     AnimatedTopicTheme(DefaultTopicTheme, intensity) {
         val colors = MaterialTheme.colorScheme
         // shortcut: Column, nu LazyColumn — câteva zeci de topicuri; de trecut pe lazy dacă devin sute.
@@ -89,6 +95,7 @@ fun TopicsContent(state: TopicsUiState, onChange: ((Selection) -> Selection) -> 
                                 if (t.due > 0) Text(stringResource(R.string.due, t.due), style = small, color = colors.primary)
                             }
                         }
+                        if (t.hasCourse) OutlinedButton(onClick = { onOpenCourse(t.id) }) { Text(stringResource(R.string.course)) }
                     }
                 }
             }

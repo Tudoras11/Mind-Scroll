@@ -17,8 +17,10 @@ data class TopicTheme(val colors: ColorScheme, val font: FontFamily, val backgro
 // Înaintea lui DefaultTopicTheme: proprietățile top-level se inițializează în ordine.
 private val HEX = Regex("^#[0-9A-Fa-f]{6}$")
 
+val DefaultPalette = Palette("#7C9CFF", "#F6C177", "#10131A", "#181C25", "#E6E9F0", "#D5D9E2")
+
 val DefaultTopicTheme = TopicTheme(
-    colors = Palette("#7C9CFF", "#F6C177", "#10131A", "#181C25", "#E6E9F0", "#D5D9E2").toColorScheme()!!,
+    colors = DefaultPalette.toColorScheme()!!,
     font = FontCatalog.Default,
     background = BackgroundSpec("default"),
     particle = "sparks",

@@ -39,12 +39,13 @@ import ro.tudoras11.mindscroll.feature.settings.SettingsViewModel
 import ro.tudoras11.mindscroll.feature.stats.MistakesScreen
 import ro.tudoras11.mindscroll.feature.stats.StatsScreen
 import ro.tudoras11.mindscroll.feature.stats.StatsViewModel
+import ro.tudoras11.mindscroll.feature.topics.CourseScreen
 import ro.tudoras11.mindscroll.feature.topics.TopicsScreen
 
 private enum class Tab(val route: String, val label: String, val icon: ImageVector) {
     Feed("feed", "Feed", Icons.Filled.Home),
     Quiz("quiz", "Quiz", Icons.Filled.PlayArrow),
-    Topics("topics", "Topicuri", Icons.Filled.List),
+    Topics("topics-graph", "Topicuri", Icons.Filled.List),
     Stats("stats-graph", "Statistici", Icons.Filled.DateRange),
     Settings("settings-graph", "Setări", Icons.Filled.Settings),
 }
@@ -84,7 +85,15 @@ fun MindScrollNavHost() {
         NavHost(nav, startDestination = Tab.Feed.route, modifier = Modifier.padding(padding).consumeWindowInsets(padding)) {
             composable(Tab.Feed.route) { FeedScreen(onOpenSelector = { nav.openTab(Tab.Topics.route) }) }
             composable(Tab.Quiz.route) { QuizSessionScreen(QuizSource.Selection, onClose = { nav.popBackStack() }) }
-            composable(Tab.Topics.route) { TopicsScreen() }
+            navigation(startDestination = "topics", route = Tab.Topics.route) {
+                composable("topics") { TopicsScreen(onOpenCourse = { nav.navigate("course/$it") }) }
+                composable("course/{id}") {
+                    CourseScreen(onBack = { nav.popBackStack() }, onOpenQuiz = { nav.navigate("topic-quiz/$it") })
+                }
+                composable("topic-quiz/{id}") { entry ->
+                    QuizSessionScreen(QuizSource.Topic(entry.arguments?.getString("id").orEmpty()), onClose = { nav.popBackStack() })
+                }
+            }
             navigation(startDestination = "stats", route = Tab.Stats.route) {
                 composable("stats") { entry ->
                     StatsScreen(onOpenMistakes = { nav.navigate("mistakes") }, viewModel = nav.graphViewModel<StatsViewModel>(entry, Tab.Stats.route))

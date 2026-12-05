@@ -15,13 +15,16 @@ object FontCatalog {
         },
     )
 
-    val families: Map<String, FontFamily> = mapOf(
-        "serif-classic" to variable(R.font.eb_garamond),
-        "serif-renaissance" to variable(R.font.cinzel),
-        "sans" to variable(R.font.inter),
-        "mono" to variable(R.font.jetbrains_mono),
-        "display" to variable(R.font.playfair_display),
+    /** Fișierele, și pentru WebView-ul cursului. */
+    val resources: Map<String, Int> = mapOf(
+        "serif-classic" to R.font.eb_garamond,
+        "serif-renaissance" to R.font.cinzel,
+        "sans" to R.font.inter,
+        "mono" to R.font.jetbrains_mono,
+        "display" to R.font.playfair_display,
     )
+
+    val families: Map<String, FontFamily> = resources.mapValues { variable(it.value) }
 
     val Default: FontFamily = families.getValue("sans")
 

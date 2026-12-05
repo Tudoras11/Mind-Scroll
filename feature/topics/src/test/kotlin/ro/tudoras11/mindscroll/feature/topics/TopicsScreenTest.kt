@@ -10,6 +10,8 @@ import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import org.junit.Rule
@@ -20,6 +22,7 @@ import ro.tudoras11.mindscroll.data.db.DomainEntity
 import ro.tudoras11.mindscroll.data.db.TopicEntity
 import ro.tudoras11.mindscroll.designsystem.MotionIntensity
 import ro.tudoras11.mindscroll.model.Selection
+import kotlin.test.assertEquals
 
 @RunWith(RobolectricTestRunner::class)
 class TopicsScreenTest {
@@ -30,13 +33,16 @@ class TopicsScreenTest {
         TopicEntity(id, domain, title, "despre $title", "📘", order, "{}", "[]", "h", 1)
     private val topics = listOf(topic("bgp", "net", "BGP", 1), topic("mpls", "net", "MPLS", 2), topic("byz", "ist", "Bizanț", 3))
 
+    private val opened = mutableListOf<String>()
+
     private fun show(initial: Selection, due: Map<String, Int> = emptyMap(), unsupported: List<String> = emptyList()) {
         var sel by mutableStateOf(initial)
         rule.setContent {
             TopicsContent(
-                state = topicsUiState(sel, domains, topics, due, newTopics = setOf("mpls"), unsupported = unsupported, mastery = mapOf("byz" to 0.375)),
+                state = topicsUiState(sel, domains, topics, due, newTopics = setOf("mpls"), unsupported = unsupported, mastery = mapOf("byz" to 0.375), courses = setOf("bgp")),
                 onChange = { f -> sel = f(sel) },
                 intensity = MotionIntensity.OFF,
+                onOpenCourse = { opened += it },
             )
         }
     }
@@ -81,5 +87,13 @@ class TopicsScreenTest {
         rule.onNodeWithText("nou").assertExists()
         rule.onNodeWithText("Actualizează aplicația pentru topicul persia").assertExists()
         rule.onNodeWithText("Filosofie").assertDoesNotExist() // domeniu fără topicuri
+    }
+
+    @Test fun course_button_only_on_topics_with_course() {
+        show(Selection())
+        rule.onAllNodesWithText("Curs").assertCountEquals(1)
+        rule.onNodeWithText("Curs").performClick()
+        assertEquals(listOf("bgp"), opened)
+        rule.onNodeWithText("BGP").assertIsOn() // butonul nu schimbă selecția
     }
 }

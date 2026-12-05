@@ -6,4 +6,7 @@
     <string name="due">de recapitulat: %1$d</string>
     <string name="new_badge">nou</string>
     <string name="update_app_for">Actualizează aplicația pentru topicul %1$s</string>
+    <string name="course">Curs</string>
+    <string name="back">Înapoi</string>
+    <string name="chapter">Capitolul %1$d / %2$d</string>
 </resources>
