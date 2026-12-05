@@ -103,6 +103,8 @@ data class TopicBundle(
     val topic: TopicMeta,
     val facts: List<Fact>,
     val questions: List<Question>,
+    /** `course.html` al topicului, dacă există; aplicațiile vechi ignoră câmpul. */
+    val course: String? = null,
 )
 
 @Serializable

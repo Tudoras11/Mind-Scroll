@@ -17,3 +17,4 @@ local.properties
 
 # Site construit local de content-cli
 /site/
+.superpowers/

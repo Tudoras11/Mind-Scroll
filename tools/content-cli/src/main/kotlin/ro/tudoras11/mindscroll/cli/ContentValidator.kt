@@ -28,6 +28,9 @@ internal fun topicDirs(root: File): List<File> =
         .filter { it.resolve("topic.json").isFile }
         .sortedBy { it.path }
 
+private val external = Regex("""src\s*=\s*["']?\s*https?:|url\(\s*["']?\s*https?:|<link\b|@import|fetch\s*\(""", RegexOption.IGNORE_CASE)
+private val factIdsAttr = Regex("""data-fact-ids\s*=\s*"([^"]*)"""")
+
 private val slug = Regex("^[a-z0-9]+(-[a-z0-9]+)*$")
 
 class ContentValidator {
@@ -97,6 +100,16 @@ class ContentValidator {
                 is Question.Fill -> if (q.answers.isEmpty()) err("questions.json", "${q.id}: fără răspunsuri")
                 is Question.Order -> if (q.items.size !in 3..6) err("questions.json", "${q.id}: ${q.items.size} elemente (3–6)")
             }
+        }
+
+        val courseFile = dir.resolve("course.html")
+        if (courseFile.isFile) {
+            val html = courseFile.readText()
+            if (courseFile.length() > 256_000) err("course.html", "are ${courseFile.length()} octeți (max 250 KB)")
+            if (!html.trimStart().startsWith("<!DOCTYPE html>", ignoreCase = true)) err("course.html", "nu începe cu <!DOCTYPE html>")
+            external.find(html)?.let { err("course.html", "resursă externă: ${it.value}") }
+            factIdsAttr.findAll(html).flatMap { it.groupValues[1].split(' ', ',') }.filter { it.isNotBlank() && it !in factIds }
+                .distinct().forEach { err("course.html", "data-fact-ids: fapt inexistent $it") }
         }
     }
 }

@@ -52,4 +52,21 @@ class ContentValidatorTest {
 
     @Test fun folder_name_differs_from_id() =
         singleError({ resolve("networking/bgp").renameTo(resolve("networking/bgp2")) }, "folder")
+
+    private val course = "networking/bgp/course.html"
+    private fun File.course(html: String) = resolve(course).writeText(html)
+    private val okCourse = "<!DOCTYPE html><html lang=\"ro\"><body><div data-fact-ids=\"bgp-f-0001  bgp-f-0002\"></div>" +
+        "<a href=\"https://www.rfc-editor.org/rfc/rfc4271\">RFC</a></body></html>"
+
+    @Test fun course_with_https_anchor_is_valid() =
+        assertEquals(emptyList(), ContentValidator().validate(okContent().apply { course(okCourse) }))
+
+    @Test fun course_too_large() = singleError({ course(okCourse + " ".repeat(256_001)) }, "250 KB")
+
+    @Test fun course_missing_doctype() = singleError({ course(okCourse.removePrefix("<!DOCTYPE html>")) }, "DOCTYPE")
+
+    @Test fun course_loads_external_resource() =
+        singleError({ course(okCourse.replace("</body>", "<script src=\"https://cdn.x/a.js\"></script></body>")) }, "resursă externă")
+
+    @Test fun course_unknown_fact_id() = singleError({ course(okCourse.replace("bgp-f-0002", "bgp-f-0099")) }, "bgp-f-0099")
 }

@@ -20,6 +20,7 @@ class SiteBuilder {
                 topic = meta,
                 facts = ContentParser.parseFacts(dir.resolve("facts.json").readText()),
                 questions = ContentParser.parseQuestions(dir.resolve("questions.json").readText()).first,
+                course = dir.resolve("course.html").takeIf { it.isFile }?.readText(),
             )
         }.sortedWith(compareBy({ it.topic.order }, { it.topic.id }))
 

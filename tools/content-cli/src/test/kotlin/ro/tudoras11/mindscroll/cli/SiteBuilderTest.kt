@@ -1,5 +1,7 @@
 package ro.tudoras11.mindscroll.cli
 
+import ro.tudoras11.mindscroll.model.ContentParser
+import ro.tudoras11.mindscroll.model.ParseResult
 import java.nio.file.Files
 import java.time.Instant
 import kotlin.test.Test
@@ -24,5 +26,15 @@ class SiteBuilderTest {
         assertNull(index.movedTo)
         assertTrue(out.resolve("index.json").isFile)
         index.topics.forEach { assertEquals(it.bytes, out.resolve(it.path).length()) }
+    }
+
+    @Test fun course_html_is_embedded_in_bundle() {
+        val root = okContent().apply { resolve("networking/bgp/course.html").writeText("<!DOCTYPE html><p>curs</p>") }
+        val out = Files.createTempDirectory("site").toFile()
+        SiteBuilder().build(root, out, Instant.EPOCH)
+        val bgp = ContentParser.parseBundle(out.resolve("topics/bgp.json").readText()) as ParseResult.Ok
+        assertEquals("<!DOCTYPE html><p>curs</p>", bgp.value.course)
+        val mpls = ContentParser.parseBundle(out.resolve("topics/mpls.json").readText()) as ParseResult.Ok
+        assertNull(mpls.value.course)
     }
 }

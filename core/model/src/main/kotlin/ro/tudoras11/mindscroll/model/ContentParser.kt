@@ -4,6 +4,7 @@ import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
@@ -21,6 +22,7 @@ object ContentParser {
                 topic = this.json.decodeFromJsonElement(TopicMeta.serializer(), root.getValue("topic")),
                 facts = factsOf(root),
                 questions = questions,
+                course = (root["course"] as? JsonPrimitive)?.takeIf { it.isString }?.content,
             ),
             skippedQuestions = skipped,
         )
