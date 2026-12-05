@@ -35,7 +35,10 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: ./gradlew test :app:assembleRelease -PappVersion="${GITHUB_REF_NAME#v}"
+        run: |
+          # Diagnostic pentru agățarea intermitentă din testele feed (vezi ci.yml).
+          ( sleep 480; free -m; for p in $(jps -q); do echo "=== $p $(jps -l | grep "^$p ")"; jcmd "$p" Thread.print; done ) &
+          ./gradlew test :app:assembleRelease -PappVersion="${GITHUB_REF_NAME#v}"
       - name: Release
         env:
           GH_TOKEN: ${{ github.token }}
