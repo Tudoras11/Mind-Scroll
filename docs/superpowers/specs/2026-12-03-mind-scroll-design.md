@@ -99,6 +99,7 @@ content/
       topic.json                     # metadate + temă
       facts.json                     # listă de fapte
       questions.json                 # listă de întrebări
+      course.html                    # opțional: cursul (vezi §9.1 și 2026-12-05-curs-design.md)
 schema/                              # JSON Schema pentru fiecare fișier
 ```
 
@@ -169,6 +170,7 @@ Topicurile inițiale cerute de utilizator: Camus – Străinul; Camus – Mitul 
    - per topic: parcurs/total, acuratețe, nivel de stăpânire, ultima sesiune;
    - global: serie de zile, istoricul obiectivului zilnic (calendar sau heatmap), timp total;
    - **greșelile mele**: listă cu reluare directă într-o sesiune de quiz.
+6. **Curs** (din v0.2.0): butonul „Curs” de pe un topic din Topicuri deschide `course.html` pe tot ecranul, într-un WebView offline, în tema topicului. Explică subiectul în profunzime, pe capitole; „Exersează în Quiz” pornește un quiz doar pe acel topic. Detalii: `docs/superpowers/specs/2026-12-05-curs-design.md`.
 5. **Setări**: mărimea obiectivului zilnic, vibrații on/off, intensitatea animațiilor, sincronizare manuală, export/import progres (vezi §11.3), ecran „despre” cu atribuiri.
 
 ### 9.2 Comportamentul quiz-urilor
