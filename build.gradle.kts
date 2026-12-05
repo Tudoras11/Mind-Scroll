@@ -9,3 +9,8 @@ plugins {
     alias(libs.plugins.hilt) apply false
     alias(libs.plugins.room) apply false
 }
+
+// Un test agățat pică în 10 min, nu consumă tot timeout-ul job-ului din CI.
+subprojects {
+    tasks.withType<Test>().configureEach { timeout.set(java.time.Duration.ofMinutes(10)) }
+}

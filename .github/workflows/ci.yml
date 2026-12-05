@@ -24,6 +24,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Fără migrații distructive
         run: '! grep -rn "fallbackToDestructiveMigration" --include=*.kt .'
-      - run: ./gradlew test lint
+      - name: Test și lint
+        run: |
+          # Diagnostic pentru agățarea intermitentă din testele feed: thread dump + memorie la 8 min.
+          ( sleep 480; free -m; for p in $(jps -q); do echo "=== $p $(jps -l | grep "^$p ")"; jcmd "$p" Thread.print; done ) &
+          ./gradlew test lint
       - if: hashFiles('content/domains.json') != ''
         run: ./gradlew :tools:content-cli:run --args="validate content"
