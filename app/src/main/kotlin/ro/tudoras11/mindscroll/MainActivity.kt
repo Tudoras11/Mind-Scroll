@@ -12,7 +12,6 @@ import ro.tudoras11.mindscroll.data.Settings
 import ro.tudoras11.mindscroll.data.SettingsRepository
 import ro.tudoras11.mindscroll.designsystem.LocalHapticsEnabled
 import ro.tudoras11.mindscroll.designsystem.LocalMotionSetting
-import ro.tudoras11.mindscroll.feature.feed.FeedScreen
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -25,8 +24,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val settings by settingsRepository.settings.collectAsState(Settings())
             CompositionLocalProvider(LocalMotionSetting provides settings.motion, LocalHapticsEnabled provides settings.haptics) {
-                // Task 17 pune aici navigația (Feed · Quiz · Topicuri · Statistici · Setări).
-                FeedScreen(onOpenSelector = {})
+                MindScrollNavHost()
             }
         }
     }

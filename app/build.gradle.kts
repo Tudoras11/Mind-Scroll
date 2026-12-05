@@ -14,9 +14,32 @@ android {
         applicationId = "ro.tudoras11.mindscroll"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        // -PappVersion=X.Y.Z vine din tag-ul vX.Y.Z (app-release.yml).
+        val appVersion = providers.gradleProperty("appVersion").getOrElse("0.1.0")
+        versionCode = versionCode(appVersion)
+        versionName = appVersion
     }
+
+    // Cheia vine doar din variabile de mediu (secretele din GitHub); fără ele, APK-ul de release iese nesemnat.
+    val keystore = System.getenv("KEYSTORE_PATH")
+    signingConfigs {
+        if (keystore != null) create("release") {
+            storeFile = file(keystore)
+            storePassword = System.getenv("KEYSTORE_PASSWORD")
+            keyAlias = System.getenv("KEY_ALIAS")
+            keyPassword = System.getenv("KEY_PASSWORD")
+        }
+    }
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            if (keystore != null) signingConfig = signingConfigs.getByName("release")
+        }
+    }
+    // VersionCode.kt din buildSrc e testat aici (VersionCodeTest).
+    sourceSets["test"].kotlin.srcDir(rootProject.file("buildSrc/src/main/kotlin"))
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -43,8 +66,12 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.material3)
+    implementation(libs.navigation.compose)
+    implementation(libs.hilt.navigation.compose)
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
+
+    testImplementation(libs.kotlin.test)
 }
 
 // Conținutul din repo intră în APK ca seed (assets/seed/), ca aplicația să meargă offline de la prima pornire.

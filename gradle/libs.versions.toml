@@ -17,6 +17,7 @@ datastore = "1.1.7"
 work = "2.10.3"
 lifecycle = "2.9.2"
 androidxHilt = "1.2.0"
+navigation = "2.9.3"
 
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
@@ -46,6 +47,7 @@ datastore-preferences = { module = "androidx.datastore:datastore-preferences", v
 work-runtime = { module = "androidx.work:work-runtime-ktx", version.ref = "work" }
 lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycle" }
 lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
+navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigation" }
 hilt-navigation-compose = { module = "androidx.hilt:hilt-navigation-compose", version.ref = "androidxHilt" }
 
 [plugins]
