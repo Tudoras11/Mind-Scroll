@@ -443,6 +443,335 @@
       ],
       "source": "RFC 2918",
       "quote": false
+    },
+    {
+      "id": "bgp-f-0044",
+      "text": "Fiecare mesaj BGP începe cu un antet de 19 octeți: un marker de 16 octeți cu toți biții 1, lungimea (2 octeți) și tipul (1 octet). Un mesaj are cel mult 4096 de octeți.",
+      "detail": "RFC 8654 (extended messages) ridică limita la 65535 de octeți pentru UPDATE și celelalte, dar nu pentru OPEN și KEEPALIVE.",
+      "tags": [
+        "mesaje"
+      ],
+      "source": "RFC 4271, RFC 8654",
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0045",
+      "text": "Un KEEPALIVE e doar antetul: 19 octeți, fără date. Rostul lui e să spună „sunt încă aici” ca hold timer-ul vecinului să nu expire.",
+      "detail": null,
+      "tags": [
+        "mesaje",
+        "timere"
+      ],
+      "source": "RFC 4271",
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0046",
+      "text": "OPEN conține versiunea (4), numărul de AS al expeditorului, hold time-ul propus, BGP Identifier-ul și parametri opționali, adică capabilitățile.",
+      "detail": null,
+      "tags": [
+        "mesaje"
+      ],
+      "source": "RFC 4271",
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0047",
+      "text": "Capabilitățile (RFC 5492) se anunță în OPEN: așa află doi vecini dacă amândoi știu MP-BGP, route refresh, ASN pe 4 octeți sau Add-Path.",
+      "detail": "Dacă un vecin nu știe o capabilitate, ea pur și simplu nu se folosește pe acea sesiune; protocolul de bază rămâne același.",
+      "tags": [
+        "mesaje",
+        "mp-bgp"
+      ],
+      "source": "RFC 5492",
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0048",
+      "text": "Un hold time de 0 înseamnă fără keepalive-uri și fără detectarea căderii vecinului. Altfel, hold time-ul trebuie să fie de cel puțin 3 secunde.",
+      "detail": null,
+      "tags": [
+        "timere"
+      ],
+      "source": "RFC 4271",
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0049",
+      "text": "BGP Identifier (router ID) e un număr pe 32 de biți scris ca o adresă IPv4. Cisco ia implicit cea mai mare adresă de loopback, apoi cea mai mare adresă de interfață activă.",
+      "detail": "De aceea se recomandă să-l setezi explicit cu bgp router-id: altfel se poate schimba după o repornire.",
+      "tags": [
+        "configurare"
+      ],
+      "source": "Cisco IOS",
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0050",
+      "text": "NOTIFICATION poartă un cod de eroare: 1 antet, 2 OPEN, 3 UPDATE, 4 hold timer expirat, 5 eroare de automat (FSM), 6 Cease. Cease se folosește la oprire administrativă sau la depășirea limitei de prefixe.",
+      "detail": null,
+      "tags": [
+        "mesaje",
+        "depanare"
+      ],
+      "source": "RFC 4271",
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0051",
+      "text": "RFC 4271 descrie trei tabele logice: Adj-RIB-In (ce ai primit de la fiecare vecin), Loc-RIB (rutele alese de tine) și Adj-RIB-Out (ce anunți fiecărui vecin).",
+      "detail": "Politica de intrare filtrează între Adj-RIB-In și Loc-RIB; politica de ieșire, între Loc-RIB și Adj-RIB-Out.",
+      "tags": [
+        "concepte"
+      ],
+      "source": "RFC 4271",
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0052",
+      "text": "Un router adaugă propriul AS la începutul AS_PATH doar când trimite ruta unui vecin eBGP. În iBGP, AS_PATH trece neschimbat.",
+      "detail": null,
+      "tags": [
+        "atribute",
+        "ebgp"
+      ],
+      "source": "RFC 4271",
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0053",
+      "text": "LOCAL_PREF nu se trimite niciodată vecinilor eBGP. Fiecare AS își pune propriile preferințe când ruta intră la el.",
+      "detail": null,
+      "tags": [
+        "atribute",
+        "politici"
+      ],
+      "source": "RFC 4271",
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0054",
+      "text": "Pe Cisco, MED se compară implicit doar între rute din același AS vecin. bgp always-compare-med îl compară între toate, iar bgp deterministic-med grupează rutele pe AS înainte de comparație.",
+      "detail": null,
+      "tags": [
+        "selecție",
+        "atribute"
+      ],
+      "source": "Cisco IOS",
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0055",
+      "text": "Vechea regulă a sincronizării cerea ca o rută iBGP să existe și în IGP înainte să fie folosită. Pe Cisco IOS e oprită implicit de la versiunea 12.2(8)T.",
+      "detail": null,
+      "tags": [
+        "ibgp",
+        "istorie"
+      ],
+      "source": "Cisco IOS",
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0056",
+      "text": "Agregarea strânge mai multe prefixe într-unul mai scurt. Cu AS_SET, ruta agregată păstrează AS-urile componentelor, ca detectarea buclelor să meargă în continuare.",
+      "detail": "ATOMIC_AGGREGATE semnalează că detalii de cale s-au pierdut la agregare. RFC 6472 recomandă să nu mai folosești AS_SET.",
+      "tags": [
+        "agregare",
+        "atribute"
+      ],
+      "source": "RFC 4271, RFC 6472",
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0057",
+      "text": "Regula „valley-free”: rutele învățate de la un peer sau de la un furnizor se anunță doar clienților. Altfel ai oferi tranzit gratuit între doi parteneri care nu te plătesc.",
+      "detail": "Modelul e cunoscut ca Gao-Rexford și explică de ce o scurgere de rute (route leak) e o încălcare de politică, nu o eroare de protocol.",
+      "tags": [
+        "politici"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0058",
+      "text": "Community-ul BLACKHOLE (65535:666, RFC 7999) îi cere furnizorului să arunce traficul spre un prefix atacat, ca un atac DDoS să nu sufoce legătura.",
+      "detail": null,
+      "tags": [
+        "politici",
+        "securitate"
+      ],
+      "source": "RFC 7999",
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0059",
+      "text": "GRACEFUL_SHUTDOWN (65535:0, RFC 8326) se pune pe rute înainte de mentenanță: vecinii le scad preferința și mută traficul înainte ca sesiunea să cadă.",
+      "detail": null,
+      "tags": [
+        "politici",
+        "stabilitate"
+      ],
+      "source": "RFC 8326",
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0060",
+      "text": "Cu valorile Cisco, hold time-ul de 180 s poate lăsa o legătură moartă 3 minute în tabelă. BFD (RFC 5880) detectează căderea în sub o secundă și închide sesiunea BGP imediat.",
+      "detail": null,
+      "tags": [
+        "timere",
+        "stabilitate"
+      ],
+      "source": "RFC 5880",
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0061",
+      "text": "Graceful Restart (RFC 4724) lasă vecinii să păstreze rutele unui router al cărui proces BGP repornește, cât timp traficul încă trece prin el.",
+      "detail": null,
+      "tags": [
+        "stabilitate"
+      ],
+      "source": "RFC 4724",
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0062",
+      "text": "Add-Path (RFC 7911) permite anunțarea mai multor căi pentru același prefix pe o sesiune. Ajută la convergență rapidă și la route reflectors care altfel ascund căile de rezervă.",
+      "detail": null,
+      "tags": [
+        "scalare",
+        "ibgp"
+      ],
+      "source": "RFC 7911",
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0063",
+      "text": "RFC 8212 cere ca, fără politică explicită, o sesiune eBGP să nu accepte și să nu anunțe nicio rută. E o plasă de siguranță contra scurgerilor din neatenție.",
+      "detail": null,
+      "tags": [
+        "securitate",
+        "configurare"
+      ],
+      "source": "RFC 8212",
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0064",
+      "text": "maximum-prefix închide sesiunea (NOTIFICATION Cease) când vecinul trimite mai multe prefixe decât limita. Te apără de un vecin care, din greșeală, îți varsă toată tabela.",
+      "detail": null,
+      "tags": [
+        "securitate",
+        "configurare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0065",
+      "text": "GTSM (RFC 5082) inversează logica TTL-ului: vecinul trimite cu TTL 255, iar tu accepți doar pachete cu TTL cel puțin 254. Un atacator aflat la distanță nu poate falsifica asta.",
+      "detail": "Autentificarea sesiunii TCP se face cu MD5 (RFC 2385), înlocuit de TCP-AO (RFC 5925).",
+      "tags": [
+        "securitate"
+      ],
+      "source": "RFC 5082",
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0066",
+      "text": "Pentru documentație există ASN-uri rezervate, 64496–64511 și 65536–65551 (RFC 5398), și prefixe IPv4 ca 192.0.2.0/24, 198.51.100.0/24 și 203.0.113.0/24 (RFC 5737).",
+      "detail": null,
+      "tags": [
+        "asn"
+      ],
+      "source": "RFC 5398, RFC 5737",
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0067",
+      "text": "Pe 25 aprilie 1997, un router al AS 7007 a re-anunțat o mare parte din tabela internetului, spartă în prefixe /24. Fiind mai specifice, au atras traficul și au blocat o parte din internet ore în șir.",
+      "detail": "Incidentul a impus filtrarea anunțurilor clienților, practică devenită normă.",
+      "tags": [
+        "incidente",
+        "istorie"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0068",
+      "text": "Pe 24 iunie 2019, un „optimizator BGP” al unui ISP mic a creat prefixe mai specifice, scurse prin Verizon fără filtrare. Cloudflare și mulți alții au pierdut trafic aproape două ore.",
+      "detail": null,
+      "tags": [
+        "incidente",
+        "politici"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0069",
+      "text": "Primul design BGP a fost schițat în ianuarie 1989, pe câteva șervețele, la o întâlnire IETF din Austin, de Kirk Lougheed și Yakov Rekhter. Din schiță a ieșit RFC 1105.",
+      "detail": null,
+      "tags": [
+        "istorie"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0070",
+      "text": "Filtrarea obișnuită pe internet respinge prefixe mai lungi de /24 la IPv4 și de /48 la IPv6. Un prefix mai mic decât atât nu se propagă global.",
+      "detail": null,
+      "tags": [
+        "politici",
+        "agregare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0071",
+      "text": "RFC 7606 schimbă reacția la un atribut stricat: în loc să închidă sesiunea, routerul tratează ruta ca retrasă (treat-as-withdraw). Un UPDATE greșit nu mai dărâmă mii de rute.",
+      "detail": null,
+      "tags": [
+        "mesaje",
+        "stabilitate"
+      ],
+      "source": "RFC 7606",
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0072",
+      "text": "BGPsec (RFC 8205) semnează tot AS_PATH-ul, nu doar originea, ca RPKI. E standardizat, dar aproape nefolosit, pentru că cere semnături la fiecare hop.",
+      "detail": null,
+      "tags": [
+        "securitate"
+      ],
+      "source": "RFC 8205",
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0073",
+      "text": "La un IXP, un route server (RFC 7947) ia rutele de la toți membrii și le redistribuie, fără să-și pună AS-ul în AS_PATH. Fiecare membru are o sesiune, nu zeci.",
+      "detail": null,
+      "tags": [
+        "scalare",
+        "politici"
+      ],
+      "source": "RFC 7947",
+      "quote": false
+    },
+    {
+      "id": "bgp-f-0074",
+      "text": "În 2025, tabela globală IPv4 a trecut de un milion de prefixe. Cifra exactă diferă după locul măsurării, pentru că fiecare router vede o tabelă puțin diferită.",
+      "detail": "În 2014 pragul problematic era 512.000; tabela aproape s-a dublat într-un deceniu.",
+      "tags": [
+        "scalare"
+      ],
+      "source": null,
+      "quote": false
     }
   ]
 }

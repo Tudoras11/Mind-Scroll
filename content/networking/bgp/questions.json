@@ -537,6 +537,390 @@
         "bgp-f-0002",
         "bgp-f-0011"
       ]
+    },
+    {
+      "id": "bgp-q-0032",
+      "type": "mcq",
+      "prompt": "Câți octeți are un mesaj KEEPALIVE?",
+      "options": [
+        "0",
+        "19",
+        "64",
+        "4096"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "KEEPALIVE e doar antetul comun de 19 octeți.",
+      "factIds": [
+        "bgp-f-0044",
+        "bgp-f-0045"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bgp-q-0033",
+      "type": "mcq",
+      "prompt": "Unde află doi vecini dacă amândoi suportă MP-BGP sau ASN pe 4 octeți?",
+      "options": [
+        "În capabilitățile din OPEN",
+        "În primul UPDATE",
+        "În KEEPALIVE",
+        "Din configurarea manuală a fiecăruia, fără negociere"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Capabilitățile (RFC 5492) se anunță în OPEN, înainte de orice rută.",
+      "factIds": [
+        "bgp-f-0046",
+        "bgp-f-0047"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bgp-q-0034",
+      "type": "mcq",
+      "prompt": "Ce înseamnă un hold time negociat de 0?",
+      "options": [
+        "Sesiunea nu trimite keepalive-uri și nu detectează căderea vecinului",
+        "Sesiunea cade imediat",
+        "Se folosește valoarea implicită de 180 s",
+        "Keepalive-urile se trimit continuu"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "0 dezactivează keepalive-urile; altfel minimul e 3 s.",
+      "factIds": [
+        "bgp-f-0048"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "bgp-q-0035",
+      "type": "mcq",
+      "prompt": "Cum alege implicit un router Cisco BGP router ID-ul?",
+      "options": [
+        "Cea mai mare adresă de loopback, apoi cea mai mare adresă de interfață activă",
+        "Cea mai mică adresă de interfață",
+        "Adresa MAC a primei interfețe",
+        "Numărul de AS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Loopback-ul întâi, pentru că nu cade odată cu o interfață. Mai sigur: bgp router-id explicit.",
+      "factIds": [
+        "bgp-f-0049"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bgp-q-0036",
+      "type": "mcq",
+      "prompt": "Un vecin depășește limita maximum-prefix. Ce cod NOTIFICATION primește?",
+      "options": [
+        "Cease (6)",
+        "Hold Timer Expired (4)",
+        "UPDATE Message Error (3)",
+        "OPEN Message Error (2)"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cease acoperă închiderile voite: oprire administrativă, limită de prefixe.",
+      "factIds": [
+        "bgp-f-0050",
+        "bgp-f-0064"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "bgp-q-0037",
+      "type": "mcq",
+      "prompt": "În ce tabelă stau rutele primite de la un vecin, înainte de politica de intrare?",
+      "options": [
+        "Adj-RIB-In",
+        "Loc-RIB",
+        "Adj-RIB-Out",
+        "FIB"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Adj-RIB-In → politică de intrare → Loc-RIB → politică de ieșire → Adj-RIB-Out.",
+      "factIds": [
+        "bgp-f-0051"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bgp-q-0038",
+      "type": "mcq",
+      "prompt": "Când își adaugă un router AS-ul în AS_PATH?",
+      "options": [
+        "Când trimite ruta unui vecin eBGP",
+        "Când trimite ruta unui vecin iBGP",
+        "Când primește ruta",
+        "La fiecare KEEPALIVE"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "În iBGP AS_PATH rămâne neschimbat; de aceea iBGP are nevoie de alte reguli contra buclelor.",
+      "factIds": [
+        "bgp-f-0052"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bgp-q-0039",
+      "type": "mcq",
+      "prompt": "De ce AS-ul tău nu poate folosi LOCAL_PREF ca să aleagă pe unde intră traficul?",
+      "options": [
+        "LOCAL_PREF nu se trimite vecinilor eBGP",
+        "LOCAL_PREF se compară după MED",
+        "LOCAL_PREF se aplică doar rutelor originate local",
+        "LOCAL_PREF e mereu 100 la vecini"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "LOCAL_PREF rămâne în AS. Pentru trafic de intrare ai MED, prepending sau communities.",
+      "factIds": [
+        "bgp-f-0053",
+        "bgp-f-0019"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bgp-q-0040",
+      "type": "mcq",
+      "prompt": "Ai rute spre același prefix de la doi furnizori diferiți. De ce nu decide MED-ul pe Cisco?",
+      "options": [
+        "MED se compară implicit doar între rute din același AS vecin",
+        "MED se ignoră pe eBGP",
+        "MED e local pe router",
+        "MED mai mare câștigă mereu"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Pentru comparație între AS-uri diferite e nevoie de bgp always-compare-med.",
+      "factIds": [
+        "bgp-f-0054",
+        "bgp-f-0020"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "bgp-q-0041",
+      "type": "mcq",
+      "prompt": "Ce păstrează AS_SET la agregare?",
+      "options": [
+        "AS-urile rutelor componente, ca detectarea buclelor să funcționeze",
+        "Toate prefixele mai specifice",
+        "LOCAL_PREF-ul fiecărei rute",
+        "Next hop-urile originale"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Fără AS_SET, agregatul ar ascunde AS-urile prin care au trecut componentele.",
+      "factIds": [
+        "bgp-f-0056"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "bgp-q-0042",
+      "type": "mcq",
+      "prompt": "Primești rute de la peer-ul X. Cui ai voie să le anunți, după regula valley-free?",
+      "options": [
+        "Doar clienților tăi",
+        "Doar furnizorilor de tranzit",
+        "Altor peeri",
+        "Tuturor vecinilor"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Altfel ai transporta gratis trafic între parteneri care nu te plătesc: un route leak.",
+      "factIds": [
+        "bgp-f-0057"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bgp-q-0043",
+      "type": "mcq",
+      "prompt": "Ești sub un atac DDoS pe o adresă. Ce community îi trimiți furnizorului?",
+      "options": [
+        "BLACKHOLE (65535:666)",
+        "NO_EXPORT",
+        "GRACEFUL_SHUTDOWN (65535:0)",
+        "NO_ADVERTISE"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "BLACKHOLE cere aruncarea traficului spre prefix la furnizor, înainte să-ți umple legătura.",
+      "factIds": [
+        "bgp-f-0058"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "bgp-q-0044",
+      "type": "mcq",
+      "prompt": "Ce rezolvă BFD pentru o sesiune BGP?",
+      "options": [
+        "Detectarea căderii legăturii în sub o secundă",
+        "Validarea originii prefixelor",
+        "Reducerea numărului de sesiuni iBGP",
+        "Compresia mesajelor UPDATE"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Fără BFD, căderea se vede abia când expiră hold time-ul (pe Cisco, 180 s).",
+      "factIds": [
+        "bgp-f-0060"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bgp-q-0045",
+      "type": "mcq",
+      "prompt": "Ce face o sesiune eBGP conformă RFC 8212 fără nicio politică configurată?",
+      "options": [
+        "Nu acceptă și nu anunță nicio rută",
+        "Acceptă tot și anunță tot",
+        "Acceptă tot, dar nu anunță nimic",
+        "Nu se stabilește deloc"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Sesiunea poate fi Established, dar fără politică explicită nu trece nicio rută.",
+      "factIds": [
+        "bgp-f-0063"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "bgp-q-0046",
+      "type": "mcq",
+      "prompt": "Ce a făcut incidentul AS 7007 (1997) atât de grav?",
+      "options": [
+        "Prefixele re-anunțate erau sparte în /24, mai specifice decât originalele",
+        "AS_PATH-ul lor era mai scurt",
+        "Aveau LOCAL_PREF mai mare",
+        "Erau semnate RPKI"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cel mai lung prefix câștigă; aceeași lecție ca la YouTube 2008 și la scurgerea din 2019.",
+      "factIds": [
+        "bgp-f-0067",
+        "bgp-f-0038"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bgp-q-0047",
+      "type": "fill",
+      "prompt": "Ce mecanism tratează un UPDATE cu atribut stricat ca o retragere, în loc să închidă sesiunea?",
+      "answers": [
+        "treat-as-withdraw",
+        "treat as withdraw"
+      ],
+      "hint": "RFC 7606",
+      "explanation": "O singură rută stricată nu mai dărâmă toată sesiunea.",
+      "factIds": [
+        "bgp-f-0071"
+      ]
+    },
+    {
+      "id": "bgp-q-0048",
+      "type": "fill",
+      "prompt": "Ce valoare de TTL trimite un vecin protejat cu GTSM?",
+      "answers": [
+        "255"
+      ],
+      "hint": null,
+      "explanation": "Receptorul acceptă doar TTL ≥ 254: un pachet venit de departe nu poate avea atât.",
+      "factIds": [
+        "bgp-f-0065"
+      ]
+    },
+    {
+      "id": "bgp-q-0049",
+      "type": "fill",
+      "prompt": "Care e cel mai lung prefix IPv4 acceptat de obicei pe internetul global?",
+      "answers": [
+        "/24",
+        "24"
+      ],
+      "hint": "scrie-l cu bară",
+      "explanation": "Mai specific de /24 la IPv4 (sau /48 la IPv6) e filtrat de majoritatea rețelelor.",
+      "factIds": [
+        "bgp-f-0070"
+      ]
+    },
+    {
+      "id": "bgp-q-0050",
+      "type": "fill",
+      "prompt": "Ce extensie permite anunțarea mai multor căi pentru același prefix pe o sesiune?",
+      "answers": [
+        "Add-Path",
+        "AddPath",
+        "add path"
+      ],
+      "hint": "RFC 7911",
+      "explanation": "Fără ea, BGP anunță doar calea cea mai bună.",
+      "factIds": [
+        "bgp-f-0062",
+        "bgp-f-0027"
+      ]
+    },
+    {
+      "id": "bgp-q-0051",
+      "type": "order",
+      "prompt": "Pune în ordine drumul unei rute printr-un router BGP:",
+      "items": [
+        "Adj-RIB-In",
+        "Politica de intrare",
+        "Loc-RIB",
+        "Politica de ieșire",
+        "Adj-RIB-Out"
+      ],
+      "explanation": "Ruta intră, e filtrată, devine candidată la best path, e filtrată din nou și abia apoi e anunțată.",
+      "factIds": [
+        "bgp-f-0051"
+      ]
+    },
+    {
+      "id": "bgp-q-0052",
+      "type": "mcq",
+      "prompt": "În ce an a trecut tabela globală IPv4 de un milion de prefixe?",
+      "options": [
+        "2014",
+        "2019",
+        "2025",
+        "Încă n-a trecut"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "2014 e anul pragului de 512.000 (512K Day); un milion a venit în 2025.",
+      "factIds": [
+        "bgp-f-0074",
+        "bgp-f-0041"
+      ],
+      "difficulty": 2
     }
   ]
 }
