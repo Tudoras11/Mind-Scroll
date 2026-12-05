@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="quiz">Quiz</string>
+    <string name="check">Verifică</string>
+    <string name="your_answer">Răspunsul tău</string>
+    <string name="hint">Indiciu: %1$s</string>
+    <string name="correct">Corect!</string>
+    <string name="wrong">Greșit</string>
+    <string name="tolerated">Corect (forma exactă: %1$s)</string>
+    <string name="correct_answer">Răspuns corect: %1$s</string>
+    <string name="order_wrong">Greșit — ordinea corectă se așază mai sus</string>
+    <string name="drag_hint">Ține apăsat și trage ca să reordonezi</string>
+    <string name="move_up">Mută mai sus</string>
+    <string name="move_down">Mută mai jos</string>
+    <string name="scroll_on">Derulează pentru cardul următor</string>
+</resources>

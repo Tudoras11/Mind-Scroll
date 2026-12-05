@@ -1,9 +1,6 @@
 package ro.tudoras11.mindscroll.feature.feed
 
 import android.text.format.DateUtils
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,10 +17,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import ro.tudoras11.mindscroll.designsystem.MotionIntensity
+import ro.tudoras11.mindscroll.feature.quiz.ComboCounter
 import java.time.Instant
 
 @Composable
-fun FeedHeader(daily: DailyProgress, combo: Int, lastSyncAt: Instant?, modifier: Modifier = Modifier) {
+fun FeedHeader(daily: DailyProgress, combo: Int, lastSyncAt: Instant?, modifier: Modifier = Modifier, intensity: MotionIntensity = MotionIntensity.FULL) {
     val colors = MaterialTheme.colorScheme
     Row(
         modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
@@ -49,8 +48,6 @@ fun FeedHeader(daily: DailyProgress, combo: Int, lastSyncAt: Instant?, modifier:
         }
         if (daily.streak > 0) Text("🔥 ${daily.streak}", style = MaterialTheme.typography.labelLarge, color = colors.onBackground)
         Spacer(Modifier.weight(1f))
-        AnimatedVisibility(combo >= 2, enter = scaleIn(), exit = scaleOut()) {
-            Text("×$combo", style = MaterialTheme.typography.titleMedium, color = colors.primary)
-        }
+        ComboCounter(combo, intensity = intensity)
     }
 }

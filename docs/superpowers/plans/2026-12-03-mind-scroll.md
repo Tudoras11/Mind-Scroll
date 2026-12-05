@@ -356,9 +356,9 @@ Algorithm (pin):
 - Consumes: `AnswerChecker`, `ParticleBurst`, `MindMotion`, `Haptics`.
 - Produces: `@Composable fun QuizCard(question: Question, theme: TopicTheme, onAnswered: (correct: Boolean, latencyMs: Long) -> Unit)` — options shuffled once per display (`remember(question.id)`); explanation shown after answer; continues on scroll.
 - Feedback (pin): correct → `ParticleBurst` in `theme.particle` style + `Haptics.correct()` + combo pop; wrong → horizontal shake (`MindMotion.shake`) + `Haptics.wrong()` + reveal correct answer; combo glow tiers at 3, 5, 10. `Fill` with `Tolerated` shows "Corect (forma exactă: …)". `Order` uses drag-to-reorder; "Verifică" marks each row ✓/✗ then animates rows into the correct order.
-- [ ] **Step 1: Failing tests:** mcq tap on correct option calls `onAnswered(true, _)` and highlights it; fill "stefan cel mare" vs "Ștefan cel Mare" → correct; fill tolerated shows canonical text; order wrong shows per-row marks and reports `false`; options order is stable across recomposition.
-- [ ] **Step 2: Run** → FAIL. **Step 3: Implement.** **Step 4: Run** → PASS.
-- [ ] **Step 5: Commit** `feat: quiz cards with answer feedback`.
+- [x] **Step 1: Failing tests:** mcq tap on correct option calls `onAnswered(true, _)` and highlights it; fill "stefan cel mare" vs "Ștefan cel Mare" → correct; fill tolerated shows canonical text; order wrong shows per-row marks and reports `false`; options order is stable across recomposition.
+- [x] **Step 2: Run** → FAIL. **Step 3: Implement.** **Step 4: Run** → PASS.
+- [x] **Step 5: Commit** `feat: quiz cards with answer feedback`.
 
 ### Task 13: Topic selector screen
 

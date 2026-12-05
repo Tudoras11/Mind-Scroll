@@ -14,5 +14,4 @@
     <string name="nothing_yet">Topicurile alese nu au încă carduri.</string>
     <string name="daily_goal">Azi: %1$d / %2$d</string>
     <string name="synced">Sincronizat %1$s</string>
-    <string name="quiz_label">Quiz</string>
 </resources>

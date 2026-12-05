@@ -40,6 +40,7 @@ import ro.tudoras11.mindscroll.designsystem.DefaultTopicTheme
 import ro.tudoras11.mindscroll.designsystem.MindMotion
 import ro.tudoras11.mindscroll.designsystem.MotionIntensity
 import ro.tudoras11.mindscroll.designsystem.rememberMotionIntensity
+import ro.tudoras11.mindscroll.feature.quiz.QuizCard
 import ro.tudoras11.mindscroll.srs.FeedItem
 
 @Composable
@@ -79,7 +80,7 @@ fun FeedContent(
 
     AnimatedTopicTheme(theme, intensity) {
         Column(Modifier.fillMaxSize().safeDrawingPadding()) {
-            FeedHeader(state.daily, state.combo, state.lastSyncAt)
+            FeedHeader(state.daily, state.combo, state.lastSyncAt, intensity = intensity)
             PullToRefreshBox(isRefreshing = state.refreshing, onRefresh = onRefresh, modifier = Modifier.weight(1f)) {
                 when {
                     state.emptySelection -> EmptySelection(onOpenSelector)
@@ -100,8 +101,13 @@ fun FeedContent(
                                 onNew = { onNew(item.itemId); advance() },
                                 onLongPress = { flagging = item.itemId },
                             )
-                            // Task 12 pune aici QuizCard.
-                            is FeedItem.Quiz -> MessageCard(card.topic?.emoji ?: "❓", card.question?.prompt.orEmpty())
+                            is FeedItem.Quiz -> QuizCard(
+                                question = card.question!!,
+                                theme = card.topic?.theme ?: DefaultTopicTheme,
+                                onAnswered = { correct, ms -> onAnswered(item.itemId, correct, ms) },
+                                label = card.topic?.let { "${it.emoji}  ${it.title}" },
+                                intensity = intensity,
+                            )
                             FeedItem.AllCaughtUp -> AllCaughtUpCard()
                             FeedItem.Empty -> MessageCard("📭", stringResource(R.string.nothing_yet))
                         }
