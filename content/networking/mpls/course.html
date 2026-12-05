@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MPLS — cursul</title>
+<style>
+*{box-sizing:border-box}
+html{background:var(--background);color:var(--on-background);font:17px/1.6 var(--font-body,system-ui,sans-serif);-webkit-text-size-adjust:100%}
+html[data-motion="full"]{scroll-behavior:smooth}
+html[data-motion="off"] *{transition:none!important;animation:none!important}
+html[data-motion="reduced"] *{transition-duration:.15s!important}
+body{margin:0;padding:0 16px 24px;overflow-x:hidden}
+main{max-width:840px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display,system-ui,sans-serif);line-height:1.25}
+h1{font-size:30px;margin:24px 0 4px;color:var(--primary)}
+h2{font-size:22px;margin:0 0 12px;color:var(--primary)}
+h3{font-size:18px;margin:20px 0 8px}
+p{margin:0 0 12px}
+.sub{font-size:15px;opacity:.8;margin:0 0 16px}
+a{color:var(--primary)}
+code,.mono{font-family:var(--font-mono,monospace);font-size:15px}
+code{background:color-mix(in srgb,var(--primary) 14%,transparent);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.card{background:var(--surface);color:var(--on-surface);border:1px solid color-mix(in srgb,var(--primary) 25%,transparent);border-radius:12px;padding:16px;margin:16px 0}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.kpi{background:var(--surface);color:var(--on-surface);border-radius:12px;padding:12px;border:1px solid color-mix(in srgb,var(--primary) 20%,transparent)}
+.kpi b{display:block;font-size:26px;color:var(--accent);font-family:var(--font-mono,monospace);line-height:1.2}
+.kpi span{font-size:14px;line-height:1.35;display:block}
+button,select,input{font:inherit;font-size:15px;color:var(--on-surface)}
+button{min-height:48px;min-width:48px;padding:0 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 55%,transparent);background:color-mix(in srgb,var(--primary) 12%,var(--surface));cursor:pointer;transition:background .2s,opacity .2s}
+button[aria-pressed="true"]{background:var(--primary);color:var(--background);border-color:var(--primary)}
+button:disabled{opacity:.4;cursor:default}
+select,input{min-height:48px;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 45%,transparent);background:var(--background);color:var(--on-background);padding:0 10px;max-width:100%}
+input[type=number]{width:96px}
+label.f{display:flex;flex-direction:column;font-size:14px;gap:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.toc a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:24px;background:var(--surface);color:var(--on-surface);text-decoration:none;font-size:15px;border:1px solid color-mix(in srgb,var(--primary) 30%,transparent)}
+section.ch{padding-top:28px;margin-top:12px;border-top:1px solid color-mix(in srgb,var(--on-background) 15%,transparent)}
+.num{font-family:var(--font-mono,monospace);font-size:14px;color:var(--accent);letter-spacing:.05em}
+.note{border-radius:10px;padding:12px 14px;margin:16px 0;font-size:16px}
+.note b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:2px 0}
+.retine{background:color-mix(in srgb,var(--primary) 12%,var(--surface));border-left:4px solid var(--primary);color:var(--on-surface)}
+.retine b{color:var(--primary)}
+.gresit{background:color-mix(in srgb,var(--accent) 12%,var(--surface));border-left:4px solid var(--accent);color:var(--on-surface)}
+.gresit b{color:var(--accent)}
+.legend{min-height:120px;font-size:16px;margin:8px 0}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:var(--font-mono,monospace);font-size:14px;fill:var(--on-surface)}
+.lk{stroke:color-mix(in srgb,var(--on-surface) 25%,transparent);stroke-width:2;fill:none}
+.lk.hot{stroke:var(--accent);stroke-width:4}
+.lk.down{stroke:var(--accent);stroke-dasharray:6 6;opacity:.7}
+.nb{fill:var(--surface);stroke:var(--primary);stroke-width:1.5}
+.nb.ce{stroke-dasharray:4 3}
+.nb.hot{stroke:var(--accent);stroke-width:2.5}
+.pk{fill:var(--on-surface)}
+.lb{fill:var(--surface);stroke:var(--accent);stroke-width:2}
+.lb.vpn{stroke:var(--primary)}
+.arrow{fill:var(--accent)}
+ul.rib{list-style:none;padding:0;margin:8px 0 0;font-family:var(--font-mono,monospace);font-size:14px}
+ul.rib li{padding:8px 10px;border-radius:8px;margin:4px 0;background:color-mix(in srgb,var(--on-surface) 6%,transparent)}
+ul.rib li.best{background:color-mix(in srgb,var(--primary) 22%,transparent);outline:1px solid var(--primary)}
+ul.rib li.gone{text-decoration:line-through;opacity:.6}
+ul.rib li.warn{background:color-mix(in srgb,var(--accent) 20%,transparent);outline:1px solid var(--accent)}
+.states{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.states span{font-family:var(--font-mono,monospace);font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--on-surface) 25%,transparent)}
+.states span.cur{background:var(--accent);color:var(--background);border-color:var(--accent)}
+.states span.was{border-color:var(--primary);color:var(--primary)}
+ol.log{font-family:var(--font-mono,monospace);font-size:14px;padding-left:24px;margin:8px 0}
+ol.log li{margin:6px 0}
+ol.log li:last-child{color:var(--accent)}
+.fields{display:grid;gap:6px}
+.fields button{text-align:left;font-family:var(--font-mono,monospace);font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 12px}
+.fields button small{font-size:14px;opacity:.75}
+.bits{display:flex;height:28px;border-radius:6px;overflow:hidden;margin:4px 0 10px}
+.bits i{display:block;border-right:2px solid var(--surface);background:color-mix(in srgb,var(--primary) 30%,transparent);transition:background .2s}
+.bits i.on{background:var(--accent)}
+.panel{background:color-mix(in srgb,var(--accent) 10%,var(--surface));border-radius:10px;padding:12px;margin-top:10px;font-size:16px;min-height:72px}
+.flow{display:flex;flex-direction:column;gap:4px;align-items:stretch;font-family:var(--font-mono,monospace);font-size:14px;text-align:center}
+.flow div{padding:10px;border-radius:8px;background:color-mix(in srgb,var(--on-surface) 7%,transparent)}
+.flow div.hot{background:color-mix(in srgb,var(--accent) 22%,transparent);outline:1px solid var(--accent)}
+.flow i{font-style:normal;opacity:.6;line-height:1}
+.pkt{display:flex;flex-wrap:wrap;gap:4px;font-family:var(--font-mono,monospace);font-size:14px;margin:8px 0}
+.pkt span{padding:8px 10px;border-radius:6px;background:color-mix(in srgb,var(--on-surface) 8%,transparent)}
+.pkt span.t{background:color-mix(in srgb,var(--accent) 28%,transparent)}
+.pkt span.v{background:color-mix(in srgb,var(--primary) 28%,transparent)}
+.verdict{font-size:17px;margin-top:12px;padding:12px;border-radius:10px;background:color-mix(in srgb,var(--primary) 18%,transparent)}
+.verdict b{color:var(--accent)}
+pre{background:var(--background);color:var(--on-background);border:1px solid color-mix(in srgb,var(--primary) 30%,transparent);border-radius:10px;padding:12px;margin:8px 0 0;font-family:var(--font-mono,monospace);font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.cfg h3{margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.map{display:grid;gap:8px}
+.map a{display:block;padding:12px;border-radius:10px;background:var(--surface);color:var(--on-surface);text-decoration:none;border:1px solid color-mix(in srgb,var(--primary) 25%,transparent)}
+.map a b{color:var(--primary);display:block}
+.map a span{font-size:15px}
+.map .link{font-size:14px;text-align:center;color:var(--accent);font-family:var(--font-mono,monospace)}
+.two{display:grid;gap:8px}
+#quiz{width:100%;min-height:56px;font-size:18px;background:var(--accent);color:var(--background);border-color:var(--accent);margin:16px 0}
+ol.src li{margin:0;overflow-wrap:anywhere}
+ol.src a{display:block;min-height:48px;padding:12px 0}
+@media (min-width:600px){.kpis{grid-template-columns:repeat(4,1fr)}.map,.two{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<h1>MPLS, comutare după etichete</h1>
+<p class="sub">Multiprotocol Label Switching, explicat pe rețeaua unui singur furnizor, din capitol în capitol.</p>
+<p>Un router IP obișnuit caută fiecare pachet în toată tabela de rutare. MPLS face căutarea o singură dată, la intrarea în rețea, și lipește pe pachet o etichetă scurtă. De acolo, routerele din miez doar citesc eticheta și o schimbă. La final vei ști cum arată eticheta, cine o pune și cine o scoate, cum se distribuie cu LDP, cum construiește un furnizor VPN-uri pentru sute de clienți cu adrese identice și cum mută traficul pe drumuri alese de el.</p>
+<div class="kpis">
+ <div class="kpi"><b>32 biți</b><span>un header MPLS: Label 20, TC 3, S 1, TTL 8</span></div>
+ <div class="kpi"><b>push · swap · pop</b><span>singurele trei operații pe etichete</span></div>
+ <div class="kpi"><b>3</b><span>implicit null: cere PHP și nu apare niciodată în pachet</span></div>
+ <div class="kpi"><b>2 etichete</b><span>într-un L3VPN: transport deasupra, VPN dedesubt</span></div>
+</div>
+</header>
+
+<div class="card" id="hero">
+ <div class="num" id="hero-num">Pasul 1 din 8</div>
+ <svg id="hero-svg" height="250" role="img" aria-label="Un pachet traversează rețeaua furnizorului de la CE1 la CE2; deasupra lui se vede stiva de etichete, care se schimbă la fiecare router"></svg>
+ <div class="legend" id="hero-leg" aria-live="polite"></div>
+ <div class="row">
+  <button id="hero-play" type="button">Pauză</button>
+  <button id="hero-next" type="button">Pas următor</button>
+  <button id="hero-restart" type="button">De la capăt</button>
+ </div>
+</div>
+
+<nav class="toc" aria-label="Cuprins">
+ <a href="#c1">1 · De ce</a><a href="#c2">2 · Eticheta</a><a href="#c3">3 · Roluri</a><a href="#c4">4 · LIB/LFIB</a><a href="#c5">5 · PHP</a><a href="#c6">6 · LDP</a><a href="#c7">7 · TTL și MTU</a><a href="#c8">8 · L3VPN</a><a href="#c9">9 · TE și SR</a><a href="#c10">10 · L2VPN</a><a href="#c11">Configurare</a><a href="#c12">Recapitulare</a>
+</nav>
+
+<section class="ch" id="c1">
+<div class="num">CAPITOLUL 1</div>
+<h2>MPLS ia decizia de rutare o singură dată, la marginea rețelei</h2>
+<p>Gândește-te la un depozit de colete. La recepție, cineva citește adresa completă și lipește pe colet un cod de culoare. De acolo, benzile transportoare nu mai citesc adresa: se uită doar la culoare și împing coletul pe banda potrivită. Adresa e citită o dată; în rest, doar codul.</p>
+<p>În MPLS, „codul” e o <b>etichetă</b> (label): un număr scurt, de lungime fixă, pus în fața pachetului. Routerul de la intrare face căutarea IP completă și pune eticheta. Routerele din miez caută eticheta într-un tabel exact, o înlocuiesc și trimit pachetul mai departe. Nu mai fac <b>longest-prefix match</b>, adică nu mai caută cel mai lung prefix care se potrivește cu adresa.</p>
+<h3>Exemplul care ne însoțește</h3>
+<p>Urmărim tot cursul rețeaua unui furnizor, <b>AS 64510</b>. E Tranzit-A din cursul de BGP, văzut acum din interior.</p>
+<div class="card">
+ <ul class="rib">
+  <li><b>PE1</b> — la Cluj, loopback 10.255.255.1. <b>PE2</b> — la București, loopback 10.255.255.2.</li>
+  <li><b>P1</b>, <b>P2</b> — miezul, drumul principal (10.255.255.11, .12). <b>P3</b> — drumul de rezervă (10.255.255.13).</li>
+  <li><b>Magazin</b> — client cu două sedii: Cluj 10.1.0.0/16 (în spatele lui CE1) și București 10.2.0.0/16 (în spatele lui CE2).</li>
+  <li><b>Clinică</b> — alt client, care folosește și el 10.1.0.0/16 la Cluj.</li>
+ </ul>
+</div>
+<p>Cele două adrese 10.1.0.0/16 identice sunt intenționate. În capitolul 8 vom vedea cum le ține furnizorul separate.</p>
+<p>Comută între cele două moduri și vezi ce caută fiecare router când Magazinul trimite din Cluj spre 10.2.5.9.</p>
+<div class="card" id="cmp">
+ <div class="row" role="group" aria-label="Mod"><button type="button" data-m="ip" aria-pressed="true">Rutare IP</button><button type="button" data-m="mpls" aria-pressed="false">MPLS</button></div>
+ <ul class="rib" id="cmp-list"></ul>
+ <div class="panel" id="cmp-why" aria-live="polite"></div>
+</div>
+<p>Ideea a apărut la mijlocul anilor ’90, când căutarea IP era lentă în hardware. Cisco a propus <b>Tag Switching</b> în 1996, în paralel cu alte idei ale vremii, ca IP Switching de la Ipsilon. IETF le-a unificat sub numele MPLS, iar arhitectura a apărut în RFC 3031, în 2001. Între timp, căutarea IP a devenit rapidă. MPLS a rămas din alte motive: VPN-uri, traffic engineering, un miez care nu trebuie să știe rutele clienților.</p>
+<p>„Multiprotocol” înseamnă că eticheta nu depinde de ce poartă. Sub ea poate fi IPv4, IPv6, un cadru Ethernet sau un circuit vechi.</p>
+<div class="note retine" data-fact-ids="mpls-f-0001 mpls-f-0002 mpls-f-0003"><b>Reține</b><ul>
+ <li>Căutarea IP se face o dată, la intrare; în miez se comută după etichetă, prin potrivire exactă.</li>
+ <li>Tag Switching (Cisco, 1996) → MPLS; arhitectura: RFC 3031 (2001).</li>
+ <li>„Multiprotocol”: sub etichetă poate fi orice.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>„MPLS e mai rapid decât IP.” Azi, căutarea IP în hardware e la fel de rapidă. MPLS e util pentru ce permite: VPN-uri, drumuri alese explicit și un miez care nu cunoaște rutele clienților.</div>
+</section>
+
+<section class="ch" id="c2">
+<div class="num">CAPITOLUL 2</div>
+<h2>Eticheta e un header de 32 de biți, strecurat între nivelul 2 și IP</h2>
+<p>Un header MPLS are exact 4 octeți. Stă după header-ul Ethernet și înaintea celui IP. De aceea i se spune, informal, „nivelul 2,5”. Când un pachet are mai multe etichete, ele formează o <b>stivă</b> (label stack): routerele se uită doar la cea de sus.</p>
+<div class="card" id="hdr">
+ <div class="bits" id="hdr-bits" aria-hidden="true"></div>
+ <div class="fields" id="hdr-f">
+  <button type="button" data-f="0" aria-pressed="true"><span>Label</span><small>20 biți</small></button>
+  <button type="button" data-f="1" aria-pressed="false"><span>TC</span><small>3 biți</small></button>
+  <button type="button" data-f="2" aria-pressed="false"><span>S</span><small>1 bit</small></button>
+  <button type="button" data-f="3" aria-pressed="false"><span>TTL</span><small>8 biți</small></button>
+ </div>
+ <div class="panel" id="hdr-out" aria-live="polite"></div>
+</div>
+<h3>Codifică o etichetă</h3>
+<p>Scrie valorile și vezi cum arată cei 32 de biți. Începe cu eticheta 17 pe care o pune PE1 în animația de sus.</p>
+<div class="card" id="enc">
+ <div class="row">
+  <label class="f">Label<input id="enc-l" type="number" inputmode="numeric" value="17"></label>
+  <label class="f">TC<input id="enc-tc" type="number" inputmode="numeric" value="0" style="width:64px"></label>
+  <label class="f">S<select id="enc-s"><option value="0">0</option><option value="1">1</option></select></label>
+  <label class="f">TTL<input id="enc-ttl" type="number" inputmode="numeric" value="64" style="width:72px"></label>
+ </div>
+ <div class="panel mono" id="enc-out" aria-live="polite" style="font-size:14px"></div>
+</div>
+<p>Cum știe placa de rețea că după Ethernet urmează o etichetă, nu IP? Din <b>EtherType</b>: 0x8847 pentru MPLS unicast, 0x8848 pentru multicast. Un pachet IPv4 simplu are 0x0800.</p>
+<h3>TC și calitatea serviciului</h3>
+<p>Cei 3 biți TC dau 8 clase de trafic. Când clientul își marchează pachetele cu DSCP (în header-ul IP), furnizorul decide ce face cu marcajul. RFC 3270 descrie trei modele. Alege unul și urmărește un pachet video al Magazinului, marcat de client AF41, pe care furnizorul îl pune în clasa „standard” (TC 0) în miez.</p>
+<div class="card" id="qos">
+ <div class="row" role="group" aria-label="Model QoS"><button type="button" data-q="u" aria-pressed="true">Uniform</button><button type="button" data-q="p" aria-pressed="false">Pipe</button><button type="button" data-q="s" aria-pressed="false">Short pipe</button></div>
+ <div class="flow" id="qos-flow"></div>
+ <div class="panel" id="qos-why" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="mpls-f-0004 mpls-f-0005 mpls-f-0006 mpls-f-0007 mpls-f-0008 mpls-f-0043"><b>Reține</b><ul>
+ <li>32 de biți: Label 20, TC 3, S 1, TTL 8.</li>
+ <li>Etichete 0–1.048.575; 0–15 sunt rezervate.</li>
+ <li>TC se numea EXP; RFC 5462 l-a redenumit.</li>
+ <li>S = 1 doar la ultima etichetă din stivă.</li>
+ <li>EtherType 0x8847 (unicast), 0x8848 (multicast).</li>
+ <li>QoS: uniform, pipe, short pipe (RFC 3270).</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să crezi că bitul S marchează eticheta de sus. E invers: S = 1 înseamnă „sunt ultima”, adică eticheta de <i>jos</i>, chiar deasupra payload-ului.</div>
+</section>
+
+<section class="ch" id="c3">
+<div class="num">CAPITOLUL 3</div>
+<h2>Fiecare router are un rol fix: cine pune eticheta, cine o schimbă, cine o scoate</h2>
+<p>Orice router care comută după etichete e un <b>LSR</b> (Label Switching Router). Cele de la margine, unde pachetele intră sau ies din lumea MPLS, sunt <b>LER</b> (Label Edge Router). Furnizorii folosesc alte nume pentru aceleași roluri: <b>CE</b> (Customer Edge) e routerul clientului, <b>PE</b> (Provider Edge) e LER-ul furnizorului, <b>P</b> (Provider) e un router din miez.</p>
+<p>Pe etichete se fac doar trei operații: <b>push</b> (adaugi o etichetă deasupra), <b>swap</b> (o înlocuiești pe cea de sus) și <b>pop</b> (o scoți pe cea de sus).</p>
+<div class="card">
+ <div class="flow">
+  <div>CE1 · clientul · trimite IP simplu</div><i>↓</i>
+  <div class="hot">PE1 · LER de intrare (ingress) · <b>push</b></div><i>↓</i>
+  <div>P1 · LSR · <b>swap</b></div><i>↓</i>
+  <div>P2 · LSR, penultimul · <b>pop</b> (cap. 5)</div><i>↓</i>
+  <div class="hot">PE2 · LER de ieșire (egress) · predă pachetul IP</div><i>↓</i>
+  <div>CE2 · clientul · primește IP simplu</div>
+ </div>
+</div>
+<p>Drumul parcurs de pachet se numește <b>LSP</b> (Label Switched Path). Un LSP merge într-un singur sens. Răspunsul de la București spre Cluj folosește alt LSP, construit separat, care poate trece chiar pe alt drum.</p>
+<p>Ce pachete merg pe același LSP? Cele din același <b>FEC</b> (Forwarding Equivalence Class): un grup de pachete tratate identic, pe același drum și cu același tratament. Cel mai des, FEC-ul e un prefix IP. În rețeaua noastră, FEC-ul important e 10.255.255.2/32, loopback-ul lui PE2: tot ce trebuie să ajungă la PE2 merge pe LSP-ul spre el.</p>
+<div class="note retine" data-fact-ids="mpls-f-0010 mpls-f-0011 mpls-f-0012 mpls-f-0013 mpls-f-0014"><b>Reține</b><ul>
+ <li>LSR comută după etichete; LER e la margine.</li>
+ <li>CE = client, PE = margine furnizor, P = miez.</li>
+ <li>Ingress: push. Miez: swap. Penultimul sau egress: pop.</li>
+ <li>LSP = drum unidirecțional. FEC = clasa de pachete tratate la fel.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să tratezi un LSP ca pe un tunel bidirecțional. Fiecare sens are LSP-ul lui. O problemă doar pe drumul de întoarcere arată ca o problemă „pe jumătate”.</div>
+</section>
+
+<section class="ch" id="c4">
+<div class="num">CAPITOLUL 4</div>
+<h2>Etichetele au sens doar local, iar fiecare router și le alege singur</h2>
+<p>Nu există o etichetă globală pentru PE2. Fiecare router alege o valoare pentru FEC-ul 10.255.255.2/32 și le-o spune vecinilor: „dacă vrei să ajungi la PE2 prin mine, pune pe pachet eticheta 17”. P1 a ales 17, P2 a ales 22, P3 a ales 19. Aceeași valoare, 17, poate însemna altceva pe alt router.</p>
+<p>Analogie: numerele de peron. „Peronul 3” din Cluj nu e „peronul 3” din București. Contează doar în gara în care ești.</p>
+<p>Fiecare router ține două tabele:</p>
+<ul>
+ <li><b>LIB</b> (Label Information Base) — toate etichetele primite de la toți vecinii, pentru fiecare FEC.</li>
+ <li><b>LFIB</b> (Label Forwarding Information Base) — doar ce se folosește la comutare. Pentru fiecare FEC, routerul alege din LIB eticheta vecinului care e next-hop în tabela IGP.</li>
+</ul>
+<p>Uită-te în tabelele lui PE1 pentru 10.255.255.2/32. Apoi rupe legătura P1–P2.</p>
+<div class="card" id="lib">
+ <div class="row" role="group" aria-label="Scenariu">
+  <button type="button" data-s="n" aria-pressed="true">Normal</button>
+  <button type="button" data-s="l" aria-pressed="false">P1–P2 cade · liberal</button>
+  <button type="button" data-s="c" aria-pressed="false">P1–P2 cade · conservative</button>
+ </div>
+ <div class="two">
+  <div><div class="mono" style="font-size:14px">LIB pe PE1</div><ul class="rib" id="lib-lib"></ul></div>
+  <div><div class="mono" style="font-size:14px">LFIB pe PE1</div><ul class="rib" id="lib-lfib"></ul></div>
+ </div>
+ <div class="panel" id="lib-why" aria-live="polite"></div>
+</div>
+<p>Comportamentul obișnuit pe Ethernet are trei componente. <b>Downstream unsolicited</b>: routerul anunță etichete fără să i le ceară cineva. <b>Liberal retention</b>: păstrează și etichetele vecinilor care nu sunt next-hop acum. <b>Independent control</b> (implicit pe Cisco): anunță o etichetă de îndată ce are ruta, fără să aștepte eticheta de la vecinul din aval. Alternativa, <i>ordered control</i>, anunță doar după ce a primit eticheta din aval.</p>
+<div class="note retine" data-fact-ids="mpls-f-0015 mpls-f-0016 mpls-f-0023"><b>Reține</b><ul>
+ <li>Etichetele sunt locale fiecărui router.</li>
+ <li>LIB = tot ce a primit; LFIB = ce folosește, după next-hop-ul din IGP.</li>
+ <li>Pe Ethernet: downstream unsolicited, liberal retention; pe Cisco, independent control.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să cauți „eticheta lui PE2” pe toată rețeaua. Pe fiecare router valoarea e alta. Urmărești un LSP hop cu hop, citind LFIB-ul fiecărui router: eticheta de ieșire a unuia e eticheta de intrare a următorului.</div>
+</section>
+
+<section class="ch" id="c5">
+<div class="num">CAPITOLUL 5</div>
+<h2>Penultimul router scoate eticheta, ca ultimul să nu caute de două ori</h2>
+<p>Fără nicio optimizare, PE2 ar primi un pachet etichetat. Ar căuta eticheta în LFIB, ar afla „pop, e pentru mine”, apoi ar căuta din nou, în tabela IP. Două căutări pentru fiecare pachet.</p>
+<p><b>PHP</b> (Penultimate Hop Popping) mută munca un hop mai devreme: P2, penultimul router, scoate eticheta de transport. PE2 primește direct ce era sub ea. Cum află P2 că trebuie să facă asta? PE2 îi anunță pentru propriul loopback eticheta specială <b>3, implicit null</b>. Ea nu apare niciodată într-un pachet. Înseamnă doar „scoate eticheta înainte să ajungă la mine”.</p>
+<p>Uneori egress-ul vrea totuși să vadă eticheta, de exemplu pentru biții TC. Atunci anunță <b>0, IPv4 explicit null</b> (pentru IPv6, <b>2</b>). Eticheta 0 ajunge efectiv la PE2, care o scoate. Compară cele trei variante pe ultimul hop, P2 → PE2:</p>
+<div class="card" id="php">
+ <div class="row" role="group" aria-label="Ce anunță PE2"><button type="button" data-p="none" aria-pressed="false">Fără PHP</button><button type="button" data-p="imp" aria-pressed="true">Implicit null (3)</button><button type="button" data-p="exp" aria-pressed="false">Explicit null (0)</button></div>
+ <div class="pkt" id="php-pkt" aria-label="Pachetul pe legătura P2–PE2"></div>
+ <div class="panel" id="php-why" aria-live="polite"></div>
+</div>
+<h3>Etichetele rezervate</h3>
+<p>Valorile 0–15 nu se folosesc pentru FEC-uri obișnuite. Scrie o valoare și vezi ce înseamnă.</p>
+<div class="card">
+ <div class="row"><input id="rsv-in" type="number" inputmode="numeric" value="3" aria-label="Valoarea etichetei"><button id="rsv-go" type="button">Ce e?</button></div>
+ <div class="panel" id="rsv-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="mpls-f-0017 mpls-f-0018 mpls-f-0019"><b>Reține</b><ul>
+ <li>PHP: penultimul router face pop; egress-ul face o singură căutare.</li>
+ <li>3 = implicit null: doar semnal, niciodată în pachet.</li>
+ <li>0 = IPv4 explicit null, 2 = IPv6 explicit null: ajung la egress, păstrând TC.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să vezi „pop” sau „Implicit-null” în LFIB-ul lui P2 și să crezi că pachetul pleacă fără nicio etichetă. Într-un VPN, sub eticheta de transport mai e eticheta VPN. P2 o scoate doar pe cea de sus.</div>
+</section>
+
+<section class="ch" id="c6">
+<div class="num">CAPITOLUL 6</div>
+<h2>LDP distribuie etichetele, dar drumul îl alege IGP-ul</h2>
+<p><b>LDP</b> (Label Distribution Protocol, RFC 5036) face un singur lucru: pentru fiecare prefix din tabela de rutare, alege o etichetă locală și o anunță vecinilor. Nu calculează drumuri. Drumul îl dă IGP-ul (OSPF sau IS-IS), iar LDP doar îl „etichetează”. Dacă IGP-ul se schimbă, LSP-ul se schimbă odată cu el.</p>
+<p>Vecinii LDP se găsesc singuri. Fiecare router trimite <b>Hello</b> pe UDP 646 la 224.0.0.2, adresa „toate routerele din segment”. Apoi cel cu adresa de transport mai mare deschide o sesiune <b>TCP 646</b> spre adresa de transport a celuilalt. De obicei, adresa de transport e loopback-ul, la fel ca <b>LDP router ID</b>-ul. Identificatorul LDP se scrie, de exemplu, <code>10.255.255.1:0</code>: router ID-ul plus spațiul de etichete, 0 însemnând unul singur pentru tot routerul.</p>
+<div class="card" id="ldp">
+ <div class="row" role="group" aria-label="Scenariu"><button type="button" data-s="ok" aria-pressed="true">Totul merge</button><button type="button" data-s="rt" aria-pressed="false">Fără rută spre loopback</button></div>
+ <div class="states" id="ldp-st"><span>Hello</span><span>TCP 646</span><span>Initialization</span><span>Label Mapping</span><span>Operational</span></div>
+ <ol class="log" id="ldp-log" aria-live="polite"></ol>
+ <div class="row"><button type="button" id="ldp-prev">Înapoi</button><button type="button" id="ldp-next">Înainte</button><span class="mono" id="ldp-n" style="font-size:14px"></span></div>
+</div>
+<h3>Trei capcane cu IGP-ul</h3>
+<p><b>Potrivirea exactă.</b> LDP leagă o etichetă doar de un prefix care există exact așa în tabela de rutare. Dacă cineva sumarizează loopback-urile PE (de exemplu, anunță 10.255.255.0/24), FEC-ul 10.255.255.2/32 dispare. BGP are în continuare next-hop-ul, dar nu mai există LSP spre el, iar VPN-urile cad.</p>
+<p><b>Sincronizarea.</b> Când o legătură revine, IGP-ul o folosește în câteva secunde, dar LDP poate avea nevoie de mai mult timp. În acest interval, pachetele etichetate ar ajunge la un router care nu are etichetă de ieșire. Routerul ar trimite pachetul fără etichetă de transport, iar traficul VPN s-ar pierde. <b>LDP–IGP synchronization</b> anunță legătura cu metrică maximă până când LDP e gata pe ea.</p>
+<p><b>Sesiunile țintite.</b> Uneori două routere care nu sunt vecine directe au nevoie de LDP între ele, de exemplu PE1 și PE2 pentru un pseudowire (capitolul 10). Atunci folosesc o sesiune <b>targeted</b>, cu Hello unicast direct spre celălalt.</p>
+<div class="note retine" data-fact-ids="mpls-f-0020 mpls-f-0021 mpls-f-0022 mpls-f-0024 mpls-f-0025 mpls-f-0026"><b>Reține</b><ul>
+ <li>LDP etichetează rutele; IGP-ul alege drumul.</li>
+ <li>Hello: UDP 646 la 224.0.0.2. Sesiune: TCP 646.</li>
+ <li>Fără rută spre adresa de transport, sesiunea nu se ridică.</li>
+ <li>Fără /32 exact în tabelă, nu există LSP.</li>
+ <li>LDP–IGP sync; sesiuni targeted pentru vecini nedirecți.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>„Văd vecinul în <code>show mpls ldp discovery</code>, deci LDP merge.” Discovery înseamnă doar că sosesc Hello-urile. Sesiunea apare în <code>show mpls ldp neighbor</code> abia după ce TCP-ul s-a deschis.</div>
+</section>
+
+<section class="ch" id="c7">
+<div class="num">CAPITOLUL 7</div>
+<h2>Etichetele schimbă TTL-ul și mănâncă din MTU</h2>
+<h3>TTL</h3>
+<p>La intrare, PE1 copiază TTL-ul din header-ul IP în etichetă. Fiecare router din miez scade TTL-ul etichetei. La ieșire, valoarea se copiază înapoi în IP. Buclele rămân limitate, iar traceroute-ul vede fiecare router.</p>
+<p>Mulți furnizori nu vor ca clienții să le vadă miezul. Cu <code>no mpls ip propagate-ttl</code> pe Cisco, PE1 pune în etichetă TTL 255, fără legătură cu TTL-ul IP. Traceroute-ul clientului vede atunci miezul ca pe un singur hop.</p>
+<div class="card" id="tr">
+ <div class="row" role="group" aria-label="TTL"><button type="button" data-t="on" aria-pressed="true">propagate-ttl (implicit)</button><button type="button" data-t="off" aria-pressed="false">no mpls ip propagate-ttl</button></div>
+ <pre id="tr-out" aria-live="polite"></pre>
+ <div class="panel" id="tr-why"></div>
+</div>
+<p>Un detaliu: P1 și P2 nu au ruta spre Magazin. Cum răspund la traceroute? Construiesc mesajul ICMP „time exceeded” și îl trimit mai departe pe același LSP. Mesajul ajunge la PE2, care știe ruta și îl întoarce clientului.</p>
+<h3>MTU</h3>
+<p>Fiecare etichetă adaugă 4 octeți. Un pachet IP de 1500 de octeți cu două etichete are 1508. Dacă legăturile din miez au tot MTU 1500, pachetul nu încape. Pachetele mici trec, iar cele mari se pierd. De aceea problema pare aleatorie: ping-ul merge, pagina se încarcă pe jumătate.</p>
+<div class="card" id="mtu">
+ <div class="row">
+  <label class="f">Pachet IP (octeți)<input id="mtu-p" type="number" inputmode="numeric" value="1500"></label>
+  <label class="f">Etichete<select id="mtu-l"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+  <label class="f">MTU în miez<input id="mtu-m" type="number" inputmode="numeric" value="1500"></label>
+ </div>
+ <div class="verdict" id="mtu-v" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="mpls-f-0027 mpls-f-0009"><b>Reține</b><ul>
+ <li>TTL-ul IP se copiază în etichetă; cu <code>no mpls ip propagate-ttl</code> miezul dispare din traceroute.</li>
+ <li>4 octeți pe etichetă: 1500 + 2 × 4 = 1508.</li>
+ <li>Soluția uzuală: MTU mai mare pe legăturile din miez.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să testezi un VPN nou doar cu ping-ul implicit. Ping-ul are pachete mici și trece. Testează și cu pachete de 1500 de octeți, cu DF setat.</div>
+</section>
+
+<section class="ch" id="c8">
+<div class="num">CAPITOLUL 8</div>
+<h2>Un L3VPN pune clienți cu adrese identice pe același miez, fără să se amestece</h2>
+<p><b>MPLS L3VPN</b> (RFC 4364) e motivul principal pentru care furnizorii rulează MPLS. Magazinul își leagă Clujul de București prin rețeaua furnizorului, ca și cum ar avea un router propriu în mijloc. Clinica face la fel, cu aceleași adrese 10.1.0.0/16. Nimic nu se amestecă.</p>
+<h3>VRF: o tabelă de rutare pentru fiecare client</h3>
+<p>Pe PE1, interfața spre Magazin aparține unui <b>VRF</b> (Virtual Routing and Forwarding) numit MAGAZIN, iar cea spre Clinică, VRF-ului CLINICA. Fiecare VRF are tabela lui de rutare. Analogie: un bloc cu apartamente. Fiecare apartament are „camera 1”, dar nimeni nu le încurcă, pentru că adresa include și numărul apartamentului.</p>
+<h3>RD: prefixul devine unic</h3>
+<p>Între PE-uri, rutele circulă prin BGP. Problema: BGP ar vedea de două ori 10.1.0.0/16 și ar păstra unul singur. Soluția e <b>RD</b>-ul (Route Distinguisher), o valoare de 64 de biți pusă în fața prefixului. Magazinul are RD 64510:1, Clinica 64510:2. Rezultă două prefixe <b>VPNv4</b> diferite, de câte 96 de biți: <code>64510:1:10.1.0.0/16</code> și <code>64510:2:10.1.0.0/16</code>. RD-ul are un singur rol: să facă prefixele unice.</p>
+<h3>RT: cine importă ce</h3>
+<p>Ce rută intră în ce VRF hotărăște <b>RT</b>-ul (Route Target), un extended community BGP. VRF-ul MAGAZIN exportă rutele cu RT 64510:1 și importă rutele care au 64510:1. Din combinații de RT-uri se fac topologii întregi: hub-and-spoke sau <b>extranet</b>, adică acces comun la un serviciu partajat.</p>
+<p>Joacă-te cu importurile VRF-ului MAGAZIN de pe PE2. Furnizorul mai oferă un serviciu comun, 10.9.0.0/16, exportat cu RT 64510:9.</p>
+<div class="card" id="rt">
+ <div class="mono" style="font-size:14px">Rute VPNv4 primite de PE2:</div>
+ <ul class="rib" id="rt-all"></ul>
+ <div class="mono" style="font-size:14px;margin-top:12px">VRF MAGAZIN pe PE2 importă:</div>
+ <div class="row" id="rt-imp">
+  <button type="button" data-rt="64510:1" aria-pressed="true">RT 64510:1</button>
+  <button type="button" data-rt="64510:2" aria-pressed="false">RT 64510:2</button>
+  <button type="button" data-rt="64510:9" aria-pressed="false">RT 64510:9</button>
+ </div>
+ <div class="mono" style="font-size:14px">Tabela VRF MAGAZIN:</div>
+ <ul class="rib" id="rt-vrf"></ul>
+ <div class="panel" id="rt-why" aria-live="polite"></div>
+</div>
+<h3>MP-BGP și cele două etichete</h3>
+<p>PE-urile schimbă rutele VPNv4 prin <b>MP-BGP</b> (Multiprotocol BGP, RFC 4760), într-o familie de adrese separată, <code>vpnv4</code>. Într-o rețea mare, nu fiecare PE vorbește cu fiecare: toți vorbesc cu câțiva route reflectors. Odată cu ruta, PE2 anunță și o <b>etichetă VPN</b>: „pentru 10.2.0.0/16 din MAGAZIN, pune 30”.</p>
+<p>Un pachet al Magazinului spre București pleacă de la PE1 cu două etichete:</p>
+<div class="pkt"><span>Ethernet</span><span class="t">17 · transport</span><span class="v">30 · VPN</span><span>IP 10.1.4.4 → 10.2.5.9</span><span>date</span></div>
+<p>Eticheta de sus, de <b>transport</b>, vine din LDP (sau RSVP-TE, sau Segment Routing) și duce pachetul până la PE2. Eticheta de jos, <b>VPN</b>, vine din MP-BGP și îi spune lui PE2 în ce VRF îl pune. Routerele P se uită doar la eticheta de sus. Nu au nevoie nici de rutele clienților, nici de tabela internetului: rulează doar IGP și LDP. Asta e <b>BGP-free core</b>.</p>
+<h3>Variante</h3>
+<p><b>6PE și 6VPE</b> duc IPv6 peste un miez care știe doar IPv4. PE-urile vorbesc IPv6 cu clienții, iar routerele P văd tot etichete. <b>Inter-AS</b>: când un VPN trece prin doi furnizori, RFC 4364 descrie trei opțiuni. <b>Option A</b>: ASBR-urile se leagă VRF la VRF, ca și cum fiecare ar fi client al celuilalt; e simplă și sigură, dar nu scalează. <b>Option B</b>: ASBR-urile schimbă direct rute VPNv4 cu etichete. <b>Option C</b>: rutele VPNv4 merg multihop între route reflectors, iar ASBR-urile duc doar etichete de transport; e cea mai scalabilă și cere cea mai multă încredere.</p>
+<div class="note retine" data-fact-ids="mpls-f-0028 mpls-f-0029 mpls-f-0030 mpls-f-0031 mpls-f-0032 mpls-f-0033 mpls-f-0034 mpls-f-0035"><b>Reține</b><ul>
+ <li>Un VRF pe client, pe fiecare PE.</li>
+ <li>RD (64 de biți) face prefixul unic: VPNv4 = 96 de biți.</li>
+ <li>RT (extended community) decide importul și exportul.</li>
+ <li>MP-BGP între PE-uri, de obicei prin route reflectors.</li>
+ <li>Două etichete: transport deasupra, VPN dedesubt. Miezul nu are rutele clienților.</li>
+ <li>Inter-AS: Option A, B, C. 6PE/6VPE pentru IPv6.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să crezi că RD-ul decide importul („au același RD, deci se văd”). RD-ul doar face prefixul unic. Două VRF-uri cu RD-uri diferite își văd rutele dacă RT-urile se potrivesc; cu același RD și fără RT comun, nu se văd.</div>
+</section>
+
+<section class="ch" id="c9">
+<div class="num">CAPITOLUL 9</div>
+<h2>Traffic engineering și Segment Routing trimit traficul pe drumul ales de tine, nu doar pe cel mai scurt</h2>
+<p>LDP urmează IGP-ul, deci tot traficul spre PE2 merge pe drumul cel mai scurt, prin P1 și P2. Ce faci când legătura P1–P2 e aglomerată, iar cea prin P3 stă goală?</p>
+<p><b>MPLS TE</b> (Traffic Engineering) construiește tunele pe drumuri alese explicit. Pentru asta, IGP-ul trebuie să anunțe mai mult decât costuri: lățimea de bandă disponibilă pe fiecare legătură, prin extensiile <b>OSPF-TE</b> sau <b>IS-IS-TE</b>. Routerul de intrare rulează <b>CSPF</b> (Constrained Shortest Path First): cel mai scurt drum care respectă constrângerile, de exemplu „cel puțin 400 Mb/s liberi”. Apoi semnalizează și rezervă drumul hop cu hop, cu <b>RSVP-TE</b> (RFC 3209).</p>
+<p><b>Fast Reroute</b> (RFC 4090) pregătește dinainte un tunel de rezervă, numit bypass, în jurul unei legături sau al unui nod. La cădere, routerul de dinaintea defectului mută traficul pe bypass în circa 50 ms, fără să aștepte IGP-ul.</p>
+<p><b>Segment Routing</b> (SR-MPLS) simplifică totul. Nu mai există LDP sau RSVP: IGP-ul însuși anunță etichetele, numite <b>SID</b>-uri (Segment Identifier). Routerul de intrare pune în pachet lista de segmente de parcurs, ca o listă de opriri: „mergi la P3, apoi la PE2”.</p>
+<div class="card" id="te">
+ <div class="row" role="group" aria-label="Scenariu">
+  <button type="button" data-s="igp" aria-pressed="true">IGP + LDP</button>
+  <button type="button" data-s="te" aria-pressed="false">Tunel TE</button>
+  <button type="button" data-s="frr" aria-pressed="false">FRR</button>
+  <button type="button" data-s="sr" aria-pressed="false">Segment Routing</button>
+ </div>
+ <svg id="te-svg" height="210" role="img" aria-label="Rețeaua furnizorului, cu drumul pachetului evidențiat"></svg>
+ <div class="mono" id="te-stack" style="font-size:14px"></div>
+ <div class="panel" id="te-why" aria-live="polite"></div>
+</div>
+<h3>De la index la etichetă</h3>
+<p>Un <b>prefix SID</b> (de exemplu, pentru loopback-ul unui router) se anunță ca index. Fiecare router îl transformă în etichetă adunându-l la începutul <b>SRGB</b>-ului (Segment Routing Global Block). Pe Cisco, SRGB-ul implicit e 16000–23999. Dacă toate routerele au același SRGB, același index dă aceeași etichetă peste tot. În exemplu, PE2 are indexul 2, iar P3 are indexul 13.</p>
+<div class="card">
+ <div class="row"><label class="f">Index<input id="sr-i" type="number" inputmode="numeric" value="2"></label><label class="f">Început SRGB<input id="sr-b" type="number" inputmode="numeric" value="16000"></label><label class="f">Mărime<input id="sr-n" type="number" inputmode="numeric" value="8000"></label></div>
+ <div class="verdict" id="sr-v" aria-live="polite"></div>
+</div>
+<p><b>Adjacency SID</b>-urile sunt altceva: identifică o anumită legătură a unui router, au sens doar local și permit drumuri strict hop cu hop.</p>
+<div class="note retine" data-fact-ids="mpls-f-0036 mpls-f-0037 mpls-f-0038 mpls-f-0039 mpls-f-0040"><b>Reține</b><ul>
+ <li>TE: drumuri explicite, semnalizate cu RSVP-TE.</li>
+ <li>OSPF-TE / IS-IS-TE anunță banda; CSPF calculează drumul.</li>
+ <li>FRR: bypass pregătit, ~50 ms.</li>
+ <li>SR: SID-uri anunțate de IGP; fără LDP sau RSVP.</li>
+ <li>Prefix SID = SRGB + index; Cisco: 16000–23999.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>SRGB-uri diferite pe routere diferite. SR funcționează și așa, dar același index dă etichete diferite, iar depanarea devine un calcul pe fiecare hop. Păstrează același SRGB în toată rețeaua.</div>
+</section>
+
+<section class="ch" id="c10">
+<div class="num">CAPITOLUL 10</div>
+<h2>L2VPN duce cadre Ethernet, nu rute: un fir virtual sau un switch virtual</h2>
+<p>Uneori clientul nu vrea ca furnizorul să-i ruteze traficul. Vrea doar ca sediile să pară legate printr-un cablu sau printr-un switch. Pentru asta există VPN-urile de nivel 2.</p>
+<div class="two">
+ <div class="card" style="margin:0">
+  <h3 style="margin-top:0">VPWS · un fir virtual</h3>
+  <p>Un <b>pseudowire</b> duce un singur circuit de nivel 2 între două PE-uri. Ce intră pe un capăt iese pe celălalt. În varianta clasică, „Martini” (RFC 4447), PE1 și PE2 își schimbă etichetele pseudowire-ului printr-o sesiune LDP targeted.</p>
+  <div class="pkt"><span class="t">transport</span><span class="v">pseudowire</span><span>cadru Ethernet</span></div>
+ </div>
+ <div class="card" style="margin:0">
+  <h3 style="margin-top:0">VPLS · un switch virtual</h3>
+  <p><b>VPLS</b> leagă mai multe sedii ca pe porturile aceluiași switch. PE-urile învață adresele MAC și trimit cadrele doar unde trebuie. Semnalizarea se face fie cu BGP (RFC 4761), fie cu LDP (RFC 4762).</p>
+  <div class="pkt"><span class="t">transport</span><span class="v">VPLS</span><span>cadru Ethernet</span></div>
+ </div>
+</div>
+<p>Și aici, routerele P văd doar eticheta de transport. Eticheta de dedesubt îi spune PE-ului de ieșire pe ce circuit sau în ce instanță VPLS să predea cadrul.</p>
+<div class="note retine" data-fact-ids="mpls-f-0041 mpls-f-0042"><b>Reține</b><ul>
+ <li>VPWS: punct la punct; Martini = LDP targeted (RFC 4447).</li>
+ <li>VPLS: multipunct; BGP (RFC 4761) sau LDP (RFC 4762).</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c11">
+<div class="num">APLICAT</div>
+<h2>Configurarea exemplului, pe Cisco IOS</h2>
+<p>Rețeaua din curs, ca o configurare minimă cu OSPF, LDP și L3VPN pentru Magazin. Legături: PE1–P1 10.0.1.0/30, P1–P2 10.0.2.0/30, P2–PE2 10.0.3.0/30. CE1 e la 172.16.1.2, iar CE2 la 172.16.2.2. Pentru simplitate, rutele clientului sunt statice; în practică, cu clientul se vorbește des eBGP. Adaptează numele interfețelor.</p>
+<div class="card cfg">
+<h3>PE1 · Cluj <button type="button" class="copy" data-c="cfg-pe1">Copiază</button></h3>
+<pre id="cfg-pe1">vrf definition MAGAZIN
+ rd 64510:1
+ address-family ipv4
+  route-target export 64510:1
+  route-target import 64510:1
+ exit-address-family
+!
+mpls label protocol ldp
+mpls ldp router-id Loopback0 force
+!
+interface Loopback0
+ ip address 10.255.255.1 255.255.255.255
+!
+interface GigabitEthernet0/0
+ description spre P1
+ mtu 1600
+ ip address 10.0.1.1 255.255.255.252
+ mpls ip
+!
+interface GigabitEthernet0/2
+ description spre CE1 (Magazin Cluj)
+ vrf forwarding MAGAZIN
+ ip address 172.16.1.1 255.255.255.252
+!
+router ospf 1
+ router-id 10.255.255.1
+ mpls ldp sync
+ network 10.255.255.1 0.0.0.0 area 0
+ network 10.0.1.0 0.0.0.3 area 0
+!
+router bgp 64510
+ bgp router-id 10.255.255.1
+ no bgp default ipv4-unicast
+ neighbor 10.255.255.2 remote-as 64510
+ neighbor 10.255.255.2 update-source Loopback0
+ !
+ address-family vpnv4
+  neighbor 10.255.255.2 activate
+  neighbor 10.255.255.2 send-community extended
+ exit-address-family
+ !
+ address-family ipv4 vrf MAGAZIN
+  redistribute static
+ exit-address-family
+!
+ip route vrf MAGAZIN 10.1.0.0 255.255.0.0 172.16.1.2</pre>
+</div>
+<div class="card cfg">
+<h3>P1 · miez <button type="button" class="copy" data-c="cfg-p1">Copiază</button></h3>
+<pre id="cfg-p1">mpls label protocol ldp
+mpls ldp router-id Loopback0 force
+!
+interface Loopback0
+ ip address 10.255.255.11 255.255.255.255
+!
+interface GigabitEthernet0/0
+ description spre PE1
+ mtu 1600
+ ip address 10.0.1.2 255.255.255.252
+ mpls ip
+!
+interface GigabitEthernet0/1
+ description spre P2
+ mtu 1600
+ ip address 10.0.2.1 255.255.255.252
+ mpls ip
+!
+router ospf 1
+ router-id 10.255.255.11
+ mpls ldp sync
+ network 10.255.255.11 0.0.0.0 area 0
+ network 10.0.1.0 0.0.0.3 area 0
+ network 10.0.2.0 0.0.0.3 area 0
+! Fără BGP: miezul vede doar etichete.</pre>
+</div>
+<div class="card cfg">
+<h3>PE2 · București <button type="button" class="copy" data-c="cfg-pe2">Copiază</button></h3>
+<pre id="cfg-pe2">vrf definition MAGAZIN
+ rd 64510:1
+ address-family ipv4
+  route-target export 64510:1
+  route-target import 64510:1
+ exit-address-family
+!
+mpls label protocol ldp
+mpls ldp router-id Loopback0 force
+!
+interface Loopback0
+ ip address 10.255.255.2 255.255.255.255
+!
+interface GigabitEthernet0/0
+ description spre P2
+ mtu 1600
+ ip address 10.0.3.2 255.255.255.252
+ mpls ip
+!
+interface GigabitEthernet0/2
+ description spre CE2 (Magazin Bucuresti)
+ vrf forwarding MAGAZIN
+ ip address 172.16.2.1 255.255.255.252
+!
+router ospf 1
+ router-id 10.255.255.2
+ mpls ldp sync
+ network 10.255.255.2 0.0.0.0 area 0
+ network 10.0.3.0 0.0.0.3 area 0
+!
+router bgp 64510
+ bgp router-id 10.255.255.2
+ no bgp default ipv4-unicast
+ neighbor 10.255.255.1 remote-as 64510
+ neighbor 10.255.255.1 update-source Loopback0
+ !
+ address-family vpnv4
+  neighbor 10.255.255.1 activate
+  neighbor 10.255.255.1 send-community extended
+ exit-address-family
+ !
+ address-family ipv4 vrf MAGAZIN
+  redistribute static
+ exit-address-family
+!
+ip route vrf MAGAZIN 10.2.0.0 255.255.0.0 172.16.2.2</pre>
+</div>
+<div class="card cfg">
+<h3>Verificare <button type="button" class="copy" data-c="cfg-show">Copiază</button></h3>
+<pre id="cfg-show">show mpls ldp discovery
+show mpls ldp neighbor
+show mpls ldp bindings 10.255.255.2 32
+show mpls forwarding-table
+show bgp vpnv4 unicast all
+show bgp vpnv4 unicast vrf MAGAZIN 10.2.0.0
+show ip route vrf MAGAZIN
+ping vrf MAGAZIN 10.2.0.1 size 1500 df-bit
+traceroute vrf MAGAZIN 172.16.2.2</pre>
+</div>
+<p>Ordinea în care verifici urmează straturile: întâi IGP (loopback-urile se văd?), apoi LDP (sesiuni, etichete pentru /32), apoi BGP VPNv4 (rute cu RT-ul potrivit și eticheta VPN), apoi tabela VRF. Ultimul ping, cu 1500 de octeți și DF, prinde problemele de MTU din capitolul 7.</p>
+<div class="note retine" data-fact-ids="mpls-f-0044"><b>Reține</b><ul>
+ <li><code>mpls ip</code> pe interfețe pornește LDP.</li>
+ <li><code>show mpls ldp neighbor</code> = sesiunile; <code>show mpls forwarding-table</code> = LFIB-ul.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c12">
+<div class="num">RECAPITULARE</div>
+<h2>Cum se leagă totul</h2>
+<p>Fiecare capitol răspunde la o întrebare ridicată de cel dinainte.</p>
+<div class="map">
+ <a href="#c1"><b>De ce</b><span>Căutare IP o dată, la margine; în miez, potrivire exactă pe etichetă.</span></a>
+ <div class="link">↓ cum arată eticheta?</div>
+ <a href="#c2"><b>Eticheta</b><span>32 de biți: Label, TC, S, TTL; stivă; EtherType 0x8847.</span></a>
+ <div class="link">↓ cine o pune și cine o scoate?</div>
+ <a href="#c3"><b>Roluri</b><span>CE, PE, P; push, swap, pop; LSP, FEC.</span></a>
+ <div class="link">↓ de unde știe routerul ce etichetă pune?</div>
+ <a href="#c4"><b>LIB și LFIB</b><span>Etichete locale; LFIB urmează next-hop-ul IGP.</span></a>
+ <div class="link">↓ ce se întâmplă la capăt?</div>
+ <a href="#c5"><b>PHP</b><span>Implicit null (3), explicit null (0, 2), etichete rezervate.</span></a>
+ <div class="link">↓ cine anunță etichetele?</div>
+ <a href="#c6"><b>LDP</b><span>UDP/TCP 646; /32 exact; sincronizare cu IGP.</span></a>
+ <div class="link">↓ ce efecte secundare au?</div>
+ <a href="#c7"><b>TTL și MTU</b><span>Traceroute ascuns; 4 octeți pe etichetă.</span></a>
+ <div class="link">↓ la ce folosește, de fapt?</div>
+ <a href="#c8"><b>L3VPN</b><span>VRF, RD, RT, MP-BGP; transport + VPN; miez fără BGP.</span></a>
+ <div class="link">↓ și dacă vreau alt drum?</div>
+ <a href="#c9"><b>TE și SR</b><span>RSVP-TE, CSPF, FRR; SID-uri din IGP, SRGB.</span></a>
+ <div class="link">↓ și dacă clientul vrea doar un cablu?</div>
+ <a href="#c10"><b>L2VPN</b><span>VPWS punct la punct, VPLS multipunct.</span></a>
+</div>
+<p style="margin-top:16px">Firul exemplului: pachetul Magazinului intră la PE1 în VRF-ul MAGAZIN, primește eticheta VPN 30 de la PE2 (prin MP-BGP) și eticheta de transport 17 de la P1 (prin LDP). P1 o schimbă în 22, P2 o scoate (PHP), iar PE2 citește 30 și predă pachetul lui CE2. Clinica, cu aceleași adrese, trece pe aceleași routere fără să se atingă de Magazin. Când P1–P2 cade, LFIB-ul lui PE1 trece pe eticheta lui P3, pe care o avea deja.</p>
+</section>
+
+<footer>
+<button type="button" id="quiz" hidden>Exersează în Quiz</button>
+<h3>Surse</h3>
+<ol class="src">
+ <li><a href="https://www.rfc-editor.org/rfc/rfc3031">RFC 3031 – Multiprotocol Label Switching Architecture</a></li>
+ <li><a href="https://www.rfc-editor.org/rfc/rfc3032">RFC 3032 – MPLS Label Stack Encoding</a></li>
+ <li><a href="https://www.rfc-editor.org/rfc/rfc5036">RFC 5036 – LDP Specification</a></li>
+ <li><a href="https://www.rfc-editor.org/rfc/rfc4364">RFC 4364 – BGP/MPLS IP Virtual Private Networks</a></li>
+ <li><a href="https://www.rfc-editor.org/rfc/rfc8402">RFC 8402 – Segment Routing Architecture</a></li>
+</ol>
+</footer>
+</main>
+
+<script>
+{
+const D = document, R = D.documentElement;
+const $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
+const motion = () => R.getAttribute('data-motion') || 'full';
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = D.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const label = (parent, x, y, s, attrs = {}) => { const t = el('text', { x, y, 'text-anchor': 'middle', 'dominant-baseline': 'middle', ...attrs }, parent); t.textContent = s; return t; };
+const press = (btns, on) => btns.forEach(b => b.setAttribute('aria-pressed', String(b === on)));
+const onResize = (node, fn) => { let w = 0; new ResizeObserver(() => { const nw = node.clientWidth; if (nw && nw !== w) { w = nw; fn(nw); } }).observe(node); };
+const li = (t, c) => { const e = D.createElement('li'); e.textContent = t; if (c) e.className = c; return e; };
+const switcher = (box, attr, fn) => { const bs = $$(`[data-${attr}]`, box); bs.forEach(b => b.addEventListener('click', () => { press(bs, b); fn(b.dataset[attr]); })); fn(bs.find(b => b.getAttribute('aria-pressed') === 'true').dataset[attr]); };
+const int = (v, lo, hi) => { const n = Number(v); return Number.isInteger(n) && n >= lo && n <= hi ? n : null; };
+
+/* ---------- puntea cu aplicația ---------- */
+const bridge = window.MindScroll;
+const chs = $$('section.ch');
+if (bridge) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) bridge.chapter(chs.indexOf(e.target), chs.length); }), { rootMargin: '-45% 0px -50% 0px' });
+  chs.forEach(c => io.observe(c));
+  const q = $('#quiz'); q.hidden = false; q.addEventListener('click', () => bridge.openQuiz());
+}
+
+/* ---------- topologie comună ---------- */
+const topo = (svg, H, N, LK) => {
+  const o = { W: 0, lines: [], nodes: {} };
+  o.P = k => [N[k][0] * o.W, N[k][1] * H];
+  const gL = el('g', {}, svg), gN = el('g', {}, svg);
+  o.gP = el('g', {}, svg);
+  o.draw = w => {
+    o.W = w; svg.setAttribute('viewBox', `0 0 ${w} ${H}`);
+    gL.replaceChildren(); gN.replaceChildren(); o.lines = [];
+    LK.forEach(([a, b]) => { const [x1, y1] = o.P(a), [x2, y2] = o.P(b); o.lines.push(el('line', { x1, y1, x2, y2, class: 'lk' }, gL)); });
+    const bw = Math.min(64, w * .13), bh = 34;
+    for (const k in N) {
+      const [x, y] = o.P(k), g = el('g', {}, gN);
+      o.nodes[k] = el('rect', { x: x - bw / 2, y: y - bh / 2, width: bw, height: bh, rx: 8, class: 'nb' + (k.startsWith('ce') ? ' ce' : '') }, g);
+      label(g, x, y, N[k][2]);
+    }
+  };
+  o.mark = (path, down = []) => {
+    const on = (a, b) => path.some((p, i) => i && ((path[i - 1] === a && p === b) || (path[i - 1] === b && p === a)));
+    o.lines.forEach((l, i) => { const [a, b] = LK[i]; l.setAttribute('class', 'lk' + (down.includes(i) ? ' down' : on(a, b) ? ' hot' : '')); });
+    for (const k in o.nodes) o.nodes[k].setAttribute('class', 'nb' + (k.startsWith('ce') ? ' ce' : '') + (path.includes(k) ? ' hot' : ''));
+  };
+  return o;
+};
+
+/* ---------- animația principală ---------- */
+{
+  const box = $('#hero'), svg = $('#hero-svg'), leg = $('#hero-leg'), num = $('#hero-num');
+  const bPlay = $('#hero-play'), bNext = $('#hero-next'), bRe = $('#hero-restart');
+  const Y = .34;
+  const N = { ce1: [.07, Y, 'CE1'], pe1: [.24, Y, 'PE1'], p1: [.41, Y, 'P1'], p2: [.59, Y, 'P2'], pe2: [.76, Y, 'PE2'], ce2: [.93, Y, 'CE2'], p3: [.5, .84, 'P3'] };
+  const LK = [['ce1', 'pe1'], ['pe1', 'p1'], ['p1', 'p2'], ['p2', 'pe2'], ['pe2', 'ce2'], ['pe1', 'p3'], ['p3', 'pe2']];
+  const T = topo(svg, 250, N, LK);
+  const main = ['ce1', 'pe1', 'p1', 'p2', 'pe2', 'ce2'], alt = ['ce1', 'pe1', 'p3', 'pe2', 'ce2'];
+  const S = [
+    { seg: ['ce1', 'pe1'], st: [], path: main, t: 'CE1, la Cluj, trimite un pachet IP simplu spre 10.2.5.9. Nu știe nimic de MPLS.' },
+    { seg: ['pe1', 'p1'], st: ['17', '30'], path: main, t: 'PE1 caută destinația în VRF-ul MAGAZIN: 10.2.0.0/16 e la PE2, cu eticheta VPN 30 (din MP-BGP). Pentru PE2, LDP i-a dat de la P1 eticheta 17. Push 30, apoi push 17.' },
+    { seg: ['p1', 'p2'], st: ['22', '30'], path: main, t: 'P1 se uită doar la eticheta de sus. În LFIB: intrare 17 → ieșire 22, spre P2. Swap. Eticheta 30 rămâne neatinsă.' },
+    { seg: ['p2', 'pe2'], st: ['30'], path: main, t: 'P2 e penultimul. PE2 i-a anunțat implicit null (3), deci P2 scoate eticheta de transport: pop. Pleacă doar cu 30.' },
+    { seg: ['pe2', 'ce2'], st: [], path: main, t: 'PE2 citește 30: „VRF MAGAZIN, spre CE2”. Pop și predă pachetul IP. O singură căutare, datorită PHP.' },
+    { seg: null, st: [], path: main, t: 'CE2 primește pachetul ca și cum Clujul și Bucureștiul ar fi legate direct. Nici P1, nici P2 n-au văzut vreo rută a Magazinului.' },
+    { seg: ['pe1', 'p3'], st: ['19', '30'], path: alt, down: [2], t: 'Legătura P1–P2 cade. IGP-ul găsește drumul prin P3. PE1 avea deja eticheta lui P3 pentru PE2, 19 (liberal retention): push 30, push 19.' },
+    { seg: ['p3', 'pe2'], st: ['30'], path: alt, down: [2], t: 'P3 e acum penultimul și face pop. PE2 primește tot 30. Eticheta VPN nu s-a schimbat: doar transportul a ales alt drum.' }
+  ];
+  let step = 0, playing = motion() !== 'off', visible = false, timer = 0, raf = 0, t0 = 0, pk = null;
+
+  function apply() {
+    const s = S[step];
+    num.textContent = `Pasul ${step + 1} din ${S.length}`;
+    leg.textContent = s.t;
+    T.mark(s.path, s.down);
+    bNext.disabled = step === S.length - 1;
+    T.gP.replaceChildren();
+    const g = el('g', {}, T.gP);
+    el('circle', { r: 8, class: 'pk' }, g);
+    s.st.forEach((v, i) => {
+      const y = -34 - (s.st.length - 1 - i) * 24;
+      el('rect', { x: -20, y: y - 11, width: 40, height: 22, rx: 4, class: 'lb' + (v === '30' ? ' vpn' : '') }, g);
+      label(g, 0, y, v);
+    });
+    pk = g;
+    place(motion() === 'full' && s.seg ? 0 : 1);
+    t0 = performance.now();
+    run();
+  }
+
+  function place(u) {
+    if (!pk) return;
+    const s = S[step];
+    const [a, b] = s.seg || ['ce2', 'ce2'];
+    const [x1, y1] = T.P(a), [x2, y2] = T.P(b);
+    const f = s.seg && motion() !== 'full' ? .5 : u;
+    pk.setAttribute('transform', `translate(${x1 + (x2 - x1) * f} ${y1 + (y2 - y1) * f})`);
+  }
+
+  const DUR = 1600;
+  function frame(now) {
+    raf = 0;
+    const u = Math.min(1, (now - t0) / DUR);
+    place(u < .5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u));
+    if (u < 1 && visible && playing) raf = requestAnimationFrame(frame);
+  }
+
+  function run() {
+    clearTimeout(timer);
+    if (!visible || !playing) { if (raf) cancelAnimationFrame(raf); raf = 0; if (S[step].seg && motion() === 'full') place(1); return; }
+    if (motion() === 'full' && S[step].seg && !raf) raf = requestAnimationFrame(frame);
+    if (step < S.length - 1) timer = setTimeout(() => { step++; apply(); }, motion() === 'full' ? 5200 : 6500);
+  }
+
+  bPlay.hidden = motion() === 'off';
+  bPlay.addEventListener('click', () => { playing = !playing; bPlay.textContent = playing ? 'Pauză' : 'Continuă'; run(); });
+  bNext.addEventListener('click', () => { if (step < S.length - 1) { step++; apply(); } });
+  bRe.addEventListener('click', () => { step = 0; playing = motion() !== 'off'; bPlay.textContent = 'Pauză'; apply(); });
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; run(); }).observe(box);
+  onResize(svg, w => { T.draw(w); apply(); });
+}
+
+/* ---------- IP vs MPLS ---------- */
+{
+  const M = {
+    ip: [['CE1 → PE1: caută 10.2.5.9 în toată tabela (longest match)', ''], ['P1: caută 10.2.5.9 în toată tabela', ''], ['P2: caută 10.2.5.9 în toată tabela', ''], ['PE2: caută 10.2.5.9 în toată tabela', '']],
+    mpls: [['PE1: caută 10.2.5.9 o dată și pune eticheta', 'best'], ['P1: eticheta 17 → 22 (potrivire exactă)', ''], ['P2: eticheta 22 → pop', ''], ['PE2: eticheta 30 → VRF MAGAZIN', '']]
+  };
+  const W = {
+    ip: 'Fiecare router trebuie să știe ruta spre 10.2.5.9. Mai rău: dacă și Clinica are 10.x, routerele din miez nu au cum să le deosebească.',
+    mpls: 'Doar PE-urile știu rutele clientului. Routerele din miez caută un număr într-un tabel exact și nu află niciodată unde merge pachetul.'
+  };
+  switcher($('#cmp'), 'm', m => { $('#cmp-list').replaceChildren(...M[m].map(([t, c]) => li(t, c))); $('#cmp-why').textContent = W[m]; });
+}
+
+/* ---------- câmpurile header-ului ---------- */
+{
+  const F = [
+    [20, 'Label, 20 de biți: valoarea etichetei, 0–1.048.575. Valorile 0–15 sunt rezervate (capitolul 5). Routerul o caută exact în LFIB.'],
+    [3, 'TC (Traffic Class), 3 biți: 8 clase pentru QoS. Inițial se numea EXP (experimental); RFC 5462 l-a redenumit după ce folosea de fapt.'],
+    [1, 'S (bottom of stack), 1 bit: 1 doar la ultima etichetă din stivă. Așa știe routerul că dedesubt urmează payload-ul, nu altă etichetă.'],
+    [8, 'TTL, 8 biți: scade la fiecare hop, ca în IP, ca buclele să nu țină la nesfârșit. De obicei se copiază din header-ul IP (capitolul 7).']
+  ];
+  const bits = $('#hdr-bits'), out = $('#hdr-out'), bs = $$('#hdr-f button');
+  const segs = F.map(([n]) => { const i = D.createElement('i'); i.style.flex = String(n); bits.append(i); return i; });
+  const show = k => { segs.forEach((s, i) => s.classList.toggle('on', i === k)); out.textContent = F[k][1]; };
+  bs.forEach(b => b.addEventListener('click', () => { press(bs, b); show(Number(b.dataset.f)); }));
+  show(0);
+}
+
+/* ---------- codificatorul ---------- */
+{
+  const l = $('#enc-l'), tc = $('#enc-tc'), s = $('#enc-s'), ttl = $('#enc-ttl'), out = $('#enc-out');
+  const go = () => {
+    const L = int(l.value, 0, 1048575), C = int(tc.value, 0, 7), S = Number(s.value), T = int(ttl.value, 0, 255);
+    if (L === null || C === null || T === null) { out.textContent = 'Label 0–1048575, TC 0–7, TTL 0–255.'; return; }
+    const v = (L * 4096 + C * 512 + S * 256 + T) >>> 0, b = v.toString(2).padStart(32, '0');
+    out.innerHTML = '';
+    [['Label', b.slice(0, 20)], ['TC   ', b.slice(20, 23)], ['S    ', b.slice(23, 24)], ['TTL  ', b.slice(24)], ['hex  ', '0x' + v.toString(16).toUpperCase().padStart(8, '0')]]
+      .forEach(([k, x]) => { const d = D.createElement('div'); d.textContent = `${k} ${x}`; d.style.overflowWrap = 'anywhere'; out.append(d); });
+    const n = D.createElement('div'); n.style.marginTop = '6px'; n.style.fontFamily = 'var(--font-body,system-ui,sans-serif)';
+    n.textContent = L <= 15 ? 'Etichetă rezervată: vezi capitolul 5.' : S ? 'S = 1: e ultima etichetă; dedesubt urmează payload-ul.' : 'S = 0: sub ea mai urmează o etichetă, ca eticheta VPN 30.';
+    out.append(n);
+  };
+  [l, tc, s, ttl].forEach(x => x.addEventListener('input', go));
+  go();
+}
+
+/* ---------- modele QoS ---------- */
+{
+  const Q = {
+    u: [['CE1: DSCP AF41', ''], ['PE1: TC 0 (clasa furnizorului)', 'hot'], ['Miez: tratat după TC 0', ''], ['PE2: DSCP rescris după TC → standard', 'hot'], ['CE2 primește marcajul schimbat', '']],
+    p: [['CE1: DSCP AF41', ''], ['PE1: TC 0', 'hot'], ['Miez: tratat după TC 0', ''], ['PE2: coada de ieșire după TC 0', 'hot'], ['CE2 primește AF41 neatins', '']],
+    s: [['CE1: DSCP AF41', ''], ['PE1: TC 0', 'hot'], ['Miez: tratat după TC 0', ''], ['PE2: coada de ieșire după DSCP AF41', 'hot'], ['CE2 primește AF41 neatins', '']]
+  };
+  const W = {
+    u: 'Uniform: rețeaua furnizorului și a clientului sunt un singur domeniu QoS. Ce schimbă furnizorul în miez ajunge și în header-ul IP.',
+    p: 'Pipe: marcajul clientului trece neatins. Furnizorul își aplică politica proprie până la capăt, inclusiv pe interfața de ieșire a lui PE2.',
+    s: 'Short pipe: tot neatins, dar pe ultima interfață PE2 respectă marcajul clientului. Potrivit când clientul își gestionează singur QoS-ul.'
+  };
+  const flow = $('#qos-flow');
+  switcher($('#qos'), 'q', q => {
+    flow.replaceChildren();
+    Q[q].forEach(([t, c], i) => { if (i) { const a = D.createElement('i'); a.textContent = '↓'; flow.append(a); } const d = D.createElement('div'); d.textContent = t; if (c) d.className = c; flow.append(d); });
+    $('#qos-why').textContent = W[q];
+  });
+}
+
+/* ---------- LIB / LFIB ---------- */
+{
+  const S = {
+    n: { lib: [['de la P1: 17', ''], ['de la P3: 19', '']], lfib: [['10.255.255.2/32 → 17 prin P1', 'best']], w: 'Ambele etichete stau în LIB. LFIB-ul o folosește pe cea a lui P1, pentru că P1 e next-hop-ul IGP spre PE2.' },
+    l: { lib: [['de la P1: 17', 'gone'], ['de la P3: 19', '']], lfib: [['10.255.255.2/32 → 19 prin P3', 'best']], w: 'IGP-ul trece next-hop-ul pe P3. Eticheta 19 era deja în LIB, deci LFIB-ul se actualizează imediat. Ăsta e câștigul liberal retention: puțină memorie pentru convergență rapidă.' },
+    c: { lib: [['de la P1: 17', 'gone'], ['de la P3: —', 'warn']], lfib: [['10.255.255.2/32 → fără etichetă', 'warn']], w: 'Cu conservative retention, PE1 aruncase eticheta lui P3, pentru că P3 nu era next-hop. Acum trebuie să o ceară din nou și să aștepte. Până atunci, pachetele VPN nu au LSP.' }
+  };
+  switcher($('#lib'), 's', k => {
+    const s = S[k];
+    $('#lib-lib').replaceChildren(...s.lib.map(([t, c]) => li(t, c)));
+    $('#lib-lfib').replaceChildren(...s.lfib.map(([t, c]) => li(t, c)));
+    $('#lib-why').textContent = s.w;
+  });
+}
+
+/* ---------- PHP ---------- */
+{
+  const P = {
+    none: [[['Ethernet', ''], ['40', 't'], ['30', 'v'], ['IP', '']], 'PE2 anunță o etichetă obișnuită, de exemplu 40. P2 face swap 22 → 40. PE2 caută 40 („pop, e pentru mine”), apoi 30. Două căutări de etichetă pe ultimul router.'],
+    imp: [[['Ethernet', ''], ['30', 'v'], ['IP', '']], 'PE2 anunță 3. P2 scoate eticheta de transport. PE2 primește direct eticheta VPN 30 și face o singură căutare.'],
+    exp: [[['Ethernet', ''], ['0', 't'], ['30', 'v'], ['IP', '']], 'PE2 anunță 0. P2 face swap 22 → 0. Eticheta 0 ajunge la PE2 cu biții TC intacți, ca PE2 să aplice QoS după ei. Apoi o scoate.']
+  };
+  switcher($('#php'), 'p', k => {
+    $('#php-pkt').replaceChildren(...P[k][0].map(([t, c]) => { const s = D.createElement('span'); s.textContent = t; if (c) s.className = c; return s; }));
+    $('#php-why').textContent = P[k][1];
+  });
+}
+
+/* ---------- etichete rezervate ---------- */
+{
+  const M = { 0: 'IPv4 Explicit NULL: ajunge la egress, care o scoate și face căutare IPv4. Păstrează biții TC până la capăt.', 1: 'Router Alert: cere fiecărui router să se uite la pachet în software, nu doar să-l comute.', 2: 'IPv6 Explicit NULL: varianta pentru IPv6 a etichetei 0.', 3: 'Implicit NULL: nu apare niciodată în pachet. Egress-ul o anunță ca să ceară PHP.', 7: 'Entropy Label Indicator (RFC 6790): urmează o etichetă de entropie, folosită la echilibrarea traficului pe mai multe drumuri.', 13: 'GAL (Generic Associated Channel Label): marchează pachete de management (OAM) pe un LSP.', 14: 'OAM Alert: pachet de operare și mentenanță, nu trafic de date.', 15: 'Extension Label (RFC 7274): eticheta următoare e una specială din spațiul extins.' };
+  const inp = $('#rsv-in'), out = $('#rsv-out');
+  const go = () => {
+    const n = int(inp.value, 0, 1e9);
+    out.textContent = n === null ? 'Scrie un număr întreg.' : n > 1048575 ? `${n} nu încape în 20 de biți. Maximul e 1.048.575.` : n > 15 ? `${n}: etichetă obișnuită, aleasă local de un router pentru un FEC.` : `${n}: ` + (M[n] || 'rezervată de IETF, fără o utilizare răspândită.');
+  };
+  $('#rsv-go').addEventListener('click', go); inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  go();
+}
+
+/* ---------- LDP ---------- */
+{
+  const ST = ['Hello', 'TCP 646', 'Initialization', 'Label Mapping', 'Operational'];
+  const S = {
+    ok: [[0, 'PE1 → 224.0.0.2, UDP 646: Hello, LDP ID 10.255.255.1:0, transport 10.255.255.1'], [0, 'P1 → 224.0.0.2, UDP 646: Hello, LDP ID 10.255.255.11:0, transport 10.255.255.11'], [1, 'P1 (adresa de transport mai mare) deschide TCP spre 10.255.255.1:646. OSPF îi dă ruta.'], [2, 'Initialization: își schimbă parametrii sesiunii; KeepAlive confirmă.'], [3, 'P1 → PE1: Label Mapping 10.255.255.2/32 → 17. Și pentru fiecare alt prefix din tabelă.'], [4, 'Sesiune Operational. show mpls ldp neighbor: Peer LDP Ident 10.255.255.11:0, State: Oper.']],
+    rt: [[0, 'PE1 → 224.0.0.2, UDP 646: Hello, transport 10.255.255.1'], [0, 'P1 → 224.0.0.2, UDP 646: Hello, transport 10.255.255.11'], [1, 'P1 încearcă TCP spre 10.255.255.1:646, dar OSPF nu anunță loopback-ul lui PE1 (lipsește network-ul).'], [1, 'Fără rută, conexiunea TCP nu pleacă. show mpls ldp discovery arată vecinul; show mpls ldp neighbor e gol.'], [1, 'Reparația: anunță loopback-ul în IGP. Hello-urile singure nu ajung pentru sesiune.']]
+  };
+  let sc = 'ok', i = 0;
+  const st = $$('#ldp-st span'), log = $('#ldp-log'), prev = $('#ldp-prev'), next = $('#ldp-next'), n = $('#ldp-n');
+  const show = () => {
+    const L = S[sc], cur = L[i][0];
+    st.forEach((s, k) => s.className = k === cur ? 'cur' : k < cur ? 'was' : '');
+    log.replaceChildren(...L.slice(0, i + 1).map(([, t]) => li(t)));
+    prev.disabled = i === 0; next.disabled = i === L.length - 1; n.textContent = `${i + 1} / ${L.length}`;
+  };
+  switcher($('#ldp'), 's', s => { sc = s; i = 0; show(); });
+  prev.addEventListener('click', () => { if (i) { i--; show(); } });
+  next.addEventListener('click', () => { if (i < S[sc].length - 1) { i++; show(); } });
+}
+
+/* ---------- traceroute ---------- */
+{
+  const T = {
+    on: ['traceroute 10.2.5.9 (de pe CE1)', ' 1 172.16.1.1   PE1', ' 2 10.0.1.2     P1   [MPLS: Labels 17/30 Exp 0]', ' 3 10.0.2.2     P2   [MPLS: Labels 22/30 Exp 0]', ' 4 10.0.3.2     PE2  [MPLS: Label 30 Exp 0]', ' 5 172.16.2.2   CE2'],
+    off: ['traceroute 10.2.5.9 (de pe CE1)', ' 1 172.16.1.1   PE1', ' 2 10.0.3.2     PE2', ' 3 172.16.2.2   CE2']
+  };
+  const W = {
+    on: 'TTL-ul IP intră în etichetă. Fiecare router din miez îl scade și răspunde când ajunge la 0. Clientul vede P1, P2 și chiar etichetele.',
+    off: 'PE1 pune TTL 255 în etichetă. Routerele din miez nu ajung la 0, deci nu răspund. Pentru client, PE1 și PE2 par vecini.'
+  };
+  switcher($('#tr'), 't', k => { $('#tr-out').textContent = T[k].join('\n'); $('#tr-why').textContent = W[k]; });
+}
+
+/* ---------- MTU ---------- */
+{
+  const p = $('#mtu-p'), l = $('#mtu-l'), m = $('#mtu-m'), v = $('#mtu-v');
+  const go = () => {
+    const P = int(p.value, 20, 65535), L = Number(l.value), M = int(m.value, 68, 65535);
+    if (P === null || M === null) { v.textContent = 'Pachet între 20 și 65535 de octeți, MTU între 68 și 65535.'; return; }
+    const tot = P + 4 * L;
+    v.innerHTML = `${P} + ${L} × 4 = <b>${tot}</b> octeți, față de MTU ${M}. ` + (tot <= M
+      ? `Încape; mai rămân ${M - tot} octeți.`
+      : `<b>Nu încape</b>, cu ${tot - M} octeți în plus. Cu DF setat (cazul obișnuit la TCP), pachetul e aruncat. Pachetele mai mici trec, deci problema pare aleatorie. ${L ? `Ai nevoie de MTU cel puțin ${tot} în miez.` : ''}`);
+  };
+  [p, l, m].forEach(x => x.addEventListener('input', go));
+  go();
+}
+
+/* ---------- RT / VRF ---------- */
+{
+  const RTS = [
+    ['64510:1', '10.1.0.0/16', 'Magazin Cluj (PE1)'],
+    ['64510:2', '10.1.0.0/16', 'Clinică Cluj (PE1)'],
+    ['64510:1', '10.2.0.0/16', 'Magazin București (local)'],
+    ['64510:9', '10.9.0.0/16', 'Serviciu comun (PE2)']
+  ];
+  $('#rt-all').replaceChildren(...RTS.map(([rt, p, w]) => li(`${rt}:${p} · RT ${rt} · ${w}`)));
+  const bs = $$('#rt-imp button'), vrf = $('#rt-vrf'), why = $('#rt-why');
+  const show = () => {
+    const imp = bs.filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.rt);
+    const got = RTS.filter(([rt]) => imp.includes(rt));
+    const dup = got.filter(([, p]) => p === '10.1.0.0/16').length > 1;
+    vrf.replaceChildren(...(got.length ? got.map(([rt, p, w]) => li(`${p} · ${w}`, dup && p === '10.1.0.0/16' ? 'warn' : '')) : [li('goală')]));
+    why.textContent = !imp.includes('64510:1') ? 'Fără RT 64510:1, VRF-ul nu mai importă nici rutele propriului client. Sediile Magazinului nu se mai văd.'
+      : dup ? 'Conflict: în VRF ajung două rute 10.1.0.0/16, a Magazinului și a Clinicii. RD-urile le țin separate în BGP, dar în VRF rămâne o singură cale; cealaltă companie e inaccesibilă. De aceea nu imporți RT-ul altui client.'
+      : imp.includes('64510:9') ? 'Extranet: Magazinul vede și serviciul comun 10.9.0.0/16, fără să vadă Clinica. Pentru răspuns, VRF-ul serviciului trebuie să importe și el RT 64510:1.'
+      : 'Configurarea obișnuită: VRF-ul MAGAZIN importă doar RT-ul Magazinului. Clinica, cu aceleași adrese, rămâne invizibilă.';
+  };
+  bs.forEach(b => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); show(); }));
+  show();
+}
+
+/* ---------- TE / FRR / SR ---------- */
+{
+  const svg = $('#te-svg');
+  const N = { pe1: [.08, .26, 'PE1'], p1: [.36, .26, 'P1'], p2: [.64, .26, 'P2'], pe2: [.92, .26, 'PE2'], p3: [.5, .82, 'P3'] };
+  const LK = [['pe1', 'p1'], ['p1', 'p2'], ['p2', 'pe2'], ['pe1', 'p3'], ['p3', 'pe2'], ['p1', 'p3'], ['p3', 'p2']];
+  const T = topo(svg, 210, N, LK);
+  const S = {
+    igp: { path: ['pe1', 'p1', 'p2', 'pe2'], st: 'Stiva la PE1: [17 | 30]', w: 'LDP urmează IGP-ul: drumul cel mai scurt, PE1–P1–P2–PE2. Tot traficul spre PE2 trece pe aici, chiar dacă P1–P2 e aglomerată.' },
+    te: { path: ['pe1', 'p3', 'pe2'], st: 'Stiva la PE1: [eticheta tunelului RSVP-TE | 30]', w: 'Un tunel TE cu 400 Mb/s rezervați. CSPF a exclus P1–P2, care nu mai are atâta bandă liberă, și a ales PE1–P3–PE2. RSVP-TE semnalizează drumul și rezervă banda hop cu hop.' },
+    frr: { path: ['pe1', 'p1', 'p3', 'p2', 'pe2'], down: [1], st: 'Pe P1: [bypass | eticheta pentru P2 | 30]', w: 'P1–P2 cade. P1 avea pregătit un bypass P1–P3–P2. Pune deasupra eticheta bypass-ului și trimite pachetul ocolind legătura. Durează circa 50 ms, apoi tunelul principal se recalculează în liniște.' },
+    sr: { path: ['pe1', 'p3', 'pe2'], st: 'Stiva la PE1: [16013 | 16002 | 30]', w: 'Segment Routing: PE1 pune lista de segmente. 16013 = „mergi la P3” (index 13), 16002 = „mergi la PE2” (index 2). Eticheta de sus e segmentul activ; când e atins, e scoasă și devine activ următorul. Nu există LDP, RSVP sau stare pe routerele din miez.' }
+  };
+  let cur = 'igp';
+  const show = k => { cur = k; const s = S[k]; T.mark(s.path, s.down); $('#te-stack').textContent = s.st; $('#te-why').textContent = s.w; };
+  onResize(svg, w => { T.draw(w); show(cur); });
+  switcher($('#te'), 's', show);
+}
+
+/* ---------- SRGB ---------- */
+{
+  const i = $('#sr-i'), b = $('#sr-b'), n = $('#sr-n'), v = $('#sr-v');
+  const go = () => {
+    const I = int(i.value, 0, 1048575), B = int(b.value, 16, 1048575), Z = int(n.value, 1, 1048575);
+    if (I === null || B === null || Z === null) { v.textContent = 'Scrie numere întregi pozitive; SRGB-ul începe de la cel puțin 16.'; return; }
+    if (B + Z - 1 > 1048575) { v.textContent = 'SRGB-ul iese din spațiul de 20 de biți (maximum 1.048.575).'; return; }
+    v.innerHTML = I >= Z ? `Indexul ${I} nu încape într-un SRGB de ${Z} etichete (${B}–${B + Z - 1}). Routerul nu poate programa SID-ul.` : `Eticheta = ${B} + ${I} = <b>${B + I}</b>. SRGB: ${B}–${B + Z - 1}.`;
+  };
+  [i, b, n].forEach(x => x.addEventListener('input', go));
+  go();
+}
+
+/* ---------- copiere ---------- */
+$$('.copy').forEach(b => b.addEventListener('click', () => {
+  const text = $('#' + b.dataset.c).textContent;
+  const done = () => { b.textContent = 'Copiat'; setTimeout(() => b.textContent = 'Copiază', 1500); };
+  const fallback = () => { const t = D.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; D.body.append(t); t.select(); try { D.execCommand('copy'); done(); } catch (e) { b.textContent = 'Selectează manual'; } t.remove(); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+}));
+}
+</script>
+</body>
+</html>
