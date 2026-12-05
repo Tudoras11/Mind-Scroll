@@ -97,6 +97,17 @@ class QuizSessionViewModelTest {
         assertEquals(3, loaded().questions.size)
     }
 
+    @Test fun topic_source_only_picks_that_topic() {
+        vm.open(QuizSource.Topic("b"))
+        assertEquals(setOf("b"), loaded().questions.map { it.topicId }.toSet())
+        assertEquals(3, vm.state.value.questions.size)
+    }
+
+    @Test fun topic_without_questions_gives_empty_session() {
+        vm.open(QuizSource.Topic("missing"))
+        assertEquals(emptyList(), loaded().questions)
+    }
+
     @Test fun mistakes_source_uses_exactly_those_ids() {
         vm.open(QuizSource.Mistakes(listOf("b-q-2", "a-q-5", "missing")))
         assertEquals(listOf("b-q-2", "a-q-5"), loaded().questions.map { it.question.id })

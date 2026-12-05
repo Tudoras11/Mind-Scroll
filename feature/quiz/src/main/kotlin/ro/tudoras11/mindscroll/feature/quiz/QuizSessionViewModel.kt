@@ -27,6 +27,8 @@ import javax.inject.Inject
 sealed interface QuizSource {
     data object Selection : QuizSource
     data class Mistakes(val ids: List<String>) : QuizSource
+    /** Din „Exersează în Quiz” al unui curs. */
+    data class Topic(val id: String) : QuizSource
 }
 
 data class QuizQuestionUi(val question: Question, val topicId: String, val topicLabel: String, val theme: TopicTheme)
@@ -93,10 +95,11 @@ class QuizSessionViewModel @Inject constructor(
             val ids = when (source) {
                 QuizSource.Selection -> selection.selection.first().resolve(topics.map { it.id to it.domainId })
                 is QuizSource.Mistakes -> topics.map { it.id }.toSet()
+                is QuizSource.Topic -> setOf(source.id)
             }
             val candidates = if (ids.isEmpty()) emptyList() else study.candidates(ids).first()
             val picked = when (source) {
-                QuizSource.Selection -> pickQuestions(clock.instant(), candidates, SESSION_SIZE)
+                QuizSource.Selection, is QuizSource.Topic -> pickQuestions(clock.instant(), candidates, SESSION_SIZE)
                 // Doar cele încă active; întrebările șterse din conținut dispar.
                 is QuizSource.Mistakes -> candidates.filter { it.kind == ItemKind.QUESTION }.associateBy { it.itemId }
                     .let { byId -> source.ids.distinct().mapNotNull(byId::get) }
