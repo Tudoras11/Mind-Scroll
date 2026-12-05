@@ -68,6 +68,7 @@ private fun CourseWebView(course: CourseUi, onChapter: (Int, Int) -> Unit, onOpe
     val chapterCb by rememberUpdatedState(onChapter)
     val quizCb by rememberUpdatedState(onOpenQuiz)
     val document = remember(course, motion) { courseDocument(course.html, course.palette, course.font, motion) }
+    val documentNow by rememberUpdatedState(document)
     AndroidView(
         modifier = modifier,
         factory = { context ->
@@ -84,6 +85,10 @@ private fun CourseWebView(course: CourseUi, onChapter: (Int, Int) -> Unit, onOpe
                 webViewClient = object : WebViewClient() {
                     // Offline: doar fonturile din catalog; orice altă cerere primește 404, nu ajunge în rețea.
                     override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse {
+                        // Documentul e servit de aici (loadDataWithBaseURL ajungea la 404-ul de mai jos: ERR_HTTP_RESPONSE_CODE_FAILURE); alte navigări sunt blocate.
+                        if (request.isForMainFrame) {
+                            return WebResourceResponse("text/html", "utf-8", ByteArrayInputStream(documentNow.toByteArray()))
+                        }
                         val res = fontKeyOf(request.url.toString())?.let { FontCatalog.resources[it] }
                             ?: return WebResourceResponse("text/plain", "utf-8", 404, "Not Found", emptyMap(), ByteArrayInputStream(ByteArray(0)))
                         return WebResourceResponse("font/ttf", null, view.context.resources.openRawResource(res))
@@ -105,7 +110,7 @@ private fun CourseWebView(course: CourseUi, onChapter: (Int, Int) -> Unit, onOpe
         update = { view ->
             if (view.tag != document) {
                 view.tag = document
-                view.loadDataWithBaseURL(COURSE_BASE_URL, document, "text/html", "utf-8", null)
+                view.loadUrl(COURSE_BASE_URL)
             }
         },
     )
