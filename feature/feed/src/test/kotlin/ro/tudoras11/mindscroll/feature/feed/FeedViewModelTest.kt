@@ -12,7 +12,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
@@ -70,7 +69,8 @@ class FeedViewModelTest {
     )
 
     @Before fun setUp() = runBlocking {
-        Dispatchers.setMain(UnconfinedTestDispatcher())
+        // Nu UnconfinedTestDispatcher: fără runTest, un launch imbricat rămâne uneori în coada scheduler-ului și testul se agață.
+        Dispatchers.setMain(Dispatchers.Unconfined)
         val importer = TopicImporter(db)
         importer.import(TopicBundle(1, meta("a", 1), List(10) { Fact("a-f-$it", "A$it") }, emptyList()), "ha")
         importer.import(TopicBundle(1, meta("b", 2), List(10) { Fact("b-f-$it", "B$it") }, emptyList()), "hb")
@@ -162,6 +162,6 @@ class FeedViewModelTest {
         val s = vm.state.await { it.daily.done == 3 }
         assertEquals(1, s.goalCelebration)
         assertEquals(1, s.daily.streak)
-        assertEquals(now.atZone(java.time.ZoneId.systemDefault()).toLocalDate(), runBlocking { stats.goalCelebratedOn.first { it != null } })
+        assertEquals(now.atZone(java.time.ZoneId.systemDefault()).toLocalDate(), runBlocking { withTimeout(10_000) { stats.goalCelebratedOn.first { it != null } } })
     }
 }
