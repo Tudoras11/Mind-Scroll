@@ -109,16 +109,15 @@ class FeedViewModel @Inject constructor(
                 val daily = StatsCalculator.dailyCounts(log.map { ReviewEvent(it.itemId, it.topicId, it.at, it.grade) }, zone)
                 val done = daily[today] ?: 0
                 val celebrate = done >= goal && celebratedOn != today && celebrated != today
-                if (celebrate) {
-                    celebrated = today
-                    launch { statsPrefs.markGoalCelebrated(today) }
-                }
+                if (celebrate) celebrated = today
                 _state.update {
                     it.copy(
                         daily = DailyProgress(done, goal, StatsCalculator.streak(daily, goal, today)),
                         goalCelebration = it.goalCelebration + if (celebrate) 1 else 0,
                     )
                 }
+                // Direct, nu în launch: un launch imbricat rămânea uneori nerulat (test agățat în CI).
+                if (celebrate) statsPrefs.markGoalCelebrated(today)
             }
         }
     }
