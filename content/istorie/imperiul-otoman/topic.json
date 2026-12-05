@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "imperiul-otoman",
+  "domainId": "istorie",
+  "title": "Imperiul Otoman",
+  "subtitle": "De la beilicul lui Osman la republică (1299–1924)",
+  "emoji": "🌙",
+  "order": 3,
+  "theme": {
+    "palette": {
+      "primary": "#C0392B",
+      "accent": "#E9C46A",
+      "background": "#FAF3EA",
+      "surface": "#FFFFFF",
+      "onBackground": "#2B1410",
+      "onSurface": "#2B1410"
+    },
+    "font": "serif-classic",
+    "background": {
+      "key": "tiles",
+      "speed": 0.6,
+      "density": 1.0
+    },
+    "particle": "sparks"
+  },
+  "attribution": [
+    "Caroline Finkel, «Osman's Dream: The History of the Ottoman Empire» (2005)",
+    "Halil İnalcık, «The Ottoman Empire: The Classical Age 1300–1600» (1973)",
+    "Encyclopaedia Britannica – Ottoman Empire"
+  ]
+}

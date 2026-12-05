@@ -1,0 +1,572 @@
+{
+  "questions": [
+    {
+      "id": "imperiul-otoman-q-0001",
+      "type": "mcq",
+      "prompt": "Ce reprezintă anul 1299 în istoria otomană?",
+      "options": [
+        "O bătălie documentată",
+        "Data tradițională, convențională, a începutului statului",
+        "Cucerirea Bursei",
+        "Moartea lui Osman"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "E o convenție; sursele contemporane nu fixează un eveniment precis.",
+      "factIds": [
+        "imperiul-otoman-f-0001"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "imperiul-otoman-q-0002",
+      "type": "mcq",
+      "prompt": "Care a fost prima capitală otomană?",
+      "options": [
+        "Edirne",
+        "Istanbul",
+        "Bursa",
+        "Konya"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Orhan a cucerit Bursa în 1326; Edirne și Istanbul au urmat.",
+      "factIds": [
+        "imperiul-otoman-f-0003",
+        "imperiul-otoman-f-0047"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "imperiul-otoman-q-0003",
+      "type": "mcq",
+      "prompt": "De ce a fost importantă ocuparea Gallipoli în 1354?",
+      "options": [
+        "A fost prima victorie asupra Bizanțului",
+        "A dat otomanilor primul punct de sprijin durabil în Europa",
+        "A deschis drumul spre Egipt",
+        "A pus capăt interregnului"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "De la Gallipoli a pornit expansiunea în Balcani.",
+      "factIds": [
+        "imperiul-otoman-f-0004"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "imperiul-otoman-q-0004",
+      "type": "mcq",
+      "prompt": "Ce sultan a murit în bătălia de la Kosovo (1389)?",
+      "options": [
+        "Bayezid I",
+        "Murad I",
+        "Mehmed I",
+        "Orhan"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Murad I e singurul sultan otoman ucis pe câmpul de luptă.",
+      "factIds": [
+        "imperiul-otoman-f-0006"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "imperiul-otoman-q-0005",
+      "type": "mcq",
+      "prompt": "Cine l-a învins și capturat pe Bayezid I la Ankara, în 1402?",
+      "options": [
+        "Iancu de Hunedoara",
+        "Timur (Tamerlan)",
+        "Sigismund de Luxemburg",
+        "Șahul Ismail"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Timur l-a capturat; a urmat interregnul.",
+      "factIds": [
+        "imperiul-otoman-f-0008",
+        "imperiul-otoman-f-0009"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "imperiul-otoman-q-0006",
+      "type": "mcq",
+      "prompt": "Cum a ocolit Mehmed II lanțul care închidea Cornul de Aur?",
+      "options": [
+        "A tăiat lanțul cu tunurile",
+        "A tras corăbii pe uscat",
+        "A săpat un canal",
+        "A mituit paza"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Corăbiile au trecut pe un drum de bușteni unși, peste deal.",
+      "factIds": [
+        "imperiul-otoman-f-0012"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "imperiul-otoman-q-0007",
+      "type": "mcq",
+      "prompt": "Ce era devșirme?",
+      "options": [
+        "Un impozit pe pământ",
+        "Recrutarea periodică de băieți din familii creștine, pentru armată și administrație",
+        "Un tratat cu Veneția",
+        "Consiliul imperial"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Băieții erau convertiți și educați; unii au ajuns mari viziri.",
+      "factIds": [
+        "imperiul-otoman-f-0015"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "imperiul-otoman-q-0008",
+      "type": "mcq",
+      "prompt": "Ce primea un sipahi prin sistemul timar?",
+      "options": [
+        "Pământul în proprietate ereditară",
+        "Dreptul de a strânge veniturile unor sate, în schimbul serviciului militar",
+        "Un salariu în bani de la vistierie",
+        "Comanda ienicerilor"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Pământul rămânea al statului; sipahiul avea doar veniturile.",
+      "factIds": [
+        "imperiul-otoman-f-0017"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "imperiul-otoman-q-0009",
+      "type": "mcq",
+      "prompt": "Ce desemna „Sublima Poartă”?",
+      "options": [
+        "Intrarea în harem",
+        "Guvernul otoman",
+        "Strâmtoarea Bosfor",
+        "Garda sultanului"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Bab-ı Âli, sediul marelui vizir, a devenit numele guvernului.",
+      "factIds": [
+        "imperiul-otoman-f-0018"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "imperiul-otoman-q-0010",
+      "type": "mcq",
+      "prompt": "Ce a înlocuit fratricidul dinastic în secolul al XVII-lea?",
+      "options": [
+        "Alegerea sultanului de către ieniceri",
+        "Kafes: prinți izolați în palat și succesiune după vârstă",
+        "Primogenitura strictă",
+        "Alegerea de către Divan"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Tronul trecea la cel mai vârstnic membru al dinastiei.",
+      "factIds": [
+        "imperiul-otoman-f-0020",
+        "imperiul-otoman-f-0021"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "imperiul-otoman-q-0011",
+      "type": "mcq",
+      "prompt": "Pe cine au învins otomanii la Chaldiran, în 1514?",
+      "options": [
+        "Mamelucii",
+        "Safavizii",
+        "Habsburgii",
+        "Venețienii"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Selim I l-a învins pe șahul Ismail; mamelucii au urmat în 1516–1517.",
+      "factIds": [
+        "imperiul-otoman-f-0022"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "imperiul-otoman-q-0012",
+      "type": "mcq",
+      "prompt": "Ce înseamnă porecla turcească a lui Suleiman I, Kanuni?",
+      "options": [
+        "Cuceritorul",
+        "Legiuitorul",
+        "Fulgerul",
+        "Neîndurătorul"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Europenii îi spun Magnificul; turcii, Legiuitorul.",
+      "factIds": [
+        "imperiul-otoman-f-0024"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "imperiul-otoman-q-0013",
+      "type": "mcq",
+      "prompt": "Ce consecință a avut bătălia de la Mohács (1526)?",
+      "options": [
+        "Căderea Vienei",
+        "Prăbușirea Regatului Ungariei",
+        "Pacea cu Persia",
+        "Independența Moldovei"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Regele Ludovic al II-lea a murit; Buda a fost anexată în 1541.",
+      "factIds": [
+        "imperiul-otoman-f-0025"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "imperiul-otoman-q-0014",
+      "type": "mcq",
+      "prompt": "Ce s-a întâmplat cu flota otomană după Lepanto (1571)?",
+      "options": [
+        "A dispărut definitiv",
+        "A fost refăcută în mai puțin de un an",
+        "A trecut la Veneția",
+        "A fost mutată în Marea Neagră"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Înfrângerea a fost grea, dar nu a pus capăt puterii navale otomane.",
+      "factIds": [
+        "imperiul-otoman-f-0027"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "imperiul-otoman-q-0015",
+      "type": "mcq",
+      "prompt": "Ce statut au avut Țara Românească și Moldova față de Poartă?",
+      "options": [
+        "Provincii conduse de pași",
+        "State autonome, tributare, cu domni creștini",
+        "State complet independente",
+        "Teritorii habsburgice"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Plăteau tribut și recunoșteau suzeranitatea, dar nu au fost pașalâcuri.",
+      "factIds": [
+        "imperiul-otoman-f-0031"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "imperiul-otoman-q-0016",
+      "type": "mcq",
+      "prompt": "Ce a adus Pacea de la Karlowitz (1699)?",
+      "options": [
+        "Cucerirea Cretei",
+        "Prima mare pierdere teritorială: Ungaria și Transilvania trec la Habsburgi",
+        "Independența Greciei",
+        "Anexarea Crimeii"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Karlowitz deschide perioada defensivă a imperiului în Europa.",
+      "factIds": [
+        "imperiul-otoman-f-0036"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "imperiul-otoman-q-0017",
+      "type": "mcq",
+      "prompt": "Ce a făcut Mahmud II în 1826?",
+      "options": [
+        "A proclamat constituția",
+        "A desființat corpul ienicerilor",
+        "A mutat capitala la Ankara",
+        "A semnat Pacea de la Karlowitz"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Desființarea a fost numită oficial „Întâmplarea fericită”.",
+      "factIds": [
+        "imperiul-otoman-f-0039"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "imperiul-otoman-q-0018",
+      "type": "mcq",
+      "prompt": "Ce document a deschis Tanzimatul?",
+      "options": [
+        "Kanunname-ul lui Mehmed II",
+        "Edictul de la Gülhane (1839)",
+        "Constituția din 1876",
+        "Tratatul de la Berlin"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Gülhane promitea siguranța vieții și a bunurilor și impozite reglementate.",
+      "factIds": [
+        "imperiul-otoman-f-0040"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "imperiul-otoman-q-0019",
+      "type": "mcq",
+      "prompt": "Cum descrie corect cursul evenimentele din 1915 privind armenii?",
+      "options": [
+        "Un conflict local fără victime civile",
+        "Deportări și masacre, numite genocid de majoritatea istoricilor; Turcia respinge termenul",
+        "O migrație voluntară",
+        "Un schimb de populație negociat"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Estimările victimelor merg de la câteva sute de mii la peste un milion.",
+      "factIds": [
+        "imperiul-otoman-f-0044"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "imperiul-otoman-q-0020",
+      "type": "fill",
+      "prompt": "Ce dată (zi și lună) a căzut Constantinopolul în 1453?",
+      "answers": [
+        "29 mai",
+        "29 mai 1453"
+      ],
+      "hint": "primăvara",
+      "explanation": "Mehmed II a intrat în oraș pe 29 mai 1453.",
+      "factIds": [
+        "imperiul-otoman-f-0011"
+      ]
+    },
+    {
+      "id": "imperiul-otoman-q-0021",
+      "type": "fill",
+      "prompt": "Cum se numea infanteria permanentă a sultanului?",
+      "answers": [
+        "ienicerii",
+        "ieniceri",
+        "yeniceri"
+      ],
+      "hint": "„oaste nouă”",
+      "explanation": "Yeni çeri înseamnă „oaste nouă”.",
+      "factIds": [
+        "imperiul-otoman-f-0016"
+      ]
+    },
+    {
+      "id": "imperiul-otoman-q-0022",
+      "type": "fill",
+      "prompt": "Cum se numește arhitectul Süleymaniye și al Selimiye?",
+      "answers": [
+        "Sinan",
+        "Mimar Sinan"
+      ],
+      "hint": "un singur nume",
+      "explanation": "Mimar Sinan a lucrat pentru Suleiman și urmașii lui.",
+      "factIds": [
+        "imperiul-otoman-f-0028"
+      ]
+    },
+    {
+      "id": "imperiul-otoman-q-0023",
+      "type": "fill",
+      "prompt": "În ce an a câștigat Ștefan cel Mare bătălia de la Vaslui?",
+      "answers": [
+        "1475"
+      ],
+      "hint": "un an",
+      "explanation": "Victoria din ianuarie 1475.",
+      "factIds": [
+        "imperiul-otoman-f-0032"
+      ]
+    },
+    {
+      "id": "imperiul-otoman-q-0024",
+      "type": "fill",
+      "prompt": "Ce domnitor a luptat la Călugăreni în 1595?",
+      "answers": [
+        "Mihai Viteazul",
+        "Mihai"
+      ],
+      "hint": "Țara Românească",
+      "explanation": "Mihai Viteazul împotriva lui Sinan Pașa.",
+      "factIds": [
+        "imperiul-otoman-f-0033"
+      ]
+    },
+    {
+      "id": "imperiul-otoman-q-0025",
+      "type": "fill",
+      "prompt": "În ce an s-a încheiat regimul fanariot?",
+      "answers": [
+        "1821"
+      ],
+      "hint": "un an",
+      "explanation": "A durat din 1711 (Moldova) și 1716 (Țara Românească) până în 1821.",
+      "factIds": [
+        "imperiul-otoman-f-0034"
+      ]
+    },
+    {
+      "id": "imperiul-otoman-q-0026",
+      "type": "fill",
+      "prompt": "Ce rege polonez a spart asediul Vienei din 1683?",
+      "answers": [
+        "Jan Sobieski",
+        "Sobieski",
+        "Jan III Sobieski",
+        "Ioan Sobieski"
+      ],
+      "hint": "Jan III",
+      "explanation": "Armata de eliberare a lui Sobieski l-a învins pe Kara Mustafa.",
+      "factIds": [
+        "imperiul-otoman-f-0035"
+      ]
+    },
+    {
+      "id": "imperiul-otoman-q-0027",
+      "type": "fill",
+      "prompt": "În ce an a fost proclamată Republica Turcia?",
+      "answers": [
+        "1923"
+      ],
+      "hint": "un an",
+      "explanation": "29 octombrie 1923.",
+      "factIds": [
+        "imperiul-otoman-f-0046"
+      ]
+    },
+    {
+      "id": "imperiul-otoman-q-0028",
+      "type": "fill",
+      "prompt": "Ce sultan a fost învins și capturat la Ankara, în 1402?",
+      "answers": [
+        "Bayezid I",
+        "Bayezid",
+        "Baiazid"
+      ],
+      "hint": "„Fulgerul”",
+      "explanation": "Bayezid I, Yıldırım.",
+      "factIds": [
+        "imperiul-otoman-f-0007",
+        "imperiul-otoman-f-0008"
+      ]
+    },
+    {
+      "id": "imperiul-otoman-q-0029",
+      "type": "order",
+      "prompt": "Pune în ordine capitalele otomane:",
+      "items": [
+        "Bursa",
+        "Edirne",
+        "Istanbul",
+        "Ankara (republica)"
+      ],
+      "explanation": "Bursa 1326, Edirne în anii 1360, Istanbul după 1453; Ankara e capitala republicii.",
+      "factIds": [
+        "imperiul-otoman-f-0003",
+        "imperiul-otoman-f-0005",
+        "imperiul-otoman-f-0014",
+        "imperiul-otoman-f-0047"
+      ]
+    },
+    {
+      "id": "imperiul-otoman-q-0030",
+      "type": "order",
+      "prompt": "Pune în ordine bătăliile:",
+      "items": [
+        "Kosovo",
+        "Nicopole",
+        "Ankara",
+        "Varna",
+        "Mohács"
+      ],
+      "explanation": "1389, 1396, 1402, 1444, 1526.",
+      "factIds": [
+        "imperiul-otoman-f-0006",
+        "imperiul-otoman-f-0007",
+        "imperiul-otoman-f-0008",
+        "imperiul-otoman-f-0010",
+        "imperiul-otoman-f-0025"
+      ]
+    },
+    {
+      "id": "imperiul-otoman-q-0031",
+      "type": "order",
+      "prompt": "Pune în ordine momentele declinului și reformei:",
+      "items": [
+        "Al doilea asediu al Vienei",
+        "Pacea de la Karlowitz",
+        "Pacea de la Küçük Kaynarca",
+        "Desființarea ienicerilor",
+        "Edictul de la Gülhane"
+      ],
+      "explanation": "1683, 1699, 1774, 1826, 1839.",
+      "factIds": [
+        "imperiul-otoman-f-0035",
+        "imperiul-otoman-f-0036",
+        "imperiul-otoman-f-0038",
+        "imperiul-otoman-f-0039",
+        "imperiul-otoman-f-0040"
+      ]
+    },
+    {
+      "id": "imperiul-otoman-q-0032",
+      "type": "order",
+      "prompt": "Pune în ordine sfârșitul imperiului:",
+      "items": [
+        "Revoluția Junilor Turci",
+        "Campania de la Gallipoli",
+        "Abolirea sultanatului",
+        "Proclamarea republicii",
+        "Desființarea califatului"
+      ],
+      "explanation": "1908, 1915, 1922, 1923, 1924.",
+      "factIds": [
+        "imperiul-otoman-f-0041",
+        "imperiul-otoman-f-0045",
+        "imperiul-otoman-f-0046"
+      ]
+    }
+  ]
+}

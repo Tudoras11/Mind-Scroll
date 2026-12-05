@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imperiul Otoman — cursul</title>
+<style>
+*{box-sizing:border-box}
+html{background:var(--background);color:var(--on-background);font:17px/1.6 var(--font-body,Georgia,serif);-webkit-text-size-adjust:100%}
+html[data-motion="full"]{scroll-behavior:smooth}
+html[data-motion="off"] *{transition:none!important;animation:none!important}
+html[data-motion="reduced"] *{transition-duration:.15s!important}
+body{margin:0;padding:0 16px 24px;overflow-x:hidden}
+main{max-width:840px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display,Georgia,serif);line-height:1.25}
+h1{font-size:30px;margin:24px 0 4px;color:var(--primary)}
+h2{font-size:22px;margin:0 0 12px;color:var(--primary)}
+h3{font-size:18px;margin:20px 0 8px}
+p{margin:0 0 12px}
+.sub{font-size:15px;opacity:.8;margin:0 0 16px}
+a{color:var(--primary)}
+.mono{font-family:var(--font-mono,monospace);font-size:14px}
+.card{background:var(--surface);color:var(--on-surface);border:1px solid color-mix(in srgb,var(--primary) 25%,transparent);border-radius:12px;padding:16px;margin:16px 0}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.kpi{background:var(--surface);color:var(--on-surface);border-radius:12px;padding:12px;border:1px solid color-mix(in srgb,var(--primary) 20%,transparent)}
+.kpi b{display:block;font-size:26px;color:var(--primary);line-height:1.2}
+.kpi span{font-size:14px;line-height:1.35;display:block}
+button{font:inherit;font-size:15px;color:var(--on-surface);min-height:48px;min-width:48px;padding:0 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 55%,transparent);background:color-mix(in srgb,var(--primary) 8%,var(--surface));cursor:pointer;transition:background .2s,opacity .2s}
+button[aria-pressed="true"]{background:var(--primary);color:var(--surface);border-color:var(--primary)}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.toc a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:24px;background:var(--surface);color:var(--on-surface);text-decoration:none;font-size:15px;border:1px solid color-mix(in srgb,var(--primary) 30%,transparent)}
+section.ch{padding-top:28px;margin-top:12px;border-top:1px solid color-mix(in srgb,var(--on-background) 15%,transparent)}
+.num{font-family:var(--font-mono,monospace);font-size:14px;color:var(--primary);letter-spacing:.05em}
+.note{border-radius:10px;padding:12px 14px;margin:16px 0;font-size:16px}
+.note b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:2px 0}
+.retine{background:color-mix(in srgb,var(--primary) 8%,var(--surface));border-left:4px solid var(--primary);color:var(--on-surface)}
+.retine b{color:var(--primary)}
+.gresit{background:color-mix(in srgb,var(--accent) 22%,var(--surface));border-left:4px solid var(--accent);color:var(--on-surface)}
+.disputat{background:color-mix(in srgb,var(--on-surface) 6%,var(--surface));border-left:4px solid color-mix(in srgb,var(--on-surface) 50%,transparent);color:var(--on-surface)}
+.legend{min-height:150px;font-size:16px;margin:8px 0}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:var(--font-body,Georgia,serif);font-size:14px;fill:var(--on-surface)}
+.lk{stroke:color-mix(in srgb,var(--on-surface) 30%,transparent);stroke-width:2.5;fill:none}
+.lk.hot{stroke:var(--primary);stroke-width:4}
+.lk.down{stroke:var(--primary);stroke-dasharray:5 7;opacity:.5}
+.nb{fill:var(--surface);stroke:color-mix(in srgb,var(--primary) 60%,transparent);stroke-width:1.5}
+.nb.hot{fill:color-mix(in srgb,var(--accent) 45%,var(--surface));stroke:var(--primary);stroke-width:2.5}
+.dot{fill:var(--primary)}
+.water{fill:color-mix(in srgb,var(--on-surface) 12%,var(--surface))}
+.land{fill:color-mix(in srgb,var(--on-surface) 4%,var(--surface));stroke:color-mix(in srgb,var(--on-surface) 25%,transparent)}
+.city{fill:color-mix(in srgb,var(--primary) 12%,var(--surface));stroke:color-mix(in srgb,var(--primary) 50%,transparent)}
+.wall{stroke:color-mix(in srgb,var(--on-surface) 55%,transparent);stroke-width:5;fill:none}
+.route{stroke:var(--primary);stroke-width:3;stroke-dasharray:6 6;fill:none}
+.hl{transition:opacity .3s;opacity:.55}
+.hl.on{opacity:1}
+.sg .city.on,.sg .land.on{fill:color-mix(in srgb,var(--accent) 50%,var(--surface))}
+.sg .wall.on{stroke:var(--primary)}
+.band{opacity:.35}
+.band.on{opacity:.9}
+.tick{stroke:var(--primary);stroke-width:2}
+.tick.on{stroke:var(--on-surface);stroke-width:4}
+.states{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.states span{font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--on-surface) 25%,transparent)}
+.states span.cur{background:var(--primary);color:var(--surface);border-color:var(--primary)}
+.states span.was{border-color:var(--primary);color:var(--primary)}
+.panel{background:color-mix(in srgb,var(--accent) 16%,var(--surface));border-radius:10px;padding:12px;margin-top:10px;font-size:16px;min-height:96px}
+.panel b{color:var(--primary)}
+.flow{display:flex;flex-direction:column;gap:4px;font-size:15px;text-align:center;margin-top:10px}
+.flow div{padding:10px;border-radius:8px;background:color-mix(in srgb,var(--on-surface) 6%,transparent)}
+.flow div:last-child{background:color-mix(in srgb,var(--accent) 30%,transparent)}
+.flow i{font-style:normal;opacity:.6;line-height:1}
+.evs{display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px}
+.evs button{text-align:left;display:flex;gap:10px;align-items:center}
+.evs button b{font-family:var(--font-mono,monospace);font-size:14px;min-width:44px}
+.ab{display:grid;gap:8px;margin-top:8px}
+.ab div{border-radius:10px;padding:10px 12px;background:color-mix(in srgb,var(--on-surface) 5%,transparent)}
+.ab div.win{background:color-mix(in srgb,var(--accent) 30%,transparent);outline:2px solid var(--primary)}
+.ab h4{margin:0 0 4px;font-size:15px;color:var(--primary)}
+.ab p{margin:0;font-size:15px}
+.ab p+p{margin-top:4px}
+.map{display:grid;gap:8px}
+.map a{display:block;padding:12px;border-radius:10px;background:var(--surface);color:var(--on-surface);text-decoration:none;border:1px solid color-mix(in srgb,var(--primary) 25%,transparent)}
+.map a b{color:var(--primary);display:block}
+.map a span{font-size:15px}
+.map .link{font-size:14px;text-align:center;color:var(--primary)}
+#quiz{width:100%;min-height:56px;font-size:18px;background:var(--primary);color:var(--surface);border-color:var(--primary);margin:16px 0}
+ol.src li{margin:0;overflow-wrap:anywhere}
+ol.src a{display:block;min-height:48px;padding:12px 0}
+@media (min-width:600px){.kpis{grid-template-columns:repeat(4,1fr)}.map{grid-template-columns:1fr 1fr}.evs{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<h1>Imperiul Otoman, de la beilic la republică</h1>
+<p class="sub">Șase secole de istorie, urmărite printr-o singură întrebare: cum a funcționat mașinăria care a construit imperiul și de ce s-a oprit.</p>
+<p>Un mic principat de la marginea Bizanțului a ajuns să stăpânească Balcanii, Anatolia, lumea arabă și Marea Neagră. A trăit peste șase sute de ani și a lăsat urme peste tot în jurul nostru, inclusiv în istoria Țărilor Române. La final vei ști cum s-a ridicat statul, cum era organizat, de ce s-a oprit la Viena, cum a încercat să se reformeze și cum s-a încheiat, în 1922–1924.</p>
+<div class="kpis">
+ <div class="kpi"><b>1299–1922</b><span>de la data tradițională a lui Osman la abolirea sultanatului</span></div>
+ <div class="kpi"><b>36</b><span>sultani din aceeași dinastie</span></div>
+ <div class="kpi"><b>1453</b><span>cucerirea Constantinopolului</span></div>
+ <div class="kpi"><b>3</b><span>capitale: Bursa, Edirne, Istanbul</span></div>
+</div>
+</header>
+
+<div class="card" id="hero">
+ <div class="num" id="hero-num">Pasul 1 din 8</div>
+ <svg id="hero-svg" height="300" role="img" aria-label="Ciclul cuceririi: cucerire, pământ nou, timaruri, armată, armată mai mare; în a doua parte, legăturile ciclului se rup"></svg>
+ <div class="legend" id="hero-leg" aria-live="polite"></div>
+ <div class="row">
+  <button id="hero-play" type="button">Pauză</button>
+  <button id="hero-next" type="button">Pas următor</button>
+  <button id="hero-restart" type="button">De la capăt</button>
+ </div>
+</div>
+
+<nav class="toc" aria-label="Cuprins">
+ <a href="#c1">1 · Originile</a><a href="#c2">2 · Spre Europa</a><a href="#c3">3 · 1453</a><a href="#c4">4 · Instituțiile</a><a href="#c5">5 · Apogeul</a><a href="#c6">6 · Succesiunea</a><a href="#c7">7 · Țările Române</a><a href="#c8">8 · Viena și reformele</a><a href="#c9">9 · Sfârșitul</a><a href="#c10">Documente</a><a href="#c11">Recapitulare</a>
+</nav>
+
+<section class="ch" id="c1">
+<div class="num">CAPITOLUL 1</div>
+<h2>Un beilic mic, așezat la frontiera potrivită</h2>
+<p>La mijlocul secolului al XIII-lea, mongolii i-au învins pe selgiucizii din Anatolia la Köse Dağ (1243). Puterea centrală s-a destrămat, iar peninsula s-a fărâmițat în <b>beilicuri</b>: principate turcești conduse de un bei, adică un șef militar. Unul dintre cele mai mici era al lui <b>Osman</b>, în nord-vestul Anatoliei.</p>
+<p>Avantajul lui era geografia. Beilicul stătea chiar la granița cu Bizanțul, un imperiu bătrân și slăbit. Frontiera aducea pradă și prestigiu de <b>gazi</b>, luptător la hotarul credinței, așa că atrăgea războinici din toată Anatolia. Analogia potrivită e o firmă mică, plasată exact lângă piața care se deschide: creștea pentru că oamenii veneau singuri la ea.</p>
+<p>Anul <b>1299</b> e data tradițională a începutului. E o convenție: nicio sursă din epocă nu descrie un act de întemeiere. Fiul lui Osman, <b>Orhan</b>, a cucerit <b>Bursa</b> în 1326 și a făcut-o capitală, apoi Niceea (1331) și Nicomidia (1337).</p>
+<h3>Imperiul la scară reală</h3>
+<p>Fiecare linie de pe axă e un eveniment, iar culorile sunt marile perioade. Atinge un eveniment.</p>
+<div class="card" id="tl">
+ <svg id="tl-svg" height="86" role="img" aria-label="Axa timpului 1299–1924, cu perioadele și evenimentele imperiului"></svg>
+ <div class="panel" id="tl-out" aria-live="polite"></div>
+ <div class="evs" id="tl-evs"></div>
+</div>
+<div class="note retine" data-fact-ids="imperiul-otoman-f-0001 imperiul-otoman-f-0002 imperiul-otoman-f-0003 imperiul-otoman-f-0047"><b>Reține</b><ul>
+ <li>Osman I, beilic la granița cu Bizanțul; 1299 e o dată convențională.</li>
+ <li>Köse Dağ (1243) a fărâmițat Anatolia în beilicuri.</li>
+ <li>Orhan: Bursa (1326), prima capitală.</li>
+ <li>36 de sultani; capitale: Bursa, Edirne, Istanbul.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să-ți imaginezi otomanii ca pe un popor venit gata format din stepă, care a cucerit totul dintr-odată. Statul s-a construit treptat, din alianțe, căsătorii, convertiri și integrarea elitelor bizantine și balcanice.</div>
+</section>
+
+<section class="ch" id="c2">
+<div class="num">CAPITOLUL 2</div>
+<h2>Otomanii au trecut în Europa înainte să cucerească Constantinopolul, și aproape au dispărut pe drum</h2>
+<p>Ordinea pare ciudată: Balcanii au fost cuceriți cu aproape un secol înainte de capitala bizantină. Constantinopolul avea ziduri pe care nimeni nu le spărsese, așa că otomanii l-au ocolit și l-au înconjurat. Urmărește drumul pas cu pas.</p>
+<div class="card" id="eu">
+ <div class="states" id="eu-st"></div>
+ <div class="panel" id="eu-out" aria-live="polite"></div>
+ <div class="row"><button type="button" id="eu-prev">Înapoi</button><button type="button" id="eu-next">Înainte</button><span class="mono" id="eu-n"></span></div>
+</div>
+<p>Ankara (1402) arată cât de fragil era totul. Timur, cuceritorul din Asia Centrală, l-a capturat pe sultan, iar fiii acestuia s-au luptat unsprezece ani pentru tron. Statul a supraviețuit pentru că instituțiile și elitele locale din Balcani au rămas loiale dinastiei, nu unui anumit sultan.</p>
+<div class="note retine" data-fact-ids="imperiul-otoman-f-0004 imperiul-otoman-f-0005 imperiul-otoman-f-0006 imperiul-otoman-f-0007 imperiul-otoman-f-0008 imperiul-otoman-f-0009 imperiul-otoman-f-0010"><b>Reține</b><ul>
+ <li>Gallipoli 1354: primul punct de sprijin în Europa.</li>
+ <li>Edirne, în anii 1360: capitală până după 1453.</li>
+ <li>Kosovo 1389: Murad I ucis; Nicopole 1396: cruciada zdrobită.</li>
+ <li>Ankara 1402: Bayezid I capturat de Timur; interregn 1402–1413.</li>
+ <li>Varna 1444: Murad II învinge cruciada; regele Vladislav moare.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c3">
+<div class="num">CAPITOLUL 3</div>
+<h2>În 1453, Mehmed II a cucerit Constantinopolul cu tunuri, corăbii trase pe uscat și răbdare</h2>
+<p>Orașul era apărat de mare pe două laturi și de zidurile lui Theodosius pe a treia, uscată. Intrarea în <b>Cornul de Aur</b>, golful din nord, era închisă cu un lanț întins până la Galata. Mehmed II, sultan la 21 de ani, a atacat fiecare dintre aceste apărări.</p>
+<div class="card" id="sg">
+ <svg id="sg-svg" class="sg" height="280" role="img" aria-label="Schița Constantinopolului: zidurile, Cornul de Aur cu lanțul, Galata, Bosforul și drumul corăbiilor pe uscat"></svg>
+ <div class="states" id="sg-st"></div>
+ <div class="panel" id="sg-out" aria-live="polite"></div>
+ <div class="row"><button type="button" id="sg-prev">Înapoi</button><button type="button" id="sg-next">Înainte</button><span class="mono" id="sg-n"></span></div>
+</div>
+<p>După cucerire, Mehmed II a mutat capitala în oraș și l-a repopulat cu musulmani, creștini și evrei aduși din tot imperiul. Și-a spus <b>Kayser-i Rum</b>, „Cezarul Romei”: se considera moștenitorul imperiului pe care îl cucerise, nu doar un cuceritor.</p>
+<div class="note retine" data-fact-ids="imperiul-otoman-f-0011 imperiul-otoman-f-0012 imperiul-otoman-f-0013 imperiul-otoman-f-0014"><b>Reține</b><ul>
+ <li>29 mai 1453, după un asediu de aproape două luni; Constantin al XI-lea moare.</li>
+ <li>Corăbii trase pe uscat, ca să ocolească lanțul.</li>
+ <li>Tunurile lui Orban, meșter venit din regatul Ungariei.</li>
+ <li>Istanbul, noua capitală; Mehmed II, „Kayser-i Rum”.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>„Tunurile au decis totul.” Au contat mult, dar zidurile erau reparate noapte de noapte. Au decis împreună blocada completă, corăbiile din Cornul de Aur, care au întins apărarea pe încă un front, și diferența uriașă de efective.</div>
+</section>
+
+<section class="ch" id="c4">
+<div class="num">CAPITOLUL 4</div>
+<h2>Imperiul funcționa pentru că transforma cuceririle în venituri și oameni în slujitori ai sultanului</h2>
+<p>Statul otoman clasic se sprijinea pe câteva instituții, care se hrăneau una pe alta, ca în animația de sus:</p>
+<ul>
+ <li><b>Divanul</b>, consiliul imperial, condus de <b>marele vizir</b>. Sediul lui, <b>Bab-ı Âli</b> („Sublima Poartă”), a ajuns să desemneze guvernul însuși.</li>
+ <li><b>Timarul</b>: dreptul unui cavaler (<b>sipahi</b>) de a strânge veniturile unor sate, în schimbul serviciului militar. Pământul rămânea al statului.</li>
+ <li><b>Devșirme</b>: recrutarea periodică de băieți din familii creștine, mai ales din Balcani, convertiți și educați pentru armată și administrație.</li>
+ <li><b>Ienicerii</b> (yeni çeri, „oaste nouă”): infanteria permanentă, plătită în bani, apărută sub Murad I.</li>
+ <li>Comunitățile nemusulmane, conduse de liderii lor religioși, își organizau singure cultul, școlile și dreptul familiei.</li>
+</ul>
+<p>Alege o persoană și vezi cum o atingea sistemul.</p>
+<div class="card" id="who">
+ <div class="row" role="group" aria-label="Persoana">
+  <button type="button" data-k="dev" aria-pressed="true">Băiat din Balcani</button>
+  <button type="button" data-k="sip" aria-pressed="false">Sipahi</button>
+  <button type="button" data-k="arm" aria-pressed="false">Negustor armean</button>
+  <button type="button" data-k="rea" aria-pressed="false">Țăran</button>
+ </div>
+ <div class="flow" id="who-flow"></div>
+ <div class="panel" id="who-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="imperiul-otoman-f-0015 imperiul-otoman-f-0016 imperiul-otoman-f-0017 imperiul-otoman-f-0018 imperiul-otoman-f-0019"><b>Reține</b><ul>
+ <li>Devșirme → ieniceri sau administratori, chiar mari viziri.</li>
+ <li>Ienicerii: infanterie permanentă, plătită în bani.</li>
+ <li>Timar: venituri în schimbul serviciului; pământul rămâne al statului.</li>
+ <li>Divan, mare vizir, Sublima Poartă.</li>
+ <li>Comunități religioase autonome; „millet” e un termen sistematizat târziu.</li>
+</ul></div>
+<div class="note disputat"><b>Interpretări</b>Unii istorici subliniază deschiderea sistemului: un băiat de țăran sârb putea ajunge mare vizir. Alții subliniază violența lui: copiii erau luați de la familii, iar nemusulmanii plăteau mai mult și aveau un statut inferior. Ambele lucruri sunt adevărate în același timp.</div>
+</section>
+
+<section class="ch" id="c5">
+<div class="num">CAPITOLUL 5</div>
+<h2>Sub Selim I și Suleiman, imperiul a ajuns la limitele pe care le putea atinge o armată care pleca primăvara din Istanbul</h2>
+<p><b>Selim I</b> (1512–1520) a întors armata spre est și sud. A dublat imperiul în opt ani și a adus orașele sfinte ale islamului sub controlul sultanului. Fiul lui, <b>Suleiman I</b> (1520–1566), a domnit 46 de ani. Europenii i-au spus „Magnificul”, iar turcii, Kanuni, „Legiuitorul”.</p>
+<p>Limita reală era geografia. Armata pornea primăvara din Istanbul și trebuia să se întoarcă la iarnă. Viena era aproape de capătul a ceea ce se putea atinge într-un sezon.</p>
+<div class="card" id="ap">
+ <div class="row" role="group" aria-label="Front">
+  <button type="button" data-k="e" aria-pressed="true">Estul</button>
+  <button type="button" data-k="v" aria-pressed="false">Europa</button>
+  <button type="button" data-k="m" aria-pressed="false">Marea</button>
+  <button type="button" data-k="c" aria-pressed="false">Cultura</button>
+ </div>
+ <div class="flow" id="ap-flow"></div>
+ <div class="panel" id="ap-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="imperiul-otoman-f-0022 imperiul-otoman-f-0024 imperiul-otoman-f-0025 imperiul-otoman-f-0026 imperiul-otoman-f-0027 imperiul-otoman-f-0028"><b>Reține</b><ul>
+ <li>Selim I: Chaldiran 1514, mamelucii 1516–1517; Siria, Egipt, Mecca și Medina.</li>
+ <li>Suleiman: 46 de ani de domnie, Kanuni.</li>
+ <li>Mohács 1526; Buda 1541; Viena 1529 eșuează.</li>
+ <li>Preveza 1538; Lepanto 1571, flotă refăcută într-un an.</li>
+ <li>Mimar Sinan: Süleymaniye, Selimiye.</li>
+</ul></div>
+<div class="note disputat" data-fact-ids="imperiul-otoman-f-0023"><b>Disputat</b>Povestea că ultimul calif abbasid din Cairo i-ar fi cedat titlul de calif lui Selim I în 1517 apare abia în secolul al XVIII-lea. Sultanii au folosit apăsat titlul de calif mai ales în perioada târzie, când aveau nevoie de autoritate peste musulmanii din afara imperiului.</div>
+</section>
+
+<section class="ch" id="c6">
+<div class="num">CAPITOLUL 6</div>
+<h2>Regula succesiunii a trecut de la fratricid la „cușcă”, iar asta a schimbat felul în care se guverna</h2>
+<p>Otomanii nu aveau regula că fiul cel mai mare moștenește. Orice fiu al sultanului putea deveni sultan. În secolele XV–XVI, prinții guvernau provincii, iar la moartea tatălui începea cursa: câștiga cel care ajungea primul în capitală, cu sprijinul ienicerilor. Codul de legi atribuit lui Mehmed II îi îngăduia învingătorului să-și ucidă frații „pentru ordinea lumii”.</p>
+<p>Imaginează-ți că sultanul tocmai a murit. Are un fiu de 25 de ani, guvernator în Anatolia, un fiu de 12 ani, în palat, și un frate de 40 de ani. Ce se întâmplă, după fiecare regulă?</p>
+<div class="card" id="suc">
+ <div class="row" role="group" aria-label="Regula">
+  <button type="button" data-k="f" aria-pressed="true">Secolele XV–XVI</button>
+  <button type="button" data-k="k" aria-pressed="false">După 1617</button>
+ </div>
+ <div class="flow" id="suc-flow"></div>
+ <div class="panel" id="suc-out" aria-live="polite"></div>
+</div>
+<p>Odată cu prinții închiși în palat, puterea s-a mutat spre cei care îi înconjurau: mamele de sultani (<b>valide sultan</b>), eunucii, marii viziri. Perioada se numește „sultanatul femeilor”. Încă de la Suleiman, soția lui, <b>Hürrem</b> (Roxelana), rupsese tradiția: era o concubină de origine ruteană, devenită soție legală și sfătuitoare politică. În secolul al XVII-lea, <b>Kösem</b> a guvernat practic în numele fiilor și al nepotului ei.</p>
+<div class="note retine" data-fact-ids="imperiul-otoman-f-0020 imperiul-otoman-f-0021 imperiul-otoman-f-0029 imperiul-otoman-f-0030"><b>Reține</b><ul>
+ <li>Fratricid legitimat de kanunname; Mehmed III ucide 19 frați (1595).</li>
+ <li>Kafes și succesiune după vârstă, din secolul al XVII-lea.</li>
+ <li>Hürrem, soție legală a lui Suleiman.</li>
+ <li>Sultanatul femeilor: valide sultan, ca Kösem.</li>
+</ul></div>
+<div class="note disputat"><b>Interpretări</b>Istoricii mai vechi au văzut „sultanatul femeilor” ca semn de decădere. Cercetarea de azi îl vede mai degrabă ca pe o adaptare: un sultanat mai puțin războinic, condus de o rețea de facțiuni din palat, care a ținut statul în picioare încă trei secole.</div>
+</section>
+
+<section class="ch" id="c7">
+<div class="num">CAPITOLUL 7</div>
+<h2>Țările Române au rămas state proprii sub suzeranitate otomană, nu provincii</h2>
+<p>Pentru Poartă, nordul Dunării era o zonă tampon față de Ungaria, Polonia și mai târziu Rusia. Era mai ieftin să încaseze tribut și să numească domni decât să cucerească și să administreze direct. Rezultatul a fost o relație care s-a schimbat mult în timp: de la războaie și victorii românești la un control tot mai strâns.</p>
+<div class="card" id="ro">
+ <div class="row" role="group" aria-label="Teritoriu">
+  <button type="button" data-k="tr" aria-pressed="true">Țara Românească</button>
+  <button type="button" data-k="md" aria-pressed="false">Moldova</button>
+  <button type="button" data-k="ts" aria-pressed="false">Transilvania</button>
+  <button type="button" data-k="db" aria-pressed="false">Dobrogea și Banatul</button>
+ </div>
+ <div class="flow" id="ro-flow"></div>
+ <div class="panel" id="ro-out" aria-live="polite"></div>
+</div>
+<p>Momentele de rezistență au rămas în memoria națională: <b>Vaslui</b> (ianuarie 1475), unde Ștefan cel Mare a învins o armată mult mai mare, și <b>Călugăreni</b> (august 1595), unde Mihai Viteazul a înfruntat armata marelui vizir Sinan Pașa. Între 1711–1716 și 1821, Poarta a numit domni greci din cartierul <b>Fanar</b> al Istanbulului. Independența a venit în timpul războiului ruso-turc: proclamată în mai 1877 și recunoscută la Congresul de la Berlin, în 1878.</p>
+<div class="note retine" data-fact-ids="imperiul-otoman-f-0031 imperiul-otoman-f-0032 imperiul-otoman-f-0033 imperiul-otoman-f-0034 imperiul-otoman-f-0043"><b>Reține</b><ul>
+ <li>Autonomie, tribut, suzeranitate; Dobrogea, sub administrare directă.</li>
+ <li>Vaslui 1475; Călugăreni 1595.</li>
+ <li>Fanarioții: 1711 (Moldova), 1716 (Țara Românească) – 1821.</li>
+ <li>Independența: 1877, recunoscută la Berlin în 1878.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>„Românii au fost sub turci 500 de ani”, ca și cum ar fi fost provincie. Țările Române și-au păstrat domnii, boierii, biserica și legile. Dependența era reală și apăsătoare, mai ales economic, dar era o suzeranitate, nu o ocupație.</div>
+</section>
+
+<section class="ch" id="c8">
+<div class="num">CAPITOLUL 8</div>
+<h2>După Viena, imperiul a trecut în defensivă și a încercat să se reinventeze</h2>
+<p>Viena a fost asediată de două ori, la 154 de ani distanță. Compară cele două asedii. Rândul evidențiat e cel care a făcut diferența.</p>
+<div class="card">
+ <div class="ab">
+  <div><h4>Cine conducea</h4><p><b>1529:</b> Suleiman însuși.</p><p><b>1683:</b> marele vizir Kara Mustafa Pașa.</p></div>
+  <div><h4>Calendarul</h4><p><b>1529:</b> armata ajunge abia la sfârșitul lui septembrie, după o vară ploioasă; o parte din artileria grea rămâne pe drum.</p><p><b>1683:</b> asediul începe în iulie și durează două luni; orașul e minat sistematic.</p></div>
+  <div class="win"><h4>Ce a decis</h4><p><b>1529:</b> frigul și aprovizionarea: Suleiman se retrage singur.</p><p><b>1683:</b> o armată de eliberare, condusă de regele polonez Jan III Sobieski, atacă pe 12 septembrie și rupe asediul.</p></div>
+  <div><h4>Urmarea</h4><p><b>1529:</b> frontiera se stabilizează în Ungaria pentru 150 de ani.</p><p><b>1683:</b> Kara Mustafa e executat; Liga Sfântă recucerește Ungaria, iar Pacea de la Karlowitz (1699) o cedează Habsburgilor, împreună cu Transilvania.</p></div>
+ </div>
+</div>
+<p>Secolul al XVIII-lea a adus experimente: <b>Epoca lalelor</b> (1718–1730), cu gust pentru grădini și modă europeană, și prima tipografie care tipărea cărți în turcă cu litere arabe, deschisă de <b>İbrahim Müteferrika</b> în 1727. Comunitățile evreiești, armenești și grecești tipăreau deja de peste două secole. Războiul cu Rusia s-a încheiat cu Pacea de la <b>Küçük Kaynarca</b> (1774): Crimeea a devenit „independentă”, iar Rusia a anexat-o în 1783.</p>
+<p>Reforma de fond a început în secolul al XIX-lea. <b>Mahmud II</b> a desființat cu forța ienicerii în 1826. <b>Edictul de la Gülhane</b> (1839) a deschis <b>Tanzimatul</b>, „reorganizarea”: siguranța vieții și a bunurilor, impozite reglementate, recrutare ordonată și, treptat, egalitatea supușilor indiferent de religie. În 1876 a venit prima constituție, cu parlament. Marile puteri discutau între timp „chestiunea orientală”: cine moștenește teritoriile unui imperiu pe care țarul Nicolae I îl numise, în 1853, „omul bolnav al Europei”.</p>
+<div class="note retine" data-fact-ids="imperiul-otoman-f-0035 imperiul-otoman-f-0036 imperiul-otoman-f-0037 imperiul-otoman-f-0038 imperiul-otoman-f-0039 imperiul-otoman-f-0040 imperiul-otoman-f-0041 imperiul-otoman-f-0042"><b>Reține</b><ul>
+ <li>Viena 1683: Sobieski; Karlowitz 1699, prima mare pierdere.</li>
+ <li>Müteferrika, 1727: prima tipografie în turcă cu litere arabe.</li>
+ <li>Küçük Kaynarca 1774; Crimeea anexată de Rusia în 1783.</li>
+ <li>1826: desființarea ienicerilor. 1839: Gülhane, Tanzimat.</li>
+ <li>1876: constituția; suspendată din 1878, repusă în 1908.</li>
+ <li>„Omul bolnav al Europei”, Nicolae I, 1853.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să vezi trei secole, de la 1600 la 1900, ca „declin” continuu. Imperiul a pierdut teritorii, dar s-a și transformat: fiscalitate nouă, armată nouă, școli, căi ferate, telegraf. Nu e o prăbușire lentă, ci o adaptare care n-a ținut pasul cu puterile industriale.</div>
+</section>
+
+<section class="ch" id="c9">
+<div class="num">CAPITOLUL 9</div>
+<h2>Războaiele din 1912–1918 au distrus imperiul, iar o republică națională i-a luat locul</h2>
+<div class="card" id="end">
+ <div class="states" id="end-st"></div>
+ <div class="panel" id="end-out" aria-live="polite"></div>
+ <div class="row"><button type="button" id="end-prev">Înapoi</button><button type="button" id="end-next">Înainte</button><span class="mono" id="end-n"></span></div>
+</div>
+<p>În 1915, în plin război, guvernul Junilor Turci a deportat populația armeană din Anatolia. Deportările au fost însoțite de masacre și de marșuri ale morții spre deșertul sirian. Estimările victimelor merg de la câteva sute de mii la peste un milion de oameni.</p>
+<div class="note disputat"><b>Disputat</b>Majoritatea istoricilor și multe state, inclusiv parlamente europene, numesc aceste evenimente genocid. Statul turc recunoaște că au existat morți în masă, dar respinge termenul și intenția de exterminare. Faptele (deportările, masacrele, amploarea) sunt bine documentate; disputa privește calificarea lor.</div>
+<div class="note retine" data-fact-ids="imperiul-otoman-f-0044 imperiul-otoman-f-0045 imperiul-otoman-f-0046"><b>Reține</b><ul>
+ <li>1915: deportările și masacrele armenilor.</li>
+ <li>Gallipoli 1915–1916: eșecul Aliaților; Mustafa Kemal se remarcă.</li>
+ <li>Sultanatul abolit la 1 noiembrie 1922; republica, 29 octombrie 1923; califatul, martie 1924.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c10">
+<div class="num">APLICAT</div>
+<h2>Documente și momente-cheie</h2>
+<p>Șase texte care marchează schimbări de direcție. Pentru fiecare: ce spunea și de ce contează. Rezumatele sunt scrise cu cuvintele noastre, nu citate.</p>
+<div class="card" id="doc">
+ <div class="row" role="group" aria-label="Document">
+  <button type="button" data-k="kn" aria-pressed="true">Kanunname</button>
+  <button type="button" data-k="kr" aria-pressed="false">Karlowitz</button>
+  <button type="button" data-k="kk" aria-pressed="false">Küçük Kaynarca</button>
+  <button type="button" data-k="gu" aria-pressed="false">Gülhane</button>
+  <button type="button" data-k="ke" aria-pressed="false">Constituția 1876</button>
+  <button type="button" data-k="la" aria-pressed="false">Lausanne</button>
+ </div>
+ <div class="panel" id="doc-out" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="ch" id="c11">
+<div class="num">RECAPITULARE</div>
+<h2>Cum se leagă totul</h2>
+<p>Fiecare capitol răspunde la o întrebare ridicată de cel dinainte.</p>
+<div class="map">
+ <a href="#c1"><b>Originile</b><span>Beilic la frontiera Bizanțului; Bursa.</span></a>
+ <div class="link">↓ cum a crescut?</div>
+ <a href="#c2"><b>Spre Europa</b><span>Gallipoli, Edirne, Kosovo; criza de la Ankara.</span></a>
+ <div class="link">↓ și Constantinopolul?</div>
+ <a href="#c3"><b>1453</b><span>Tunuri, corăbii pe uscat, capitală nouă.</span></a>
+ <div class="link">↓ cum se ținea un asemenea stat?</div>
+ <a href="#c4"><b>Instituțiile</b><span>Timar, devșirme, ieniceri, Divan, comunități religioase.</span></a>
+ <div class="link">↓ până unde a ajuns?</div>
+ <a href="#c5"><b>Apogeul</b><span>Selim I, Suleiman; Viena ca limită.</span></a>
+ <div class="link">↓ cine conducea, de fapt?</div>
+ <a href="#c6"><b>Succesiunea</b><span>De la fratricid la kafes; puterea palatului.</span></a>
+ <div class="link">↓ și noi?</div>
+ <a href="#c7"><b>Țările Române</b><span>Suzeranitate, tribut, fanarioți, independență.</span></a>
+ <div class="link">↓ ce s-a schimbat după apogeu?</div>
+ <a href="#c8"><b>Viena și reformele</b><span>Karlowitz, Kaynarca; 1826, Tanzimat, constituție.</span></a>
+ <div class="link">↓ cum s-a terminat?</div>
+ <a href="#c9"><b>Sfârșitul</b><span>Războaie, 1915, abolirea sultanatului, republica.</span></a>
+</div>
+<p style="margin-top:16px">Firul cursului: un stat construit pe un ciclu (cucerire → venituri → armată → cucerire) a crescut cât timp frontiera înainta. Când frontiera s-a oprit, la Viena, ciclul s-a rupt, iar statul a trebuit să se reinventeze. A reușit timp de trei secole, dar nu destul de repede ca să supraviețuiască războaielor industriale.</p>
+</section>
+
+<footer>
+<button type="button" id="quiz" hidden>Exersează în Quiz</button>
+<h3>Surse</h3>
+<ol class="src">
+ <li><a href="https://www.britannica.com/place/Ottoman-Empire">Encyclopaedia Britannica – Ottoman Empire</a></li>
+ <li>Caroline Finkel, „Osman’s Dream: The History of the Ottoman Empire”, 2005</li>
+ <li>Halil İnalcık, „The Ottoman Empire: The Classical Age 1300–1600”, 1973</li>
+ <li>Leslie Peirce, „The Imperial Harem: Women and Sovereignty in the Ottoman Empire”, 1993</li>
+ <li><a href="https://www.britannica.com/event/Armenian-Genocide">Encyclopaedia Britannica – Armenian Genocide</a></li>
+</ol>
+</footer>
+</main>
+
+<script>
+{
+const D = document, R = D.documentElement;
+const $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
+const motion = () => R.getAttribute('data-motion') || 'full';
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = D.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const label = (parent, x, y, s, attrs = {}) => { const t = el('text', { x, y, 'text-anchor': 'middle', 'dominant-baseline': 'middle', ...attrs }, parent); t.textContent = s; return t; };
+const press = (btns, on) => btns.forEach(b => b.setAttribute('aria-pressed', String(b === on)));
+const onResize = (node, fn) => { let w = 0; new ResizeObserver(() => { const nw = node.clientWidth; if (nw && nw !== w) { w = nw; fn(nw); } }).observe(node); };
+const flow = (box, items) => { box.replaceChildren(); items.forEach((t, i) => { if (i) { const a = D.createElement('i'); a.textContent = '↓'; box.append(a); } const d = D.createElement('div'); d.textContent = t; box.append(d); }); };
+/* comutator: date[k] = [pași pentru flow, text] */
+const switcher = (id, data) => {
+  const box = $('#' + id), bs = $$('[data-k]', box), fl = $('#' + id + '-flow'), out = $('#' + id + '-out');
+  const show = k => { const [f, t] = data[k]; if (fl) flow(fl, f); out.innerHTML = t; };
+  bs.forEach(b => b.addEventListener('click', () => { press(bs, b); show(b.dataset.k); }));
+  show(bs[0].dataset.k);
+};
+/* pași: S = [[titlu, text]] */
+const stepper = (id, S, on) => {
+  const st = $('#' + id + '-st'), out = $('#' + id + '-out'), prev = $('#' + id + '-prev'), next = $('#' + id + '-next'), n = $('#' + id + '-n');
+  const chips = S.map(([t]) => { const s = D.createElement('span'); s.textContent = t; st.append(s); return s; });
+  let i = 0;
+  const show = () => {
+    chips.forEach((c, k) => c.className = k === i ? 'cur' : k < i ? 'was' : '');
+    out.innerHTML = `<b>${S[i][0]}.</b> ${S[i][1]}`;
+    prev.disabled = i === 0; next.disabled = i === S.length - 1; n.textContent = `${i + 1} / ${S.length}`;
+    if (on) on(i);
+  };
+  prev.addEventListener('click', () => { if (i) { i--; show(); } });
+  next.addEventListener('click', () => { if (i < S.length - 1) { i++; show(); } });
+  show();
+  return { get i() { return i; }, show };
+};
+
+/* ---------- puntea cu aplicația ---------- */
+const bridge = window.MindScroll;
+const chs = $$('section.ch');
+if (bridge) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) bridge.chapter(chs.indexOf(e.target), chs.length); }), { rootMargin: '-45% 0px -50% 0px' });
+  chs.forEach(c => io.observe(c));
+  const q = $('#quiz'); q.hidden = false; q.addEventListener('click', () => bridge.openQuiz());
+}
+
+/* ---------- animația principală: ciclul cuceririi ---------- */
+{
+  const box = $('#hero'), svg = $('#hero-svg'), leg = $('#hero-leg'), num = $('#hero-num');
+  const bPlay = $('#hero-play'), bNext = $('#hero-next'), bRe = $('#hero-restart');
+  const H = 300;
+  const N = [[.5, .11, ['Cucerire']], [.8, .42, ['Pământ nou', 'în registre']], [.7, .88, ['Timaruri', 'pentru sipahi']], [.3, .88, ['Sipahi', 'și ieniceri']], [.2, .42, ['Armată', 'mai mare']]];
+  const S = [
+    { n: 0, e: 0, t: 'Cucerirea. Armata ia un teritoriu nou la frontieră: întâi Balcanii, apoi Anatolia de est, lumea arabă, Ungaria.' },
+    { n: 1, e: 1, t: 'Pământul nou. Cea mai mare parte devine pământ al statului. Funcționarii trec într-un registru (defter) fiecare sat și ce venituri aduce.' },
+    { n: 2, e: 2, t: 'Timarurile. Veniturile satelor se împart cavalerilor sipahi. Statul nu plătește salarii în bani: plătește cu dreptul de a încasa.' },
+    { n: 3, e: 3, t: 'Armata. Sipahii vin la campanie cu caii și oamenii lor. Alături de ei, ienicerii, recrutați prin devșirme, plătiți din tribut și pradă.' },
+    { n: 4, e: 4, t: 'Ciclul se închide. Mai mult pământ înseamnă mai mulți sipahi și mai mulți bani. Armata crește și poate cuceri și mai departe. Așa a funcționat timp de trei secole.' },
+    { n: 0, down: [0], t: 'Frontiera se oprește. După Viena (1529) și Malta (1565), cuceririle nu mai înaintează. Campaniile devin lungi și scumpe și nu mai aduc pământ nou.' },
+    { n: 2, down: [0, 2], t: 'Ciclul se rupe. Războaiele cu Habsburgii cer infanterie cu arme de foc, nu cavalerie. Statul vinde dreptul de a strânge impozite (iltizam), iar ienicerii, tot mai mulți, se revoltă când nu sunt plătiți.' },
+    { n: -1, down: [0, 1, 2, 3, 4], t: 'Reforma. Ciclul vechi nu mai poate fi reparat. Mahmud II desființează ienicerii (1826), iar Tanzimatul (1839) construiește un stat cu recruți, impozite directe și funcționari plătiți.' }
+  ];
+  let W = 0, step = 0, playing = motion() !== 'off', visible = false, timer = 0, raf = 0, t0 = 0;
+  const gL = el('g', {}, svg), gN = el('g', {}, svg), dot = el('circle', { r: 8, class: 'dot', opacity: 0 }, svg);
+  const P = i => [N[i][0] * W, N[i][1] * H];
+  let lines = [], nodes = [];
+
+  function draw(w) {
+    W = w; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    gL.replaceChildren(); gN.replaceChildren();
+    lines = N.map((_, i) => { const [x1, y1] = P(i), [x2, y2] = P((i + 1) % N.length); return el('line', { x1, y1, x2, y2, class: 'lk' }, gL); });
+    const bw = Math.min(124, W * .33), bh = 48;
+    nodes = N.map(([, , t], i) => {
+      const [x, y] = P(i), g = el('g', {}, gN);
+      const r = el('rect', { x: x - bw / 2, y: y - bh / 2, width: bw, height: bh, rx: 10, class: 'nb' }, g);
+      t.forEach((s, k) => label(g, x, y + (k - (t.length - 1) / 2) * 17, s));
+      return r;
+    });
+    apply();
+  }
+
+  function apply() {
+    const s = S[step];
+    num.textContent = `Pasul ${step + 1} din ${S.length}`;
+    leg.textContent = s.t;
+    lines.forEach((l, i) => l.setAttribute('class', 'lk' + ((s.down || []).includes(i) ? ' down' : s.e === i ? ' hot' : '')));
+    nodes.forEach((r, i) => r.setAttribute('class', 'nb' + (i === s.n ? ' hot' : '')));
+    bNext.disabled = step === S.length - 1;
+    place(motion() === 'full' ? 0 : .5);
+    t0 = performance.now();
+    run();
+  }
+
+  function place(u) {
+    const s = S[step];
+    if (s.e === undefined || !W) { dot.setAttribute('opacity', 0); return; }
+    const [x1, y1] = P(s.e), [x2, y2] = P((s.e + 1) % N.length);
+    dot.setAttribute('opacity', 1);
+    u = .2 + u * .6;
+    dot.setAttribute('transform', `translate(${x1 + (x2 - x1) * u} ${y1 + (y2 - y1) * u})`);
+  }
+
+  const DUR = 2200;
+  function frame(now) {
+    raf = 0;
+    const u = ((now - t0) % DUR) / DUR;
+    place(u < .5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u));
+    if (visible && playing) raf = requestAnimationFrame(frame);
+  }
+
+  function run() {
+    clearTimeout(timer);
+    if (!visible || !playing) { if (raf) cancelAnimationFrame(raf); raf = 0; return; }
+    if (motion() === 'full' && S[step].e !== undefined && !raf) raf = requestAnimationFrame(frame);
+    if (step < S.length - 1) timer = setTimeout(() => { step++; apply(); }, motion() === 'full' ? 6000 : 7500);
+  }
+
+  bPlay.hidden = motion() === 'off';
+  bPlay.addEventListener('click', () => { playing = !playing; bPlay.textContent = playing ? 'Pauză' : 'Continuă'; run(); });
+  bNext.addEventListener('click', () => { if (step < S.length - 1) { step++; apply(); } });
+  bRe.addEventListener('click', () => { step = 0; playing = motion() !== 'off'; bPlay.textContent = 'Pauză'; apply(); });
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; run(); }).observe(box);
+  onResize(svg, draw);
+}
+
+/* ---------- cronologia la scară ---------- */
+{
+  const Y0 = 1299, Y1 = 1924;
+  const ERAS = [[1299, 1453, 'Ascensiune'], [1453, 1566, 'Apogeu'], [1566, 1699, 'Transformare'], [1699, 1908, 'Defensivă și reforme'], [1908, 1924, 'Sfârșit']];
+  const E = [
+    [1299, 'Osman I', 'Data tradițională a începutului. Beilicul lui Osman stă la granița cu Bizanțul.'],
+    [1326, 'Bursa', 'Orhan cucerește Bursa, prima capitală.'],
+    [1354, 'Gallipoli', 'Primul punct de sprijin durabil în Europa, după un cutremur care dărâmă zidurile.'],
+    [1389, 'Kosovo', 'Victorie otomană; sultanul Murad I e ucis în bătălie.'],
+    [1402, 'Ankara', 'Timur îl capturează pe Bayezid I. Urmează unsprezece ani de interregn.'],
+    [1453, 'Constantinopol', 'Mehmed II cucerește orașul pe 29 mai. Devine capitala.'],
+    [1517, 'Egiptul', 'Selim I învinge mamelucii; Mecca și Medina trec sub controlul sultanului.'],
+    [1526, 'Mohács', 'Regatul Ungariei se prăbușește.'],
+    [1529, 'Viena I', 'Primul asediu eșuează. Limita expansiunii în Europa centrală.'],
+    [1566, 'Suleiman moare', 'Sfârșitul celei mai lungi domnii otomane, la asediul cetății Szigetvár.'],
+    [1683, 'Viena II', 'Jan III Sobieski sparge asediul.'],
+    [1699, 'Karlowitz', 'Prima mare pierdere: Ungaria și Transilvania trec la Habsburgi.'],
+    [1774, 'Küçük Kaynarca', 'Pace grea cu Rusia; Crimeea devine „independentă”.'],
+    [1826, 'Ienicerii', 'Mahmud II desființează corpul.'],
+    [1839, 'Tanzimat', 'Edictul de la Gülhane deschide reformele.'],
+    [1878, 'Berlin', 'Independența României, Serbiei și Muntenegrului e recunoscută.'],
+    [1923, 'Republica', 'Sultanatul fusese abolit în 1922; pe 29 octombrie 1923 e proclamată Republica Turcia.']
+  ];
+  const svg = $('#tl-svg'), out = $('#tl-out'), evs = $('#tl-evs'), H = 86;
+  let W = 0, cur = 5, bands = [], ticks = [];
+  const X = y => 6 + (y - Y0) / (Y1 - Y0) * (W - 12);
+  const btns = E.map(([y, t], i) => { const b = D.createElement('button'); b.type = 'button'; b.innerHTML = `<b>${y}</b><span>${t}</span>`; b.addEventListener('click', () => { cur = i; show(); }); evs.append(b); return b; });
+  function draw(w) {
+    W = w; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren();
+    bands = ERAS.map(([a, b], i) => el('rect', { x: X(a), y: 8, width: X(b) - X(a), height: 34, class: 'band', fill: i % 2 ? 'var(--accent)' : 'var(--primary)' }, svg));
+    ticks = E.map(([y]) => el('line', { x1: X(y), x2: X(y), y1: 4, y2: 46, class: 'tick' }, svg));
+    for (let c = 1300; c <= 1900; c += 100) label(svg, X(c), 66, String(c), { opacity: W < 420 && c % 200 ? 0 : 1 });
+    show();
+  }
+  function show() {
+    const [y, t, d] = E[cur], era = ERAS.findIndex(([a, b]) => y >= a && y < b + (b === Y1 ? 1 : 0));
+    press(btns, btns[cur]);
+    ticks.forEach((k, i) => k.setAttribute('class', 'tick' + (i === cur ? ' on' : '')));
+    bands.forEach((b, i) => b.setAttribute('class', 'band' + (i === era ? ' on' : '')));
+    out.innerHTML = `<b>${y} · ${t}.</b> ${d} <br><span style="font-size:14px">Perioada: ${ERAS[era][2]} (${ERAS[era][0]}–${ERAS[era][1]})</span>`;
+  }
+  onResize(svg, draw);
+}
+
+/* ---------- drumul spre Europa ---------- */
+stepper('eu', [
+  ['1326 · Bursa', 'Orhan ia Bursa și o face capitală. Urmează Niceea (1331) și Nicomidia (1337): Anatolia bizantină dispare.'],
+  ['1354 · Gallipoli', 'Un cutremur dărâmă zidurile cetății Gallipoli, iar otomanii o ocupă. Au trecut în Europa, chemați inițial ca aliați într-un război civil bizantin.'],
+  ['anii 1360 · Edirne', 'Adrianopolul devine Edirne și capitala imperiului. Statul își mută centrul în Europa, înaintea cuceririi Constantinopolului.'],
+  ['1389 · Kosovo', 'Coaliția prințului sârb Lazăr e învinsă. Murad I e ucis în timpul bătăliei: singurul sultan otoman mort pe câmpul de luptă.'],
+  ['1396 · Nicopole', 'Bayezid I „Fulgerul” zdrobește o mare cruciadă condusă de Sigismund, regele Ungariei. Cavaleri francezi și burgunzi sunt uciși sau capturați.'],
+  ['1402 · Ankara', 'Timur îl învinge și îl capturează pe Bayezid I, care moare în captivitate în 1403. Fiii lui se războiesc până în 1413, când Mehmed I reunifică statul.'],
+  ['1444 · Varna', 'Murad II învinge cruciada lui Vladislav, rege al Poloniei și Ungariei, și a lui Iancu de Hunedoara. Regele moare. Drumul spre Constantinopol e liber.']
+]);
+
+/* ---------- asediul din 1453 ---------- */
+{
+  const svg = $('#sg-svg'), H = 280;
+  let W = 0, parts = {};
+  const pt = (x, y) => `${(x * W).toFixed(1)},${(y * H).toFixed(1)}`;
+  function draw(w) {
+    W = w; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren(); parts = {};
+    el('rect', { x: 0, y: 0, width: W, height: H, class: 'water' }, svg);
+    parts.west = el('polygon', { points: [pt(0, 0), pt(.3, 0), pt(.3, .2), pt(.24, .3), pt(.24, .9), pt(0, .9)].join(' '), class: 'land hl' }, svg);
+    el('polygon', { points: [pt(.3, 0), pt(.82, 0), pt(.82, .18), pt(.3, .2)].join(' '), class: 'land' }, svg);
+    parts.galata = el('polygon', { points: [pt(.55, 0), pt(.82, 0), pt(.82, .18), pt(.55, .19)].join(' '), class: 'land hl' }, svg);
+    parts.city = el('polygon', { points: [pt(.24, .3), pt(.3, .27), pt(.86, .31), pt(.95, .5), pt(.82, .7), pt(.3, .85), pt(.24, .82)].join(' '), class: 'city hl' }, svg);
+    parts.walls = el('polyline', { points: [pt(.24, .3), pt(.24, .82)].join(' '), class: 'wall hl' }, svg);
+    parts.chain = el('line', { x1: .86 * W, y1: .31 * H, x2: .82 * W, y2: .18 * H, class: 'wall hl', 'stroke-dasharray': '3 3' }, svg);
+    parts.route = el('path', { d: `M${pt(.95, .06)} C${pt(.75, -.02)} ${pt(.6, .06)} ${pt(.5, .23)}`, class: 'route hl' }, svg);
+    parts.bos = el('rect', { x: .86 * W, y: 0, width: .14 * W, height: .3 * H, fill: 'transparent', class: 'hl' }, svg);
+    label(svg, .12 * W, .58 * H, 'Tabăra', {}); label(svg, .12 * W, .58 * H + 17, 'otomană');
+    label(svg, .56 * W, .55 * H, 'Constantinopol');
+    label(svg, .69 * W, .09 * H, 'Galata');
+    label(svg, .42 * W, .235 * H, 'Cornul de Aur', { 'font-size': 14 });
+    label(svg, .93 * W, .7 * H, 'Bosfor', { 'text-anchor': 'end' });
+    label(svg, .5 * W, .95 * H, 'Marea Marmara');
+    sg.show();
+  }
+  const HL = [['bos', 'west'], ['west', 'walls'], ['walls'], ['chain', 'galata'], ['route', 'galata'], ['walls', 'city'], ['city']];
+  const sg = stepper('sg', [
+    ['1452 · Rumeli Hisarı', 'Mehmed II ridică o fortăreață pe malul european al Bosforului, în fața uneia mai vechi de pe malul asiatic. Strâmtoarea e închisă: ajutorul de la Marea Neagră nu mai poate ajunge.'],
+    ['aprilie 1453 · Asediul', 'Armata otomană, de câteva ori mai numeroasă decât apărătorii, se așază în fața zidurilor lui Theodosius, singura latură dinspre uscat.'],
+    ['Tunurile', 'Bombardament zi de zi, cu tunuri uriașe. Cel mai mare e turnat de Orban, un meșter venit din regatul Ungariei. Apărătorii repară noaptea ce se dărâmă ziua.'],
+    ['Lanțul', 'Un lanț închide Cornul de Aur între oraș și Galata. Flota otomană nu poate intra, deci zidurile dinspre golf nu trebuie apărate.'],
+    ['22 aprilie · Corăbiile', 'Mehmed trage câteva zeci de corăbii pe uscat, pe bușteni unși, peste dealul din spatele Galatei. A doua zi, flota e în golf: apărătorii trebuie să-și împartă oamenii și pe acel front.'],
+    ['29 mai · Asaltul', 'Atacul final pornește înainte de zori, în valuri. Apărarea cedează. Constantin al XI-lea moare luptând, iar trupul lui nu e identificat cu certitudine.'],
+    ['După', 'Mehmed II intră în oraș; Sfânta Sofia devine moschee. Orașul, pe care îl va numi tot mai des Istanbul, devine capitala imperiului.']
+  ], i => { for (const k in parts) parts[k].classList.toggle('on', HL[i].includes(k)); });
+  onResize(svg, draw);
+}
+
+/* ---------- instituțiile ---------- */
+switcher('who', {
+  dev: [['Familie creștină dintr-un sat din Balcani', 'Recrutat prin devșirme, adolescent', 'Convertit; învață turca la o familie din Anatolia', 'Ienicer, sau, dacă e remarcat, școala palatului', 'Comandant, guvernator, chiar mare vizir'], 'Exemplul clasic: <b>Sokollu Mehmed Pașa</b>, luat din Bosnia, a ajuns mare vizir (1565–1579) sub trei sultani. Toți erau juridic „robi ai sultanului”: aveau puterea din funcție, nu din familie, și o puteau pierde odată cu viața.'],
+  sip: [['Primește un timar: veniturile câtorva sate', 'Strânge dările țăranilor', 'Primăvara, merge la campanie cu cal, arme și oameni', 'Dacă lipsește de la campanie, pierde timarul'], 'Timarul nu era proprietate: era plata pentru serviciu. Statul obținea astfel o cavalerie mare fără să o plătească în bani. Când războaiele au cerut infanterie cu arme de foc, sistemul și-a pierdut rostul.'],
+  arm: [['Membru al comunității armene', 'Plătește cizye, impozitul pe cap pentru nemusulmani', 'Căsătoria și moștenirea: după regulile propriei biserici', 'Litigiile comerciale cu musulmani: la tribunalul islamic (kadı)'], 'Comunitățile religioase se conduceau singure în multe privințe. Era o toleranță reală, într-o lume în care Europa expulza minorități religioase, dar și o ierarhie: nemusulmanii plăteau mai mult și aveau un statut inferior.'],
+  rea: [['Țăran (reaya), musulman sau creștin', 'Lucrează pământul statului, pe care îl folosește ereditar', 'Plătește dări sipahiului și statului', 'Nu are voie să-și părăsească pământul fără motiv'], 'Majoritatea supușilor erau <b>reaya</b>, adică cei care plăteau impozite, spre deosebire de clasa militar-administrativă (askerî). Registrele fiscale ale statului, defterele, sunt azi una dintre cele mai bogate surse ale istoriei sociale a Balcanilor.']
+});
+
+/* ---------- apogeul ---------- */
+switcher('ap', {
+  e: [['1514 · Chaldiran: safavizii persani învinși', '1516–1517 · mamelucii învinși: Siria, Egipt', 'Controlul asupra Meccăi și Medinei', '1534 · Suleiman ia Bagdadul'], 'Selim I a schimbat natura imperiului: dintr-un stat al frontierei balcanice, a devenit principala putere a lumii islamice sunnite, cu cele mai bogate provincii (Egiptul) și cu prestigiul orașelor sfinte.'],
+  v: [['1521 · Belgradul', '1526 · Mohács: Regatul Ungariei se prăbușește', '1529 · Viena: asediu eșuat', '1541 · Buda anexată'], 'Ungaria s-a rupt în trei: vestul și nordul, habsburgice; centrul, provincie otomană; estul, principatul Transilvaniei, autonom sub suzeranitate otomană. Granița a rămas aproape neschimbată 150 de ani.'],
+  m: [['1522 · Rodos: Cavalerii Ioaniți pleacă', '1538 · Preveza: Barbarossa învinge flota creștină', '1565 · Malta: asediu eșuat', '1571 · Lepanto: înfrângere; flota refăcută într-un an'], 'Sub amiralul Hayreddin Barbarossa, flota otomană a dominat Mediterana. Lepanto a avut un ecou enorm în Europa, dar Cipru, cucerit în același an, a rămas otoman.'],
+  c: [['Mimar Sinan, arhitect-șef', 'Süleymaniye, Istanbul (1550–1557)', 'Selimiye, Edirne (terminată în anii 1570)', 'Legile sistematizate: Kanuni'], 'Sinan a ridicat sute de clădiri: moschei, poduri, băi, școli. Selimiye, cu o cupolă uriașă pe opt stâlpi, e cea pe care el însuși o considera capodopera sa.']
+});
+
+/* ---------- succesiunea ---------- */
+switcher('suc', {
+  f: [['Sultanul moare', 'Vestea e ținută secretă cât se poate', 'Fiul de 25 de ani pornește spre capitală', 'Cine ajunge primul și are ienicerii de partea lui e sultan', 'Frații sunt executați; fiul de 12 ani, la fel'], 'Așa s-au evitat, de cele mai multe ori, războaiele civile ca cel din 1402–1413, dar cu un preț crud. Când Mehmed III a urcat pe tron, în 1595, și-a ucis 19 frați. Regula producea în schimb sultani care guvernaseră deja provincii și conduseseră armate.'],
+  k: [['Sultanul moare', 'Tronul trece la cel mai vârstnic bărbat al dinastiei', 'Fratele de 40 de ani e scos din kafes', 'Fiii rămân în viață, izolați în palat', 'Noul sultan n-a guvernat niciodată nimic'], 'Din 1617, succesiunea după vârstă a înlocuit cursa, iar fratricidul a dispărut treptat. Prinții trăiau în <b>kafes</b> („cușca”), apartamente închise din palat. Dinastia era în siguranță, dar sultanii veneau fără experiență, iar puterea reală trecea la marii viziri și la facțiunile palatului.']
+});
+
+/* ---------- Țările Române ---------- */
+switcher('ro', {
+  tr: [['Secolul XIV: primele confruntări (Mircea cel Bătrân)', 'Secolul XV: tribut și suzeranitate', 'Turnu, Giurgiu, Brăila: raiale, cetăți sub administrare otomană directă', '1595: Călugăreni (Mihai Viteazul)', '1716–1821: domni fanarioți'], 'Domnii erau confirmați, apoi numiți de Poartă, iar tronul se cumpăra tot mai scump. Țara a rămas totuși stat creștin, cu boierime, biserică și legi proprii.'],
+  md: [['Secolul XV: tribut, apoi război', '1475: Vaslui (Ștefan cel Mare)', '1484: Chilia și Cetatea Albă cucerite de otomani', 'Secolul XVI: suzeranitate stabilă', '1711–1821: domni fanarioți'], 'La Vaslui, în ianuarie 1475, Ștefan cel Mare a învins o armată otomană mult mai mare, condusă de Hadâm Suleiman Pașa. Pierderea Chiliei și a Cetății Albe (1484) a tăiat însă Moldova de la gurile Dunării și de la Nistru.'],
+  ts: [['Până în 1526: parte a Regatului Ungariei', 'După Mohács: principat autonom', 'Plătea tribut și recunoștea suzeranitatea Porții', '1699, Karlowitz: trece la Habsburgi'], 'Principatul Transilvaniei s-a născut din prăbușirea Ungariei. Sub suzeranitate otomană, a avut o libertate religioasă neobișnuită pentru Europa vremii.'],
+  db: [['Dobrogea: cucerită la începutul secolului XV', 'Administrată direct, ca parte a imperiului', 'Colonizată cu turci și tătari', 'Banatul: provincia Timișoara, 1552–1716'], 'Spre deosebire de principate, Dobrogea și Banatul au fost provincii otomane propriu-zise. De aici vine moștenirea musulmană turcă și tătară din Dobrogea de azi. Dobrogea a intrat în componența României în 1878.']
+});
+
+/* ---------- sfârșitul ---------- */
+stepper('end', [
+  ['1908 · Junii Turci', 'O revoltă a ofițerilor îl obligă pe Abdülhamid II să repună în vigoare constituția din 1876. Comitetul Uniune și Progres ajunge să conducă statul.'],
+  ['1912–1913 · Balcanii', 'Războaiele balcanice: imperiul pierde aproape tot ce mai avea în Europa.'],
+  ['1914 · Războiul', 'Imperiul intră în Primul Război Mondial alături de Germania și Austro-Ungaria.'],
+  ['1915 · Gallipoli și armenii', 'Aliații încearcă să forțeze Dardanelele și eșuează (1915–1916); Mustafa Kemal se remarcă. În același an încep deportările și masacrele armenilor.'],
+  ['1918 · Mudros', 'Armistițiul de la Mudros (octombrie 1918). Istanbulul e ocupat de Aliați.'],
+  ['1920 · Sèvres', 'Tratatul de la Sèvres ar fi împărțit Anatolia. Mișcarea națională condusă de Mustafa Kemal îl respinge și pornește Războiul de Independență.'],
+  ['1922 · Sultanatul', 'Pe 1 noiembrie, Marea Adunare Națională abolește sultanatul. Mehmed VI pleacă în exil.'],
+  ['1923 · Republica', 'Tratatul de la Lausanne (iulie) recunoaște noul stat. Pe 29 octombrie e proclamată Republica Turcia, cu capitala la Ankara și Mustafa Kemal președinte.'],
+  ['1924 · Califatul', 'În martie, califatul e desființat, iar membrii dinastiei otomane sunt exilați. Șase secole se încheie.']
+]);
+
+/* ---------- documente ---------- */
+switcher('doc', {
+  kn: [null, '<b>Kanunname-ul lui Mehmed II</b> (a doua jumătate a secolului XV). Un cod de legi „laice” ale sultanului (kanun), alături de legea religioasă (șeriat): ierarhia demnitarilor, ceremonialul curții și regula care îngăduia sultanului nou să-și ucidă frații. <i>De ce contează:</i> arată că sultanul legifera singur în domenii pe care legea religioasă nu le acoperea.'],
+  kr: [null, '<b>Pacea de la Karlowitz</b> (1699). Încheie războiul cu Liga Sfântă: Ungaria și Transilvania trec la Habsburgi, Podolia la Polonia, Moreea la Veneția. <i>De ce contează:</i> e prima pace în care imperiul cedează mari teritorii și acceptă mediere străină. Începe epoca defensivă.'],
+  kk: [null, '<b>Pacea de la Küçük Kaynarca</b> (1774). După un război pierdut, Crimeea devine „independentă”, iar Rusia primește acces la Marea Neagră și drepturi legate de o biserică ortodoxă din Istanbul. <i>De ce contează:</i> Rusia anexează Crimeea în 1783 și invocă tratatul ca să se declare protectoarea ortodocșilor. Sultanul e menționat ca autoritate religioasă a musulmanilor din Crimeea, un precedent pentru folosirea titlului de calif.'],
+  gu: [null, '<b>Edictul de la Gülhane</b> (1839). Proclamat în grădina palatului Topkapı: garantează viața, onoarea și bunurile supușilor, promite impozite fixe și recrutare ordonată. <i>De ce contează:</i> deschide Tanzimatul și ideea că toți supușii, de orice religie, sunt egali în fața legii, idee întărită prin edictul din 1856.'],
+  ke: [null, '<b>Constituția din 1876</b> (Kanun-i Esasi). Prima constituție otomană: parlament ales, drepturi garantate, sultanul păstrând puteri mari. <i>De ce contează:</i> Abdülhamid II suspendă parlamentul în 1878, dar textul rămâne un steag. Junii Turci îl repun în vigoare în 1908.'],
+  la: [null, '<b>Tratatul de la Lausanne</b> (1923). Înlocuiește Sèvres-ul și recunoaște granițele noului stat turc. Prevede și un schimb obligatoriu de populație între Grecia și Turcia. <i>De ce contează:</i> e actul internațional de naștere al Turciei moderne. Câteva luni mai târziu, republica e proclamată.']
+});
+}
+</script>
+</body>
+</html>
