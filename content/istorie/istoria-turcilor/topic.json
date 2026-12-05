@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "istoria-turcilor",
+  "domainId": "istorie",
+  "title": "Istoria turcilor",
+  "subtitle": "De la göktürci la seljucizi (secolele VI–XV)",
+  "emoji": "🐎",
+  "order": 4,
+  "theme": {
+    "palette": {
+      "primary": "#1F5F8B",
+      "accent": "#D4A017",
+      "background": "#F3F1E7",
+      "surface": "#FFFFFF",
+      "onBackground": "#1A2230",
+      "onSurface": "#1A2230"
+    },
+    "font": "serif-classic",
+    "background": {
+      "key": "steppe",
+      "speed": 0.8,
+      "density": 1.0
+    },
+    "particle": "sparks"
+  },
+  "attribution": [
+    "Peter B. Golden, «An Introduction to the History of the Turkic Peoples» (1992)",
+    "Carter V. Findley, «The Turks in World History» (2005)",
+    "Encyclopaedia Britannica – Turkic peoples; Seljuq"
+  ]
+}

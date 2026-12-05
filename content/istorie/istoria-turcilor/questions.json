@@ -1,0 +1,554 @@
+{
+  "questions": [
+    {
+      "id": "istoria-turcilor-q-0001",
+      "type": "mcq",
+      "prompt": "Ce desemnează corect termenul „turcic”?",
+      "options": [
+        "Doar populația Turciei",
+        "O familie de limbi și popoarele care le vorbesc",
+        "O religie a stepei",
+        "Un singur imperiu medieval"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Turca e doar una dintre limbile turcice.",
+      "factIds": [
+        "istoria-turcilor-f-0001"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "istoria-turcilor-q-0002",
+      "type": "mcq",
+      "prompt": "Ce înseamnă că limbile turcice sunt aglutinante?",
+      "options": [
+        "Au multe cuvinte împrumutate",
+        "Sufixele se lipesc unul după altul de rădăcină",
+        "Nu au plural",
+        "Folosesc tonuri"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ev-ler-imiz-den: fiecare sufix adaugă un sens.",
+      "factIds": [
+        "istoria-turcilor-f-0002"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "istoria-turcilor-q-0003",
+      "type": "mcq",
+      "prompt": "De ce pluralul turcesc e ba -ler, ba -lar?",
+      "options": [
+        "Depinde de genul substantivului",
+        "Din cauza armoniei vocalice",
+        "Depinde de număr",
+        "E o neregularitate"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Vocala sufixului se potrivește cu vocalele rădăcinii.",
+      "factIds": [
+        "istoria-turcilor-f-0003"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "istoria-turcilor-q-0004",
+      "type": "mcq",
+      "prompt": "Împotriva cui s-a răsculat Bumın Kağan în 552?",
+      "options": [
+        "China Tang",
+        "Confederația rouran",
+        "Persia sasanidă",
+        "Bizanțul"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Răscoala împotriva rouranilor a dat primul Kaganat Turcic.",
+      "factIds": [
+        "istoria-turcilor-f-0005"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "istoria-turcilor-q-0005",
+      "type": "mcq",
+      "prompt": "Ce era kut în concepția turcilor vechi?",
+      "options": [
+        "Un impozit",
+        "Harul de a domni, dat de Tengri",
+        "Un titlu militar",
+        "O armă"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Kaganul domnea prin kutul primit de la cer.",
+      "factIds": [
+        "istoria-turcilor-f-0007"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "istoria-turcilor-q-0006",
+      "type": "mcq",
+      "prompt": "De ce a trimis Bizanțul o solie la turcii occidentali, în 568?",
+      "options": [
+        "Pentru a-i converti",
+        "Pentru o alianță contra Persiei și pentru comerțul cu mătase",
+        "Pentru a cumpăra cai",
+        "Pentru a cere tribut"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Interesul comun: Persia sasanidă și mătasea.",
+      "factIds": [
+        "istoria-turcilor-f-0008"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "istoria-turcilor-q-0007",
+      "type": "mcq",
+      "prompt": "Ce sunt inscripțiile de la Orhon?",
+      "options": [
+        "Coduri de legi otomane",
+        "Cele mai vechi texte lungi în limba turcică",
+        "Cronici chinezești",
+        "Scrisori bizantine"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ridicate în 732 și 735, în Mongolia, cu alfabet runiform.",
+      "factIds": [
+        "istoria-turcilor-f-0010",
+        "istoria-turcilor-f-0011"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "istoria-turcilor-q-0008",
+      "type": "mcq",
+      "prompt": "Ce religie a adoptat kaganul uigur în 762?",
+      "options": [
+        "Budismul",
+        "Islamul",
+        "Maniheismul",
+        "Creștinismul nestorian"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Singurul caz în care maniheismul a fost religie de stat.",
+      "factIds": [
+        "istoria-turcilor-f-0013"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "istoria-turcilor-q-0009",
+      "type": "mcq",
+      "prompt": "Ce religie a adoptat elita hazarilor?",
+      "options": [
+        "Islamul",
+        "Iudaismul",
+        "Creștinismul",
+        "Zoroastrismul"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Un caz rar în istoria stepei.",
+      "factIds": [
+        "istoria-turcilor-f-0015"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "istoria-turcilor-q-0010",
+      "type": "mcq",
+      "prompt": "Ce limbă continuă ramura oghură (bulgară)?",
+      "options": [
+        "Tătara",
+        "Ciuvașa",
+        "Kazaha",
+        "Turkmena"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ciuvașa e singura limbă oghură vie.",
+      "factIds": [
+        "istoria-turcilor-f-0016",
+        "istoria-turcilor-f-0017"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "istoria-turcilor-q-0011",
+      "type": "mcq",
+      "prompt": "Ce înseamnă, după etimologia acceptată, „Teleorman”?",
+      "options": [
+        "Râu negru",
+        "Pădure deasă („nebună”)",
+        "Câmpie largă",
+        "Cetate veche"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Din turcicul deli orman.",
+      "factIds": [
+        "istoria-turcilor-f-0019"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "istoria-turcilor-q-0012",
+      "type": "mcq",
+      "prompt": "Ce afirmație despre numele lui Basarab e corectă?",
+      "options": [
+        "E sigur de origine slavă",
+        "E considerat de mulți de origine cumană, dar ipoteza e discutată",
+        "E un nume latin",
+        "E un titlu otoman"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ipoteza cumană e larg acceptată, dar nu dovedită.",
+      "factIds": [
+        "istoria-turcilor-f-0020"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "istoria-turcilor-q-0013",
+      "type": "mcq",
+      "prompt": "Ce efect a avut bătălia de la Talas (751)?",
+      "options": [
+        "A adus China în Persia",
+        "A lăsat Asia Centrală în sfera islamică",
+        "A distrus Kaganatul Uigur",
+        "A pornit cruciadele"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Retragerea Tang a deschis islamizarea turcilor din regiune.",
+      "factIds": [
+        "istoria-turcilor-f-0023"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "istoria-turcilor-q-0014",
+      "type": "mcq",
+      "prompt": "Ce erau ghulamii sau mamelucii în califatul abbasid?",
+      "options": [
+        "Negustori persani",
+        "Sclavi-soldați, mulți de origine turcică",
+        "Preoți",
+        "Scribi chinezi"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Erau apreciați ca arcași călare.",
+      "factIds": [
+        "istoria-turcilor-f-0024"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "istoria-turcilor-q-0015",
+      "type": "mcq",
+      "prompt": "Care a fost prima dinastie turcică ce a adoptat islamul ca religie de stat?",
+      "options": [
+        "Seljucizii",
+        "Karahanizii",
+        "Ghaznevizii",
+        "Otomanii"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Karahanizii, în secolul al X-lea.",
+      "factIds": [
+        "istoria-turcilor-f-0025"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "istoria-turcilor-q-0016",
+      "type": "mcq",
+      "prompt": "Ce a câștigat Alp Arslan la Manzikert (1071)?",
+      "options": [
+        "Bagdadul",
+        "O victorie asupra Bizanțului, care a deschis Anatolia turcmenilor",
+        "Egiptul",
+        "Constantinopolul"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Romanos IV Diogenes a fost capturat și eliberat.",
+      "factIds": [
+        "istoria-turcilor-f-0031"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "istoria-turcilor-q-0017",
+      "type": "mcq",
+      "prompt": "Din ce ramură turcică descind turcii din Turcia, azerii și turkmenii?",
+      "options": [
+        "Kıpçak",
+        "Oguză",
+        "Karluk",
+        "Oghură"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Seljucizii și otomanii erau oguzi.",
+      "factIds": [
+        "istoria-turcilor-f-0029"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "istoria-turcilor-q-0018",
+      "type": "mcq",
+      "prompt": "Cine erau la început mamelucii Egiptului?",
+      "options": [
+        "Mercenari normanzi",
+        "Mai ales sclavi-soldați kıpçaci",
+        "Nobili arabi",
+        "Prinți mongoli"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Baibars era kıpçak.",
+      "factIds": [
+        "istoria-turcilor-f-0040"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "istoria-turcilor-q-0019",
+      "type": "mcq",
+      "prompt": "Ce imperiu a întemeiat Babur în 1526?",
+      "options": [
+        "Imperiul Safavid",
+        "Imperiul Mogul",
+        "Hoarda de Aur",
+        "Sultanatul de Rum"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "După victoria de la Panipat.",
+      "factIds": [
+        "istoria-turcilor-f-0043"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "istoria-turcilor-q-0020",
+      "type": "fill",
+      "prompt": "În ce an a întemeiat Bumın Kağan primul Kaganat Turcic?",
+      "answers": [
+        "552"
+      ],
+      "hint": "secolul al VI-lea",
+      "explanation": "552, prin răscoala împotriva rouranilor.",
+      "factIds": [
+        "istoria-turcilor-f-0005"
+      ]
+    },
+    {
+      "id": "istoria-turcilor-q-0021",
+      "type": "fill",
+      "prompt": "Cum se numea zeul cerului la turcii vechi?",
+      "answers": [
+        "Tengri",
+        "Tanrı"
+      ],
+      "hint": "o singură vorbă",
+      "explanation": "Tengri dădea kaganului kut.",
+      "factIds": [
+        "istoria-turcilor-f-0007"
+      ]
+    },
+    {
+      "id": "istoria-turcilor-q-0022",
+      "type": "fill",
+      "prompt": "Ce lingvist danez a descifrat inscripțiile de la Orhon?",
+      "answers": [
+        "Vilhelm Thomsen",
+        "Thomsen"
+      ],
+      "hint": "1893",
+      "explanation": "Vilhelm Thomsen.",
+      "factIds": [
+        "istoria-turcilor-f-0011"
+      ]
+    },
+    {
+      "id": "istoria-turcilor-q-0023",
+      "type": "fill",
+      "prompt": "Ce cneaz al Kievului a distrus puterea hazarilor?",
+      "answers": [
+        "Sviatoslav",
+        "Sviatoslav I"
+      ],
+      "hint": "anii 960",
+      "explanation": "Sviatoslav, în anii 960.",
+      "factIds": [
+        "istoria-turcilor-f-0015"
+      ]
+    },
+    {
+      "id": "istoria-turcilor-q-0024",
+      "type": "fill",
+      "prompt": "Ce han cuman s-a refugiat în Ungaria în 1239?",
+      "answers": [
+        "Köten",
+        "Koten",
+        "Kuthen"
+      ],
+      "hint": "fugea de mongoli",
+      "explanation": "Köten și poporul lui.",
+      "factIds": [
+        "istoria-turcilor-f-0021"
+      ]
+    },
+    {
+      "id": "istoria-turcilor-q-0025",
+      "type": "fill",
+      "prompt": "În ce oraș s-a mutat capitala Sultanatului de Rum după 1097?",
+      "answers": [
+        "Konya"
+      ],
+      "hint": "Anatolia centrală",
+      "explanation": "După pierderea Niceei.",
+      "factIds": [
+        "istoria-turcilor-f-0035"
+      ]
+    },
+    {
+      "id": "istoria-turcilor-q-0026",
+      "type": "fill",
+      "prompt": "Ce poet mistic a murit la Konya în 1273?",
+      "answers": [
+        "Rumi",
+        "Mevlana",
+        "Celaleddin Rumi"
+      ],
+      "hint": "dervișii rotitori",
+      "explanation": "Rumi, Mevlana.",
+      "factIds": [
+        "istoria-turcilor-f-0038"
+      ]
+    },
+    {
+      "id": "istoria-turcilor-q-0027",
+      "type": "fill",
+      "prompt": "Ce poet a apărat turcica ceagataică drept limbă literară?",
+      "answers": [
+        "Ali Șir Nevai",
+        "Nevai",
+        "Navoi",
+        "Alisher Navoi"
+      ],
+      "hint": "Herat, secolul XV",
+      "explanation": "Ali Șir Nevai.",
+      "factIds": [
+        "istoria-turcilor-f-0042"
+      ]
+    },
+    {
+      "id": "istoria-turcilor-q-0028",
+      "type": "order",
+      "prompt": "Pune în ordine statele turcice din Mongolia:",
+      "items": [
+        "Primul Kaganat Turcic",
+        "Al doilea Kaganat Turcic",
+        "Kaganatul Uigur",
+        "Regatele uigure din Turfan"
+      ],
+      "explanation": "552, 682, 744, după 840.",
+      "factIds": [
+        "istoria-turcilor-f-0005",
+        "istoria-turcilor-f-0009",
+        "istoria-turcilor-f-0013",
+        "istoria-turcilor-f-0014"
+      ]
+    },
+    {
+      "id": "istoria-turcilor-q-0029",
+      "type": "order",
+      "prompt": "Pune în ordine etapele ascensiunii seljucide:",
+      "items": [
+        "Dandanakan",
+        "Tugrul intră în Bagdad",
+        "Manzikert",
+        "Chemarea la prima cruciadă"
+      ],
+      "explanation": "1040, 1055, 1071, 1095.",
+      "factIds": [
+        "istoria-turcilor-f-0030",
+        "istoria-turcilor-f-0031",
+        "istoria-turcilor-f-0032"
+      ]
+    },
+    {
+      "id": "istoria-turcilor-q-0030",
+      "type": "order",
+      "prompt": "Pune în ordine evenimentele din Anatolia seljucidă:",
+      "items": [
+        "Manzikert",
+        "Pierderea Niceei",
+        "Myriokephalon",
+        "Köse Dağ"
+      ],
+      "explanation": "1071, 1097, 1176, 1243.",
+      "factIds": [
+        "istoria-turcilor-f-0031",
+        "istoria-turcilor-f-0035",
+        "istoria-turcilor-f-0036",
+        "istoria-turcilor-f-0039"
+      ]
+    },
+    {
+      "id": "istoria-turcilor-q-0031",
+      "type": "order",
+      "prompt": "Pune în ordine:",
+      "items": [
+        "Talas",
+        "Mutarea califului la Samarra",
+        "Kutadgu Bilig",
+        "Ain Jalut",
+        "Panipat"
+      ],
+      "explanation": "751, 836, 1069, 1260, 1526.",
+      "factIds": [
+        "istoria-turcilor-f-0023",
+        "istoria-turcilor-f-0024",
+        "istoria-turcilor-f-0027",
+        "istoria-turcilor-f-0040",
+        "istoria-turcilor-f-0043"
+      ]
+    }
+  ]
+}

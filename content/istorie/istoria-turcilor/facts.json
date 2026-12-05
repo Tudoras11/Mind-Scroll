@@ -1,0 +1,444 @@
+{
+  "facts": [
+    {
+      "id": "istoria-turcilor-f-0001",
+      "text": "„Turcic” desemnează o familie de limbi, nu un singur popor: turca, azera, uzbeca, kazaha, kârgâza, turkmena, tătara, uigura, iakuta, ciuvașa. Turca din Turcia e doar cea mai vorbită dintre ele.",
+      "detail": null,
+      "tags": [
+        "limba"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0002",
+      "text": "Limbile turcice sunt aglutinante: sufixele se lipesc unul după altul de rădăcină. În turcă, ev („casă”) + ler + imiz + den dă evlerimizden, „din casele noastre”.",
+      "detail": null,
+      "tags": [
+        "limba"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0003",
+      "text": "Limbile turcice au armonie vocalică: vocalele sufixelor se potrivesc cu cele ale rădăcinii. De aceea pluralul turcesc e ba -ler (evler, „case”), ba -lar (kitaplar, „cărți”).",
+      "detail": null,
+      "tags": [
+        "limba"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0004",
+      "text": "Patria de origine a vorbitorilor de limbi turcice e căutată în stepele Mongoliei și ale Siberiei de sud. Legătura lor cu xiongnu, confederația care a hărțuit China antică, e discutată de istorici.",
+      "detail": null,
+      "tags": [
+        "origini"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0005",
+      "text": "Numele „türk” apare ca nume de stat în 552, când Bumın Kağan s-a răsculat împotriva confederației rouran și a întemeiat primul Kaganat Turcic. Chinezii le spuneau Tujue.",
+      "detail": null,
+      "tags": [
+        "gokturci"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0006",
+      "text": "În câteva decenii, Kaganatul Turcic s-a întins din Manciuria până la Marea Neagră: primul imperiu de stepă care a legat estul și vestul Eurasiei.",
+      "detail": null,
+      "tags": [
+        "gokturci"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0007",
+      "text": "Conducătorul suprem purta titlul de kagan. Puterea lui venea, credeau turcii, de la Tengri, zeul cerului, care îi dădea kut, harul de a domni. Dacă pierdea kutul, putea pierde și tronul.",
+      "detail": null,
+      "tags": [
+        "gokturci"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0008",
+      "text": "În 568, împăratul bizantin Iustin al II-lea a trimis o solie, condusă de Zemarchos, la kaganul turcilor occidentali. Bizanțul și turcii căutau o alianță împotriva Persiei sasanide și pentru comerțul cu mătase.",
+      "detail": null,
+      "tags": [
+        "gokturci"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0009",
+      "text": "Kaganatul s-a rupt în două, unul răsăritean și unul apusean, la sfârșitul secolului al VI-lea, apoi a ajuns sub dominație chineză. Al doilea Kaganat Turcic (682–744) l-a refăcut în Mongolia.",
+      "detail": null,
+      "tags": [
+        "gokturci"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0010",
+      "text": "Inscripțiile de la Orhon, din Mongolia, ridicate în 732 și 735 pentru prințul Kül Tegin și kaganul Bilge, sunt cele mai vechi texte lungi în limba turcică. Sunt scrise cu un alfabet runiform.",
+      "detail": null,
+      "tags": [
+        "orhon"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0011",
+      "text": "Inscripțiile de la Orhon au fost descoperite în 1889, iar lingvistul danez Vilhelm Thomsen le-a descifrat în 1893. Pe ele, kaganul își avertizează poporul să nu se lase sedus de mătasea și vorbele dulci ale Chinei.",
+      "detail": null,
+      "tags": [
+        "orhon"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0012",
+      "text": "Un imperiu de stepă trăia din tributul, comerțul și prăzile luate de la vecinii sedentari, pe care kaganul le redistribuia căpeteniilor. Când redistribuirea se oprea, confederația se destrăma.",
+      "detail": null,
+      "tags": [
+        "stepa"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0013",
+      "text": "Uigurii au condus Mongolia între 744 și 840, cu capitala la Ordu-Balık. Kaganul lor a adoptat maniheismul în 762, singurul caz în care această religie a devenit religie de stat.",
+      "detail": null,
+      "tags": [
+        "uiguri"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0014",
+      "text": "În 840, kârgâzii au distrus Kaganatul Uigur. Uigurii s-au mutat spre sud-vest, în oazele din Turfan și Gansu, unde au întemeiat regate sedentare, cu o cultură scrisă bogată.",
+      "detail": null,
+      "tags": [
+        "uiguri"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0015",
+      "text": "Hazarii au stăpânit stepa dintre Volga și Marea Neagră din secolul al VII-lea până în secolul al X-lea. Elita lor a trecut la iudaism. Puterea lor a fost distrusă de cneazul Sviatoslav al Kievului în anii 960.",
+      "detail": null,
+      "tags": [
+        "vest"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0016",
+      "text": "Bulgarii au fost la origine un popor turcic. O ramură, condusă de Asparuh, a trecut Dunărea și a întemeiat în 681 statul bulgar, care s-a slavizat. Alta a fondat Bulgaria de pe Volga, convertită la islam în 922.",
+      "detail": null,
+      "tags": [
+        "vest"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0017",
+      "text": "Ciuvașii de pe Volga vorbesc singura limbă rămasă din ramura oghură (bulgară) a limbilor turcice, foarte diferită de celelalte.",
+      "detail": null,
+      "tags": [
+        "vest"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0018",
+      "text": "Pecenegii și apoi cumanii au dominat stepa nord-pontică și câmpia Dunării în secolele X–XIII. Pentru bizantini, ruși și unguri au fost pe rând aliați, mercenari și invadatori.",
+      "detail": null,
+      "tags": [
+        "romani"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0019",
+      "text": "Cumanii au lăsat urme în toponimia românească. Teleorman vine, după etimologia acceptată larg, din turcicul deli orman, „pădure nebună”, adică deasă.",
+      "detail": null,
+      "tags": [
+        "romani"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0020",
+      "text": "Numele lui Basarab, întemeietorul Țării Românești, e considerat de mulți istorici de origine cumană. Ipoteza e larg acceptată, dar discutată; originea etnică a familiei rămâne necunoscută.",
+      "detail": null,
+      "tags": [
+        "romani"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0021",
+      "text": "În 1239, fugind de mongoli, hanul cuman Köten s-a refugiat cu poporul său în Ungaria. Urmașii lor s-au asimilat, dar regiunea Kunság („Cumania”) din Ungaria le poartă și azi numele.",
+      "detail": null,
+      "tags": [
+        "romani"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0022",
+      "text": "Codex Cumanicus, un manuscris păstrat la Veneția și datat 1330, cuprinde un dicționar latin-persan-cuman și texte religioase traduse în cumană. E principala sursă despre această limbă.",
+      "detail": null,
+      "tags": [
+        "romani"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0023",
+      "text": "La Talas, în 751, Califatul Abbasid a învins armata dinastiei Tang. Retragerea chineză a lăsat Asia Centrală în sfera de influență islamică, iar turcii de acolo s-au islamizat treptat.",
+      "detail": null,
+      "tags": [
+        "islam"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0024",
+      "text": "Din secolul al IX-lea, califii abbasizi au cumpărat sclavi-soldați turci (ghulam sau mameluci), apreciați ca arcași călare. Califul al-Mu'tasim și-a mutat chiar capitala la Samarra (836), din cauza tensiunilor dintre gărzi și localnici.",
+      "detail": null,
+      "tags": [
+        "islam"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0025",
+      "text": "Karahanizii, în secolul al X-lea, au fost prima dinastie turcică ce a adoptat islamul ca religie de stat. Conversia hanului Satuk Bugra a fost urmată, potrivit cronicilor, de cea a zeci de mii de corturi.",
+      "detail": null,
+      "tags": [
+        "islam"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0026",
+      "text": "Mahmud din Kașgar a scris în anii 1070, la Bagdad, „Compendiul dialectelor turcice”: un dicționar turcic-arab pentru arabi, cu o hartă a lumii turcice. E o comoară pentru istoria limbii.",
+      "detail": null,
+      "tags": [
+        "islam"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0027",
+      "text": "„Kutadgu Bilig” („Știința care aduce fericirea”), scris în 1069 de Yusuf din Balasagun, e o carte despre arta guvernării în versuri, în turcica karahanidă.",
+      "detail": null,
+      "tags": [
+        "islam"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0028",
+      "text": "Ghaznevizii au fost o dinastie întemeiată de un fost sclav-soldat turc, Sebüktigin (977). Fiul lui, Mahmud din Ghazni (998–1030), a făcut expediții repetate în India.",
+      "detail": null,
+      "tags": [
+        "islam"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0029",
+      "text": "Seljucizii erau o căpetenie oguză și urmașii ei. Oguzii (Oğuz) sunt ramura turcică din care descind turcii din Turcia, azerii și turkmenii.",
+      "detail": null,
+      "tags": [
+        "seljucizi"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0030",
+      "text": "La Dandanakan, în 1040, frații seljucizi Tugrul și Çagrı i-au învins pe ghaznevizi și au luat Horasanul. În 1055, Tugrul a intrat în Bagdad și a primit de la calif titlul de sultan.",
+      "detail": null,
+      "tags": [
+        "seljucizi"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0031",
+      "text": "La Manzikert, în 1071, sultanul Alp Arslan l-a învins și l-a capturat pe împăratul bizantin Romanos IV Diogenes, apoi l-a eliberat. Bătălia a deschis Anatolia triburilor turcmene.",
+      "detail": null,
+      "tags": [
+        "seljucizi"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0032",
+      "text": "Pierderea Anatoliei după Manzikert a contribuit la apelul Bizanțului către Occident, care a dus în 1095 la chemarea la prima cruciadă.",
+      "detail": null,
+      "tags": [
+        "seljucizi"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0033",
+      "text": "Sub Malik Șah (1072–1092), Marele Sultanat Seljucid a ajuns la apogeu. Vizirul persan Nizam al-Mulk a creat rețeaua de școli Nizamiyya și a scris un tratat despre guvernare.",
+      "detail": null,
+      "tags": [
+        "seljucizi"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0034",
+      "text": "În 1079, o comisie din care făcea parte Omar Khayyam a creat pentru Malik Șah calendarul Jalali, unul dintre cele mai precise calendare solare ale epocii.",
+      "detail": null,
+      "tags": [
+        "seljucizi"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0035",
+      "text": "Sultanatul Seljucid de Rum s-a format în Anatolia după 1077. Prima capitală, Niceea, a fost pierdută în 1097, la prima cruciadă, iar capitala s-a mutat la Konya.",
+      "detail": null,
+      "tags": [
+        "rum"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0036",
+      "text": "La Myriokephalon, în 1176, sultanul Kılıç Arslan II a învins armata împăratului Manuel I Comnenul. Bizanțul a renunțat de atunci la speranța de a recuceri centrul Anatoliei.",
+      "detail": null,
+      "tags": [
+        "rum"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0037",
+      "text": "Seljucizii de Rum au construit pe drumurile comerciale ale Anatoliei caravanseraiuri fortificate (han), la o zi de mers unul de altul, unde negustorii găseau adăpost și pază.",
+      "detail": null,
+      "tags": [
+        "rum"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0038",
+      "text": "Poetul mistic Celaleddin Rumi (Mevlana) a trăit și a murit la Konya (1273). Discipolii lui au întemeiat ordinul mevlevi, al „dervișilor rotitori”.",
+      "detail": null,
+      "tags": [
+        "rum"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0039",
+      "text": "După înfrângerea de la Köse Dağ (1243), Sultanatul de Rum a devenit vasal mongolilor și s-a destrămat în beilicuri. Unul dintre ele, al lui Osman, avea să devină Imperiul Otoman.",
+      "detail": null,
+      "tags": [
+        "rum"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0040",
+      "text": "Mamelucii Egiptului, care au domnit între 1250 și 1517, erau la început mai ales sclavi-soldați kıpçaci (cumani). Baibars, un kıpçak, a fost printre comandanții care i-au învins pe mongoli la Ain Jalut (1260).",
+      "detail": null,
+      "tags": [
+        "elite"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0041",
+      "text": "Timur (Tamerlan) provenea dintr-un trib mongol turcizat și vorbea turcica ceagataică. În 1402 l-a învins la Ankara pe sultanul otoman Bayezid I.",
+      "detail": null,
+      "tags": [
+        "elite"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0042",
+      "text": "Ali Șir Nevai (1441–1501), poet din Herat, a scris în turcica ceagataică și a susținut, într-un tratat, că turcica e la fel de potrivită pentru poezie ca persana.",
+      "detail": null,
+      "tags": [
+        "elite"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0043",
+      "text": "Babur, un prinț timurid de limbă ceagataică, a câștigat bătălia de la Panipat în 1526 și a întemeiat Imperiul Mogul din India. Memoriile lui, Baburnama, sunt scrise în turcică.",
+      "detail": null,
+      "tags": [
+        "elite"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0044",
+      "text": "Șahul Ismail I, întemeietorul dinastiei safavide a Iranului (1501), a scris poezie în turcica azeră, sub pseudonimul Hatai. Armata lui se sprijinea pe triburi turcmene, kızılbaș.",
+      "detail": null,
+      "tags": [
+        "elite"
+      ],
+      "source": null,
+      "quote": false
+    }
+  ]
+}

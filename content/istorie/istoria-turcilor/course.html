@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Istoria turcilor — cursul</title>
+<style>
+*{box-sizing:border-box}
+html{background:var(--background);color:var(--on-background);font:17px/1.6 var(--font-body,Georgia,serif);-webkit-text-size-adjust:100%}
+html[data-motion="full"]{scroll-behavior:smooth}
+html[data-motion="off"] *{transition:none!important;animation:none!important}
+html[data-motion="reduced"] *{transition-duration:.15s!important}
+body{margin:0;padding:0 16px 24px;overflow-x:hidden}
+main{max-width:840px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display,Georgia,serif);line-height:1.25}
+h1{font-size:30px;margin:24px 0 4px;color:var(--primary)}
+h2{font-size:22px;margin:0 0 12px;color:var(--primary)}
+h3{font-size:18px;margin:20px 0 8px}
+p{margin:0 0 12px}
+.sub{font-size:15px;opacity:.8;margin:0 0 16px}
+a{color:var(--primary)}
+.mono{font-family:var(--font-mono,monospace);font-size:14px}
+.card{background:var(--surface);color:var(--on-surface);border:1px solid color-mix(in srgb,var(--primary) 25%,transparent);border-radius:12px;padding:16px;margin:16px 0}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.kpi{background:var(--surface);color:var(--on-surface);border-radius:12px;padding:12px;border:1px solid color-mix(in srgb,var(--primary) 20%,transparent)}
+.kpi b{display:block;font-size:26px;color:var(--primary);line-height:1.2}
+.kpi span{font-size:14px;line-height:1.35;display:block}
+button{font:inherit;font-size:15px;color:var(--on-surface);min-height:48px;min-width:48px;padding:0 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 55%,transparent);background:color-mix(in srgb,var(--primary) 8%,var(--surface));cursor:pointer;transition:background .2s,opacity .2s}
+button[aria-pressed="true"]{background:var(--primary);color:var(--surface);border-color:var(--primary)}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.toc a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:24px;background:var(--surface);color:var(--on-surface);text-decoration:none;font-size:15px;border:1px solid color-mix(in srgb,var(--primary) 30%,transparent)}
+section.ch{padding-top:28px;margin-top:12px;border-top:1px solid color-mix(in srgb,var(--on-background) 15%,transparent)}
+.num{font-family:var(--font-mono,monospace);font-size:14px;color:var(--primary);letter-spacing:.05em}
+.note{border-radius:10px;padding:12px 14px;margin:16px 0;font-size:16px}
+.note b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:2px 0}
+.retine{background:color-mix(in srgb,var(--primary) 8%,var(--surface));border-left:4px solid var(--primary);color:var(--on-surface)}
+.retine b{color:var(--primary)}
+.gresit{background:color-mix(in srgb,var(--accent) 22%,var(--surface));border-left:4px solid var(--accent);color:var(--on-surface)}
+.disputat{background:color-mix(in srgb,var(--on-surface) 6%,var(--surface));border-left:4px solid color-mix(in srgb,var(--on-surface) 50%,transparent);color:var(--on-surface)}
+.legend{min-height:150px;font-size:16px;margin:8px 0}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:var(--font-body,Georgia,serif);font-size:14px;fill:var(--on-surface)}
+.lk{stroke:color-mix(in srgb,var(--on-surface) 30%,transparent);stroke-width:2.5;fill:none}
+.lk.hot{stroke:var(--primary);stroke-width:4}
+.lk.down{stroke:var(--primary);stroke-dasharray:5 7;opacity:.5}
+.nb{fill:var(--surface);stroke:color-mix(in srgb,var(--primary) 60%,transparent);stroke-width:1.5}
+.nb.hot{fill:color-mix(in srgb,var(--accent) 45%,var(--surface));stroke:var(--primary);stroke-width:2.5}
+.dot{fill:var(--primary)}
+.water{fill:color-mix(in srgb,var(--on-surface) 12%,var(--surface))}
+.land{fill:color-mix(in srgb,var(--on-surface) 4%,var(--surface));stroke:color-mix(in srgb,var(--on-surface) 25%,transparent)}
+.city{fill:color-mix(in srgb,var(--primary) 12%,var(--surface));stroke:color-mix(in srgb,var(--primary) 50%,transparent)}
+.wall{stroke:color-mix(in srgb,var(--on-surface) 55%,transparent);stroke-width:5;fill:none}
+.route{stroke:var(--primary);stroke-width:3;stroke-dasharray:6 6;fill:none}
+.hl{transition:opacity .3s;opacity:.55}
+.hl.on{opacity:1}
+.sg .city.on,.sg .land.on{fill:color-mix(in srgb,var(--accent) 50%,var(--surface))}
+.sg .wall.on{stroke:var(--primary)}
+.band{opacity:.35}
+.band.on{opacity:.9}
+.tick{stroke:var(--primary);stroke-width:2}
+.tick.on{stroke:var(--on-surface);stroke-width:4}
+.states{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.states span{font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--on-surface) 25%,transparent)}
+.states span.cur{background:var(--primary);color:var(--surface);border-color:var(--primary)}
+.states span.was{border-color:var(--primary);color:var(--primary)}
+.panel{background:color-mix(in srgb,var(--accent) 16%,var(--surface));border-radius:10px;padding:12px;margin-top:10px;font-size:16px;min-height:96px}
+.panel b{color:var(--primary)}
+.flow{display:flex;flex-direction:column;gap:4px;font-size:15px;text-align:center;margin-top:10px}
+.flow div{padding:10px;border-radius:8px;background:color-mix(in srgb,var(--on-surface) 6%,transparent)}
+.flow div:last-child{background:color-mix(in srgb,var(--accent) 30%,transparent)}
+.flow i{font-style:normal;opacity:.6;line-height:1}
+.evs{display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px}
+.evs button{text-align:left;display:flex;gap:10px;align-items:center}
+.evs button b{font-family:var(--font-mono,monospace);font-size:14px;min-width:44px}
+.ab{display:grid;gap:8px;margin-top:8px}
+.ab div{border-radius:10px;padding:10px 12px;background:color-mix(in srgb,var(--on-surface) 5%,transparent)}
+.ab div.win{background:color-mix(in srgb,var(--accent) 30%,transparent);outline:2px solid var(--primary)}
+.ab h4{margin:0 0 4px;font-size:15px;color:var(--primary)}
+.ab p{margin:0;font-size:15px}
+.ab p+p{margin-top:4px}
+.map{display:grid;gap:8px}
+.map a{display:block;padding:12px;border-radius:10px;background:var(--surface);color:var(--on-surface);text-decoration:none;border:1px solid color-mix(in srgb,var(--primary) 25%,transparent)}
+.map a b{color:var(--primary);display:block}
+.map a span{font-size:15px}
+.map .link{font-size:14px;text-align:center;color:var(--primary)}
+#quiz{width:100%;min-height:56px;font-size:18px;background:var(--primary);color:var(--surface);border-color:var(--primary);margin:16px 0}
+ol.src li{margin:0;overflow-wrap:anywhere}
+ol.src a{display:block;min-height:48px;padding:12px 0}
+@media (min-width:600px){.kpis{grid-template-columns:repeat(4,1fr)}.map{grid-template-columns:1fr 1fr}.evs{grid-template-columns:1fr 1fr}}
+ul.rib{list-style:none;padding:0;margin:8px 0 0;font-size:15px}
+ul.rib li{padding:8px 10px;border-radius:8px;margin:4px 0;background:color-mix(in srgb,var(--on-surface) 6%,transparent)}
+.verdict{font-size:17px;margin-top:12px;padding:12px;border-radius:10px;background:color-mix(in srgb,var(--primary) 12%,var(--surface))}
+.verdict b{color:var(--primary);font-size:20px}
+</style>
+
+</head>
+<body>
+<main>
+
+<header>
+<h1>Istoria turcilor, de la Mongolia la Anatolia</h1>
+<p class="sub">Popoarele de limbă turcică înainte de Imperiul Otoman: o mie de ani de drum spre vest.</p>
+<p>Când spunem „turci”, ne gândim la Turcia. Dar turca de acolo e doar una dintr-o familie întreagă de limbi, vorbite de la Siberia până în Balcani. Strămoșii acestor popoare apar în istorie în stepele Mongoliei, în secolul al VI-lea. În următorii o mie de ani au întemeiat imperii de stepă, au trecut la islam, au condus Iranul, Egiptul și India și au lăsat urme și în istoria românilor. La final vei ști cine erau göktürcii, cum funcționa un imperiu de stepă, cum au ajuns seljucizii în Anatolia și de unde au pornit otomanii.</p>
+<div class="kpis">
+ <div class="kpi"><b>552</b><span>primul stat care se numește „türk”</span></div>
+ <div class="kpi"><b>732</b><span>inscripțiile de la Orhon, primele texte lungi în turcică</span></div>
+ <div class="kpi"><b>1071</b><span>Manzikert: Anatolia se deschide turcmenilor</span></div>
+ <div class="kpi"><b>1243</b><span>Köse Dağ: Rumul se destramă în beilicuri</span></div>
+</div>
+</header>
+
+<div class="card" id="hero">
+ <div class="num" id="hero-num">Pasul 1 din 8</div>
+ <svg id="hero-svg" height="300" role="img" aria-label="Hartă schematică a Eurasiei: drumurile popoarelor turcice dinspre Mongolia spre vest și sud, pas cu pas"></svg>
+ <div class="legend" id="hero-leg" aria-live="polite"></div>
+ <div class="row">
+  <button id="hero-play" type="button">Pauză</button>
+  <button id="hero-next" type="button">Pas următor</button>
+  <button id="hero-restart" type="button">De la capăt</button>
+ </div>
+</div>
+
+<nav class="toc" aria-label="Cuprins">
+ <a href="#c1">1 · Limba</a><a href="#c2">2 · Göktürcii</a><a href="#c3">3 · Stepa</a><a href="#c4">4 · Uiguri și apus</a><a href="#c5">5 · Cumanii și românii</a><a href="#c6">6 · Islamul</a><a href="#c7">7 · Seljucizii</a><a href="#c8">8 · Rum</a><a href="#c9">9 · Elite turcice</a><a href="#c10">Texte</a><a href="#c11">Recapitulare</a>
+</nav>
+
+<section class="ch" id="c1">
+<div class="num">CAPITOLUL 1</div>
+<h2>„Turcic” e numele unei familii de limbi, nu al unui singur popor</h2>
+<p>La fel cum „latin” cuprinde româna, italiana și spaniola, <b>turcic</b> cuprinde turca, azera, uzbeca, kazaha, kârgâza, turkmena, tătara, uigura, iakuta, ciuvașa și altele. În acest curs, „turcic” înseamnă familia, iar „turc” vorbitorii ei din epoca respectivă.</p>
+<p>Rudenia se vede în vocabular. Alege un cuvânt și compară.</p>
+<div class="card" id="wd">
+ <div class="row" role="group" aria-label="Cuvântul">
+  <button type="button" data-k="su" aria-pressed="true">apă</button>
+  <button type="button" data-k="goz" aria-pressed="false">ochi</button>
+  <button type="button" data-k="bir" aria-pressed="false">unu</button>
+  <button type="button" data-k="dok" aria-pressed="false">nouă</button>
+ </div>
+ <ul class="rib" id="wd-list"></ul>
+ <div class="panel" id="wd-out" aria-live="polite"></div>
+</div>
+<h3>Cuvinte construite din piese</h3>
+<p>Limbile turcice sunt <b>aglutinante</b>: sensul se adaugă prin sufixe lipite unul după altul, fiecare cu un singur rol. Și au <b>armonie vocalică</b>: vocalele sufixelor se potrivesc cu vocalele rădăcinii. Construiește un cuvânt turcesc.</p>
+<div class="card" id="ag">
+ <div class="row" role="group" aria-label="Rădăcina"><button type="button" data-r="ev" aria-pressed="true">ev · casă</button><button type="button" data-r="kitap" aria-pressed="false">kitap · carte</button></div>
+ <div class="row"><button type="button" id="ag-pl" aria-pressed="false">plural</button><button type="button" id="ag-ps" aria-pressed="false">al nostru</button></div>
+ <div class="row" role="group" aria-label="Cazul"><button type="button" data-c="" aria-pressed="true">—</button><button type="button" data-c="abl" aria-pressed="false">din</button><button type="button" data-c="loc" aria-pressed="false">în</button><button type="button" data-c="dat" aria-pressed="false">spre</button></div>
+ <div class="verdict" id="ag-out" aria-live="polite"></div>
+</div>
+<p>De unde vin? Cel mai probabil din stepele Mongoliei și ale Siberiei de sud. Legătura cu <b>xiongnu</b>, confederația care a hărțuit China antică, e discutată: elita lor ar fi putut vorbi o limbă turcică, dar dovezile sunt puține.</p>
+<h3>O mie de ani la scară</h3>
+<div class="card" id="tl">
+ <svg id="tl-svg" height="86" role="img" aria-label="Axa timpului 552–1526, cu evenimentele din curs"></svg>
+ <div class="panel" id="tl-out" aria-live="polite"></div>
+ <div class="evs" id="tl-evs"></div>
+</div>
+<div class="note retine" data-fact-ids="istoria-turcilor-f-0001 istoria-turcilor-f-0002 istoria-turcilor-f-0003 istoria-turcilor-f-0004"><b>Reține</b><ul>
+ <li>Turcic = familie de limbi; turca e doar una dintre ele.</li>
+ <li>Aglutinare: ev-ler-imiz-den = „din casele noastre”.</li>
+ <li>Armonie vocalică: -ler / -lar.</li>
+ <li>Patria de origine: Mongolia și Siberia de sud; legătura cu xiongnu e discutată.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să echivalezi limba cu genetica. Popoarele de limbă turcică s-au amestecat peste tot pe unde au trecut. Un turc din Anatolia, un iakut din Siberia și un uzbec seamănă prin limbă, nu prin origine biologică comună.</div>
+</section>
+
+<section class="ch" id="c2">
+<div class="num">CAPITOLUL 2</div>
+<h2>Göktürcii au creat în 552 primul imperiu care își spunea „türk” și au legat estul de vestul Eurasiei</h2>
+<p>Până în 552, turcii erau fierari în slujba confederației <b>rouran</b>, care domina Mongolia. Căpetenia lor, <b>Bumın</b>, s-a răsculat, a învins-o și și-a luat titlul de <b>kagan</b>, „han al hanilor”. Statul se numește azi <b>primul Kaganat Turcic</b> sau al göktürcilor („turcii cerului”). Chinezii le spuneau Tujue.</p>
+<div class="card" id="gk">
+ <div class="states" id="gk-st"></div>
+ <div class="panel" id="gk-out" aria-live="polite"></div>
+ <div class="row"><button type="button" id="gk-prev">Înapoi</button><button type="button" id="gk-next">Înainte</button><span class="mono" id="gk-n"></span></div>
+</div>
+<p>Kaganul nu domnea doar prin forță. Turcii credeau în <b>Tengri</b>, zeul cerului, care îi dădea conducătorului <b>kut</b>, harul de a domni. Un kagan învins, sărac sau lovit de nenorociri putea fi socotit părăsit de kut, iar căpeteniile se simțeau libere să-l înlocuiască.</p>
+<div class="note retine" data-fact-ids="istoria-turcilor-f-0005 istoria-turcilor-f-0006 istoria-turcilor-f-0007 istoria-turcilor-f-0008 istoria-turcilor-f-0009"><b>Reține</b><ul>
+ <li>552: Bumın se răscoală contra rouranilor; primul Kaganat Turcic.</li>
+ <li>De la Manciuria la Marea Neagră.</li>
+ <li>Kagan, Tengri, kut.</li>
+ <li>568: solia bizantină a lui Zemarchos; alianță contra Persiei, mătase.</li>
+ <li>Ruptura în est și vest; al doilea kaganat, 682–744.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c3">
+<div class="num">CAPITOLUL 3</div>
+<h2>Un imperiu de stepă trăia din ce redistribuia, iar pietrele de la Orhon o spun chiar cu vocea kaganului</h2>
+<p>Nomazii aveau cai, arcași excelenți și mobilitate, dar puține lucruri pe care stepa nu le producea: mătase, cereale, metale prelucrate. Le obțineau de la vecinii sedentari, prin comerț, tribut sau pradă. Kaganul le împărțea căpeteniilor. Cât timp darurile curgeau, confederația ținea. Gândește-te la o coaliție care stă împreună atâta timp cât liderul aduce victorii.</p>
+<p>Încearcă. Ești kagan, iar China tocmai ți-a trimis tributul anual.</p>
+<div class="card" id="kg">
+ <div class="row" role="group" aria-label="Decizia">
+  <button type="button" data-k="share" aria-pressed="true">Împart darurile</button>
+  <button type="button" data-k="keep" aria-pressed="false">Le păstrez</button>
+  <button type="button" data-k="china" aria-pressed="false">Mă mut lângă China</button>
+  <button type="button" data-k="die" aria-pressed="false">Mor fără urmaș clar</button>
+ </div>
+ <div class="flow" id="kg-flow"></div>
+ <div class="panel" id="kg-out" aria-live="polite"></div>
+</div>
+<h3>Inscripțiile de la Orhon</h3>
+<p>În valea Orhonului, în Mongolia, stau stele de piatră ridicate în 732 pentru prințul <b>Kül Tegin</b> și în 735 pentru fratele lui, kaganul <b>Bilge</b>. Sunt cele mai vechi texte lungi în limba turcică, scrise cu un alfabet <b>runiform</b>, cu semne drepte, ușor de scrijelit în piatră. Au fost descoperite în 1889 și descifrate în 1893 de lingvistul danez Vilhelm Thomsen.</p>
+<p>Textul e o lecție politică. Kaganul povestește cum turcii și-au pierdut statul și l-au recâștigat. Își avertizează poporul să nu se lase ademenit de mătasea fină și de vorbele dulci ale Chinei, care i-au supus pe cei ce s-au așezat lângă ea, și îi îndeamnă să rămână în munții lor sacri.</p>
+<div class="note retine" data-fact-ids="istoria-turcilor-f-0010 istoria-turcilor-f-0011 istoria-turcilor-f-0012"><b>Reține</b><ul>
+ <li>Orhon: 732 (Kül Tegin), 735 (Bilge); alfabet runiform.</li>
+ <li>Descoperite în 1889, descifrate de Thomsen în 1893.</li>
+ <li>Imperiul de stepă trăia din redistribuirea tributului, a comerțului și a prăzii.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c4">
+<div class="num">CAPITOLUL 4</div>
+<h2>După göktürci, stepa a dat state foarte diferite: uiguri maniheiști, hazari iudaizați, bulgari slavizați</h2>
+<p>Popoarele turcice au adoptat religia și cultura locurilor în care au ajuns. Alege un popor.</p>
+<div class="card" id="pp">
+ <div class="row" role="group" aria-label="Poporul">
+  <button type="button" data-k="uig" aria-pressed="true">Uigurii</button>
+  <button type="button" data-k="haz" aria-pressed="false">Hazarii</button>
+  <button type="button" data-k="bul" aria-pressed="false">Bulgarii</button>
+ </div>
+ <div class="flow" id="pp-flow"></div>
+ <div class="panel" id="pp-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="istoria-turcilor-f-0013 istoria-turcilor-f-0014 istoria-turcilor-f-0015 istoria-turcilor-f-0016 istoria-turcilor-f-0017"><b>Reține</b><ul>
+ <li>Uigurii: 744–840, Ordu-Balık; maniheism în 762; apoi Turfan și Gansu.</li>
+ <li>Hazarii: elită iudaizată; puterea distrusă de Sviatoslav în anii 960.</li>
+ <li>Bulgarii: Asparuh, 681, Dunărea; Volga, islam în 922.</li>
+ <li>Ciuvașa: singura limbă oghură vie.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>„Bulgarii sunt slavi, deci n-au legătură cu turcii.” Bulgarii de azi vorbesc o limbă slavă, dar numele vine de la elita turcică a lui Asparuh, care s-a contopit cu slavii din Balcani.</div>
+</section>
+
+<section class="ch" id="c5">
+<div class="num">CAPITOLUL 5</div>
+<h2>Pecenegii și cumanii au trăit trei secole lângă strămoșii românilor și le-au lăsat cuvinte și nume</h2>
+<p>Între secolele X și XIII, stepa de la nordul Mării Negre și câmpia Dunării au fost dominate de nomazi turcici: întâi <b>pecenegii</b>, apoi <b>cumanii</b> (numiți de ruși poloveți, iar de ei înșiși kıpçak). Pentru Bizanț, Kiev și Ungaria au fost pe rând aliați, mercenari și invadatori. Populația românească trăia alături de ei.</p>
+<div class="card" id="cu">
+ <div class="row" role="group" aria-label="Urma">
+  <button type="button" data-k="top" aria-pressed="true">Toponime</button>
+  <button type="button" data-k="bas" aria-pressed="false">Basarab</button>
+  <button type="button" data-k="hun" aria-pressed="false">Fuga în Ungaria</button>
+  <button type="button" data-k="cod" aria-pressed="false">Codex Cumanicus</button>
+ </div>
+ <div class="panel" id="cu-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="istoria-turcilor-f-0018 istoria-turcilor-f-0019 istoria-turcilor-f-0020 istoria-turcilor-f-0021 istoria-turcilor-f-0022"><b>Reține</b><ul>
+ <li>Pecenegii, apoi cumanii: secolele X–XIII.</li>
+ <li>Teleorman ← deli orman, „pădure deasă”.</li>
+ <li>Numele Basarab: probabil cuman, ipoteză discutată.</li>
+ <li>1239: Köten fuge în Ungaria; regiunea Kunság.</li>
+ <li>Codex Cumanicus, Veneția, 1330.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să pui toate cuvintele turcești din română pe seama cumanilor. Cele mai multe (cafea, ciorbă, chef, dușman) au venit mai târziu, prin contactul cu Imperiul Otoman, din turca otomană.</div>
+</section>
+
+<section class="ch" id="c6">
+<div class="num">CAPITOLUL 6</div>
+<h2>Turcii au intrat în lumea islamică întâi ca soldați-sclavi, apoi ca dinastii</h2>
+<div class="card" id="is">
+ <div class="states" id="is-st"></div>
+ <div class="panel" id="is-out" aria-live="polite"></div>
+ <div class="row"><button type="button" id="is-prev">Înapoi</button><button type="button" id="is-next">Înainte</button><span class="mono" id="is-n"></span></div>
+</div>
+<p>Tiparul se repetă: un sclav-soldat (<b>ghulam</b> sau <b>mameluc</b>) e cumpărat de copil din stepă, convertit și instruit. Ajunge comandant, iar urmașii lui, sau el însuși, preiau puterea. Ghaznevizii, mamelucii Egiptului și, în parte, devșirme-ul otoman urmează acest model.</p>
+<div class="note retine" data-fact-ids="istoria-turcilor-f-0023 istoria-turcilor-f-0024 istoria-turcilor-f-0025 istoria-turcilor-f-0026 istoria-turcilor-f-0027 istoria-turcilor-f-0028"><b>Reține</b><ul>
+ <li>Talas, 751: Asia Centrală intră în sfera islamică.</li>
+ <li>Ghulami turci la abbasizi; Samarra, 836.</li>
+ <li>Karahanizii: prima dinastie turcică musulmană.</li>
+ <li>Kutadgu Bilig (1069); dicționarul lui Mahmud din Kașgar (anii 1070).</li>
+ <li>Ghaznevizii: Sebüktigin (977), Mahmud (998–1030).</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c7">
+<div class="num">CAPITOLUL 7</div>
+<h2>Seljucizii au dus turcii oguzi de la marginea stepei până la Bagdad și au devenit protectorii califului</h2>
+<p><b>Oguzii</b> erau o confederație de triburi de la est de Marea Caspică. Din ei descind turcii din Turcia, azerii și turkmenii. Familia lui <b>Seljuk</b>, o căpetenie oguză convertită la islam, a condus-o pe drumul spre putere.</p>
+<div class="card" id="sj">
+ <div class="states" id="sj-st"></div>
+ <div class="panel" id="sj-out" aria-live="polite"></div>
+ <div class="row"><button type="button" id="sj-prev">Înapoi</button><button type="button" id="sj-next">Înainte</button><span class="mono" id="sj-n"></span></div>
+</div>
+<p>Seljucizii au fost conducători turci ai unei lumi persane și arabe. Administrația era în mâinile birocraților persani, ca vizirul <b>Nizam al-Mulk</b>, limba culturii era persana, iar legitimitatea venea de la califul arab. Armata și dinastia erau turcice. Combinația aceasta, turcă la vârf și persană în administrație, va trece la otomani.</p>
+<div class="note retine" data-fact-ids="istoria-turcilor-f-0029 istoria-turcilor-f-0030 istoria-turcilor-f-0031 istoria-turcilor-f-0032 istoria-turcilor-f-0033 istoria-turcilor-f-0034"><b>Reține</b><ul>
+ <li>Oguzii: strămoșii turcilor, azerilor, turkmenilor.</li>
+ <li>Dandanakan 1040; Bagdad 1055, Tugrul sultan.</li>
+ <li>Manzikert 1071: Romanos IV capturat; Anatolia deschisă.</li>
+ <li>Apelul bizantin → prima cruciadă (1095).</li>
+ <li>Malik Șah, Nizam al-Mulk; calendarul Jalali (1079), cu Omar Khayyam.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c8">
+<div class="num">CAPITOLUL 8</div>
+<h2>În Anatolia, Sultanatul de Rum a făcut dintr-o provincie bizantină o țară turcească</h2>
+<p>„Rum” înseamnă Roma, adică Bizanțul. Sultanatul s-a numit așa pentru că s-a format pe pământ roman. Două bătălii, la un secol distanță, au decis soarta Anatoliei.</p>
+<div class="card">
+ <div class="ab">
+  <div><h4>Adversarii</h4><p><b>1071, Manzikert:</b> Alp Arslan, Marele Sultanat Seljucid, contra lui Romanos IV Diogenes.</p><p><b>1176, Myriokephalon:</b> Kılıç Arslan II, Sultanatul de Rum, contra lui Manuel I Comnenul.</p></div>
+  <div><h4>Ce s-a întâmplat</h4><p><b>1071:</b> armata bizantină se dezbină; împăratul e capturat și eliberat.</p><p><b>1176:</b> armata bizantină e prinsă în ambuscadă într-un defileu.</p></div>
+  <div class="win"><h4>Ce a decis</h4><p><b>1071:</b> nu înfrângerea în sine, ci războiul civil bizantin de după, în care triburile turcmene au intrat în Anatolia fără să le oprească nimeni.</p><p><b>1176:</b> Bizanțul renunță la speranța de a recuceri centrul Anatoliei.</p></div>
+  <div><h4>Urmarea</h4><p><b>1071:</b> din 1077, Sultanatul de Rum, cu capitala la Niceea; după 1097, la Konya.</p><p><b>1176:</b> Rumul trăiește o epocă de prosperitate: caravanseraiuri, moschei, medrese.</p></div>
+ </div>
+</div>
+<p>Seljucizii de Rum au construit pe drumurile comerciale <b>caravanseraiuri</b> fortificate (<b>han</b>), aflate cam la o zi de mers unul de altul. Negustorii găseau acolo adăpost, pază și grajduri pentru cămile. La Konya a trăit și a murit, în 1273, poetul mistic <b>Celaleddin Rumi</b> (Mevlana), al cărui ordin, al mevlevilor, e cunoscut pentru „dervișii rotitori”.</p>
+<p>În 1243, la <b>Köse Dağ</b>, mongolii au învins armata Rumului. Sultanatul a devenit vasal, apoi s-a destrămat în <b>beilicuri</b> turcmene. Unul dintre ele, la granița cu Bizanțul, era al lui Osman. Povestea continuă în cursul despre Imperiul Otoman.</p>
+<div class="note retine" data-fact-ids="istoria-turcilor-f-0035 istoria-turcilor-f-0036 istoria-turcilor-f-0037 istoria-turcilor-f-0038 istoria-turcilor-f-0039"><b>Reține</b><ul>
+ <li>Rum: din 1077; Niceea pierdută în 1097; capitala, Konya.</li>
+ <li>Myriokephalon, 1176: Kılıç Arslan II contra lui Manuel I.</li>
+ <li>Caravanseraiurile (han), la o zi de mers.</li>
+ <li>Rumi, Konya, 1273; mevlevii.</li>
+ <li>Köse Dağ, 1243 → beilicuri → otomanii.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c9">
+<div class="num">CAPITOLUL 9</div>
+<h2>Elitele turcice au condus Egiptul, Asia Centrală, India și Iranul</h2>
+<p>În secolele XIII–XVI, oamenii de limbă turcică erau la conducerea a jumătate din lumea islamică, adesea ca elită militară peste popoare care vorbeau alte limbi.</p>
+<div class="card" id="el">
+ <div class="row" role="group" aria-label="Elita">
+  <button type="button" data-k="mam" aria-pressed="true">Mamelucii</button>
+  <button type="button" data-k="tim" aria-pressed="false">Timur</button>
+  <button type="button" data-k="nev" aria-pressed="false">Nevai</button>
+  <button type="button" data-k="bab" aria-pressed="false">Babur</button>
+  <button type="button" data-k="ism" aria-pressed="false">Ismail</button>
+ </div>
+ <div class="panel" id="el-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="istoria-turcilor-f-0040 istoria-turcilor-f-0041 istoria-turcilor-f-0042 istoria-turcilor-f-0043 istoria-turcilor-f-0044"><b>Reține</b><ul>
+ <li>Mamelucii (1250–1517): kıpçaci; Ain Jalut, 1260.</li>
+ <li>Timur: trib mongol turcizat, turcica ceagataică; Ankara, 1402.</li>
+ <li>Ali Șir Nevai: turcica, limbă de poezie.</li>
+ <li>Babur: Panipat, 1526; Baburnama în turcică.</li>
+ <li>Ismail I: poezie în azeră, ca Hatai.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c10">
+<div class="num">APLICAT</div>
+<h2>Texte și momente-cheie</h2>
+<p>Cinci texte prin care turcii vechi ne vorbesc direct. Pentru fiecare: ce e și de ce contează. Rezumatele sunt scrise cu cuvintele noastre.</p>
+<div class="card" id="tx">
+ <div class="row" role="group" aria-label="Textul">
+  <button type="button" data-k="orh" aria-pressed="true">Orhon</button>
+  <button type="button" data-k="kut" aria-pressed="false">Kutadgu Bilig</button>
+  <button type="button" data-k="div" aria-pressed="false">Dicționarul lui Kașgari</button>
+  <button type="button" data-k="cod" aria-pressed="false">Codex Cumanicus</button>
+  <button type="button" data-k="bab" aria-pressed="false">Baburnama</button>
+ </div>
+ <div class="panel" id="tx-out" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="ch" id="c11">
+<div class="num">RECAPITULARE</div>
+<h2>Cum se leagă totul</h2>
+<div class="map">
+ <a href="#c1"><b>Limba</b><span>O familie de limbi aglutinante, cu armonie vocalică.</span></a>
+ <div class="link">↓ unde apar întâi în istorie?</div>
+ <a href="#c2"><b>Göktürcii</b><span>552; kagan, Tengri, kut; de la Manciuria la Marea Neagră.</span></a>
+ <div class="link">↓ cum se ținea un asemenea imperiu?</div>
+ <a href="#c3"><b>Stepa</b><span>Redistribuire; inscripțiile de la Orhon.</span></a>
+ <div class="link">↓ ce a urmat?</div>
+ <a href="#c4"><b>Uiguri și apus</b><span>Maniheism, iudaism, slavizare.</span></a>
+ <div class="link">↓ și pe la noi?</div>
+ <a href="#c5"><b>Cumanii și românii</b><span>Teleorman, Basarab, Codex Cumanicus.</span></a>
+ <div class="link">↓ cum au ajuns la sud?</div>
+ <a href="#c6"><b>Islamul</b><span>Talas, ghulami, karahanizi, ghaznevizi.</span></a>
+ <div class="link">↓ cine a unificat?</div>
+ <a href="#c7"><b>Seljucizii</b><span>Bagdad 1055, Manzikert 1071, Nizam al-Mulk.</span></a>
+ <div class="link">↓ ce s-a întâmplat în Anatolia?</div>
+ <a href="#c8"><b>Rum</b><span>Konya, caravanseraiuri, Rumi; Köse Dağ → beilicuri.</span></a>
+ <div class="link">↓ și în restul lumii?</div>
+ <a href="#c9"><b>Elite turcice</b><span>Mameluci, Timur, Babur, Ismail.</span></a>
+</div>
+<p style="margin-top:16px">Firul cursului: un popor de stepă își face un imperiu în Mongolia, apoi ramurile lui pleacă spre vest și sud. Pe drum își schimbă religia, se amestecă, iau administrația de la perși și dau soldați și dinastii lumii islamice. Ultima mare ramură, a oguzilor, ajunge în Anatolia, iar din beilicurile ei se naște Imperiul Otoman.</p>
+</section>
+
+<footer>
+<button type="button" id="quiz" hidden>Exersează în Quiz</button>
+<h3>Surse</h3>
+<ol class="src">
+ <li>Peter B. Golden, „An Introduction to the History of the Turkic Peoples”, 1992</li>
+ <li>Carter V. Findley, „The Turks in World History”, 2005</li>
+ <li><a href="https://www.britannica.com/topic/Turkic-peoples">Encyclopaedia Britannica – Turkic peoples</a></li>
+ <li><a href="https://www.britannica.com/topic/Seljuq">Encyclopaedia Britannica – Seljuq</a></li>
+ <li><a href="https://www.britannica.com/topic/Orkhon-inscriptions">Encyclopaedia Britannica – Orkhon inscriptions</a></li>
+</ol>
+</footer>
+</main>
+
+<script>
+{
+const D = document, R = D.documentElement;
+const $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
+const motion = () => R.getAttribute('data-motion') || 'full';
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = D.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const label = (parent, x, y, s, attrs = {}) => { const t = el('text', { x, y, 'text-anchor': 'middle', 'dominant-baseline': 'middle', ...attrs }, parent); t.textContent = s; return t; };
+const press = (btns, on) => btns.forEach(b => b.setAttribute('aria-pressed', String(b === on)));
+const onResize = (node, fn) => { let w = 0; new ResizeObserver(() => { const nw = node.clientWidth; if (nw && nw !== w) { w = nw; fn(nw); } }).observe(node); };
+const li = t => { const e = D.createElement('li'); e.textContent = t; return e; };
+const flow = (box, items) => { box.replaceChildren(); items.forEach((t, i) => { if (i) { const a = D.createElement('i'); a.textContent = '↓'; box.append(a); } const d = D.createElement('div'); d.textContent = t; box.append(d); }); };
+const switcher = (id, data) => {
+  const box = $('#' + id), bs = $$('[data-k]', box), fl = $('#' + id + '-flow'), out = $('#' + id + '-out');
+  const show = k => { const [f, t] = data[k]; if (fl) flow(fl, f); out.innerHTML = t; };
+  bs.forEach(b => b.addEventListener('click', () => { press(bs, b); show(b.dataset.k); }));
+  show(bs[0].dataset.k);
+};
+const stepper = (id, S) => {
+  const st = $('#' + id + '-st'), out = $('#' + id + '-out'), prev = $('#' + id + '-prev'), next = $('#' + id + '-next'), n = $('#' + id + '-n');
+  const chips = S.map(([t]) => { const s = D.createElement('span'); s.textContent = t; st.append(s); return s; });
+  let i = 0;
+  const show = () => {
+    chips.forEach((c, k) => c.className = k === i ? 'cur' : k < i ? 'was' : '');
+    out.innerHTML = `<b>${S[i][0]}.</b> ${S[i][1]}`;
+    prev.disabled = i === 0; next.disabled = i === S.length - 1; n.textContent = `${i + 1} / ${S.length}`;
+  };
+  prev.addEventListener('click', () => { if (i) { i--; show(); } });
+  next.addEventListener('click', () => { if (i < S.length - 1) { i++; show(); } });
+  show();
+};
+
+/* ---------- puntea cu aplicația ---------- */
+const bridge = window.MindScroll;
+const chs = $$('section.ch');
+if (bridge) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) bridge.chapter(chs.indexOf(e.target), chs.length); }), { rootMargin: '-45% 0px -50% 0px' });
+  chs.forEach(c => io.observe(c));
+  const q = $('#quiz'); q.hidden = false; q.addEventListener('click', () => bridge.openQuiz());
+}
+
+/* ---------- animația principală: drumul spre vest ---------- */
+{
+  const box = $('#hero'), svg = $('#hero-svg'), leg = $('#hero-leg'), num = $('#hero-num');
+  const bPlay = $('#hero-play'), bNext = $('#hero-next'), bRe = $('#hero-restart');
+  const H = 300;
+  const PL = { mon: [.9, .2, 'Mongolia'], tur: [.76, .38, 'Turfan'], buh: [.6, .48, 'Asia Centrală'], irn: [.52, .66, 'Iran'], bag: [.38, .8, 'Bagdad'], vol: [.48, .14, 'Volga'], pon: [.28, .2, 'Stepa pontică'], dun: [.08, .36, 'Dunărea'], ana: [.24, .62, 'Anatolia'], egy: [.12, .9, 'Egipt'], ind: [.74, .86, 'India'] };
+  const S = [
+    { r: [['mon', 'pon']], t: '552 · Göktürcii. Din Mongolia, primul Kaganat Turcic se întinde în câteva decenii până la Marea Neagră.' },
+    { r: [['vol', 'dun']], p: ['vol'], t: 'Secolele VII–X · Hazarii stăpânesc stepa de la Volga. Bulgarii lui Asparuh trec Dunărea în 681.' },
+    { r: [['mon', 'tur']], t: '840 · Kârgâzii distrug Kaganatul Uigur. Uigurii se mută în oazele din Turfan.' },
+    { r: [['tur', 'buh'], ['buh', 'bag']], t: 'Secolele IX–X · Islamul. Sclavi-soldați turci ajung la Bagdad; karahanizii din Asia Centrală trec la islam.' },
+    { r: [['buh', 'irn'], ['irn', 'bag']], t: '1040–1055 · Seljucizii. De la Dandanakan până în Bagdad, unde Tugrul primește titlul de sultan.' },
+    { r: [['irn', 'ana']], t: '1071 · Manzikert. Triburile turcmene intră în Anatolia; din 1077, Sultanatul de Rum.' },
+    { r: [['pon', 'dun'], ['pon', 'egy']], t: 'Secolele X–XIII · Pecenegii și cumanii la Dunăre; în 1239, Köten fuge în Ungaria. Sclavi kıpçaci devin mamelucii Egiptului (1250).' },
+    { r: [['ana', 'dun'], ['buh', 'ind']], t: 'După 1300 · Din beilicurile Anatoliei, otomanii trec în Balcani. În 1526, Babur pornește din Asia Centrală și cucerește nordul Indiei.' }
+  ];
+  let W = 0, step = 0, playing = motion() !== 'off', visible = false, timer = 0, raf = 0, t0 = 0;
+  const gS = el('g', {}, svg), gR = el('g', {}, svg), gP = el('g', {}, svg), gD = el('g', {}, svg);
+  const P = k => [PL[k][0] * W, PL[k][1] * H];
+  let dots = [];
+
+  function draw(w) { W = w; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); gS.replaceChildren(); el('ellipse', { cx: .25 * W, cy: .41 * H, rx: .1 * W, ry: 22, class: 'water' }, gS); el('ellipse', { cx: .43 * W, cy: .42 * H, rx: .03 * W, ry: 34, class: 'water' }, gS); label(gS, .25 * W, .41 * H, 'M. Neagră', { opacity: .7 }); apply(); }
+
+  function apply() {
+    const s = S[step], full = motion() === 'full';
+    num.textContent = `Pasul ${step + 1} din ${S.length}`;
+    leg.textContent = s.t;
+    bNext.disabled = step === S.length - 1;
+    if (!W) return;
+    gR.replaceChildren(); gP.replaceChildren(); gD.replaceChildren();
+    const act = new Set([...(s.p || []), ...s.r.flat()]);
+    S.slice(0, step).forEach(p => p.r.forEach(([a, b]) => { const [x1, y1] = P(a), [x2, y2] = P(b); el('line', { x1, y1, x2, y2, class: 'lk' }, gR); }));
+    s.r.forEach(([a, b]) => { const [x1, y1] = P(a), [x2, y2] = P(b); el('line', { x1, y1, x2, y2, class: 'lk hot' }, gR); if (!full) { const ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI; el('polygon', { points: '-9,-7 9,0 -9,7', class: 'dot', transform: `translate(${(x1 + x2) / 2} ${(y1 + y2) / 2}) rotate(${ang})` }, gR); } });
+    for (const k in PL) {
+      const [x, y] = P(k), on = act.has(k);
+      el('circle', { cx: x, cy: y, r: on ? 7 : 4, class: on ? 'nb hot' : 'nb' }, gP);
+      if (on) label(gP, x, y - 16, PL[k][2], { 'text-anchor': PL[k][0] < .2 ? 'start' : PL[k][0] > .8 ? 'end' : 'middle', 'font-weight': 'bold', style: 'paint-order:stroke;stroke:var(--surface);stroke-width:5px' });
+    }
+    dots = full ? s.r.map(() => el('circle', { r: 6, class: 'dot' }, gD)) : [];
+    t0 = performance.now();
+    run();
+  }
+
+  const DUR = 2400;
+  function frame(now) {
+    raf = 0;
+    const u = ((now - t0) % DUR) / DUR, e = u < .5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u);
+    S[step].r.forEach(([a, b], i) => { const [x1, y1] = P(a), [x2, y2] = P(b); dots[i] && dots[i].setAttribute('transform', `translate(${x1 + (x2 - x1) * e} ${y1 + (y2 - y1) * e})`); });
+    if (visible && playing) raf = requestAnimationFrame(frame);
+  }
+
+  function run() {
+    clearTimeout(timer);
+    if (!visible || !playing) { if (raf) cancelAnimationFrame(raf); raf = 0; return; }
+    if (motion() === 'full' && dots.length && !raf) raf = requestAnimationFrame(frame);
+    if (step < S.length - 1) timer = setTimeout(() => { step++; apply(); }, motion() === 'full' ? 6000 : 7500);
+  }
+
+  bPlay.hidden = motion() === 'off';
+  bPlay.addEventListener('click', () => { playing = !playing; bPlay.textContent = playing ? 'Pauză' : 'Continuă'; run(); });
+  bNext.addEventListener('click', () => { if (step < S.length - 1) { step++; apply(); } });
+  bRe.addEventListener('click', () => { step = 0; playing = motion() !== 'off'; bPlay.textContent = 'Pauză'; apply(); });
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; run(); }).observe(box);
+  onResize(svg, draw);
+}
+
+/* ---------- cuvinte ---------- */
+{
+  const L = ['Turcă', 'Azeră', 'Uzbecă', 'Kazahă', 'Kârgâză', 'Iakută', 'Ciuvașă'];
+  const Wd = {
+    su: [['su', 'su', 'suv', 'su', 'suu', 'uu', 'şyv'], 'Aproape identic de la Istanbul la Bișkek. Iakuta, din nord-estul Siberiei, a pierdut consoana inițială.'],
+    goz: [['göz', 'göz', 'koʻz', 'köz', 'köz', 'xarax', 'kuç'], 'Iakuta folosește alt cuvânt. Ciuvașa păstrează rădăcina, dar transformată după regulile ramurii oghure.'],
+    bir: [['bir', 'bir', 'bir', 'bir', 'bir', 'biir', 'pĕr'], 'Numeralul „unu” e aproape neschimbat în toată familia, cu excepția ciuvașei, unde b- devine p-.'],
+    dok: [['dokuz', 'doqquz', 'toʻqqiz', 'toǵyz', 'toguz', 'toɣus', 'tăxăr'], 'Aici se vede regula ciuvașei: unde celelalte limbi au <b>z</b>, ea are <b>r</b>. E semnul ramurii oghure, din care făcea parte și limba bulgarilor lui Asparuh.']
+  };
+  const list = $('#wd-list'), out = $('#wd-out'), bs = $$('#wd [data-k]');
+  const show = k => { list.replaceChildren(...L.map((l, i) => li(`${l}: ${Wd[k][0][i]}`))); out.innerHTML = Wd[k][1]; };
+  bs.forEach(b => b.addEventListener('click', () => { press(bs, b); show(b.dataset.k); }));
+  show('su');
+}
+
+/* ---------- aglutinare ---------- */
+{
+  const rb = $$('#ag [data-r]'), cb = $$('#ag [data-c]'), pl = $('#ag-pl'), ps = $('#ag-ps'), out = $('#ag-out');
+  let root = 'ev', cas = '';
+  const V = { ev: { pl: 'ler', ps: 'imiz', abl: 'den', loc: 'de', dat: 'e', m: 'casă' }, kitap: { pl: 'lar', ps: 'ımız', abl: 'dan', loc: 'da', dat: 'a', m: 'carte' } };
+  const RO = { pl: 'plural', ps: 'al nostru', abl: 'din', loc: 'în', dat: 'spre' };
+  const join = (w, s) => /[aeıioöuü]/.test(s[0]) && w.endsWith('p') ? w.slice(0, -1) + 'b' + s : s[0] === 'd' && /[pçtkfhsş]$/.test(w) ? w + 't' + s.slice(1) : w + s;
+  const show = () => {
+    const v = V[root], parts = [[root, v.m]];
+    if (pl.getAttribute('aria-pressed') === 'true') parts.push([v.pl, RO.pl]);
+    if (ps.getAttribute('aria-pressed') === 'true') parts.push([v.ps, RO.ps]);
+    if (cas) parts.push([v[cas], RO[cas]]);
+    const w = parts.slice(1).reduce((x, [s]) => join(x, s), root);
+    out.innerHTML = `<b>${w}</b><br><span style="font-size:15px">${parts.map(([s, m]) => `${s} = ${m}`).join(' · ')}</span>` + (root === 'kitap' && parts.length > 1 ? '<br><span style="font-size:15px">Atenție la -p: înaintea unei vocale devine -b (kitabımız), iar după p, d devine t (kitaptan).</span>' : '');
+  };
+  rb.forEach(b => b.addEventListener('click', () => { press(rb, b); root = b.dataset.r; show(); }));
+  cb.forEach(b => b.addEventListener('click', () => { press(cb, b); cas = b.dataset.c; show(); }));
+  [pl, ps].forEach(b => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); show(); }));
+  show();
+}
+
+/* ---------- cronologie ---------- */
+{
+  const Y0 = 552, Y1 = 1526;
+  const E = [[552, 'Kaganatul Turcic', 'Bumın se răscoală împotriva rouranilor.'], [568, 'Solia lui Zemarchos', 'Bizanțul caută alianța turcilor occidentali.'], [681, 'Asparuh', 'Bulgarii trec Dunărea.'], [732, 'Orhon', 'Stela lui Kül Tegin; în 735, a lui Bilge.'], [744, 'Uigurii', 'Kaganatul Uigur ia locul celui turcic.'], [751, 'Talas', 'Abbasizii învin armata Tang.'], [840, 'Kârgâzii', 'Kaganatul Uigur e distrus.'], [922, 'Volga', 'Bulgaria de pe Volga trece la islam.'], [1040, 'Dandanakan', 'Seljucizii îi înving pe ghaznevizi.'], [1055, 'Bagdad', 'Tugrul primește titlul de sultan.'], [1071, 'Manzikert', 'Alp Arslan îl capturează pe Romanos IV.'], [1176, 'Myriokephalon', 'Rumul învinge Bizanțul.'], [1243, 'Köse Dağ', 'Mongolii înving Rumul.'], [1260, 'Ain Jalut', 'Mamelucii opresc mongolii.'], [1402, 'Ankara', 'Timur îl învinge pe Bayezid I.'], [1526, 'Panipat', 'Babur întemeiază Imperiul Mogul.']];
+  const svg = $('#tl-svg'), out = $('#tl-out'), evs = $('#tl-evs'), H = 86;
+  let W = 0, cur = 10, ticks = [];
+  const X = y => 6 + (y - Y0) / (Y1 - Y0) * (W - 12);
+  const btns = E.map(([y, t], i) => { const b = D.createElement('button'); b.type = 'button'; b.innerHTML = `<b>${y}</b><span>${t}</span>`; b.addEventListener('click', () => { cur = i; show(); }); evs.append(b); return b; });
+  function draw(w) {
+    W = w; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren();
+    el('rect', { x: X(Y0), y: 8, width: X(Y1) - X(Y0), height: 34, class: 'band', fill: 'var(--primary)' }, svg);
+    ticks = E.map(([y]) => el('line', { x1: X(y), x2: X(y), y1: 4, y2: 46, class: 'tick' }, svg));
+    for (let c = 600; c <= 1500; c += 100) label(svg, X(c), 66, String(c), { opacity: W < 520 && c % 300 ? 0 : 1 });
+    show();
+  }
+  function show() { const [y, t, d] = E[cur]; press(btns, btns[cur]); ticks.forEach((k, i) => k.setAttribute('class', 'tick' + (i === cur ? ' on' : ''))); out.innerHTML = `<b>${y} · ${t}.</b> ${d}`; }
+  onResize(svg, draw);
+}
+
+/* ---------- göktürcii ---------- */
+stepper('gk', [
+  ['552 · Răscoala', 'Bumın îi învinge pe rourani și devine kagan. Moare în același an; fiii și fratele lui duc mai departe cuceririle.'],
+  ['Două aripi', 'Imperiul are o aripă răsăriteană, în Mongolia, și una apuseană, condusă de Istemi, fratele lui Bumın, până în Asia Centrală. Împreună merg din Manciuria până la Marea Neagră.'],
+  ['568 · Bizanțul', 'Iustin al II-lea trimite o solie, condusă de Zemarchos, la turcii occidentali. Ambii au un dușman comun, Persia sasanidă, și un interes comun: mătasea de pe Drumul Mătăsii.'],
+  ['Sfârșitul secolului VI · Ruptura', 'Războaie de succesiune rup kaganatul în două state rivale. China dinastiei Sui, apoi Tang, profită și le învrăjbește.'],
+  ['630–659 · Sub China', 'Ambele kaganate ajung sub suzeranitatea dinastiei Tang. Căpeteniile turce servesc ca generali chinezi.'],
+  ['682–744 · Al doilea kaganat', 'Ilteriș Kagan reface statul în Mongolia. Fiii lui, Bilge și Kül Tegin, și sfetnicul Tonyukuk îl conduc la apogeu. În 744, uigurii îi iau locul.']
+]);
+
+/* ---------- experimentul kaganului ---------- */
+switcher('kg', {
+  share: [['Împart mătasea și argintul căpeteniilor', 'Căpeteniile primesc daruri și prestigiu', 'Vin cu oamenii lor la următoarea campanie', 'Victorie → mai mult tribut'], 'Asta e mașina imperiului de stepă: <b>redistribuirea</b> ține confederația unită. Generozitatea era o virtute politică, nu doar morală.'],
+  keep: [['Păstrez tributul pentru mine', 'Căpeteniile nu mai primesc nimic', 'Încep să spună că mi-am pierdut kutul', 'Un rival din familie e sprijinit împotriva mea'], 'Fără redistribuire, căpeteniile nu mai au de ce să rămână. Confederația se dezintegrează, iar triburile trec la un alt lider. Așa s-au prăbușit multe imperii de stepă.'],
+  china: [['Mă mut lângă granița Chinei', 'Primesc titluri, mătase, prințese', 'Elita se obișnuiește cu luxul', 'China învrăjbește căpeteniile între ele'], 'Exact de asta îi avertiza kaganul Bilge pe turci, pe stelele de la Orhon: mătasea și vorbele dulci ale Chinei i-au supus pe cei care s-au așezat lângă ea.'],
+  die: [['Mor; am frați și fii', 'Fiecare are susținători printre triburi', 'Succesiunea e disputată', 'Imperiul se rupe între pretendenți'], 'La turcii vechi, puterea aparținea întregii familii domnitoare, nu unui singur moștenitor. De aici, războaie de succesiune aproape la fiecare generație. Așa s-a rupt și primul Kaganat Turcic.']
+});
+
+/* ---------- popoarele ---------- */
+switcher('pp', {
+  uig: [['744: înlocuiesc kaganatul turcic în Mongolia', 'Capitala Ordu-Balık, un oraș adevărat în stepă', '762: kaganul adoptă maniheismul', '840: kârgâzii îi alungă', 'Regate în Turfan și Gansu'], 'Uigurii au fost primii turci care au construit orașe și au trecut de la o economie de stepă la una de oaze. În Turfan au lăsat texte maniheiste, budiste și creștine în turcica veche. Uigurii de azi, din Xinjiang, le poartă numele.'],
+  haz: [['Secolul VII: stăpânii stepei dintre Volga și Marea Neagră', 'Opresc expansiunea arabă spre nord, în Caucaz', 'Secolul VIII–IX: elita trece la iudaism', 'Anii 960: Sviatoslav al Kievului le distruge puterea'], 'Hazarii au fost un stat comercial, care a pus taxe pe drumul blănurilor și al argintului dintre Scandinavia, Rusia și califat. Convertirea elitei la iudaism e unică în istoria stepei.'],
+  bul: [['O confederație turcică la nord de Marea Neagră', '681: Asparuh trece Dunărea; statul bulgar', 'Elita se contopește cu slavii; limba devine slavă', 'Altă ramură: Bulgaria de pe Volga', '922: Volga trece la islam'], 'Ibn Fadlan, solul califului, a descris în 921–922 Bulgaria de pe Volga și conversia ei. Limba ciuvașă, vorbită azi pe Volga, e continuatoarea limbii acestor bulgari.']
+});
+
+/* ---------- cumanii ---------- */
+switcher('cu', {
+  top: [null, '<b>Teleorman</b> vine, după etimologia acceptată larg, din turcicul <i>deli orman</i>, „pădure nebună”, adică foarte deasă. Și alte nume de locuri din Câmpia Română și din Moldova sunt puse pe seama cumanilor. Unele etimologii sunt sigure, altele doar plauzibile.'],
+  bas: [null, 'Numele <b>Basarab</b>, al întemeietorului Țării Românești (secolul al XIV-lea), e explicat de mulți istorici printr-un cuvânt cuman, cu sens apropiat de „tată-conducător”. Ipoteza e larg acceptată, dar <b>discutată</b>. Chiar dacă numele e cuman, el nu spune nimic sigur despre originea etnică a familiei.'],
+  hun: [null, 'În <b>1239</b>, fugind de mongoli, hanul <b>Köten</b> trece cu poporul lui în Ungaria. În 1241, înaintea invaziei mongole, e ucis la Pesta, iar cumanii pleacă o vreme spre Balcani. Revin, se așază în câmpia Ungariei și se asimilează. Regiunea <b>Kunság</b> le poartă și azi numele.'],
+  cod: [null, '<b>Codex Cumanicus</b>, păstrat la Veneția și datat 1330, cuprinde un dicționar latin-persan-cuman, făcut probabil pentru negustori italieni, și texte religioase traduse de misionari. E aproape singura sursă scrisă despre limba cumanilor.']
+});
+
+/* ---------- islamul ---------- */
+stepper('is', [
+  ['751 · Talas', 'Armata califatului abbasid învinge armata dinastiei Tang, cu ajutorul turcilor karluci care schimbă tabăra. China se retrage din Asia Centrală, iar islamul se răspândește printre turcii de acolo.'],
+  ['836 · Samarra', 'Califul al-Mu\'tasim își construiește o gardă de sclavi-soldați turci. Tensiunile cu populația Bagdadului îl fac să mute capitala la Samarra. Gărzile turce ajung să facă și să desfacă califi.'],
+  ['Secolul X · Karahanizii', 'Hanul Satuk Bugra trece la islam. Karahanizii devin prima dinastie turcică musulmană, iar cronicile spun că zeci de mii de corturi i-au urmat.'],
+  ['977 · Ghaznevizii', 'Sebüktigin, un fost sclav-soldat turc, întemeiază o dinastie în Ghazni (Afganistanul de azi). Fiul lui, Mahmud (998–1030), face expediții repetate în India.'],
+  ['1069 · Kutadgu Bilig', 'Yusuf din Balasagun scrie în turcica karahanidă „Știința care aduce fericirea”, un poem despre arta guvernării.'],
+  ['Anii 1070 · Kașgari', 'La Bagdad, Mahmud din Kașgar scrie un dicționar al dialectelor turcice pentru arabi, cu o hartă a lumii turcice. Turcii au devenit o forță pe care lumea islamică trebuie să o înțeleagă.']
+]);
+
+/* ---------- seljucizii ---------- */
+stepper('sj', [
+  ['Secolul X · Seljuk', 'O căpetenie oguză, Seljuk, se convertește la islam și se așază cu oamenii lui lângă Syr Daria.'],
+  ['1040 · Dandanakan', 'Nepoții lui, Tugrul și Çagrı, îi înving pe ghaznevizi și iau Horasanul.'],
+  ['1055 · Bagdad', 'Tugrul intră în Bagdad și îl eliberează pe califul abbasid de sub tutela buyizilor. Califul îi dă titlul de sultan, „cel care deține puterea”.'],
+  ['1071 · Manzikert', 'Alp Arslan îl învinge și îl capturează pe Romanos IV Diogenes, apoi îl eliberează în schimbul unui tratat. Bizanțul intră în război civil, iar Anatolia rămâne deschisă turcmenilor.'],
+  ['1072–1092 · Malik Șah', 'Apogeul. Vizirul Nizam al-Mulk creează școlile Nizamiyya. În 1079, o comisie cu Omar Khayyam alcătuiește calendarul Jalali.'],
+  ['1095 · Cruciada', 'Bizanțul cere ajutorul Occidentului. La Clermont, papa Urban al II-lea cheamă la prima cruciadă.'],
+  ['După 1092 · Fragmentarea', 'Nizam al-Mulk e asasinat, Malik Șah moare în același an. Marele Sultanat se împarte între ramuri ale familiei, iar cruciații găsesc o lume islamică divizată.']
+]);
+
+/* ---------- elitele ---------- */
+switcher('el', {
+  mam: [null, '<b>Mamelucii</b> Egiptului (1250–1517) erau la început mai ales sclavi-soldați <b>kıpçaci</b>, cumpărați din stepa nord-pontică, uneori chiar din aceeași lume cu cumanii de la Dunăre. La Ain Jalut (1260) au oprit mongolii; Baibars, unul dintre comandanți, a devenit apoi sultan. Au domnit până la cucerirea otomană.'],
+  tim: [null, '<b>Timur</b> (Tamerlan) provenea din tribul Barlas, de origine mongolă, dar turcizat. Vorbea turcica ceagataică și scria în persană. A construit un imperiu de la Delhi la Anatolia, iar în 1402, la Ankara, l-a învins și l-a capturat pe sultanul otoman Bayezid I.'],
+  nev: [null, '<b>Ali Șir Nevai</b> (1441–1501), poet și om de stat la Herat, a scris în turcica ceagataică. Într-un tratat, a comparat turcica și persana și a susținut că turcica e la fel de bogată pentru poezie. E considerat părintele literaturii uzbece.'],
+  bab: [null, '<b>Babur</b>, urmaș al lui Timur, a pierdut Samarkandul, a cucerit Kabulul și, în 1526, a învins la Panipat sultanul din Delhi. Așa s-a născut Imperiul Mogul. Memoriile lui, <b>Baburnama</b>, sunt scrise în turcica ceagataică.'],
+  ism: [null, '<b>Ismail I</b> a întemeiat în 1501 dinastia safavidă a Iranului, sprijinit de triburile turcmene <b>kızılbaș</b> („capete roșii”, după bonetele lor). A scris poezie în turcica azeră, sub pseudonimul Hatai. Paradoxal, regele care a făcut din Iran un stat șiit vorbea turcica.']
+});
+
+/* ---------- texte ---------- */
+switcher('tx', {
+  orh: [null, '<b>Inscripțiile de la Orhon</b> (732, 735). Stele de piatră în Mongolia, cu alfabet runiform. <i>Ce sunt:</i> autobiografia politică a kaganilor Bilge și Kül Tegin, scrisă pentru urmași. <i>De ce contează:</i> sunt primele texte lungi în turcică și prima dată când turcii își spun singuri istoria.'],
+  kut: [null, '<b>Kutadgu Bilig</b> (1069). Poem de peste 6.000 de distihuri, de Yusuf din Balasagun. <i>Ce e:</i> o carte despre arta guvernării, sub forma unor dialoguri între un rege și sfetnicii lui. <i>De ce contează:</i> prima mare operă literară turcică islamică.'],
+  div: [null, '<b>Compendiul dialectelor turcice</b> (anii 1070), de Mahmud din Kașgar. <i>Ce e:</i> un dicționar turcic-arab, cu exemple de proverbe și poezie și cu o hartă circulară a lumii. <i>De ce contează:</i> e o fotografie a lumii turcice din secolul al XI-lea, cu dialectele și triburile ei.'],
+  cod: [null, '<b>Codex Cumanicus</b> (1330). Manuscris la Biblioteca Marciana din Veneția. <i>Ce e:</i> un dicționar latin-persan-cuman și texte religioase, printre care ghicitori cumane. <i>De ce contează:</i> e principala sursă despre limba vecinilor de stepă ai românilor medievali.'],
+  bab: [null, '<b>Baburnama</b> (începutul secolului al XVI-lea). Memoriile lui Babur, în turcica ceagataică. <i>Ce e:</i> o autobiografie sinceră: bătălii, înfrângeri, grădini, fructe, păreri despre oameni. <i>De ce contează:</i> e una dintre primele autobiografii ale lumii islamice și un portret direct al unui cuceritor.']
+});
+}
+</script>
+</body>
+</html>
