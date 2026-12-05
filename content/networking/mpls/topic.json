@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "mpls",
+  "domainId": "networking",
+  "title": "MPLS",
+  "subtitle": "Multiprotocol Label Switching",
+  "emoji": "🏷️",
+  "order": 2,
+  "theme": {
+    "palette": {
+      "primary": "#68D391",
+      "accent": "#B794F4",
+      "background": "#0D1117",
+      "surface": "#161B22",
+      "onBackground": "#E6EDF3",
+      "onSurface": "#E6EDF3"
+    },
+    "font": "mono",
+    "background": {
+      "key": "label-swap",
+      "speed": 1.0,
+      "density": 1.0
+    },
+    "particle": "bits"
+  },
+  "attribution": [
+    "RFC 3031 – Multiprotocol Label Switching Architecture",
+    "RFC 3032 – MPLS Label Stack Encoding",
+    "RFC 5036 – LDP Specification",
+    "RFC 4364 – BGP/MPLS IP VPNs",
+    "Documentația Cisco IOS pentru MPLS"
+  ]
+}

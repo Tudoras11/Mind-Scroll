@@ -1,0 +1,548 @@
+{
+  "questions": [
+    {
+      "id": "mpls-q-0001",
+      "type": "mcq",
+      "prompt": "Câți biți are câmpul Label din header-ul MPLS?",
+      "options": [
+        "16",
+        "20",
+        "24",
+        "32"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Header-ul are 32 de biți, din care 20 sunt eticheta; restul sunt TC, S și TTL.",
+      "factIds": [
+        "mpls-f-0004",
+        "mpls-f-0005"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "mpls-q-0002",
+      "type": "mcq",
+      "prompt": "Ce indică bitul S din header-ul MPLS?",
+      "options": [
+        "Că pachetul are prioritate",
+        "Că e ultima etichetă din stivă",
+        "Că eticheta e rezervată",
+        "Că TTL-ul a expirat"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "S = bottom of stack: sub această etichetă urmează payload-ul.",
+      "factIds": [
+        "mpls-f-0007"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "mpls-q-0003",
+      "type": "mcq",
+      "prompt": "Ce face eticheta 3 (implicit null)?",
+      "options": [
+        "Apare în pachet până la egress",
+        "Semnalează penultimului router să scoată eticheta",
+        "Marchează traficul de control",
+        "Indică un pachet IPv6"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Implicit null nu apare niciodată în pachet; e doar semnalul pentru PHP.",
+      "factIds": [
+        "mpls-f-0018",
+        "mpls-f-0017"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "mpls-q-0004",
+      "type": "mcq",
+      "prompt": "De ce ar alege un egress explicit null (eticheta 0) în loc de implicit null?",
+      "options": [
+        "Ca să economisească 4 octeți",
+        "Ca să păstreze biții TC până la el, pentru QoS",
+        "Ca să ascundă miezul din traceroute",
+        "Ca să evite LDP"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Cu explicit null eticheta ajunge la egress, deci și marcajul TC din ea.",
+      "factIds": [
+        "mpls-f-0019"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "mpls-q-0005",
+      "type": "mcq",
+      "prompt": "Ce operație face de obicei un router P din miez?",
+      "options": [
+        "Push",
+        "Swap",
+        "Pop",
+        "Lookup IP complet"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ingress face push, P face swap, penultimul sau egress face pop.",
+      "factIds": [
+        "mpls-f-0012"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "mpls-q-0006",
+      "type": "mcq",
+      "prompt": "Pe ce port și transport rulează sesiunea LDP?",
+      "options": [
+        "UDP 646",
+        "TCP 646",
+        "TCP 179",
+        "UDP 179"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Hello-urile merg pe UDP 646, dar sesiunea propriu-zisă e TCP 646. TCP 179 e BGP.",
+      "factIds": [
+        "mpls-f-0021"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "mpls-q-0007",
+      "type": "mcq",
+      "prompt": "Hello-urile LDP se văd pe link, dar sesiunea nu se ridică. Cauza cea mai probabilă?",
+      "options": [
+        "Bitul S e greșit",
+        "Nu există rută spre adresa de transport a vecinului",
+        "MTU-ul e prea mare",
+        "RD-urile diferă"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Sesiunea TCP are nevoie de rută spre adresa de transport (de obicei loopback-ul).",
+      "factIds": [
+        "mpls-f-0022"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "mpls-q-0008",
+      "type": "mcq",
+      "prompt": "Ce rol are RD-ul într-un MPLS L3VPN?",
+      "options": [
+        "Decide în ce VRF se importă ruta",
+        "Face prefixele clienților unice în BGP",
+        "Alege eticheta de transport",
+        "Criptează traficul"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "RD-ul doar face prefixul unic (VPNv4); importul îl decid RT-urile.",
+      "factIds": [
+        "mpls-f-0029",
+        "mpls-f-0030"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "mpls-q-0009",
+      "type": "mcq",
+      "prompt": "Ce decide în ce VRF intră o rută VPNv4 primită de un PE?",
+      "options": [
+        "Route Distinguisher",
+        "Route Target",
+        "Eticheta de transport",
+        "Next-hop-ul BGP"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "VRF-ul importă rutele care au RT-urile configurate la import.",
+      "factIds": [
+        "mpls-f-0030"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "mpls-q-0010",
+      "type": "mcq",
+      "prompt": "Într-un pachet L3VPN cu două etichete, ce spune eticheta de jos?",
+      "options": [
+        "Drumul prin miez",
+        "VRF-ul în care PE-ul de ieșire pune pachetul",
+        "Clasa QoS",
+        "Numărul de hop-uri rămase"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Eticheta VPN vine din MP-BGP și identifică VRF-ul sau prefixul la PE-ul de ieșire.",
+      "factIds": [
+        "mpls-f-0032"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "mpls-q-0011",
+      "type": "mcq",
+      "prompt": "De ce nu au nevoie routerele P de rutele clienților?",
+      "options": [
+        "Rutele sunt filtrate cu ACL",
+        "Comută doar după eticheta de transport",
+        "Folosesc rute statice",
+        "Primesc doar default route"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Miezul vede doar eticheta de sus, care duce la PE: BGP-free core.",
+      "factIds": [
+        "mpls-f-0011",
+        "mpls-f-0033"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "mpls-q-0012",
+      "type": "mcq",
+      "prompt": "Un pachet IP de 1500 de octeți trece printr-un L3VPN cu două etichete. Ce dimensiune are în miez?",
+      "options": [
+        "1500",
+        "1504",
+        "1508",
+        "1516"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Fiecare etichetă adaugă 4 octeți: 1500 + 2 × 4 = 1508.",
+      "factIds": [
+        "mpls-f-0009"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "mpls-q-0013",
+      "type": "mcq",
+      "prompt": "Loopback-urile PE sunt sumarizate în IGP și VPN-urile cad. De ce?",
+      "options": [
+        "MP-BGP nu suportă sumarizare",
+        "LDP leagă etichete doar pentru prefixe identice în tabela de rutare, deci LSP-ul /32 dispare",
+        "Sumarizarea schimbă RD-ul",
+        "TTL-ul scade prea repede"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Fără FEC-ul /32 exact, nu există LSP spre next-hop-ul BGP.",
+      "factIds": [
+        "mpls-f-0026"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "mpls-q-0014",
+      "type": "mcq",
+      "prompt": "Ce face „no mpls ip propagate-ttl” pe Cisco?",
+      "options": [
+        "Oprește LDP",
+        "Ascunde hop-urile din miez în traceroute",
+        "Dezactivează PHP",
+        "Mărește TTL-ul la 255"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "TTL-ul IP nu mai e copiat în etichetă, deci miezul nu generează ICMP vizibile clientului.",
+      "factIds": [
+        "mpls-f-0027"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "mpls-q-0015",
+      "type": "mcq",
+      "prompt": "Ce calculează CSPF în MPLS TE?",
+      "options": [
+        "Cel mai scurt drum care respectă constrângerile (de ex. lățimea de bandă)",
+        "Eticheta VPN",
+        "Ordinea rutelor BGP",
+        "Tabela ARP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "CSPF = Constrained Shortest Path First, rulat la ingress cu informația din OSPF-TE/IS-IS-TE.",
+      "factIds": [
+        "mpls-f-0036",
+        "mpls-f-0037"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "mpls-q-0016",
+      "type": "mcq",
+      "prompt": "Cu ce protocol se semnalizează clasic tunelele MPLS TE?",
+      "options": [
+        "LDP",
+        "RSVP-TE",
+        "MP-BGP",
+        "PIM"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "RSVP-TE (RFC 3209) rezervă și semnalizează drumul explicit.",
+      "factIds": [
+        "mpls-f-0036"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "mpls-q-0017",
+      "type": "mcq",
+      "prompt": "Ce înlocuiește Segment Routing MPLS?",
+      "options": [
+        "IGP-ul",
+        "Protocoalele de distribuție a etichetelor (LDP/RSVP-TE)",
+        "MP-BGP din L3VPN",
+        "Header-ul MPLS"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "În SR, IGP-ul anunță direct SID-urile; LDP și RSVP nu mai sunt necesare.",
+      "factIds": [
+        "mpls-f-0039"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "mpls-q-0018",
+      "type": "mcq",
+      "prompt": "Care tehnologie face din rețeaua MPLS un switch Ethernet multipunct?",
+      "options": [
+        "VPWS",
+        "VPLS",
+        "6PE",
+        "L3VPN"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "VPLS e multipunct; VPWS e punct la punct (un pseudowire).",
+      "factIds": [
+        "mpls-f-0041",
+        "mpls-f-0042"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "mpls-q-0019",
+      "type": "mcq",
+      "prompt": "Ce face LDP–IGP synchronization?",
+      "options": [
+        "Copiază metricile IGP în LDP",
+        "Ține o legătură în afara drumului IGP până e gata LDP pe ea",
+        "Sincronizează ceasurile routerelor",
+        "Distribuie RT-urile"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Previne trimiterea de trafic etichetat pe o legătură fără etichete.",
+      "factIds": [
+        "mpls-f-0025"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "mpls-q-0020",
+      "type": "fill",
+      "prompt": "Cum se numește grupul de pachete tratate identic de MPLS (același drum, același tratament)?",
+      "answers": [
+        "FEC",
+        "Forwarding Equivalence Class"
+      ],
+      "hint": "trei litere",
+      "explanation": "De obicei un FEC e un prefix IP.",
+      "factIds": [
+        "mpls-f-0014"
+      ]
+    },
+    {
+      "id": "mpls-q-0021",
+      "type": "fill",
+      "prompt": "Ce valoare are eticheta implicit null?",
+      "answers": [
+        "3"
+      ],
+      "hint": "o cifră",
+      "explanation": "Eticheta 3 semnalează PHP.",
+      "factIds": [
+        "mpls-f-0018"
+      ]
+    },
+    {
+      "id": "mpls-q-0022",
+      "type": "fill",
+      "prompt": "Ce EtherType are un cadru Ethernet cu MPLS unicast?",
+      "answers": [
+        "0x8847",
+        "8847"
+      ],
+      "hint": "hex",
+      "explanation": "0x8847 unicast, 0x8848 multicast.",
+      "factIds": [
+        "mpls-f-0008"
+      ]
+    },
+    {
+      "id": "mpls-q-0023",
+      "type": "fill",
+      "prompt": "Cum se numea inițial câmpul TC din header-ul MPLS?",
+      "answers": [
+        "EXP",
+        "experimental"
+      ],
+      "hint": "trei litere",
+      "explanation": "RFC 5462 l-a redenumit Traffic Class.",
+      "factIds": [
+        "mpls-f-0006"
+      ]
+    },
+    {
+      "id": "mpls-q-0024",
+      "type": "fill",
+      "prompt": "Ce tehnică scoate eticheta la penultimul router? (abreviere)",
+      "answers": [
+        "PHP",
+        "Penultimate Hop Popping"
+      ],
+      "hint": "trei litere",
+      "explanation": "Egress-ul evită astfel o căutare dublă.",
+      "factIds": [
+        "mpls-f-0017"
+      ]
+    },
+    {
+      "id": "mpls-q-0025",
+      "type": "fill",
+      "prompt": "Ce protocol schimbă rutele VPNv4 între PE-uri?",
+      "answers": [
+        "MP-BGP",
+        "MPBGP",
+        "BGP",
+        "Multiprotocol BGP"
+      ],
+      "hint": "o extensie BGP",
+      "explanation": "MP-BGP (RFC 4760) transportă familia de adrese VPNv4.",
+      "factIds": [
+        "mpls-f-0031"
+      ]
+    },
+    {
+      "id": "mpls-q-0026",
+      "type": "fill",
+      "prompt": "Câți octeți adaugă o etichetă MPLS?",
+      "answers": [
+        "4",
+        "patru"
+      ],
+      "hint": "o cifră",
+      "explanation": "32 de biți = 4 octeți.",
+      "factIds": [
+        "mpls-f-0009"
+      ]
+    },
+    {
+      "id": "mpls-q-0027",
+      "type": "fill",
+      "prompt": "Care e SRGB-ul implicit pe Cisco (prima valoare)?",
+      "answers": [
+        "16000"
+      ],
+      "hint": "cinci cifre",
+      "explanation": "SRGB-ul implicit Cisco e 16000–23999.",
+      "factIds": [
+        "mpls-f-0040"
+      ]
+    },
+    {
+      "id": "mpls-q-0028",
+      "type": "order",
+      "prompt": "Pune în ordine drumul unui pachet printr-un LSP cu PHP:",
+      "items": [
+        "Ingress LER face push",
+        "Primul router P face swap",
+        "Penultimul router face pop",
+        "Egress-ul face căutare IP"
+      ],
+      "explanation": "Cu PHP, egress-ul primește pachetul fără etichetă.",
+      "factIds": [
+        "mpls-f-0012",
+        "mpls-f-0017"
+      ]
+    },
+    {
+      "id": "mpls-q-0029",
+      "type": "order",
+      "prompt": "Pune în ordine câmpurile header-ului MPLS, de la primul bit:",
+      "items": [
+        "Label (20 biți)",
+        "TC (3 biți)",
+        "S (1 bit)",
+        "TTL (8 biți)"
+      ],
+      "explanation": "Label, TC, S, TTL: 20 + 3 + 1 + 8 = 32.",
+      "factIds": [
+        "mpls-f-0004"
+      ]
+    },
+    {
+      "id": "mpls-q-0030",
+      "type": "order",
+      "prompt": "Pune în ordine pașii prin care se ridică LDP între doi vecini:",
+      "items": [
+        "Hello pe UDP 646 la 224.0.0.2",
+        "Conexiune TCP 646 spre adresa de transport",
+        "Mesaje de inițializare a sesiunii",
+        "Schimb de etichete (label mapping)"
+      ],
+      "explanation": "Descoperire, transport, sesiune, apoi etichete.",
+      "factIds": [
+        "mpls-f-0021",
+        "mpls-f-0022"
+      ]
+    },
+    {
+      "id": "mpls-q-0031",
+      "type": "order",
+      "prompt": "Pune în ordine drumul unei rute de client printr-un L3VPN:",
+      "items": [
+        "CE-ul anunță ruta PE-ului",
+        "PE-ul o pune în VRF și o exportă cu RD și RT",
+        "MP-BGP o duce la PE-ul de la distanță",
+        "PE-ul de la distanță o importă după RT",
+        "CE-ul de la distanță o primește"
+      ],
+      "explanation": "Exportul pune RD și RT; importul se face după RT.",
+      "factIds": [
+        "mpls-f-0029",
+        "mpls-f-0030",
+        "mpls-f-0031"
+      ]
+    }
+  ]
+}
