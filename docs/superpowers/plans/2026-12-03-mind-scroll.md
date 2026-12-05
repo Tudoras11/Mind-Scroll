@@ -381,7 +381,7 @@ Algorithm (pin):
 
 **Interfaces:**
 - Consumes: `StudyRepository`, `QuizCard`, selection.
-- Produces: `QuizSessionViewModel(source: QuizSource)` where `sealed interface QuizSource { data object Selection; data class Mistakes(val ids: List<String>) }`; session length 10 (fewer if not enough); order: due questions first, then new, then weakest.
+- Produces: `QuizSessionViewModel` (Hilt) with `open(source: QuizSource)` (once per ViewModel, so rotation does not restart the session) and `retryMistakes()`, where `sealed interface QuizSource { data object Selection; data class Mistakes(val ids: List<String>) }`; session length 10 (fewer if not enough); order: due questions first, then new, then weakest.
 - Result screen: score, per-topic breakdown, "Reia greșelile" button, celebration when ≥ 80%.
 - [x] **Step 1: Failing tests:** session caps at 10; fewer available → session of that size; `Mistakes` source uses exactly those ids; result counts correct answers; every answer is graded through `StudyRepository.grade`.
 - [x] **Step 2–4:** FAIL → implement → PASS.
@@ -425,6 +425,7 @@ Algorithm (pin):
 
 **Files:**
 - Modify: `app/.../MainActivity.kt`, create `app/.../MindScrollNavHost.kt` (start = feed; bottom bar or top actions: Feed · Quiz · Topicuri · Statistici · Setări)
+- Wire the screens built in Tasks 11–16: `FeedScreen(onOpenSelector)` → `TopicsScreen()`; Quiz → `QuizSessionScreen(QuizSource.Selection, onClose)`; Statistici → `StatsScreen(onOpenMistakes)`; `MistakesScreen(viewModel, onRetry, onBack)` gets the **same** `StatsViewModel` as `StatsScreen` (scope it to a shared nav graph) and `onRetry(ids)` opens `QuizSessionScreen(QuizSource.Mistakes(ids), onClose)`.
 - Modify: `app/build.gradle.kts` (signing config from env vars; `versionName`/`versionCode` from `-PappVersion=X.Y.Z`: code = `X*10000 + Y*100 + Z`; release APK name `Mind-Scroll-vX.Y.Z.apk`; R8 + baseline profile)
 - Create: `.github/workflows/app-release.yml`, `README.md`
 - Test: `app/src/test/.../VersionCodeTest.kt`
