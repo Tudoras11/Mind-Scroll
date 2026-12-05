@@ -4,6 +4,7 @@ import androidx.room.withTransaction
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.serialization.json.Json
+import ro.tudoras11.mindscroll.data.db.DomainEntity
 import ro.tudoras11.mindscroll.data.db.FlagEntity
 import ro.tudoras11.mindscroll.data.db.MindScrollDatabase
 import ro.tudoras11.mindscroll.data.db.QuestionEntity
@@ -30,6 +31,8 @@ class StudyRepository @Inject constructor(
 ) {
     private val content = db.contentDao()
     private val srs = db.srsDao()
+
+    val domains: Flow<List<DomainEntity>> = content.domains()
 
     val topics: Flow<List<TopicEntity>> = content.topics()
 

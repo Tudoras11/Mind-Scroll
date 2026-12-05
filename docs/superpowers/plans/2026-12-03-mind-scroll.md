@@ -369,9 +369,9 @@ Algorithm (pin):
 **Interfaces:**
 - Consumes: `SelectionRepository`, `Selection` helpers, `ContentDao.topics()`, `StatsCalculator.mastery` (Task 15 — until then show 0%).
 - UI: "Toate" row; per domain a tri-state checkbox row with emoji; topics nested with emoji, title, subtitle, mastery %, due count; topics added in the last sync show a "nou" badge with a short pulse; topics skipped as unsupported (persisted by `SyncPrefs.unsupportedTopics: Flow<List<String>>`, written by `ContentSyncer`) show "Actualizează aplicația pentru topicul X".
-- [ ] **Step 1: Failing tests:** tapping a domain toggles all its topics; one topic off in a full domain shows partial state; "Toate" off then on restores all; due count rendered from data.
-- [ ] **Step 2–4:** run → FAIL, implement, run → PASS.
-- [ ] **Step 5: Commit** `feat: topic selector`.
+- [x] **Step 1: Failing tests:** tapping a domain toggles all its topics; one topic off in a full domain shows partial state; "Toate" off then on restores all; due count rendered from data.
+- [x] **Step 2–4:** run → FAIL, implement, run → PASS.
+- [x] **Step 5: Commit** `feat: topic selector`.
 
 ### Task 14: Quiz-only mode
 

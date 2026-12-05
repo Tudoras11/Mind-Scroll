@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="topics_title">Topicuri</string>
+    <string name="all">Toate</string>
+    <string name="mastery">stăpânire %1$d%%</string>
+    <string name="due">de recapitulat: %1$d</string>
+    <string name="new_badge">nou</string>
+    <string name="update_app_for">Actualizează aplicația pentru topicul %1$s</string>
+</resources>
