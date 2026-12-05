@@ -16,6 +16,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import ro.tudoras11.mindscroll.data.SelectionRepository
+import ro.tudoras11.mindscroll.data.StatsPrefs
 import ro.tudoras11.mindscroll.data.StudyRepository
 import ro.tudoras11.mindscroll.data.db.TopicEntity
 import ro.tudoras11.mindscroll.data.themeSpec
@@ -31,10 +32,13 @@ import ro.tudoras11.mindscroll.srs.FeedConfig
 import ro.tudoras11.mindscroll.srs.FeedItem
 import ro.tudoras11.mindscroll.srs.FeedSession
 import ro.tudoras11.mindscroll.srs.Grade
+import ro.tudoras11.mindscroll.srs.ReviewEvent
+import ro.tudoras11.mindscroll.srs.StatsCalculator
 import ro.tudoras11.mindscroll.sync.ContentSyncer
 import ro.tudoras11.mindscroll.sync.SyncPrefs
 import java.time.Clock
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 import javax.inject.Inject
 import kotlin.random.Random
@@ -55,6 +59,8 @@ data class FeedUiState(
     val items: List<FeedCardUi> = emptyList(),
     val daily: DailyProgress = DailyProgress(),
     val combo: Int = 0,
+    /** Crește o dată pe zi, când obiectivul zilnic e atins. */
+    val goalCelebration: Int = 0,
     val emptySelection: Boolean = false,
     val lastSyncAt: Instant? = null,
     val refreshing: Boolean = false,
@@ -70,6 +76,7 @@ class FeedViewModel @Inject constructor(
     selection: SelectionRepository,
     private val syncer: ContentSyncer,
     syncPrefs: SyncPrefs,
+    private val statsPrefs: StatsPrefs,
     private val clock: Clock,
 ) : ViewModel() {
     private val composer = FeedComposer(FeedConfig(), Random.Default)
@@ -94,12 +101,25 @@ class FeedViewModel @Inject constructor(
         }
         viewModelScope.launch { syncPrefs.lastSyncAt.collect { t -> _state.update { it.copy(lastSyncAt = t) } } }
         viewModelScope.launch {
-            // shortcut: ziua e fixată la crearea ViewModel-ului; trecerea peste miezul nopții o tratează Task 15.
-            val zone = ZoneId.systemDefault()
-            val today = clock.instant().atZone(zone).toLocalDate()
-            val from = today.atStartOfDay(zone).toInstant()
-            val to = today.plusDays(1).atStartOfDay(zone).toInstant()
-            study.reviewsBetween(from, to).collect { log -> _state.update { it.copy(daily = it.daily.copy(done = log.size)) } }
+            var celebrated: LocalDate? = null
+            combine(study.reviews, statsPrefs.dailyGoal, statsPrefs.goalCelebratedOn, ::Triple).collect { (log, goal, celebratedOn) ->
+                // Ziua se recalculează la fiecare emisie, deci trecerea peste miezul nopții se vede la primul card al zilei.
+                val zone = ZoneId.systemDefault()
+                val today = LocalDate.now(clock.withZone(zone))
+                val daily = StatsCalculator.dailyCounts(log.map { ReviewEvent(it.itemId, it.topicId, it.at, it.grade) }, zone)
+                val done = daily[today] ?: 0
+                val celebrate = done >= goal && celebratedOn != today && celebrated != today
+                if (celebrate) {
+                    celebrated = today
+                    launch { statsPrefs.markGoalCelebrated(today) }
+                }
+                _state.update {
+                    it.copy(
+                        daily = DailyProgress(done, goal, StatsCalculator.streak(daily, goal, today)),
+                        goalCelebration = it.goalCelebration + if (celebrate) 1 else 0,
+                    )
+                }
+            }
         }
     }
 

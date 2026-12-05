@@ -59,6 +59,9 @@ class StudyRepository @Inject constructor(
         }
     }
 
+    /** Tot istoricul, pentru statistici (serie, greșeli, timp total). */
+    val reviews: Flow<List<ReviewLogEntity>> = db.reviewLogDao().all()
+
     fun reviewsBetween(from: Instant, to: Instant): Flow<List<ReviewLogEntity>> = db.reviewLogDao().between(from, to)
 
     suspend fun flag(itemId: String, note: String?) = db.flagDao().upsert(FlagEntity(itemId, clock.instant(), note))

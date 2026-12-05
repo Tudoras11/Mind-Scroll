@@ -400,9 +400,9 @@ Algorithm (pin):
   - `enum class MasteryLevel(val label: String) { INCEPATOR("Începător"), FAMILIAR("Familiar"), SOLID("Solid"), EXPERT("Expert"), MAESTRU("Maestru") }`
 - Pinned definitions: mastery = (Σ over items: 1.0 if interval ≥ 21 d, 0.5 if 7 ≤ interval < 21, else 0) / item count; levels `<0.10, <0.35, <0.60, <0.85, ≥0.85`. Accuracy = CORRECT / (CORRECT + WRONG) for questions; `null` when none. A day counts toward the streak when its count ≥ daily goal (default **20** cards); today not yet reaching the goal does not break the streak. Mistakes = questions whose latest event is `WRONG`, newest first. Days computed with the device `ZoneId`.
 - UI: per-topic list (emoji, level, mastery bar, accuracy, seen/total, last session); global streak, total time (sum of latencies), 12-week heatmap of daily goal; "Greșelile mele" → list → "Reia" opens `QuizSource.Mistakes`. Level-up animation when a topic's level rises (compare with last seen level stored in DataStore). Daily goal completion → one big celebration per day.
-- [ ] **Step 1: Failing tests:** mastery and level thresholds at boundaries (0.0999→Începător, 0.10→Familiar, 0.85→Maestru); accuracy ignores fact grades; `streak` counts consecutive goal days ending yesterday when today is below goal; events at 23:59 and 00:01 local fall on different days; changing zone from `Europe/Bucharest` to `UTC` moves an event at 01:00 local to the previous day; `mistakes` drops questions later answered correctly.
-- [ ] **Step 2–4:** FAIL → implement → PASS.
-- [ ] **Step 5: Commit** `feat: stats, streak, mastery, mistakes`.
+- [x] **Step 1: Failing tests:** mastery and level thresholds at boundaries (0.0999→Începător, 0.10→Familiar, 0.85→Maestru); accuracy ignores fact grades; `streak` counts consecutive goal days ending yesterday when today is below goal; events at 23:59 and 00:01 local fall on different days; changing zone from `Europe/Bucharest` to `UTC` moves an event at 01:00 local to the previous day; `mistakes` drops questions later answered correctly.
+- [x] **Step 2–4:** FAIL → implement → PASS.
+- [x] **Step 5: Commit** `feat: stats, streak, mastery, mistakes`.
 
 ### Task 16: Settings, flags, progress export/import, about
 

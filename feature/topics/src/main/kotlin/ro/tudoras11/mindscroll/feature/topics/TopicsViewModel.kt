@@ -20,9 +20,11 @@ import ro.tudoras11.mindscroll.model.Selection
 import ro.tudoras11.mindscroll.model.TriState
 import ro.tudoras11.mindscroll.model.domainState
 import ro.tudoras11.mindscroll.model.resolve
+import ro.tudoras11.mindscroll.srs.StatsCalculator
 import ro.tudoras11.mindscroll.sync.SyncPrefs
 import java.time.Clock
 import javax.inject.Inject
+import kotlin.math.roundToInt
 
 data class TopicRowUi(
     val id: String,
@@ -32,7 +34,7 @@ data class TopicRowUi(
     val selected: Boolean,
     val due: Int,
     val isNew: Boolean,
-    // Task 15 o calculează din StatsCalculator.mastery.
+    /** Procent, din `StatsCalculator.mastery`. */
     val mastery: Int = 0,
 )
 
@@ -54,13 +56,14 @@ fun topicsUiState(
     due: Map<String, Int>,
     newTopics: Set<String>,
     unsupported: List<String>,
+    mastery: Map<String, Double> = emptyMap(),
 ): TopicsUiState {
     val selected = selection.resolve(topics.map { it.id to it.domainId })
     val rows = domains.mapNotNull { d ->
         val ts = topics.filter { it.domainId == d.id }.ifEmpty { return@mapNotNull null }
         DomainRowUi(
             d.id, d.name, d.emoji, selection.domainState(d.id, ts.map { it.id }),
-            ts.map { TopicRowUi(it.id, it.title, it.subtitle, it.emoji, it.id in selected, due[it.id] ?: 0, it.id in newTopics) },
+            ts.map { TopicRowUi(it.id, it.title, it.subtitle, it.emoji, it.id in selected, due[it.id] ?: 0, it.id in newTopics, ((mastery[it.id] ?: 0.0) * 100).roundToInt()) },
         )
     }
     return TopicsUiState(selection.all, rows, unsupported)
@@ -74,18 +77,21 @@ class TopicsViewModel @Inject constructor(
     syncPrefs: SyncPrefs,
     clock: Clock,
 ) : ViewModel() {
-    private val due = study.topics.flatMapLatest { ts ->
+    /** Pe topic: (itemi scadenți, stăpânire). */
+    private val progress = study.topics.flatMapLatest { ts ->
         if (ts.isEmpty()) flowOf(emptyList()) else study.candidates(ts.map { it.id }.toSet())
     }.map { list ->
         val now = clock.instant()
-        list.filter { c -> c.state?.let { it.dueAt <= now } == true }.groupingBy { it.topicId }.eachCount()
+        val byTopic = list.groupBy { it.topicId }
+        byTopic.mapValues { (_, cs) -> cs.count { c -> c.state?.let { it.dueAt <= now } == true } } to
+            byTopic.mapValues { (_, cs) -> StatsCalculator.mastery(cs.map { it.state }) }
     }
 
     private val sync = combine(syncPrefs.newTopics, syncPrefs.unsupportedTopics, ::Pair)
 
     val state: StateFlow<TopicsUiState?> =
-        combine(selection.selection, study.domains, study.topics, due, sync) { sel, domains, topics, due, (new, unsupported) ->
-            topicsUiState(sel, domains, topics, due, new.toSet(), unsupported)
+        combine(selection.selection, study.domains, study.topics, progress, sync) { sel, domains, topics, (due, mastery), (new, unsupported) ->
+            topicsUiState(sel, domains, topics, due, new.toSet(), unsupported, mastery)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     fun update(f: (Selection) -> Selection) {

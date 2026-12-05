@@ -62,6 +62,9 @@ interface ReviewLogDao {
 
     @Query("SELECT * FROM review_log WHERE at >= :from AND at < :to ORDER BY at")
     fun between(from: Instant, to: Instant): Flow<List<ReviewLogEntity>>
+
+    @Query("SELECT * FROM review_log ORDER BY at")
+    fun all(): Flow<List<ReviewLogEntity>>
 }
 
 @Dao

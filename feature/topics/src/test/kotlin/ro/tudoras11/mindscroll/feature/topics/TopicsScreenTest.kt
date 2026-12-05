@@ -34,7 +34,7 @@ class TopicsScreenTest {
         var sel by mutableStateOf(initial)
         rule.setContent {
             TopicsContent(
-                state = topicsUiState(sel, domains, topics, due, newTopics = setOf("mpls"), unsupported = unsupported),
+                state = topicsUiState(sel, domains, topics, due, newTopics = setOf("mpls"), unsupported = unsupported, mastery = mapOf("byz" to 0.375)),
                 onChange = { f -> sel = f(sel) },
                 intensity = MotionIntensity.OFF,
             )
@@ -77,6 +77,7 @@ class TopicsScreenTest {
     @Test fun due_count_new_badge_and_unsupported_are_rendered() {
         show(Selection(), due = mapOf("bgp" to 4), unsupported = listOf("persia"))
         rule.onNodeWithText("de recapitulat: 4").assertExists()
+        rule.onNodeWithText("stăpânire 38%").assertExists()
         rule.onNodeWithText("nou").assertExists()
         rule.onNodeWithText("Actualizează aplicația pentru topicul persia").assertExists()
         rule.onNodeWithText("Filosofie").assertDoesNotExist() // domeniu fără topicuri

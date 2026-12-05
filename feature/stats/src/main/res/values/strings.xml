@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_title">Statistici</string>
+    <string name="streak_days">🔥 Serie: %1$d zile</string>
+    <string name="total_time">⏱ Timp total: %1$s</string>
+    <string name="goal_history">Obiectivul zilnic (%1$d carduri), ultimele 12 săptămâni</string>
+    <string name="my_mistakes">Greșelile mele (%1$d)</string>
+    <string name="accuracy">Acuratețe %1$d%%</string>
+    <string name="accuracy_none">Acuratețe —</string>
+    <string name="seen">Văzute %1$d / %2$d</string>
+    <string name="last_session">Ultima sesiune: %1$s</string>
+    <string name="level_up">Nivel nou!</string>
+    <string name="mistakes_title">Greșelile mele</string>
+    <string name="no_mistakes">Nicio greșeală de reluat. 🎯</string>
+    <string name="retry">Reia</string>
+    <string name="back">Înapoi</string>
+</resources>

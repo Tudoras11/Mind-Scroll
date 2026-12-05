@@ -26,6 +26,7 @@ import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import ro.tudoras11.mindscroll.data.SelectionRepository
+import ro.tudoras11.mindscroll.data.StatsPrefs
 import ro.tudoras11.mindscroll.data.StudyRepository
 import ro.tudoras11.mindscroll.data.TopicImporter
 import ro.tudoras11.mindscroll.data.db.MindScrollDatabase
@@ -61,6 +62,7 @@ class FeedViewModelTest {
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
     private lateinit var selection: SelectionRepository
     private lateinit var vm: FeedViewModel
+    private lateinit var stats: StatsPrefs
 
     private fun meta(id: String, order: Int) = TopicMeta(
         schemaVersion = 1, id = id, domainId = "net", title = id.uppercase(), emoji = "🌐", order = order,
@@ -77,7 +79,8 @@ class FeedViewModelTest {
         val prefs = SyncPrefs(store)
         val study = StudyRepository(db, Sm2Scheduler(), clock)
         val syncer = ContentSyncer(ContentApi(OkHttpClient()), importer, db.contentDao(), prefs, clock)
-        vm = FeedViewModel(study, selection, syncer, prefs, clock)
+        stats = StatsPrefs(store)
+        vm = FeedViewModel(study, selection, syncer, prefs, stats, clock)
     }
 
     @After fun tearDown() = runBlocking {
@@ -147,5 +150,18 @@ class FeedViewModelTest {
         assertEquals(2, vm.state.await { it.combo == 2 }.combo)
         vm.onAnswered("z", correct = false, latencyMs = 1000)
         assertEquals(0, vm.state.await { it.combo == 0 }.combo)
+    }
+
+    @Test fun reaching_the_daily_goal_celebrates_once_per_day() {
+        runBlocking { stats.setDailyGoal(2) }
+        val ids = vm.state.await { it.facts().size >= 3 }.facts().map { it.itemId }
+        vm.onKnew(ids[0])
+        vm.onKnew(ids[1])
+        assertEquals(1, vm.state.await { it.daily.done == 2 }.goalCelebration)
+        vm.onKnew(ids[2])
+        val s = vm.state.await { it.daily.done == 3 }
+        assertEquals(1, s.goalCelebration)
+        assertEquals(1, s.daily.streak)
+        assertEquals(now.atZone(java.time.ZoneId.systemDefault()).toLocalDate(), runBlocking { stats.goalCelebratedOn.first { it != null } })
     }
 }
