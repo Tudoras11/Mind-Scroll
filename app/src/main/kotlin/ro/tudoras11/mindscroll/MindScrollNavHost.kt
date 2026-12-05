@@ -91,7 +91,8 @@ fun MindScrollNavHost() {
                     CourseScreen(onBack = { nav.popBackStack() }, onOpenQuiz = { nav.navigate("topic-quiz/$it") })
                 }
                 composable("topic-quiz/{id}") { entry ->
-                    QuizSessionScreen(QuizSource.Topic(entry.arguments?.getString("id").orEmpty()), onClose = { nav.popBackStack() })
+                    // shortcut: întoarcerea din quiz sare peste curs (s-ar reîncărca de la început), înapoi la Topicuri.
+                    QuizSessionScreen(QuizSource.Topic(entry.arguments?.getString("id").orEmpty()), onClose = { nav.popBackStack("topics", inclusive = false) })
                 }
             }
             navigation(startDestination = "stats", route = Tab.Stats.route) {

@@ -22,7 +22,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -41,8 +40,9 @@ import java.io.ByteArrayInputStream
 @Composable
 fun CourseScreen(onBack: () -> Unit, onOpenQuiz: (String) -> Unit, viewModel: CourseViewModel = hiltViewModel()) {
     val ui by viewModel.state.collectAsStateWithLifecycle()
-    var chapter by rememberSaveable { mutableIntStateOf(0) }
-    var total by rememberSaveable { mutableIntStateOf(0) }
+    // Nu rememberSaveable: pagina se reîncarcă de la început când ecranul e recreat, deci și capitolul.
+    var chapter by remember { mutableIntStateOf(0) }
+    var total by remember { mutableIntStateOf(0) }
     val course = ui ?: return
     val bg = Color(android.graphics.Color.parseColor(course.palette.background))
     val fg = Color(android.graphics.Color.parseColor(course.palette.onBackground))
