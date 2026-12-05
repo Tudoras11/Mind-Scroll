@@ -84,4 +84,15 @@ class TopicImporterTest {
         assertTrue(questions.single { it.id == q2.id }.active)
         assertEquals("fill", questions.single { it.id == q2.id }.type)
     }
+
+    @Test fun imports_course_and_reimport_without_course_deletes_it() = runTest {
+        importer.import(bundle(listOf(f1)).copy(course = "<!DOCTYPE html><p>curs</p>"), "h1")
+        assertEquals("<!DOCTYPE html><p>curs</p>", db.contentDao().course("bgp"))
+        assertEquals(listOf("bgp"), db.contentDao().courseTopicIds().first())
+
+        importer.import(bundle(listOf(f1)), "h2")
+
+        assertEquals(null, db.contentDao().course("bgp"))
+        assertEquals(emptyList(), db.contentDao().courseTopicIds().first())
+    }
 }

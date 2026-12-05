@@ -3,6 +3,7 @@ package ro.tudoras11.mindscroll.data
 import androidx.room.withTransaction
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.Json
 import ro.tudoras11.mindscroll.data.db.DomainEntity
 import ro.tudoras11.mindscroll.data.db.FlagEntity
@@ -49,6 +50,11 @@ class StudyRepository @Inject constructor(
             }
             (facts + questions).sortedWith(compareBy({ order[it.topicId] ?: Int.MAX_VALUE }, { it.topicId }, { it.itemId }))
         }
+
+    /** Topicurile care au curs. */
+    val courseTopicIds: Flow<Set<String>> = content.courseTopicIds().map { it.toSet() }
+
+    suspend fun course(topicId: String): String? = content.course(topicId)
 
     /** Un `WRONG` la o întrebare aduce înainte și faptele legate de ea. */
     suspend fun grade(itemId: String, topicId: String, grade: Grade, latencyMs: Long?, now: Instant) = db.withTransaction {

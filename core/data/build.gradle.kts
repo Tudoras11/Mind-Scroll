@@ -15,6 +15,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     testOptions.unitTests.isIncludeAndroidResources = true
+    // MigrationTestHelper citește schemele exportate din assets.
+    sourceSets["test"].assets.srcDir("$projectDir/schemas")
 }
 
 kotlin { jvmToolchain(17) }
@@ -35,4 +37,5 @@ dependencies {
     testImplementation(libs.coroutines.test)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
+    testImplementation(libs.room.testing)
 }

@@ -90,3 +90,7 @@ object InstantMillisSerializer : KSerializer<Instant> {
     override fun serialize(encoder: Encoder, value: Instant) = encoder.encodeLong(value.toEpochMilli())
     override fun deserialize(decoder: Decoder): Instant = Instant.ofEpochMilli(decoder.decodeLong())
 }
+
+/** `course.html` al topicului; separat de `topics`, ca listele de topicuri să nu-l încarce. */
+@Entity(tableName = "courses")
+data class CourseEntity(@PrimaryKey val topicId: String, val html: String)

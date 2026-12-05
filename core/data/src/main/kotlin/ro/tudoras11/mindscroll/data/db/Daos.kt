@@ -41,6 +41,17 @@ interface ContentDao {
     @Query("SELECT * FROM questions WHERE active = 1 AND topicId IN (:topicIds)")
     fun activeQuestions(topicIds: Set<String>): Flow<List<QuestionEntity>>
 
+    @Upsert suspend fun upsertCourse(course: CourseEntity)
+
+    @Query("DELETE FROM courses WHERE topicId = :topicId")
+    suspend fun deleteCourse(topicId: String)
+
+    @Query("SELECT html FROM courses WHERE topicId = :topicId")
+    suspend fun course(topicId: String): String?
+
+    @Query("SELECT topicId FROM courses ORDER BY topicId")
+    fun courseTopicIds(): Flow<List<String>>
+
     fun activeItemsForTopics(topicIds: Set<String>): Flow<ActiveItems> =
         combine(activeFacts(topicIds), activeQuestions(topicIds), ::ActiveItems)
 }

@@ -8,9 +8,9 @@ import androidx.room.TypeConverters
 @Database(
     entities = [
         DomainEntity::class, TopicEntity::class, FactEntity::class, QuestionEntity::class,
-        SrsStateEntity::class, ReviewLogEntity::class, FlagEntity::class,
+        SrsStateEntity::class, ReviewLogEntity::class, FlagEntity::class, CourseEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 @TypeConverters(Converters::class)
