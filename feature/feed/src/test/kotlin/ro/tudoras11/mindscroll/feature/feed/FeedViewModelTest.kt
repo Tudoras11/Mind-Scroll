@@ -74,6 +74,9 @@ class FeedViewModelTest {
         val importer = TopicImporter(db)
         importer.import(TopicBundle(1, meta("a", 1), List(10) { Fact("a-f-$it", "A$it") }, emptyList()), "ha")
         importer.import(TopicBundle(1, meta("b", 2), List(10) { Fact("b-f-$it", "B$it") }, emptyList()), "hb")
+        // Toate topicurile intră înainte de ViewModel: un import ulterior schimbă selecția efectivă și reconstruiește feed-ul.
+        importer.import(TopicBundle(1, meta("c", 3), List(10) { Fact("c-f-$it", "C$it") }, emptyList()), "hc")
+        importer.import(TopicBundle(1, meta("d", 4), List(10) { Fact("d-f-$it", "D$it") }, emptyList()), "hd")
         val store = PreferenceDataStoreFactory.create(scope = scope) { File(tmp.root, "settings.preferences_pb") }
         selection = SelectionRepository(store)
         val prefs = SyncPrefs(store)
@@ -118,10 +121,6 @@ class FeedViewModelTest {
 
     /** Bug raportat: cu toate topicurile selectate, feed-ul arăta doar două. */
     @Test fun all_selected_topics_appear_in_feed() {
-        runBlocking {
-            val importer = TopicImporter(db)
-            listOf("c", "d").forEachIndexed { i, t -> importer.import(TopicBundle(1, meta(t, 3 + i), List(10) { Fact("$t-f-$it", "${t.uppercase()}$it") }, emptyList()), "h$t") }
-        }
         vm.state.await { it.items.isNotEmpty() }
         vm.onPageChanged(26)
         val topics = vm.state.await { it.items.size >= 30 }.facts().map { it.topicId }
