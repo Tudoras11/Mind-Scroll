@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "camus-mitul-lui-sisif",
+  "domainId": "filosofie",
+  "title": "Mitul lui Sisif",
+  "subtitle": "Albert Camus",
+  "emoji": "🪨",
+  "order": 2,
+  "theme": {
+    "palette": {
+      "primary": "#8A8F98",
+      "accent": "#C9A86A",
+      "background": "#2A2C30",
+      "surface": "#35383D",
+      "onBackground": "#ECEDEF",
+      "onSurface": "#ECEDEF"
+    },
+    "font": "serif-classic",
+    "background": {
+      "key": "rolling-stone",
+      "speed": 0.8,
+      "density": 1.0
+    },
+    "particle": "dust"
+  },
+  "attribution": [
+    "Albert Camus, «Mitul lui Sisif. Eseu despre absurd» (Le Mythe de Sisyphe, 1942)"
+  ]
+}

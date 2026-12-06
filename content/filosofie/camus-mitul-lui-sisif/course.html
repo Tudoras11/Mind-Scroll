@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitul lui Sisif — cursul</title>
+<style>
+*{box-sizing:border-box}
+html{background:var(--background);color:var(--on-background);font:17px/1.6 var(--font-body,Georgia,serif);-webkit-text-size-adjust:100%}
+html[data-motion="full"]{scroll-behavior:smooth}
+html[data-motion="off"] *{transition:none!important;animation:none!important}
+html[data-motion="reduced"] *{transition-duration:.15s!important}
+body{margin:0;padding:0 16px 24px;overflow-x:hidden}
+main{max-width:840px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display,Georgia,serif);line-height:1.25}
+h1{font-size:30px;margin:24px 0 4px;color:var(--accent)}
+h2{font-size:22px;margin:0 0 12px;color:var(--on-background)}
+h3{font-size:18px;margin:20px 0 8px}
+p{margin:0 0 12px}
+.sub{font-size:15px;opacity:.85;margin:0 0 16px}
+a{color:var(--accent)}
+.card{background:var(--surface);color:var(--on-surface);border:1px solid color-mix(in srgb,var(--primary) 45%,transparent);border-radius:12px;padding:16px;margin:16px 0}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.kpi{background:var(--surface);color:var(--on-surface);border-radius:12px;padding:12px;border:1px solid color-mix(in srgb,var(--primary) 35%,transparent)}
+.kpi b{display:block;font-size:24px;color:var(--accent);line-height:1.2}
+.kpi span{font-size:14px;line-height:1.35;display:block}
+button{font:inherit;font-size:15px;color:var(--on-surface);min-height:48px;min-width:48px;padding:0 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 70%,transparent);background:color-mix(in srgb,var(--primary) 14%,var(--surface));cursor:pointer;transition:background .2s,opacity .2s}
+button[aria-pressed="true"]{background:var(--accent);color:var(--background);border-color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.toc a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:24px;background:var(--surface);color:var(--on-surface);text-decoration:none;font-size:15px;border:1px solid color-mix(in srgb,var(--primary) 45%,transparent)}
+section.ch{padding-top:28px;margin-top:12px;border-top:1px solid color-mix(in srgb,var(--on-background) 18%,transparent)}
+.num{font-family:var(--font-mono,monospace);font-size:14px;color:var(--accent);letter-spacing:.05em}
+.note{border-radius:10px;padding:12px 14px;margin:16px 0;font-size:16px}
+.note b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:2px 0}
+.retine{background:color-mix(in srgb,var(--primary) 16%,var(--surface));border-left:4px solid var(--primary);color:var(--on-surface)}
+.gresit{background:color-mix(in srgb,var(--accent) 16%,var(--surface));border-left:4px solid var(--accent);color:var(--on-surface)}
+.gresit b{color:var(--accent)}
+.legend{min-height:130px;font-size:16px;margin:8px 0}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:var(--font-body,Georgia,serif);font-size:14px;fill:var(--on-surface)}
+.hill{fill:color-mix(in srgb,var(--primary) 30%,var(--surface));stroke:var(--primary);stroke-width:2}
+.rock{fill:color-mix(in srgb,var(--primary) 70%,var(--surface));stroke:var(--on-surface);stroke-width:1.5}
+.crack{stroke:var(--surface);stroke-width:2;fill:none}
+.man{stroke:var(--on-surface);stroke-width:3;fill:none;stroke-linecap:round}
+.head{fill:var(--on-surface)}
+.mark{fill:var(--accent)}
+.exit{stroke:var(--accent);stroke-width:2.5;fill:none;stroke-dasharray:6 6}
+.dim{opacity:.15;transition:opacity .4s}
+.on{opacity:1;transition:opacity .4s}
+.panel{background:color-mix(in srgb,var(--accent) 12%,var(--surface));border-radius:10px;padding:12px;margin-top:10px;font-size:16px;min-height:96px;color:var(--on-surface)}
+.panel b{color:var(--accent)}
+.states{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.states span{font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--on-surface) 30%,transparent)}
+.states span.cur{background:var(--accent);color:var(--background);border-color:var(--accent)}
+.states span.was{border-color:var(--accent);color:var(--accent)}
+.ab{display:grid;gap:8px;margin-top:8px}
+.ab div{border-radius:10px;padding:10px 12px;background:color-mix(in srgb,var(--on-surface) 6%,transparent)}
+.ab h4{margin:0 0 4px;font-size:15px;color:var(--accent)}
+.ab p{margin:0;font-size:16px}
+.argmap{display:grid;gap:8px}
+.argmap button{text-align:left;padding:10px 12px;line-height:1.4}
+.argmap .teza{border-width:2px}
+.argmap .ob{margin-left:16px;border-style:dashed}
+.argmap .rep{margin-left:32px}
+input[type=range]{width:100%;min-height:48px;accent-color:var(--accent)}
+label{display:block;font-size:15px;margin:10px 0 2px}
+.map{display:grid;gap:8px}
+.map a{display:block;padding:12px;border-radius:10px;background:var(--surface);color:var(--on-surface);text-decoration:none;border:1px solid color-mix(in srgb,var(--primary) 45%,transparent)}
+.map a b{color:var(--accent);display:block}
+.map a span{font-size:15px}
+.links{font-size:15px;text-align:center;color:var(--accent);margin:12px 0}
+blockquote{margin:16px 0;padding:8px 16px;border-left:4px solid var(--accent);font-size:20px;font-style:italic}
+#quiz{width:100%;min-height:56px;font-size:18px;background:var(--accent);color:var(--background);border-color:var(--accent);margin:16px 0}
+ol.src li{margin:0;overflow-wrap:anywhere}
+ol.src a{display:block;min-height:48px;padding:12px 0}
+@media (min-width:600px){.kpis{grid-template-columns:repeat(4,1fr)}.map{grid-template-columns:1fr 1fr}.ab{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<h1>Mitul lui Sisif</h1>
+<p class="sub">Albert Camus, 1942. Eseu despre absurd: cum trăiești într-o lume care nu-ți răspunde.</p>
+<p>Camus pornește de la cea mai incomodă întrebare: dacă viața nu are un sens dat, merită trăită? Răspunsul lui e „da”, dar fără consolări: fără speranța unei alte lumi, fără un sens ascuns, fără să fugi. La final vei înțelege ce e absurdul, de ce Camus respinge atât sinuciderea, cât și „saltul” în credință, ce înseamnă revolta, libertatea și pasiunea, și de ce eseul se încheie cu un Sisif fericit.</p>
+<div class="kpis">
+ <div class="kpi"><b>1942</b><span>apariția, la Gallimard</span></div>
+ <div class="kpi"><b>4 + 1</b><span>părți, plus anexa despre Kafka</span></div>
+ <div class="kpi"><b>3</b><span>consecințe: revoltă, libertate, pasiune</span></div>
+ <div class="kpi"><b>1</b><span>moment-cheie: coborârea</span></div>
+</div>
+</header>
+
+<div class="card" id="hero">
+ <div class="num" id="hero-num">Pasul 1 din 6</div>
+ <svg id="hero-svg" height="300" role="img" aria-label="Un munte; Sisif împinge bolovanul în sus, bolovanul se rostogolește înapoi, Sisif coboară după el"></svg>
+ <div class="legend" id="hero-leg" aria-live="polite"></div>
+ <div class="row">
+  <button id="hero-play" type="button">Pauză</button>
+  <button id="hero-next" type="button">Pas următor</button>
+  <button id="hero-restart" type="button">De la capăt</button>
+ </div>
+</div>
+
+<nav class="toc" aria-label="Cuprins">
+ <a href="#c1">1. Eseul</a><a href="#c2">2. Întrebarea</a><a href="#c3">3. Porțile</a><a href="#c4">4. Absurdul</a><a href="#c5">5. Ieșirile</a><a href="#c6">6. Revolta</a><a href="#c7">7. Omul absurd</a><a href="#c8">8. Creația</a><a href="#c9">9. Mitul</a><a href="#c10">10. Coborârea</a><a href="#arg">Argumente</a><a href="#recap">Recapitulare</a>
+</nav>
+
+<p>Firul cursului: <b>Andrei</b>, 34 de ani, funcționar. În fiecare dimineață ia tramvaiul de 7:40. Îl urmărim de la ziua în care întreabă „de ce?” până la propria lui coborâre de pe munte.</p>
+
+<section class="ch" id="c1" data-ch="0">
+<div class="num">Capitolul 1</div>
+<h2>Eseul e argumentul explicit al ideii pe care „Străinul” o arată prin poveste.</h2>
+<p>Camus a început eseul în 1940 și l-a publicat în 1942, la Gallimard, cu subtitlul „Eseu despre absurd”. E dedicat lui Pascal Pia, jurnalistul care îl angajase la ziarul Alger républicain. Face parte din <b>ciclul absurdului</b>: „Străinul” povestește, „Caligula” joacă pe scenă, „Mitul lui Sisif” argumentează.</p>
+<p>Motto-ul vine de la poetul grec Pindar: sufletul să nu râvnească la nemurire, ci să epuizeze câmpul posibilului. E tot eseul într-o frază. Structura are patru părți: „Un raționament absurd”, „Omul absurd”, „Creația absurdă”, „Mitul lui Sisif”. Un studiu despre Kafka, scos din prima ediție, a fost adăugat mai târziu ca anexă.</p>
+<div class="note retine" data-fact-ids="camus-mitul-lui-sisif-f-0001 camus-mitul-lui-sisif-f-0002 camus-mitul-lui-sisif-f-0003 camus-mitul-lui-sisif-f-0004 camus-mitul-lui-sisif-f-0005"><b>Reține</b><ul>
+ <li>1942, „Eseu despre absurd”, dedicat lui Pascal Pia.</li>
+ <li>Motto din Pindar: epuizează câmpul posibilului.</li>
+ <li>Patru părți + anexa despre Kafka.</li></ul></div>
+</section>
+
+<section class="ch" id="c2" data-ch="1">
+<div class="num">Capitolul 2</div>
+<h2>Întrebarea de pornire nu e despre lume, ci despre dacă merită să trăiești în ea.</h2>
+<p>Camus deschide abrupt: singura problemă filozofică cu adevărat serioasă e sinuciderea. Restul întrebărilor (câte dimensiuni are lumea, câte categorii are mintea) vin după. Analogie: înainte să alegi ce mobilă pui într-o casă, decizi dacă rămâi în ea.</p>
+<p>Întrebarea precisă e alta decât pare: dacă viața nu are un sens dat, <b>rezultă</b> oare că trebuie să renunți la ea? Tot eseul demontează această deducție. Concluzia nu e nihilism: absurdul devine un motiv să trăiești mai lucid, nu să abandonezi.</p>
+<div class="note retine" data-fact-ids="camus-mitul-lui-sisif-f-0006 camus-mitul-lui-sisif-f-0007 camus-mitul-lui-sisif-f-0045"><b>Reține</b><ul>
+ <li>Întrebarea fundamentală: merită viața trăită?</li>
+ <li>Eseul respinge deducția „fără sens → fără viață”.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să crezi că eseul pledează pentru sinucidere sau nihilism. Concluzia e exact opusă.</div>
+</section>
+
+<section class="ch" id="c3" data-ch="2">
+<div class="num">Capitolul 3</div>
+<h2>Absurdul nu se deduce, se simte: apare brusc, pe o ușă banală.</h2>
+<p>Camus descrie cum se naște sentimentul absurdului. Cea mai cunoscută ușă e rutina: trezire, tramvai, patru ore de birou, masă, tramvai, încă patru ore, somn, și tot așa. Într-o zi apare întrebarea „de ce?”, iar decorul se prăbușește. Pentru Andrei, ziua aceea e o marți oarecare, în tramvaiul de 7:40.</p>
+<div class="card">
+ <h3 style="margin-top:0">Comutator: porțile absurdului</h3>
+ <div class="row" id="gt-btns"><button type="button" data-k="0" aria-pressed="true">Rutina</button><button type="button" data-k="1">Timpul</button><button type="button" data-k="2">Lumea</button><button type="button" data-k="3">Ceilalți</button><button type="button" data-k="4">Moartea</button></div>
+ <div class="panel" id="gt-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="camus-mitul-lui-sisif-f-0008 camus-mitul-lui-sisif-f-0009"><b>Reține</b><ul>
+ <li>Rutina: „de ce?” și decorul se prăbușește.</li>
+ <li>Alte porți: timpul, străinătatea lumii, ceilalți, moartea.</li></ul></div>
+</section>
+
+<section class="ch" id="c4" data-ch="3">
+<div class="num">Capitolul 4</div>
+<h2>Absurdul e o relație: omul cere sens, lumea tace, iar ruptura nu se închide.</h2>
+<p>Lumea în sine nu e absurdă; e doar indiferentă. Nici omul nu e absurd; are doar nevoie de claritate. <b>Absurdul</b> e confruntarea lor, ca un divorț între doi parteneri care nu se pot nici împăca, nici despărți. Rațiunea nu închide ruptura: știința descrie lumea prin imagini și ipoteze. Când atomul e desenat ca un mic sistem planetar, observă Camus, explicația a devenit poezie.</p>
+<p>De aici regula: absurdul nu se rezolvă, se păstrează. Trebuie să ții în față ambii termeni, nevoia de sens și tăcerea lumii, fără să-l suprimi pe vreunul.</p>
+<div class="card">
+ <h3 style="margin-top:0">Simulator: ce rămâne când scoți un termen</h3>
+ <div class="row" id="tm-btns"><button type="button" data-k="0" aria-pressed="true">Ambii termeni</button><button type="button" data-k="1">Fără om</button><button type="button" data-k="2">Fără tăcerea lumii</button></div>
+ <svg id="tm-svg" height="110" aria-hidden="true"></svg>
+ <div class="panel" id="tm-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="camus-mitul-lui-sisif-f-0010 camus-mitul-lui-sisif-f-0011 camus-mitul-lui-sisif-f-0012"><b>Reține</b><ul>
+ <li>Absurdul = confruntarea dintre om și lume.</li>
+ <li>Știința descrie, nu dă sens.</li>
+ <li>Absurdul se păstrează, nu se rezolvă.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>„Lumea e absurdă.” Pentru Camus, lumea e doar tăcută. Absurdul apare abia când un om îi cere sens.</div>
+</section>
+
+<section class="ch" id="c5" data-ch="4">
+<div class="num">Capitolul 5</div>
+<h2>Există două fugi din absurd, sinuciderea și saltul, iar Camus le respinge pe amândouă.</h2>
+<p><b>Sinuciderea fizică</b> rezolvă absurdul suprimând unul dintre termeni: omul. E o capitulare, nu un răspuns. <b>Sinuciderea filozofică</b> e mai subtilă: filozofi ca Kierkegaard, Jaspers sau Șestov pornesc corect de la absurd, apoi sar spre Dumnezeu sau transcendență. Husserl face un salt mai discret, spre esențe eterne. În toate cazurile, speranța reintroduce un sens garantat și te scutește să privești absurdul în față.</p>
+<div class="card">
+ <h3 style="margin-top:0">Experiment mental: ce face Andrei cu întrebarea lui?</h3>
+ <div class="row" id="ex-btns"><button type="button" data-k="0">Renunță la tot</button><button type="button" data-k="1">Se agață de un sens garantat</button><button type="button" data-k="2">Uită și revine la rutină</button><button type="button" data-k="3">Trăiește cu întrebarea deschisă</button></div>
+ <div class="panel" id="ex-out" aria-live="polite">Alege un drum.</div>
+</div>
+<div class="note retine" data-fact-ids="camus-mitul-lui-sisif-f-0013 camus-mitul-lui-sisif-f-0014 camus-mitul-lui-sisif-f-0015 camus-mitul-lui-sisif-f-0016"><b>Reține</b><ul>
+ <li>Sinuciderea fizică: capitulare, suprimă omul.</li>
+ <li>Sinuciderea filozofică: saltul (Kierkegaard, Jaspers, Șestov; discret la Husserl).</li>
+ <li>Speranța e o eschivă; luciditatea e să trăiești fără apel.</li></ul></div>
+</section>
+
+<section class="ch" id="c6" data-ch="5">
+<div class="num">Capitolul 6</div>
+<h2>Din absurd ies trei câștiguri: revolta, libertatea și pasiunea.</h2>
+<p><b>Revolta</b> e confruntarea permanentă: nici accepți absurdul, nici fugi de el. Ea dă vieții valoare, ca un alpinist care continuă urcușul știind că muntele nu-i datorează nimic. <b>Libertatea</b>: fără un „mâine” garantat, omul scapă de regulile pe care și le punea pentru acel viitor. Camus o compară cu a sclavului antic, care nu răspunde de viitor, sau cu a condamnatului, care vede limpede tot ce rămâne. <b>Pasiunea</b>: fără o scară a valorilor dată, contează nu să trăiești cel mai bine, ci cel mai mult, adică cât mai multă experiență trăită lucid.</p>
+<div class="card">
+ <h3 style="margin-top:0">Simulator: o zi a lui Andrei, cu și fără luciditate</h3>
+ <label for="lu-r">Cât de conștient trăiește ziua: <b id="lu-v"></b></label>
+ <input id="lu-r" type="range" min="0" max="3" step="1" value="0">
+ <div class="panel" id="lu-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="camus-mitul-lui-sisif-f-0017 camus-mitul-lui-sisif-f-0018 camus-mitul-lui-sisif-f-0019 camus-mitul-lui-sisif-f-0020 camus-mitul-lui-sisif-f-0021"><b>Reține</b><ul>
+ <li>Revolta, libertatea, pasiunea.</li>
+ <li>Libertatea sclavului antic și a condamnatului.</li>
+ <li>Nu cel mai bine, ci cel mai mult, lucid.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să citești „cel mai mult” ca pe un îndemn la colecționat experiențe. Pentru Camus, „cantitatea” înseamnă intensitatea conștientă a clipei, nu numărul de bifări.</div>
+</section>
+
+<section class="ch" id="c7" data-ch="6">
+<div class="num">Capitolul 7</div>
+<h2>Don Juan, actorul și cuceritorul arată cum arată o viață fără apel.</h2>
+<p>Camus dă trei figuri și precizează că nu sunt modele de urmat, ci ilustrații ale unui stil: trăiești intens, știind că totul se termină.</p>
+<div class="card">
+ <h3 style="margin-top:0">Comparator: trei oameni absurzi</h3>
+ <div class="row" id="ma-btns"><button type="button" data-k="0" aria-pressed="true">Don Juan</button><button type="button" data-k="1">Actorul</button><button type="button" data-k="2">Cuceritorul</button></div>
+ <div class="ab" id="ma"><div><h4>Ce face</h4><p></p></div><div><h4>De ce e absurd</h4><p></p></div></div>
+</div>
+<div class="note retine" data-fact-ids="camus-mitul-lui-sisif-f-0022 camus-mitul-lui-sisif-f-0023 camus-mitul-lui-sisif-f-0024 camus-mitul-lui-sisif-f-0025"><b>Reține</b><ul>
+ <li>Ilustrații, nu modele.</li>
+ <li>Don Juan: aceeași pasiune, fără eternitate.</li>
+ <li>Actorul: multe vieți, glorie efemeră.</li>
+ <li>Cuceritorul: acțiune fără iluzia duratei.</li></ul></div>
+</section>
+
+<section class="ch" id="c8" data-ch="7">
+<div class="num">Capitolul 8</div>
+<h2>Artistul absurd creează fără mâine: opera descrie lumea, nu o explică.</h2>
+<p>Opera nu-l salvează pe artist și nu dă sens lumii. Romanul e potrivit absurdului, pentru că marele romancier gândește prin imagini, nu prin teze. Dar romanul trădează absurdul când se încheie cu o lecție consolatoare.</p>
+<p>Testul lui Camus: Dostoievski. Kirilov, din „Demonii”, se sinucide ca să-și dovedească libertatea totală, o sinucidere logică. Dostoievski pune problema genial, dar romanele lui se încheie cu credința: e un romancier existențial, nu absurd. În anexă, Kafka primește aceeași judecată: „Procesul” și „Castelul” descriu perfect absurdul, dar lasă la final o ușă deschisă speranței.</p>
+<div class="card">
+ <h3 style="margin-top:0">Unde sare fiecare?</h3>
+ <div class="row" id="ju-btns"><button type="button" data-k="0" aria-pressed="true">Kierkegaard</button><button type="button" data-k="1">Husserl</button><button type="button" data-k="2">Dostoievski</button><button type="button" data-k="3">Kafka</button></div>
+ <div class="panel" id="ju-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="camus-mitul-lui-sisif-f-0026 camus-mitul-lui-sisif-f-0027 camus-mitul-lui-sisif-f-0028 camus-mitul-lui-sisif-f-0029 camus-mitul-lui-sisif-f-0041"><b>Reține</b><ul>
+ <li>Creație fără mâine: descrie, nu explică.</li>
+ <li>Kirilov: sinuciderea logică.</li>
+ <li>Dostoievski și Kafka sfârșesc în speranță.</li></ul></div>
+</section>
+
+<section class="ch" id="c9" data-ch="8">
+<div class="num">Capitolul 9</div>
+<h2>Sisif e eroul absurd: și-a iubit viața atât de mult încât a sfidat zeii.</h2>
+<p>În mitologia greacă, Sisif e condamnat să împingă un bolovan până în vârful unui munte, de unde acesta se rostogolește înapoi, la nesfârșit. Zeii au crezut că nu există pedeapsă mai cumplită decât munca inutilă și fără speranță. Homer îl descrie ca pe cel mai înțelept dintre muritori; altă tradiție îl face tâlhar. Camus nu vede o contradicție.</p>
+<div class="card">
+ <h3 style="margin-top:0">Versiunile mitului: de ce a fost pedepsit?</h3>
+ <div class="row" id="my-btns"><button type="button" data-k="0" aria-pressed="true">Egina</button><button type="button" data-k="1">Moartea în lanțuri</button><button type="button" data-k="2">Întoarcerea pe pământ</button></div>
+ <div class="panel" id="my-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="camus-mitul-lui-sisif-f-0030 camus-mitul-lui-sisif-f-0031 camus-mitul-lui-sisif-f-0032 camus-mitul-lui-sisif-f-0033"><b>Reține</b><ul>
+ <li>Bolovanul, muntele, căderea: muncă inutilă la nesfârșit.</li>
+ <li>Motive: Egina, Moartea în lanțuri, refuzul de a reveni în Infern.</li>
+ <li>Homer: cel mai înțelept; altă tradiție: tâlhar.</li></ul></div>
+</section>
+
+<section class="ch" id="c10" data-ch="9">
+<div class="num">Capitolul 10</div>
+<h2>Victoria lui Sisif se petrece la coborâre, în ora conștiinței.</h2>
+<p>Camus nu se uită la urcuș, ci la coborâre. Bolovanul a căzut; Sisif merge după el, cu pas apăsat. E o pauză, ca o respirație, care revine la fel de sigur ca nenorocirea: <b>ora conștiinței</b>. Atunci e mai presus de soarta lui și mai tare decât stânca. Mitul e tragic doar pentru că eroul e conștient; muncitorul de azi repetă aceleași gesturi, iar soarta lui devine tragică doar în rarele clipe de luciditate.</p>
+<p>Camus adaugă că nu există destin care să nu poată fi depășit prin dispreț, și îl citează pe Oedip din Sofocle: orb și pierdut, conchide totuși că totul e bine. Bolovanul e al lui Sisif; soarta lui îi aparține. Însăși lupta spre înălțimi ajunge ca să umple inima unui om.</p>
+<blockquote>„Trebuie să ni-l imaginăm pe Sisif fericit.”</blockquote>
+<div class="card">
+ <h3 style="margin-top:0">Pe munte: unde e Sisif?</h3>
+ <label for="mt-r">Poziția: <b id="mt-v"></b></label>
+ <input id="mt-r" type="range" min="0" max="4" step="1" value="0">
+ <svg id="mt-svg" height="130" aria-hidden="true"></svg>
+ <div class="panel" id="mt-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="camus-mitul-lui-sisif-f-0034 camus-mitul-lui-sisif-f-0035 camus-mitul-lui-sisif-f-0036 camus-mitul-lui-sisif-f-0037 camus-mitul-lui-sisif-f-0038 camus-mitul-lui-sisif-f-0039 camus-mitul-lui-sisif-f-0040"><b>Reține</b><ul>
+ <li>Coborârea = ora conștiinței.</li>
+ <li>Tragic pentru că e conștient.</li>
+ <li>Dispreț față de destin; Oedip: „totul e bine”.</li>
+ <li>Bolovanul e al lui; lupta ajunge. Sisif fericit.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să crezi că Sisif e fericit pentru că speră să termine. Nu speră nimic. Fericirea lui vine tocmai din renunțarea lucidă la speranță.</div>
+</section>
+
+<section class="ch" id="arg" data-ch="10">
+<div class="num">Aplicat</div>
+<h2>Argumentul eseului, piesă cu piesă, și ce a urmat.</h2>
+<p>Atinge fiecare piesă.</p>
+<div class="argmap" id="am">
+ <button type="button" class="teza" data-k="0"><b>Teza respinsă:</b> dacă viața nu are sens, nu merită trăită.</button>
+ <button type="button" data-k="1"><b>Premisa:</b> lumea nu răspunde nevoii noastre de sens (absurdul).</button>
+ <button type="button" class="ob" data-k="2"><b>Obiecția 1:</b> sinuciderea nu rezolvă absurdul, îl suprimă.</button>
+ <button type="button" class="ob" data-k="3"><b>Obiecția 2:</b> saltul în speranță trișează: introduce un sens neprobat.</button>
+ <button type="button" class="rep" data-k="4"><b>Concluzia:</b> rămâi în absurd; revolta, libertatea și pasiunea dau vieții valoare.</button>
+ <button type="button" class="rep" data-k="5"><b>Imaginea:</b> Sisif, conștient la coborâre, e fericit.</button>
+</div>
+<div class="panel" id="am-out" aria-live="polite">Atinge o piesă.</div>
+<p style="margin-top:16px">Absurdul era pentru Camus un punct de plecare. Meursault, din „Străinul”, trăiește ce explică eseul: refuză speranța și preotul și descoperă libertatea condamnatului. După război, „Omul revoltat” (1951) trece de la revolta unui om la întrebarea: cum ne revoltăm împreună fără să ucidem? Iar eticheta de existențialist a refuzat-o: existențialiștii fac tocmai saltul criticat aici.</p>
+<div class="note retine" data-fact-ids="camus-mitul-lui-sisif-f-0042 camus-mitul-lui-sisif-f-0043 camus-mitul-lui-sisif-f-0044"><b>Reține</b><ul>
+ <li>Meursault trăiește ce explică eseul.</li>
+ <li>„Omul revoltat” (1951): revolta colectivă.</li>
+ <li>Camus nu e existențialist, după propria lui judecată.</li></ul></div>
+</section>
+
+<section class="ch" id="recap" data-ch="11">
+<div class="num">Recapitulare</div>
+<h2>De la „de ce?” la „totul e bine”: absurdul trăit lucid devine libertate.</h2>
+<div class="map">
+ <a href="#c1"><b>Eseul</b><span>1942, ciclul absurdului, Pindar.</span></a>
+ <a href="#c2"><b>Întrebarea</b><span>Merită viața trăită?</span></a>
+ <a href="#c3"><b>Porțile</b><span>Rutina, timpul, lumea, ceilalți, moartea.</span></a>
+ <a href="#c4"><b>Absurdul</b><span>Omul cere, lumea tace.</span></a>
+ <a href="#c5"><b>Ieșirile false</b><span>Sinuciderea și saltul.</span></a>
+ <a href="#c6"><b>Câștigurile</b><span>Revoltă, libertate, pasiune.</span></a>
+ <a href="#c7"><b>Omul absurd</b><span>Don Juan, actorul, cuceritorul.</span></a>
+ <a href="#c8"><b>Creația</b><span>Fără mâine; Kirilov, Kafka.</span></a>
+ <a href="#c9"><b>Mitul</b><span>Bolovanul și pedeapsa.</span></a>
+ <a href="#c10"><b>Coborârea</b><span>Ora conștiinței, Sisif fericit.</span></a>
+</div>
+<p class="links">tramvaiul de 7:40 (cap. 3) → întrebarea (cap. 2) → refuzul fugii (cap. 5) → revolta (cap. 6) → coborârea (cap. 10)</p>
+<button id="quiz" type="button">Exersează în Quiz</button>
+<h3>Surse</h3>
+<ol class="src">
+ <li>Albert Camus, <i>Le Mythe de Sisyphe. Essai sur l'absurde</i> (Gallimard, 1942); în română, „Mitul lui Sisif”.</li>
+ <li>Albert Camus, <i>L'Homme révolté</i> (1951).</li>
+ <li><a href="https://www.britannica.com/topic/The-Myth-of-Sisyphus">Encyclopaedia Britannica – The Myth of Sisyphus</a></li>
+ <li><a href="https://plato.stanford.edu/entries/camus/">Stanford Encyclopedia of Philosophy – Albert Camus</a></li>
+</ol>
+</section>
+
+</main>
+<script>
+{
+const motion = () => document.documentElement.getAttribute('data-motion') || 'full';
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const widthOf = svg => Math.max(200, svg.getBoundingClientRect().width || 320);
+const press = (sel, btn) => $$(sel).forEach(b => b.setAttribute('aria-pressed', b === btn));
+const toggles = (sel, show) => $$(sel).forEach(b => b.addEventListener('click', () => { press(sel, b); show(+b.dataset.k); }));
+const bridge = window.MindScroll;
+
+/* ---------- muntele: geometrie comună ---------- */
+// u = 0 (poalele) … 1 (vârful); panta e o linie dreaptă ca bolovanul să se miște doar prin transform
+function mountain(svg, W, Hh, top) {
+ const x0 = 20, y0 = Hh - 20, x1 = W * 0.72, y1 = top;
+ el('path', { d: `M0 ${Hh - 4} L${x0} ${y0} L${x1} ${y1} L${W} ${Hh - 4} Z`, class: 'hill' }, svg);
+ return u => [x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, Math.atan2(y1 - y0, x1 - x0)];
+}
+function rockAndMan(svg) {
+ const rock = el('g', {}, svg);
+ el('circle', { cx: 0, cy: -16, r: 16, class: 'rock' }, rock);
+ el('path', { d: 'M-6 -24 L2 -16 L-2 -8', class: 'crack' }, rock);
+ const man = el('g', {}, svg);
+ el('circle', { cx: 0, cy: -34, r: 6, class: 'head' }, man);
+ el('path', { d: 'M0 -28 L-2 -12 M-2 -12 L-8 0 M-2 -12 L4 0 M0 -24 L10 -20', class: 'man' }, man);
+ return { rock, man };
+}
+
+/* ---------- animația principală ---------- */
+const HERO = [
+ ['Urcușul', '<b>Urcușul.</b> Sisif împinge bolovanul spre vârf. Pentru Andrei: tramvaiul, biroul, masa, iar tramvaiul. Gesturile se fac singure.', 'up'],
+ ['„De ce?”', '<b>Căderea.</b> Bolovanul se rostogolește înapoi. Într-o zi, Andrei întreabă „de ce?”, iar decorul se prăbușește: absurdul.', 'fall'],
+ ['Ieșirile', '<b>Două ieșiri false.</b> Să părăsești muntele (sinuciderea) sau să crezi că dincolo de vârf te așteaptă un sens garantat (saltul). Camus le respinge pe amândouă.', 'exits'],
+ ['Revolta', '<b>Revolta.</b> Sisif rămâne. Nici nu acceptă absurdul, nici nu fuge de el. Din asta vin libertatea și pasiunea.', 'up'],
+ ['Coborârea', '<b>Coborârea.</b> Sisif merge după bolovan. E pauza, ora conștiinței: acum e mai tare decât stânca.', 'down'],
+ ['Fericit', '<b>Sisif fericit.</b> Bolovanul e al lui. Lupta spre înălțimi ajunge ca să umple inima unui om.', 'up'],
+];
+const hs = $('#hero-svg'), hl = $('#hero-leg'), hn = $('#hero-num');
+let step = 0, playing = true, raf = 0, last = 0, ph = 0, heroVisible = true, stepTimer = 0, H = {};
+function drawHero() {
+ const W = widthOf(hs);
+ hs.innerHTML = '';
+ H.at = mountain(hs, W, 300, 40);
+ H.exits = el('g', { class: 'dim' }, hs);
+ const [ex, ey] = H.at(0.5), [tx, ty] = H.at(1);
+ el('path', { d: `M${ex} ${ey} q -40 30 -70 80`, class: 'exit' }, H.exits);
+ el('text', { x: Math.max(ex - 80, 4), y: ey + 100 }, H.exits).textContent = 'sinuciderea';
+ el('path', { d: `M${tx} ${ty} q 30 -30 70 -20`, class: 'exit' }, H.exits);
+ el('text', { x: Math.min(tx + 10, W - 110), y: ty - 34 }, H.exits).textContent = 'saltul';
+ H.top = el('circle', { cx: tx, cy: ty, r: 5, class: 'mark' }, hs);
+ Object.assign(H, rockAndMan(hs));
+ applyStep(); place();
+}
+// faza 0..1 a ciclului, în funcție de mod: rock urcă / cade / omul coboară
+function place() {
+ const mode = HERO[step][2], s = motion() === 'off' ? 0.6 : (ph % 1);
+ let ur, um;
+ if (mode === 'fall') { ur = 1 - s; um = 0.95; }
+ else if (mode === 'down') { ur = 0; um = 0.95 - 0.9 * s; }
+ else { ur = 0.1 + 0.85 * s; um = ur - 0.08; }
+ const [rx, ry, a] = H.at(ur), [mx, my] = H.at(Math.max(0, um));
+ const roll = mode === 'fall' ? -s * 900 : ur * 600;
+ H.rock.setAttribute('transform', `translate(${rx} ${ry}) rotate(${roll} 0 -16)`);
+ H.man.setAttribute('transform', `translate(${mx} ${my}) ${mode === 'down' ? 'scale(-1 1)' : ''}`);
+}
+function applyStep() {
+ hn.textContent = 'Pasul ' + (step + 1) + ' din ' + HERO.length;
+ hl.innerHTML = HERO[step][1];
+ H.exits.setAttribute('class', HERO[step][2] === 'exits' ? 'on' : 'dim');
+ place();
+}
+function frame(ts) {
+ raf = 0;
+ if (!playing || !heroVisible || motion() !== 'full') return;
+ const dt = last ? Math.min(50, ts - last) : 16; last = ts;
+ ph += dt / 5000; place();
+ raf = requestAnimationFrame(frame);
+}
+const startLoop = () => { if (!raf && playing && heroVisible && motion() === 'full') { last = 0; raf = requestAnimationFrame(frame); } };
+function scheduleAuto() {
+ clearTimeout(stepTimer);
+ if (playing && heroVisible && motion() !== 'off') stepTimer = setTimeout(() => { step = (step + 1) % HERO.length; ph = 0; applyStep(); scheduleAuto(); }, 6000);
+}
+$('#hero-play').addEventListener('click', () => { playing = !playing; $('#hero-play').textContent = playing ? 'Pauză' : 'Pornește'; if (playing) { startLoop(); scheduleAuto(); } else clearTimeout(stepTimer); });
+$('#hero-next').addEventListener('click', () => { step = (step + 1) % HERO.length; ph = 0; applyStep(); scheduleAuto(); });
+$('#hero-restart').addEventListener('click', () => { step = 0; ph = 0; applyStep(); scheduleAuto(); });
+if (motion() === 'off') { playing = false; $('#hero-play').textContent = 'Pornește'; }
+if (motion() === 'reduced') ph = 0.6;
+
+/* ---------- cap. 3: porți ---------- */
+const GT = [
+ '<b>Rutina.</b> Tramvaiul de 7:40, biroul, masa, tramvaiul, biroul, somnul. Luni, marți, miercuri. Într-o zi, Andrei se oprește pe scară: „de ce?”. Întrebarea vine cu o oboseală amestecată cu uimire.',
+ '<b>Timpul.</b> Andrei trăiește pentru „mâine”: promovarea, concediul, pensia. Apoi observă că fiecare mâine îl apropie de moarte. Își dorea timpul să treacă, deși timpul e chiar dușmanul lui.',
+ '<b>Lumea.</b> Un copac din fața blocului, văzut de o mie de ori, devine deodată opac, străin. Lumea își recapătă densitatea și scapă de numele pe care i le dăm.',
+ '<b>Ceilalți.</b> Prin geamul unei cabine telefonice, un om vorbește și gesticulează. Nu-l auzi. Gesturile lui par fără sens. Andrei se întreabă dacă și el arată așa.',
+ '<b>Moartea.</b> Toți știu că mor, dar trăiesc ca și cum n-ar ști. La înmormântarea unui coleg, Andrei simte calculul limpede: și el, și toți.',
+];
+toggles('#gt-btns button', k => $('#gt-out').innerHTML = GT[k]);
+
+/* ---------- cap. 4: termeni ---------- */
+const TM = [
+ '<b>Absurdul.</b> Ambii termeni sunt prezenți: omul cere sens, lumea tace. Tensiunea rămâne deschisă. Camus cere s-o păstrezi.',
+ '<b>Fără om.</b> Lumea tace, dar nu mai e cine să întrebe. Absurdul dispare, pentru că a dispărut omul: asta e sinuciderea fizică.',
+ '<b>Fără tăcere.</b> Lumii i se atribuie un răspuns garantat: Dumnezeu, esențe, istoria. Absurdul dispare prin iluzie: asta e saltul.',
+];
+const tmSvg = $('#tm-svg'); let tmK = 0;
+function tmDraw() {
+ const W = widthOf(tmSvg); tmSvg.innerHTML = '';
+ const man = tmK !== 1, world = tmK !== 2;
+ el('circle', { cx: W * 0.2, cy: 50, r: 26, class: 'rock', opacity: man ? 1 : .15 }, tmSvg);
+ el('text', { x: W * 0.2, y: 100, 'text-anchor': 'middle', opacity: man ? 1 : .3 }, tmSvg).textContent = 'omul: „de ce?”';
+ el('rect', { x: W * 0.7, y: 24, width: W * 0.2, height: 52, rx: 8, class: 'hill', opacity: 1 }, tmSvg);
+ el('text', { x: W * 0.8, y: 100, 'text-anchor': 'middle' }, tmSvg).textContent = world ? 'lumea: tăcere' : 'lumea: „răspuns”';
+ el('line', { x1: W * 0.2 + 30, y1: 50, x2: W * 0.7 - 6, y2: 50, class: 'exit', opacity: man && world ? 1 : .15 }, tmSvg);
+ if (man && world) el('text', { x: W * 0.45, y: 40, 'text-anchor': 'middle' }, tmSvg).textContent = 'absurdul';
+ $('#tm-out').innerHTML = TM[tmK];
+}
+toggles('#tm-btns button', k => { tmK = k; tmDraw(); });
+
+/* ---------- cap. 5: experiment ---------- */
+const EX = [
+ '<b>Sinuciderea fizică.</b> Rezolvă întrebarea suprimând-o pe cea care întreabă. Pentru Camus, e o capitulare: absurdul nu e înfruntat, e doar șters.',
+ '<b>Saltul.</b> Andrei decide că totul are un sens ascuns, garantat de altcineva. Se liniștește. Camus: sinucidere filozofică. Speranța l-a scutit să privească.',
+ '<b>Somnul.</b> Andrei se întoarce la rutină și uită. Camus nu-i face un proces, dar întrebarea a fost deschisă; data viitoare va reveni.',
+ '<b>Revolta.</b> Andrei continuă tramvaiul și biroul, dar le trăiește lucid, fără să le ceară un sens pe care nu-l au. E drumul lui Sisif.',
+];
+$$('#ex-btns button').forEach(b => b.addEventListener('click', () => { press('#ex-btns button', b); $('#ex-out').innerHTML = EX[+b.dataset.k]; }));
+
+/* ---------- cap. 6: luciditate ---------- */
+const LU = [
+ ['adormit', 'Ziua trece fără să fie văzută. Andrei trăiește pentru seara de vineri. Nimic nu e greșit, dar nimic nu e trăit.'],
+ ['întrebător', 'Întrebarea „de ce?” revine. Andrei simte absurdul și e tentat să fugă de el: în distracții sau în speranța unui sens ascuns.'],
+ ['revoltat', 'Andrei nu mai cere zilei un sens garantat, dar nici nu renunță la ea. Revolta: rămâne în fața întrebării.'],
+ ['liber și pasionat', 'Fără un „mâine” care să-l înrobească, Andrei observă: lumina pe geam, gustul cafelei, o conversație. Nu „cel mai bine”, ci „cel mai mult”, lucid.'],
+];
+function luShow() { const k = +$('#lu-r').value; $('#lu-v').textContent = LU[k][0]; $('#lu-out').textContent = LU[k][1]; }
+$('#lu-r').addEventListener('input', luShow);
+
+/* ---------- cap. 7: oameni absurzi ---------- */
+const MA = [
+ ['Iubește multe femei, fiecare cu aceeași pasiune, fără să caute „unica”.', 'Nu-și promite eternitatea și nu colecționează din tristețe. Știe că totul se termină și trăiește tocmai de aceea.'],
+ ['Trăiește în câteva ore zeci de vieți, pe scenă.', 'Are cea mai efemeră glorie: rolul moare la căderea cortinei. Absurdul e chiar meseria lui.'],
+ ['Alege acțiunea și istoria, luptă.', 'Știe că nicio victorie nu durează. Acționează nu pentru un sens etern, ci pentru că acțiunea e tot ce are.'],
+];
+toggles('#ma-btns button', k => { const d = $$('#ma > div'); d[0].querySelector('p').textContent = MA[k][0]; d[1].querySelector('p').textContent = MA[k][1]; });
+
+/* ---------- cap. 8: salturi ---------- */
+const JU = [
+ '<b>Kierkegaard</b> privește absurdul în față, apoi sare în credință: tocmai paradoxul îl duce la Dumnezeu. Camus: sinucidere filozofică.',
+ '<b>Husserl</b> pornește de la descrierea lucrurilor, dar ajunge la esențe eterne. Un salt discret, spre un sens garantat de rațiune.',
+ '<b>Dostoievski</b> pune problema genial prin Kirilov, dar romanele lui se încheie în credință. Romancier existențial, nu absurd.',
+ '<b>Kafka</b> descrie perfect absurdul în „Procesul” și „Castelul”, dar lasă o ușă deschisă speranței. Tot un salt, spune anexa.',
+];
+toggles('#ju-btns button', k => $('#ju-out').innerHTML = JU[k]);
+
+/* ---------- cap. 9: mitul ---------- */
+const MY = [
+ '<b>Egina.</b> Zeus o răpise pe Egina. Tatăl ei, Asopos, o căuta. Sisif i-a spus ce știa, în schimbul unui izvor pentru cetatea lui, Corint. A preferat apa pământului fulgerelor cerului.',
+ '<b>Moartea în lanțuri.</b> Sisif a pus-o în lanțuri pe Moarte. Cât a stat legată, nimeni n-a mai murit, până când zeul războiului a eliberat-o.',
+ '<b>Întoarcerea.</b> Pe moarte, Sisif îi cere soției să nu-l îngroape cum se cuvine. Din Infern, obține voie să revină ca s-o pedepsească. Revăzând soarele și marea, nu mai vrea să plece. Hermes îl duce înapoi cu forța, unde îl aștepta bolovanul.',
+];
+toggles('#my-btns button', k => $('#my-out').innerHTML = MY[k]);
+
+/* ---------- cap. 10: muntele ---------- */
+const MT = [
+ [0.1, 'La poale', 'Sisif se sprijină de bolovan. Ziua începe din nou.', 'up'],
+ [0.5, 'Urcușul', 'Efortul, fața lipită de piatră, umărul împins. Aici Sisif e doar corp.', 'up'],
+ [0.95, 'Vârful', 'Bolovanul atinge vârful și se rostogolește înapoi. Nicio surpriză: știa.', 'up'],
+ [0.6, 'Coborârea', '<b>Ora conștiinței.</b> Mâinile goale, pasul apăsat. Sisif își vede întreaga soartă. E mai presus de ea, mai tare decât stânca.', 'down'],
+ [0.12, 'Iar la poale', 'Totul e bine, ar spune Oedip. Bolovanul e al lui. Trebuie să ni-l imaginăm fericit.', 'down'],
+];
+const mtSvg = $('#mt-svg');
+function mtDraw() {
+ const k = +$('#mt-r').value, [u, name, text, dir] = MT[k], W = widthOf(mtSvg);
+ mtSvg.innerHTML = '';
+ const at = mountain(mtSvg, W, 130, 18), rm = rockAndMan(mtSvg);
+ const ru = dir === 'down' ? 0.02 : u, mu = dir === 'down' ? u : u - 0.08;
+ const [rx, ry] = at(ru), [mx, my] = at(Math.max(0, mu));
+ rm.rock.setAttribute('transform', `translate(${rx} ${ry})`);
+ rm.man.setAttribute('transform', `translate(${mx} ${my}) ${dir === 'down' ? 'scale(-1 1)' : ''}`);
+ $('#mt-v').textContent = name; $('#mt-out').innerHTML = text;
+}
+$('#mt-r').addEventListener('input', mtDraw);
+
+/* ---------- argumente ---------- */
+const AM = [
+ 'Teza pe care Camus o examinează și o respinge. Ea pare logică: dacă nimic nu are sens, de ce să continui?',
+ 'Premisa e acceptată în întregime: lumea nu răspunde. Camus nu-și consolează cititorul.',
+ 'Sinuciderea „rezolvă” absurdul eliminând omul. Dar absurdul cerea un om care să-l înfrunte, nu o ștergere.',
+ 'Saltul acceptă premisa, apoi o anulează cu un sens care nu e dovedit. E trișat, oricât de consolator.',
+ 'Fără să fugi și fără să minți, rămâi în tensiune. Din ea vin revolta, libertatea și pasiunea.',
+ 'Imaginea finală: luciditatea care face chinul face și victoria. „Trebuie să ni-l imaginăm pe Sisif fericit.”',
+];
+$$('#am button').forEach(b => b.addEventListener('click', () => { press('#am button', b); $('#am-out').textContent = AM[+b.dataset.k]; }));
+
+/* ---------- desen, capitole, punte ---------- */
+function drawAll() { drawHero(); tmDraw(); mtDraw(); }
+let lastW = 0;
+new ResizeObserver(() => { const w = document.body.clientWidth; if (w !== lastW) { lastW = w; drawAll(); } }).observe(document.body);
+drawAll(); luShow();
+['#gt-btns', '#ma-btns', '#ju-btns', '#my-btns'].forEach(s => $$(s + ' button')[0].click());
+
+new IntersectionObserver(es => es.forEach(e => {
+ heroVisible = e.isIntersecting;
+ if (heroVisible) { startLoop(); scheduleAuto(); } else { clearTimeout(stepTimer); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+})).observe($('#hero'));
+
+const chs = $$('section.ch');
+if (bridge && bridge.chapter) {
+ const chObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) bridge.chapter(+e.target.dataset.ch, chs.length); }), { rootMargin: '0px 0px -60% 0px' });
+ chs.forEach(c => chObs.observe(c));
+}
+if (bridge && bridge.openQuiz) $('#quiz').addEventListener('click', () => bridge.openQuiz());
+else $('#quiz').hidden = true;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,718 @@
+{
+  "questions": [
+    {
+      "id": "camus-mitul-lui-sisif-q-0001",
+      "type": "mcq",
+      "prompt": "Ce subtitlu are „Mitul lui Sisif”?",
+      "options": [
+        "Eseu despre revoltă",
+        "Eseu despre absurd",
+        "Tratat de morală",
+        "Jurnal filozofic"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Eseu despre absurd, 1942.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0001"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0002",
+      "type": "mcq",
+      "prompt": "Ce rol are eseul în ciclul absurdului?",
+      "options": [
+        "E romanul ciclului",
+        "E piesa de teatru",
+        "E latura filozofică, argumentul explicit",
+        "Nu face parte din ciclu"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "„Străinul” povestește, „Caligula” joacă, „Mitul” argumentează.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0002"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0003",
+      "type": "fill",
+      "prompt": "Cui e dedicat eseul?",
+      "answers": [
+        "Pascal Pia",
+        "Pia"
+      ],
+      "hint": "jurnalist, prieten al lui Camus",
+      "explanation": "Pascal Pia îl angajase la Alger républicain.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0003"
+      ]
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0004",
+      "type": "mcq",
+      "prompt": "Ce spune motto-ul din Pindar?",
+      "options": [
+        "Cunoaște-te pe tine însuți",
+        "Nu râvni la nemurire, epuizează câmpul posibilului",
+        "Totul curge",
+        "Omul e măsura tuturor lucrurilor"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Rezumă etica eseului: trăiește tot ce e posibil aici.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0004"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0005",
+      "type": "mcq",
+      "prompt": "Care e, după Camus, singura problemă filozofică cu adevărat serioasă?",
+      "options": [
+        "Existența lui Dumnezeu",
+        "Sinuciderea",
+        "Libertatea voinței",
+        "Natura timpului"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A judeca dacă viața merită trăită.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0006",
+        "camus-mitul-lui-sisif-f-0007"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0006",
+      "type": "mcq",
+      "prompt": "Cum apare sentimentul absurdului în exemplul rutinei?",
+      "options": [
+        "Dintr-o catastrofă",
+        "Într-o zi apare întrebarea „de ce?” și decorul se prăbușește",
+        "Din lectura filozofilor",
+        "Din boală"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Banalul repetat devine brusc străin.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0008"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0007",
+      "type": "mcq",
+      "prompt": "Ce ilustrează omul care gesticulează într-o cabină telefonică, fără sunet?",
+      "options": [
+        "Timpul",
+        "Absurdul care vine din ceilalți",
+        "Moartea",
+        "Rațiunea"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Gesturile fără sens vizibil ne fac străini unii altora.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0009"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0008",
+      "type": "mcq",
+      "prompt": "Unde se află absurdul, după Camus?",
+      "options": [
+        "În om",
+        "În lume",
+        "În confruntarea dintre om și lume",
+        "Nicăieri, e o iluzie"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Nevoia de sens se lovește de tăcerea lumii.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0010"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0009",
+      "type": "mcq",
+      "prompt": "Ce spune Camus despre explicația științifică a atomului ca un sistem planetar?",
+      "options": [
+        "E adevărul ultim",
+        "Devine poezie: o imagine, nu un sens",
+        "E greșită",
+        "Dovedește existența lui Dumnezeu"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Știința descrie, dar nu dă sens.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0011"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0010",
+      "type": "mcq",
+      "prompt": "Ce trebuie făcut cu absurdul, odată descoperit?",
+      "options": [
+        "Rezolvat",
+        "Uitat",
+        "Păstrat, cu ambii termeni în față",
+        "Transformat în credință"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Trăiești ținând în față nevoia de sens și tăcerea lumii.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0012"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0011",
+      "type": "mcq",
+      "prompt": "De ce e sinuciderea fizică o falsă soluție?",
+      "options": [
+        "E ilegală",
+        "Suprimă absurdul suprimând omul; e o capitulare",
+        "Nu e definitivă",
+        "Contrazice religia"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Elimină un termen în loc să-l înfrunte.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0013"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0012",
+      "type": "fill",
+      "prompt": "Cum numește Camus saltul filozofilor de la absurd spre Dumnezeu sau transcendență? (două cuvinte)",
+      "answers": [
+        "sinucidere filozofică",
+        "sinuciderea filozofică",
+        "sinucidere filozofica"
+      ],
+      "hint": "un fel de sinucidere",
+      "explanation": "Saltul evadează din absurd prin speranță.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0014"
+      ]
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0013",
+      "type": "mcq",
+      "prompt": "Care dintre acești gânditori NU e criticat de Camus pentru „salt”?",
+      "options": [
+        "Kierkegaard",
+        "Jaspers",
+        "Șestov",
+        "Pindar"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Pindar e autorul motto-ului; ceilalți sar spre transcendență.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0004",
+        "camus-mitul-lui-sisif-f-0014"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0014",
+      "type": "mcq",
+      "prompt": "Ce reproșează Camus fenomenologiei lui Husserl?",
+      "options": [
+        "Că e prea simplă",
+        "Că reintroduce esențe eterne, un sens garantat",
+        "Că neagă lumea",
+        "Că e religioasă pe față"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Tot un salt, mai discret.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0015"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0015",
+      "type": "mcq",
+      "prompt": "Ce e speranța, pentru Camus?",
+      "options": [
+        "Virtutea supremă",
+        "O eschivă care te scutește să privești absurdul",
+        "Un sinonim al revoltei",
+        "O formă de pasiune"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Luciditatea înseamnă să trăiești fără apel.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0016"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0016",
+      "type": "order",
+      "prompt": "Pune în ordine cele trei consecințe ale absurdului, așa cum le enumeră Camus:",
+      "items": [
+        "Revolta",
+        "Libertatea",
+        "Pasiunea"
+      ],
+      "explanation": "Revoltă, libertate, pasiune.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0017"
+      ]
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0017",
+      "type": "mcq",
+      "prompt": "Ce e revolta, la Camus?",
+      "options": [
+        "Răsturnarea guvernului",
+        "Confruntarea permanentă cu absurdul, fără acceptare și fără fugă",
+        "Sinuciderea",
+        "Credința"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ea dă vieții valoare și măreție.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0018"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0018",
+      "type": "mcq",
+      "prompt": "De ce e omul absurd liber?",
+      "options": [
+        "Pentru că e bogat",
+        "Pentru că nu mai e legat de un „mâine” garantat și de scopuri impuse",
+        "Pentru că nu muncește",
+        "Pentru că e nemuritor"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ca sclavul antic sau condamnatul, vede limpede ce rămâne.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0019",
+        "camus-mitul-lui-sisif-f-0020"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0019",
+      "type": "mcq",
+      "prompt": "Ce contează, după etica pasiunii?",
+      "options": [
+        "Să trăiești cel mai bine",
+        "Să trăiești cel mai mult, lucid",
+        "Să aduni bani",
+        "Să lași o operă eternă"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Cantitatea de experiență trăită conștient.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0021"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0020",
+      "type": "mcq",
+      "prompt": "Care sunt figurile din „Omul absurd”?",
+      "options": [
+        "Preotul, judecătorul, soldatul",
+        "Don Juan, actorul, cuceritorul",
+        "Sisif, Oedip, Prometeu",
+        "Kirilov, Meursault, Caligula"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ilustrații, nu modele de urmat.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0022"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0021",
+      "type": "mcq",
+      "prompt": "Ce îl deosebește pe Don Juan-ul lui Camus?",
+      "options": [
+        "Caută femeia ideală",
+        "Colecționează din tristețe",
+        "Iubește fiecare femeie cu aceeași pasiune, fără promisiunea eternității",
+        "Se căiește la final"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Nu caută „unica”; trăiește fiecare iubire lucid.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0023"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0022",
+      "type": "mcq",
+      "prompt": "De ce e actorul o figură absurdă?",
+      "options": [
+        "Pentru că minte",
+        "Trăiește multe vieți în câteva ore și are cea mai efemeră glorie",
+        "Pentru că e sărac",
+        "Pentru că e celebru"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Rolul moare la căderea cortinei.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0024"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0023",
+      "type": "mcq",
+      "prompt": "De ce luptă cuceritorul?",
+      "options": [
+        "Pentru o victorie eternă",
+        "Pentru că acțiunea e tot ce are, deși știe că nicio victorie nu durează",
+        "Pentru Dumnezeu",
+        "Pentru bani"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Alege istoria fără iluzia eternității.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0025"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0024",
+      "type": "mcq",
+      "prompt": "Cum creează artistul absurd?",
+      "options": [
+        "Ca să-și asigure nemurirea",
+        "„Fără mâine”: opera descrie, nu explică",
+        "Doar la comandă",
+        "Ca să transmită o lecție morală"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Opera nu-l salvează și nu dă sens lumii.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0026",
+        "camus-mitul-lui-sisif-f-0027"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0025",
+      "type": "fill",
+      "prompt": "Ce personaj al lui Dostoievski se sinucide ca să-și dovedească libertatea?",
+      "answers": [
+        "Kirilov",
+        "Kirillov"
+      ],
+      "hint": "din „Demonii”",
+      "explanation": "Sinuciderea logică analizată de Camus.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0028"
+      ]
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0026",
+      "type": "mcq",
+      "prompt": "De ce nu e Dostoievski, pentru Camus, un romancier absurd?",
+      "options": [
+        "Nu scrie despre absurd",
+        "Romanele lui se încheie cu credința",
+        "Scrie prea puțin",
+        "E prea optimist"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Pune problema absurdului, dar răspunde prin credință.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0029"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0027",
+      "type": "mcq",
+      "prompt": "Care e pedeapsa lui Sisif?",
+      "options": [
+        "Să fie legat de o stâncă",
+        "Să împingă un bolovan în vârful muntelui, de unde cade înapoi",
+        "Să-i fie mâncat ficatul",
+        "Să nu poată bea apă"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Muncă inutilă și fără sfârșit.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0030"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0028",
+      "type": "mcq",
+      "prompt": "Ce NU apare printre motivele pedepsei lui Sisif, adunate de Camus?",
+      "options": [
+        "A dezvăluit răpirea Eginei",
+        "A pus Moartea în lanțuri",
+        "A refuzat să se întoarcă din Infern",
+        "A furat focul zeilor"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Focul e mitul lui Prometeu.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0031",
+        "camus-mitul-lui-sisif-f-0032"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0029",
+      "type": "mcq",
+      "prompt": "Pe ce moment se concentrează Camus?",
+      "options": [
+        "Urcușul",
+        "Coborârea după bolovan",
+        "Judecata zeilor",
+        "Moartea lui Sisif"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ora conștiinței, când e mai tare decât stânca.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0034"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0030",
+      "type": "mcq",
+      "prompt": "Ce face ca mitul să fie tragic?",
+      "options": [
+        "Durerea fizică",
+        "Conștiința eroului",
+        "Durata pedepsei",
+        "Cruzimea zeilor"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Muncitorul devine tragic doar în rarele clipe de conștiință.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0035"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0031",
+      "type": "fill",
+      "prompt": "Completează ideea lui Camus: nu există destin care să nu poată fi depășit prin ...",
+      "answers": [
+        "dispreț",
+        "dispret"
+      ],
+      "hint": "un sentiment de superioritate",
+      "explanation": "Luciditatea și disprețul transformă chinul în victorie.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0036"
+      ]
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0032",
+      "type": "fill",
+      "prompt": "Ce personaj din Sofocle conchide că „totul e bine”?",
+      "answers": [
+        "Oedip",
+        "Oedipus"
+      ],
+      "hint": "orb, rege al Tebei",
+      "explanation": "Formula victoriei absurde.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0037"
+      ]
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0033",
+      "type": "mcq",
+      "prompt": "Cum se încheie eseul?",
+      "options": [
+        "Cu un apel la credință",
+        "Cu ideea că trebuie să ni-l imaginăm pe Sisif fericit",
+        "Cu sinuciderea lui Sisif",
+        "Cu eliberarea lui Sisif"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Fericirea vine din acceptarea lucidă, nu din speranță.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0038",
+        "camus-mitul-lui-sisif-f-0039",
+        "camus-mitul-lui-sisif-f-0040"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0034",
+      "type": "mcq",
+      "prompt": "Ce îi reproșează Camus lui Kafka în anexă?",
+      "options": [
+        "Că nu descrie absurdul",
+        "Că lasă la final o ușă deschisă speranței",
+        "Că e prea optimist în stil",
+        "Că e religios fățiș"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Descrierea e perfectă, dar tot un salt.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0041"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0035",
+      "type": "mcq",
+      "prompt": "Ce legătură are eseul cu „Străinul”?",
+      "options": [
+        "Niciuna",
+        "Meursault trăiește ce explică eseul",
+        "Eseul îl condamnă pe Meursault",
+        "Străinul e o continuare"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Refuză speranța și descoperă libertatea condamnatului.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0042"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0036",
+      "type": "mcq",
+      "prompt": "Ce concluzie trage eseul?",
+      "options": [
+        "Viața nu merită trăită",
+        "Nihilism",
+        "Absurdul e un motiv să trăiești mai lucid și mai intens",
+        "Trebuie să sperăm"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Opusul unei pledoarii pentru sinucidere.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0045",
+        "camus-mitul-lui-sisif-f-0012"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0037",
+      "type": "order",
+      "prompt": "Pune părțile eseului în ordine:",
+      "items": [
+        "Un raționament absurd",
+        "Omul absurd",
+        "Creația absurdă",
+        "Mitul lui Sisif",
+        "Anexa despre Kafka"
+      ],
+      "explanation": "Patru părți, apoi anexa.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0005"
+      ]
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0038",
+      "type": "order",
+      "prompt": "Pune drumul argumentului în ordine:",
+      "items": [
+        "Sentimentul absurdului",
+        "Întrebarea sinuciderii",
+        "Respingerea saltului",
+        "Revoltă, libertate, pasiune",
+        "Sisif fericit"
+      ],
+      "explanation": "De la trăire la concluzia fericirii lucide.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0008",
+        "camus-mitul-lui-sisif-f-0006",
+        "camus-mitul-lui-sisif-f-0014",
+        "camus-mitul-lui-sisif-f-0017",
+        "camus-mitul-lui-sisif-f-0040"
+      ]
+    },
+    {
+      "id": "camus-mitul-lui-sisif-q-0039",
+      "type": "order",
+      "prompt": "Pune în ordine traseul lui Camus:",
+      "items": [
+        "Începe eseul",
+        "Apar „Străinul” și „Mitul lui Sisif”",
+        "Apare „Omul revoltat”"
+      ],
+      "explanation": "1940, 1942, 1951.",
+      "factIds": [
+        "camus-mitul-lui-sisif-f-0001",
+        "camus-mitul-lui-sisif-f-0043"
+      ]
+    }
+  ]
+}
