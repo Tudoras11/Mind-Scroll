@@ -24,6 +24,12 @@
       "name": "Finanțe",
       "emoji": "📈",
       "order": 4
+    },
+    {
+      "id": "stiinta",
+      "name": "Știință",
+      "emoji": "🔬",
+      "order": 5
     }
   ]
 }

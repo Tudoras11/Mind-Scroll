@@ -1,0 +1,419 @@
+{
+  "facts": [
+    {
+      "id": "darwin-originea-speciilor-f-0001",
+      "text": "Charles Darwin s-a născut pe 12 februarie 1809 la Shrewsbury, în Anglia, în aceeași zi cu Abraham Lincoln. Bunicul lui, Erasmus Darwin, scrisese deja despre transformarea speciilor.",
+      "detail": null,
+      "tags": [
+        "autor"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0002",
+      "text": "Darwin a abandonat medicina la Edinburgh, apoi a studiat la Cambridge pentru a deveni preot anglican. Pasiunea lui reală erau gândacii, geologia și colecțiile de naturalist.",
+      "detail": null,
+      "tags": [
+        "autor"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0003",
+      "text": "Între 1831 și 1836, Darwin a călătorit în jurul lumii pe nava HMS Beagle, comandată de Robert FitzRoy. Era naturalist neplătit și a petrecut mai mult timp pe uscat decât pe mare.",
+      "detail": null,
+      "tags": [
+        "beagle"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0004",
+      "text": "Pe Beagle, Darwin a citit «Principiile geologiei» ale lui Charles Lyell: Pământul e foarte vechi și se schimbă prin procese lente, care acționează și azi. Ideea timpului lung a devenit baza teoriei lui.",
+      "detail": null,
+      "tags": [
+        "beagle",
+        "idei"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0005",
+      "text": "În Insulele Galápagos, în 1835, Darwin a observat că pescărușii-imitatori (mockingbirds) și țestoasele diferă de la o insulă la alta. Abia acasă, cu ajutorul specialiștilor, a înțeles ce însemna asta.",
+      "detail": "Ornitologul John Gould i-a arătat că păsările aduse de pe insule erau specii distincte, între care mai multe specii de cintezoi.",
+      "tags": [
+        "beagle"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0006",
+      "text": "În 1837, într-un carnet, Darwin a desenat primul arbore al vieții: ramuri care pornesc dintr-un trunchi comun. Deasupra schiței a scris doar „I think”.",
+      "detail": null,
+      "tags": [
+        "idei"
+      ],
+      "source": "Carnetul B",
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0007",
+      "text": "În 1838, Darwin l-a citit pe Malthus: populațiile cresc mai repede decât hrana. A înțeles brusc că, în lupta care urmează, variațiile favorabile se păstrează și cele nefavorabile dispar.",
+      "detail": null,
+      "tags": [
+        "idei"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0008",
+      "text": "Darwin a ținut teoria aproape secretă peste 20 de ani. A scris o schiță în 1842 și un eseu lung în 1844, a studiat opt ani cirripedele și a strâns dovezi din toate domeniile.",
+      "detail": "Se temea de reacția publică și voia o teorie imposibil de respins ușor.",
+      "tags": [
+        "autor"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0009",
+      "text": "În 1858, Darwin a primit de la Alfred Russel Wallace, aflat în arhipelagul malaiez, un eseu care descria aceeași idee. Prietenii lui au aranjat o prezentare comună la Linnean Society, la 1 iulie 1858.",
+      "detail": "Niciunul dintre ei n-a fost de față. Reacția a fost slabă: președintele societății a scris că anul nu adusese descoperiri remarcabile.",
+      "tags": [
+        "publicare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0010",
+      "text": "«Originea speciilor» a apărut pe 24 noiembrie 1859, la editura John Murray, în 1.250 de exemplare. Darwin o considera doar un rezumat al cărții mari pe care o pregătea.",
+      "detail": null,
+      "tags": [
+        "publicare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0011",
+      "text": "Titlul complet: «Despre originea speciilor prin selecție naturală, sau păstrarea raselor favorizate în lupta pentru viață». „Rase” însemna aici varietăți ale oricărui organism, nu rase umane.",
+      "detail": null,
+      "tags": [
+        "publicare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0012",
+      "text": "Darwin a publicat șase ediții, revizuite mereu, până în 1872. Abia în ultima titlul a devenit «Originea speciilor» și a apărut prima dată cuvântul „evolution” în sensul de azi.",
+      "detail": null,
+      "tags": [
+        "publicare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0013",
+      "text": "Cartea începe cu ceva familiar: crescătorii. Prin selecție artificială, oamenii au obținut din câteva forme sălbatice rase foarte diferite de câini, vite, plante și porumbei.",
+      "detail": null,
+      "tags": [
+        "mecanism"
+      ],
+      "source": "Cap. 1",
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0014",
+      "text": "Darwin creștea porumbei. A argumentat că toate rasele, oricât de diferite, provin dintr-o singură specie sălbatică: porumbelul de stâncă.",
+      "detail": null,
+      "tags": [
+        "mecanism"
+      ],
+      "source": "Cap. 1",
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0015",
+      "text": "Variația există și în natură: niciun individ nu e identic cu altul, iar multe diferențe se moștenesc. Fără variație ereditară, selecția n-ar avea pe ce să lucreze.",
+      "detail": null,
+      "tags": [
+        "mecanism"
+      ],
+      "source": "Cap. 2",
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0016",
+      "text": "Orice specie produce mai mulți urmași decât pot supraviețui. Darwin a calculat că și elefantul, care se înmulțește foarte încet, ar umple Pământul în câteva secole fără obstacole.",
+      "detail": "Calculul din prima ediție era greșit; Darwin l-a corectat în ediția a șasea: aproape 19 milioane de elefanți după 740–750 de ani.",
+      "tags": [
+        "mecanism"
+      ],
+      "source": "Cap. 3",
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0017",
+      "text": "„Lupta pentru existență” e pentru Darwin o metaforă largă: include dependența de alte ființe, seceta, competiția pentru hrană și succesul în a lăsa urmași, nu doar luptele fizice.",
+      "detail": null,
+      "tags": [
+        "mecanism"
+      ],
+      "source": "Cap. 3",
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0018",
+      "text": "Selecția naturală: indivizii cu variații puțin mai avantajoase în mediul lor supraviețuiesc și se înmulțesc mai des, iar urmașii moștenesc aceste variații. Pe durate lungi, schimbările se adună.",
+      "detail": null,
+      "tags": [
+        "mecanism"
+      ],
+      "source": "Cap. 4",
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0019",
+      "text": "Selecția sexuală e o formă aparte: avantajul nu e supraviețuirea, ci partenerul. Coada păunului, costisitoare și periculoasă, se explică prin preferința femelelor.",
+      "detail": null,
+      "tags": [
+        "mecanism"
+      ],
+      "source": "Cap. 4",
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0020",
+      "text": "Singura ilustrație din carte e o diagramă: un arbore în care speciile se despart treptat din strămoși comuni. Cele mai multe ramuri se sting; câteva se ramifică mai departe.",
+      "detail": null,
+      "tags": [
+        "idei",
+        "structura"
+      ],
+      "source": "Cap. 4",
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0021",
+      "text": "Principiul divergenței: urmașii unei specii care se diferențiază ocupă locuri diferite în natură și concurează mai puțin între ei. Astfel, variațiile mici devin, în timp, specii distincte.",
+      "detail": null,
+      "tags": [
+        "mecanism"
+      ],
+      "source": "Cap. 4",
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0022",
+      "text": "Darwin nu știa cum se moștenesc trăsăturile. Credea, ca majoritatea contemporanilor, într-un fel de amestec al caracterelor părinților, care ar fi trebuit să dilueze variațiile noi.",
+      "detail": "Lucrarea lui Mendel despre ereditate a apărut în 1866, dar a rămas aproape necunoscută până în 1900.",
+      "tags": [
+        "dificultati"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0023",
+      "text": "Ochiul pare un argument împotriva lui: cum să apară prin pași mici un organ atât de perfect? Darwin răspunde că în natură există toate gradațiile, de la o pată sensibilă la lumină la ochiul complex.",
+      "detail": null,
+      "tags": [
+        "dificultati"
+      ],
+      "source": "Cap. 6",
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0024",
+      "text": "Darwin consacră un capitol instinctelor: celulele hexagonale ale albinelor, cucul care-și lasă ouăle în cuiburi străine, furnicile care iau sclavi. Și instinctele, spune el, sunt modelate de selecție.",
+      "detail": null,
+      "tags": [
+        "dificultati"
+      ],
+      "source": "Cap. 7",
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0025",
+      "text": "Fosilele de tranziție lipseau. Darwin răspunde că registrul geologic e foarte incomplet: doar o mică parte din viețuitoare se fosilizează, iar noi am explorat o mică parte din roci.",
+      "detail": "În 1861, la doi ani după carte, a fost descris Archaeopteryx, o fosilă cu pene și dinți, între reptile și păsări.",
+      "tags": [
+        "dificultati",
+        "dovezi"
+      ],
+      "source": "Cap. 9–10",
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0026",
+      "text": "Insulele oceanice sunt o dovadă puternică: speciile lor seamănă cel mai mult cu cele de pe continentul cel mai apropiat, nu cu cele din climate asemănătoare. Galápagos seamănă cu America de Sud.",
+      "detail": null,
+      "tags": [
+        "dovezi"
+      ],
+      "source": "Cap. 11–12",
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0027",
+      "text": "Organele rudimentare, ca aripile păsărilor care nu zboară, n-au sens dacă speciile au fost create separat. Au sens dacă sunt urme moștenite de la strămoși care le foloseau.",
+      "detail": null,
+      "tags": [
+        "dovezi"
+      ],
+      "source": "Cap. 13",
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0028",
+      "text": "Embrionii unor animale foarte diferite seamănă între ei mai mult decât adulții. Darwin vede aici urma unei descendențe comune.",
+      "detail": null,
+      "tags": [
+        "dovezi"
+      ],
+      "source": "Cap. 13",
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0029",
+      "text": "Despre om, cartea spune o singură frază: că se va arunca lumină asupra originii lui și a istoriei lui. Darwin a tratat subiectul abia în «Descendența omului», în 1871.",
+      "detail": null,
+      "tags": [
+        "omul"
+      ],
+      "source": "Cap. 14",
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0030",
+      "text": "„Există măreție în această viziune asupra vieții.”",
+      "detail": "Fraza deschide ultimul paragraf al cărții, care descrie cum, din legi simple, au evoluat forme nesfârșite, foarte frumoase și minunate.",
+      "tags": [
+        "citat"
+      ],
+      "source": "Cap. 14",
+      "quote": true
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0031",
+      "text": "Prima ediție are 14 capitole: patru construiesc mecanismul, unul tratează legile variației, patru răspund obiecțiilor, iar restul aduc dovezi și concluzia. Darwin o descria drept un singur argument lung.",
+      "detail": null,
+      "tags": [
+        "structura"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0032",
+      "text": "„Supraviețuirea celui mai apt” nu e expresia lui Darwin. A inventat-o filosoful Herbert Spencer în 1864, iar Darwin a preluat-o în ediția a cincea, din 1869.",
+      "detail": null,
+      "tags": [
+        "receptare",
+        "publicare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0033",
+      "text": "„Cel mai apt” nu înseamnă cel mai puternic, ci cel mai potrivit unui anumit mediu, adică cel care lasă mai mulți urmași acolo. Un mediu nou poate inversa clasamentul.",
+      "detail": null,
+      "tags": [
+        "mecanism"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0034",
+      "text": "În iunie 1860, la Oxford, a avut loc o dezbatere celebră între episcopul Samuel Wilberforce și biologul Thomas Huxley. Replicile despre strămoșii maimuțe sunt cunoscute din relatări contradictorii, scrise mai târziu.",
+      "detail": null,
+      "tags": [
+        "receptare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0035",
+      "text": "Thomas Huxley a devenit cel mai vehement apărător public al teoriei, de unde porecla „buldogul lui Darwin”. În America, botanistul Asa Gray a jucat un rol asemănător.",
+      "detail": null,
+      "tags": [
+        "receptare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0036",
+      "text": "Ideea de evoluție a fost acceptată de majoritatea oamenilor de știință în câțiva ani. Selecția naturală ca mecanism principal a fost contestată mult mai mult, până în anii 1930–1940.",
+      "detail": null,
+      "tags": [
+        "receptare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0037",
+      "text": "Sinteza modernă, din anii 1930–1940, a unit selecția naturală a lui Darwin cu genetica lui Mendel și cu matematica populațiilor. Astfel s-a rezolvat problema eredității pe care Darwin n-o putuse explica.",
+      "detail": null,
+      "tags": [
+        "receptare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0038",
+      "text": "Darwin nu a fost primul evoluționist. Lamarck propusese în 1809 o teorie a transformării speciilor. Noutatea lui Darwin a fost mecanismul, selecția naturală, și masa uriașă de dovezi.",
+      "detail": "Din ediția a treia, Darwin a adăugat o «Schiță istorică» despre predecesorii lui.",
+      "tags": [
+        "idei",
+        "receptare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0039",
+      "text": "Darwin a trăit retras la Down House, în Kent, bolnav adesea. A murit în 1882 și a fost înmormântat în Westminster Abbey, aproape de Isaac Newton.",
+      "detail": null,
+      "tags": [
+        "autor"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0040",
+      "text": "Darwin a simțit ideea transformării speciilor ca pe o mărturisire grea: într-o scrisoare din 1844, o compara cu mărturisirea unei crime. Credința lui religioasă a slăbit treptat; s-a declarat mai târziu agnostic.",
+      "detail": null,
+      "tags": [
+        "autor"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0041",
+      "text": "„Darwinismul social”, aplicarea luptei pentru existență la societăți și rase, nu vine din carte. Mulți istorici îl leagă mai mult de Spencer și de alții decât de Darwin, deși ideile lui au fost folosite așa.",
+      "detail": null,
+      "tags": [
+        "receptare"
+      ],
+      "source": null,
+      "quote": false
+    }
+  ]
+}

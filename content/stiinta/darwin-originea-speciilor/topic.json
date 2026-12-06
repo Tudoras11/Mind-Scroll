@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "darwin-originea-speciilor",
+  "domainId": "stiinta",
+  "title": "Originea speciilor",
+  "subtitle": "Charles Darwin",
+  "emoji": "🐢",
+  "order": 1,
+  "theme": {
+    "palette": {
+      "primary": "#3E7B4F",
+      "accent": "#B5852E",
+      "background": "#F3F1E6",
+      "surface": "#FFFDF5",
+      "onBackground": "#1E2A1F",
+      "onSurface": "#1E2A1F"
+    },
+    "font": "serif-classic",
+    "background": {
+      "key": "organic",
+      "speed": 0.8,
+      "density": 1.0
+    },
+    "particle": "petals"
+  },
+  "attribution": [
+    "Charles Darwin, «Originea speciilor» (On the Origin of Species, 1859)",
+    "Janet Browne, «Darwin's Origin of Species: A Biography» (2006)"
+  ]
+}

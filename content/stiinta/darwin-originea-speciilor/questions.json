@@ -1,0 +1,574 @@
+{
+  "questions": [
+    {
+      "id": "darwin-originea-speciilor-q-0001",
+      "type": "mcq",
+      "prompt": "Ce carte l-a convins pe Darwin, pe Beagle, că Pământul e foarte vechi și se schimbă lent?",
+      "options": [
+        "«Eseu asupra populației» de Malthus",
+        "«Principiile geologiei» de Lyell",
+        "«Filosofia zoologică» de Lamarck",
+        "Biblia"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Lyell i-a dat timpul lung de care avea nevoie selecția.",
+      "difficulty": 2,
+      "factIds": [
+        "darwin-originea-speciilor-f-0004"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0002",
+      "type": "mcq",
+      "prompt": "Ce i-a dat lectura lui Malthus, în 1838?",
+      "options": [
+        "Ideea timpului lung",
+        "Ideea că populațiile cresc mai repede decât hrana, deci există o luptă care selectează",
+        "Ideea eredității",
+        "Ideea arborelui vieții"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Din presiunea populației a dedus selecția variațiilor favorabile.",
+      "difficulty": 2,
+      "factIds": [
+        "darwin-originea-speciilor-f-0007"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0003",
+      "type": "mcq",
+      "prompt": "De ce a publicat Darwin în 1859, după peste 20 de ani de amânare?",
+      "options": [
+        "Murise Lyell",
+        "Wallace ajunsese independent la aceeași idee",
+        "Primise o bursă",
+        "Terminase cartea mare"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Eseul lui Wallace din 1858 l-a grăbit; cartea e un „rezumat”.",
+      "difficulty": 2,
+      "factIds": [
+        "darwin-originea-speciilor-f-0009",
+        "darwin-originea-speciilor-f-0010"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0004",
+      "type": "mcq",
+      "prompt": "Ce însemna „rase” în titlul complet al cărții?",
+      "options": [
+        "Rase umane",
+        "Varietăți ale oricărui organism",
+        "Specii dispărute",
+        "Rase de câini"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Darwin vorbea de varietăți în general.",
+      "difficulty": 3,
+      "factIds": [
+        "darwin-originea-speciilor-f-0011"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0005",
+      "type": "mcq",
+      "prompt": "Cu ce începe Darwin argumentul cărții?",
+      "options": [
+        "Cu fosilele",
+        "Cu selecția artificială practicată de crescători",
+        "Cu omul",
+        "Cu Galápagos"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Pleacă de la ce cunoaște cititorul: porumbei, câini, vite.",
+      "difficulty": 2,
+      "factIds": [
+        "darwin-originea-speciilor-f-0013",
+        "darwin-originea-speciilor-f-0014"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0006",
+      "type": "mcq",
+      "prompt": "Care e unica ilustrație din prima ediție?",
+      "options": [
+        "O hartă a Galápagosului",
+        "Un desen al ochiului",
+        "Diagrama ramificată a speciilor",
+        "Un porumbel"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Arborele: specii care se despart din strămoși comuni.",
+      "difficulty": 2,
+      "factIds": [
+        "darwin-originea-speciilor-f-0020"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0007",
+      "type": "mcq",
+      "prompt": "Ce înseamnă, la Darwin, „lupta pentru existență”?",
+      "options": [
+        "Doar lupte fizice între animale",
+        "O metaforă largă: hrană, climă, dependențe și succes reproductiv",
+        "Războiul dintre specii",
+        "Conflictul dintre rase umane"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Și o plantă la marginea deșertului „luptă” cu seceta.",
+      "difficulty": 2,
+      "factIds": [
+        "darwin-originea-speciilor-f-0017"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0008",
+      "type": "mcq",
+      "prompt": "Cum explică Darwin coada păunului?",
+      "options": [
+        "Prin selecție naturală pentru supraviețuire",
+        "Prin selecție sexuală: preferința femelelor",
+        "Prin amestecul eredității",
+        "Ca organ rudimentar"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Avantajul e partenerul, nu supraviețuirea.",
+      "difficulty": 2,
+      "factIds": [
+        "darwin-originea-speciilor-f-0019"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0009",
+      "type": "mcq",
+      "prompt": "Ce nu știa Darwin când a scris cartea?",
+      "options": [
+        "Că speciile variază",
+        "Cum se moștenesc trăsăturile",
+        "Că Pământul e vechi",
+        "Că există fosile"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Mendel a rămas necunoscut până în 1900.",
+      "difficulty": 2,
+      "factIds": [
+        "darwin-originea-speciilor-f-0022"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0010",
+      "type": "mcq",
+      "prompt": "Cum răspunde Darwin obiecției ochiului?",
+      "options": [
+        "Spune că ochiul a fost creat separat",
+        "Arată că în natură există toate gradațiile, de la pata sensibilă la ochiul complex",
+        "Ignoră obiecția",
+        "Spune că ochiul a apărut dintr-o dată"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Fiecare pas e util celui care îl are.",
+      "difficulty": 2,
+      "factIds": [
+        "darwin-originea-speciilor-f-0023"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0011",
+      "type": "mcq",
+      "prompt": "Cum explică Darwin lipsa fosilelor de tranziție?",
+      "options": [
+        "Nu au existat",
+        "Registrul geologic e foarte incomplet",
+        "Au fost distruse de potop",
+        "Sunt toate în mare"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Puține ființe se fosilizează și puține roci au fost explorate.",
+      "difficulty": 2,
+      "factIds": [
+        "darwin-originea-speciilor-f-0025"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0012",
+      "type": "mcq",
+      "prompt": "Cu cine seamănă cel mai mult speciile din Galápagos?",
+      "options": [
+        "Cu cele din Africa, cu climă asemănătoare",
+        "Cu cele din America de Sud, continentul cel mai apropiat",
+        "Cu cele din Europa",
+        "Cu cele din Australia"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Insulele sunt populate de pe continentul vecin.",
+      "difficulty": 2,
+      "factIds": [
+        "darwin-originea-speciilor-f-0026"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0013",
+      "type": "mcq",
+      "prompt": "De ce sunt organele rudimentare o dovadă?",
+      "options": [
+        "Pentru că sunt foarte utile",
+        "Pentru că n-au sens la specii create separat, dar au sens ca moștenire",
+        "Pentru că apar doar la om",
+        "Pentru că dispar la adulți"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Sunt urme de la strămoși care le foloseau.",
+      "difficulty": 2,
+      "factIds": [
+        "darwin-originea-speciilor-f-0027"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0014",
+      "type": "mcq",
+      "prompt": "Cine a inventat expresia „supraviețuirea celui mai apt”?",
+      "options": [
+        "Darwin",
+        "Herbert Spencer",
+        "Thomas Huxley",
+        "Wallace"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Spencer, 1864; Darwin a preluat-o în 1869.",
+      "difficulty": 2,
+      "factIds": [
+        "darwin-originea-speciilor-f-0032"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0015",
+      "type": "mcq",
+      "prompt": "Ce înseamnă „cel mai apt”?",
+      "options": [
+        "Cel mai puternic",
+        "Cel mai potrivit unui anumit mediu, care lasă mai mulți urmași acolo",
+        "Cel mai inteligent",
+        "Cel mai mare"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Aptitudinea depinde de mediu.",
+      "difficulty": 2,
+      "factIds": [
+        "darwin-originea-speciilor-f-0033"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0016",
+      "type": "mcq",
+      "prompt": "Ce spune cartea despre originea omului?",
+      "options": [
+        "Un capitol întreg",
+        "O singură frază: se va arunca lumină asupra originii omului",
+        "Nimic",
+        "Că omul descinde din cimpanzeu"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Subiectul vine în «Descendența omului» (1871).",
+      "difficulty": 3,
+      "factIds": [
+        "darwin-originea-speciilor-f-0029"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0017",
+      "type": "mcq",
+      "prompt": "Ce a fost acceptat mai repede de oamenii de știință?",
+      "options": [
+        "Selecția naturală ca mecanism principal",
+        "Faptul că speciile evoluează",
+        "Genetica",
+        "Darwinismul social"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Mecanismul a fost contestat până la sinteza modernă.",
+      "difficulty": 3,
+      "factIds": [
+        "darwin-originea-speciilor-f-0036"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0018",
+      "type": "mcq",
+      "prompt": "Ce aduce nou Darwin față de Lamarck?",
+      "options": [
+        "Ideea că speciile se schimbă",
+        "Mecanismul selecției naturale și masa de dovezi",
+        "Ideea timpului lung",
+        "Ideea creației"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Lamarck propusese transformarea speciilor încă din 1809.",
+      "difficulty": 2,
+      "factIds": [
+        "darwin-originea-speciilor-f-0038"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0019",
+      "type": "mcq",
+      "prompt": "Cum sunt cunoscute replicile din dezbaterea de la Oxford din 1860?",
+      "options": [
+        "Dintr-o înregistrare oficială",
+        "Din relatări contradictorii, scrise mai târziu",
+        "Din cartea lui Darwin",
+        "Din procesul-verbal al episcopiei"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Faimoasa replică despre bunica maimuță are mai multe versiuni.",
+      "difficulty": 3,
+      "factIds": [
+        "darwin-originea-speciilor-f-0034"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0020",
+      "type": "fill",
+      "prompt": "Cum se numea nava cu care a călătorit Darwin în jurul lumii?",
+      "answers": [
+        "Beagle",
+        "HMS Beagle"
+      ],
+      "hint": "un nume de câine",
+      "explanation": "1831–1836, sub comanda lui FitzRoy.",
+      "factIds": [
+        "darwin-originea-speciilor-f-0003"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0021",
+      "type": "fill",
+      "prompt": "În ce an a apărut «Originea speciilor»?",
+      "answers": [
+        "1859"
+      ],
+      "hint": "24 noiembrie",
+      "explanation": "La John Murray, în 1.250 de exemplare.",
+      "factIds": [
+        "darwin-originea-speciilor-f-0010"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0022",
+      "type": "fill",
+      "prompt": "Ce naturalist i-a trimis lui Darwin, în 1858, un eseu cu aceeași idee?",
+      "answers": [
+        "Wallace",
+        "Alfred Russel Wallace",
+        "Alfred Wallace"
+      ],
+      "hint": "din arhipelagul malaiez",
+      "explanation": "Prezentare comună la Linnean Society.",
+      "factIds": [
+        "darwin-originea-speciilor-f-0009"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0023",
+      "type": "fill",
+      "prompt": "Din ce specie sălbatică provin, după Darwin, toate rasele de porumbei?",
+      "answers": [
+        "porumbelul de stâncă",
+        "porumbel de stâncă",
+        "Columba livia"
+      ],
+      "hint": "trăiește pe stânci",
+      "explanation": "Darwin creștea porumbei.",
+      "factIds": [
+        "darwin-originea-speciilor-f-0014"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0024",
+      "type": "fill",
+      "prompt": "Ce cuvinte a scris Darwin deasupra primei schițe a arborelui vieții?",
+      "answers": [
+        "I think"
+      ],
+      "hint": "două cuvinte în engleză",
+      "explanation": "Carnetul B, 1837.",
+      "factIds": [
+        "darwin-originea-speciilor-f-0006"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0025",
+      "type": "fill",
+      "prompt": "Cum a fost poreclit Thomas Huxley?",
+      "answers": [
+        "buldogul lui Darwin",
+        "Darwin's bulldog",
+        "buldogul"
+      ],
+      "hint": "un câine",
+      "explanation": "Cel mai vehement apărător public.",
+      "factIds": [
+        "darwin-originea-speciilor-f-0035"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0026",
+      "type": "fill",
+      "prompt": "Ce fosilă cu pene și dinți a fost descrisă în 1861?",
+      "answers": [
+        "Archaeopteryx",
+        "Arheopterix"
+      ],
+      "hint": "„aripa veche”",
+      "explanation": "O formă între reptile și păsări.",
+      "factIds": [
+        "darwin-originea-speciilor-f-0025"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0027",
+      "type": "fill",
+      "prompt": "Al cui studiu despre ereditate a rămas necunoscut până în 1900?",
+      "answers": [
+        "Mendel",
+        "Gregor Mendel"
+      ],
+      "hint": "un călugăr",
+      "explanation": "Publicat în 1866.",
+      "factIds": [
+        "darwin-originea-speciilor-f-0022",
+        "darwin-originea-speciilor-f-0037"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0028",
+      "type": "fill",
+      "prompt": "Unde e înmormântat Darwin?",
+      "answers": [
+        "Westminster Abbey",
+        "Westminster"
+      ],
+      "hint": "lângă Newton",
+      "explanation": "A murit în 1882.",
+      "factIds": [
+        "darwin-originea-speciilor-f-0039"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0029",
+      "type": "order",
+      "prompt": "Pune în ordine drumul lui Darwin spre carte:",
+      "items": [
+        "Călătoria pe Beagle",
+        "Schița arborelui în carnet",
+        "Lectura lui Malthus",
+        "Eseul din 1844",
+        "Scrisoarea lui Wallace",
+        "Apariția cărții"
+      ],
+      "explanation": "1831–1836, 1837, 1838, 1844, 1858, 1859.",
+      "factIds": [
+        "darwin-originea-speciilor-f-0003",
+        "darwin-originea-speciilor-f-0006",
+        "darwin-originea-speciilor-f-0007",
+        "darwin-originea-speciilor-f-0008",
+        "darwin-originea-speciilor-f-0009",
+        "darwin-originea-speciilor-f-0010"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0030",
+      "type": "order",
+      "prompt": "Pune în ordine pașii argumentului selecției naturale:",
+      "items": [
+        "Indivizii variază",
+        "Multe variații se moștenesc",
+        "Se nasc mai mulți urmași decât pot supraviețui",
+        "Cei cu variații avantajoase lasă mai mulți urmași",
+        "Schimbările se adună în generații"
+      ],
+      "explanation": "Variație, ereditate, suprapopulare, selecție, acumulare.",
+      "factIds": [
+        "darwin-originea-speciilor-f-0015",
+        "darwin-originea-speciilor-f-0016",
+        "darwin-originea-speciilor-f-0018"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0031",
+      "type": "order",
+      "prompt": "Pune în ordine istoria ideii după carte:",
+      "items": [
+        "Dezbaterea de la Oxford",
+        "Spencer inventează „supraviețuirea celui mai apt”",
+        "Mendel își publică lucrarea",
+        "«Descendența omului»",
+        "Ultima ediție a «Originii speciilor»",
+        "Sinteza modernă"
+      ],
+      "explanation": "1860, 1864, 1866, 1871, 1872, anii 1930–1940.",
+      "factIds": [
+        "darwin-originea-speciilor-f-0034",
+        "darwin-originea-speciilor-f-0032",
+        "darwin-originea-speciilor-f-0022",
+        "darwin-originea-speciilor-f-0029",
+        "darwin-originea-speciilor-f-0012",
+        "darwin-originea-speciilor-f-0037"
+      ]
+    },
+    {
+      "id": "darwin-originea-speciilor-q-0032",
+      "type": "order",
+      "prompt": "Pune în ordine ce apare în carte, după capitole:",
+      "items": [
+        "Variația sub domesticire",
+        "Lupta pentru existență",
+        "Selecția naturală",
+        "Dificultățile teoriei",
+        "Imperfecțiunea registrului geologic",
+        "Recapitulare și concluzie"
+      ],
+      "explanation": "Capitolele 1, 3, 4, 6, 9 și 14 din prima ediție.",
+      "factIds": [
+        "darwin-originea-speciilor-f-0031"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Originea speciilor — cursul</title>
+<style>
+*{box-sizing:border-box}
+html{background:var(--background);color:var(--on-background);font:17px/1.6 var(--font-body,Georgia,serif);-webkit-text-size-adjust:100%}
+html[data-motion="full"]{scroll-behavior:smooth}
+html[data-motion="off"] *{transition:none!important;animation:none!important}
+html[data-motion="reduced"] *{transition-duration:.15s!important}
+body{margin:0;padding:0 16px 24px;overflow-x:hidden}
+main{max-width:840px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display,Georgia,serif);line-height:1.25}
+h1{font-size:30px;margin:24px 0 4px;color:var(--primary)}
+h2{font-size:22px;margin:0 0 12px;color:var(--primary)}
+h3{font-size:18px;margin:20px 0 8px}
+p{margin:0 0 12px}
+.sub{font-size:15px;opacity:.85;margin:0 0 16px}
+a{color:var(--primary)}
+.card{background:var(--surface);color:var(--on-surface);border:1px solid color-mix(in srgb,var(--primary) 35%,transparent);border-radius:12px;padding:16px;margin:16px 0}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.kpi{background:var(--surface);color:var(--on-surface);border-radius:12px;padding:12px;border:1px solid color-mix(in srgb,var(--primary) 35%,transparent)}
+.kpi b{display:block;font-size:26px;color:var(--primary);line-height:1.2}
+.kpi span{font-size:14px;line-height:1.35;display:block}
+button{font:inherit;font-size:15px;color:var(--on-surface);min-height:48px;min-width:48px;padding:0 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 55%,transparent);background:color-mix(in srgb,var(--primary) 6%,var(--surface));cursor:pointer;transition:background .2s,opacity .2s}
+button[aria-pressed="true"]{background:var(--primary);color:var(--surface);border-color:var(--primary)}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.toc a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:24px;background:var(--surface);color:var(--on-surface);text-decoration:none;font-size:15px;border:1px solid color-mix(in srgb,var(--primary) 35%,transparent)}
+section.ch{padding-top:28px;margin-top:12px;border-top:1px solid color-mix(in srgb,var(--on-background) 15%,transparent)}
+.num{font-family:var(--font-mono,monospace);font-size:14px;color:var(--primary);letter-spacing:.05em}
+.note{border-radius:10px;padding:12px 14px;margin:16px 0;font-size:16px}
+.note b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:2px 0}
+.retine{background:color-mix(in srgb,var(--primary) 8%,var(--surface));border-left:4px solid var(--primary);color:var(--on-surface)}
+.retine b{color:var(--primary)}
+.gresit{background:color-mix(in srgb,var(--accent) 20%,var(--surface));border-left:4px solid var(--accent);color:var(--on-surface)}
+.disputat{background:color-mix(in srgb,var(--on-surface) 6%,var(--surface));border-left:4px solid color-mix(in srgb,var(--on-surface) 50%,transparent);color:var(--on-surface)}
+.legend{min-height:120px;font-size:16px;margin:8px 0}
+svg{display:block;width:100%;overflow:visible}
+.field{overflow:hidden;border-radius:8px}
+svg text{font-family:var(--font-body,Georgia,serif);font-size:14px;fill:var(--on-surface)}
+.lbl{paint-order:stroke;stroke:var(--surface);stroke-width:4px}
+.axis{stroke:color-mix(in srgb,var(--on-surface) 30%,transparent);stroke-width:1.5}
+.dot{fill:color-mix(in srgb,var(--primary) 50%,var(--surface))}
+.dot.cur{fill:var(--accent);stroke:var(--on-surface);stroke-width:2}
+.cA{stroke:var(--primary);stroke-width:3;fill:none}
+.cB{stroke:var(--accent);stroke-width:3;fill:none;stroke-dasharray:7 5}
+.br{stroke:var(--primary);stroke-width:2.5;fill:none}
+.br.dead{stroke:color-mix(in srgb,var(--on-surface) 35%,transparent);stroke-width:1.5}
+.tip{fill:var(--accent)}
+.bar{fill:var(--primary)}
+.panel{background:color-mix(in srgb,var(--accent) 14%,var(--surface));border-radius:10px;padding:12px;margin-top:10px;font-size:16px;min-height:96px}
+.panel b{color:var(--primary)}
+.states{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.states span{font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--on-surface) 25%,transparent)}
+.states span.cur{background:var(--primary);color:var(--surface);border-color:var(--primary)}
+.states span.was{border-color:var(--primary);color:var(--primary)}
+.ab{display:grid;gap:8px;margin-top:8px}
+.ab div{border-radius:10px;padding:10px 12px;background:color-mix(in srgb,var(--on-surface) 5%,transparent)}
+.ab div.win{background:color-mix(in srgb,var(--accent) 22%,transparent);outline:2px solid var(--primary)}
+.ab h4{margin:0 0 4px;font-size:15px;color:var(--primary)}
+.ab p{margin:0;font-size:15px}
+.argmap{display:grid;gap:8px}
+.argmap button{text-align:left;padding:10px 12px;line-height:1.4}
+.argmap .teza{border-width:2px}
+.argmap .ob{margin-left:16px;border-style:dashed}
+.argmap .rep{margin-left:32px}
+input[type=range]{width:100%;min-height:48px;accent-color:var(--primary)}
+label{display:block;font-size:15px;margin:10px 0 2px}
+.map{display:grid;gap:8px}
+.map a{display:block;padding:12px;border-radius:10px;background:var(--surface);color:var(--on-surface);text-decoration:none;border:1px solid color-mix(in srgb,var(--primary) 35%,transparent)}
+.map a b{color:var(--primary);display:block}
+.map a span{font-size:15px}
+.links{font-size:15px;text-align:center;color:var(--primary);margin:12px 0}
+blockquote{margin:16px 0;padding:8px 16px;border-left:4px solid var(--accent);font-size:20px;font-style:italic}
+#quiz{width:100%;min-height:56px;font-size:18px;background:var(--primary);color:var(--surface);border-color:var(--primary);margin:16px 0}
+ol.src li{margin:0;overflow-wrap:anywhere}
+ol.src a{display:block;min-height:48px;padding:12px 0}
+@media (min-width:600px){.kpis{grid-template-columns:repeat(4,1fr)}.map{grid-template-columns:1fr 1fr}.ab{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<h1>Originea speciilor</h1>
+<p class="sub">Charles Darwin, 1859. Cum apar speciile fără un plan.</p>
+<p>O carte scrisă ca un „rezumat”, grăbită de o scrisoare venită din Asia, care a schimbat felul în care înțelegem viața. Darwin pleacă de la porumbei și ajunge la arborele tuturor ființelor. La final vei ști ce e selecția naturală, pe ce dovezi se sprijină, ce nu putea Darwin explica și ce înseamnă de fapt „cel mai apt”.</p>
+<div class="kpis">
+ <div class="kpi"><b>1859</b><span>24 noiembrie, la John Murray</span></div>
+ <div class="kpi"><b>1.250</b><span>exemplare în prima ediție</span></div>
+ <div class="kpi"><b>14</b><span>capitole, un singur argument lung</span></div>
+ <div class="kpi"><b>1</b><span>ilustrație: arborele speciilor</span></div>
+</div>
+</header>
+
+<div class="card" id="hero">
+ <div class="num" id="hero-num">Pasul 1 din 6</div>
+ <svg id="hero-svg" class="field" height="210" role="img" aria-label="O populație de gândaci de nuanțe diferite pe un sol; păsările îi văd pe cei care contrastează cu solul, iar în generațiile următoare populația ajunge de culoarea solului; când solul se întunecă, populația se întunecă și ea"></svg>
+ <div class="legend" id="hero-leg" aria-live="polite"></div>
+ <div class="row">
+  <button id="hero-play" type="button">Pauză</button>
+  <button id="hero-next" type="button">Pas următor</button>
+  <button id="hero-restart" type="button">De la capăt</button>
+ </div>
+</div>
+
+<nav class="toc" aria-label="Cuprins">
+ <a href="#c1">1. Beagle</a><a href="#c2">2. Ideea</a><a href="#c3">3. Cartea</a><a href="#c4">4. Porumbeii</a><a href="#c5">5. Lupta</a><a href="#c6">6. Selecția</a><a href="#c7">7. Arborele</a><a href="#c8">8. Dificultăți</a><a href="#c9">9. Dovezi</a><a href="#c10">10. După carte</a><a href="#lab">Laborator</a><a href="#recap">Recapitulare</a>
+</nav>
+
+<p>Firul cursului: o populație de <b>gândaci</b> pe aleea de pietriș deschis de la <b>Down House</b>, casa lui Darwin. Într-o zi, grădinarul acoperă aleea cu cenușă de cărbune, închisă la culoare. Urmărim gândacii prin fiecare idee a cărții.</p>
+
+<section class="ch" id="c1" data-ch="0">
+<div class="num">Capitolul 1</div>
+<h2>Un student la teologie a plecat într-o călătorie de cinci ani și s-a întors naturalist.</h2>
+<p>Darwin se naște în 1809. Abandonează medicina, studiază la Cambridge ca să devină preot, dar colecționează gândaci cu pasiune. În 1831 se îmbarcă pe Beagle, o navă care cartografia coastele Americii de Sud. Pe drum citește geologia lui Lyell: munții se ridică și se erodează prin procese lente, pe durate uriașe. Pe Galápagos vede păsări și țestoase care diferă de la o insulă la alta. Abia acasă înțelege că acele diferențe pun o întrebare: de ce ar crea cineva specii puțin diferite pe insule vecine?</p>
+<div class="card">
+ <h3 style="margin-top:0">Cronologie la scară: 1809–1882</h3>
+ <svg id="tl-svg" height="70" aria-hidden="true"></svg>
+ <div class="row" id="tl-btns"></div>
+ <div class="panel" id="tl-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="darwin-originea-speciilor-f-0001 darwin-originea-speciilor-f-0002 darwin-originea-speciilor-f-0003 darwin-originea-speciilor-f-0004 darwin-originea-speciilor-f-0005 darwin-originea-speciilor-f-0039"><b>Reține</b><ul>
+ <li>Născut în 1809, în aceeași zi cu Lincoln; bunicul Erasmus.</li>
+ <li>Medicină abandonată, Cambridge, gândaci.</li>
+ <li>Beagle, 1831–1836; Lyell și timpul lung.</li>
+ <li>Galápagos: diferențe de la o insulă la alta.</li>
+ <li>Down House, moartea în 1882, Westminster Abbey.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să crezi că Darwin a avut revelația pe Galápagos, privind cintezoii. A înțeles mai târziu, la Londra, cu ajutorul ornitologului John Gould. Iar primele păsări care l-au pus pe gânduri au fost pescărușii-imitatori.</div>
+</section>
+
+<section class="ch" id="c2" data-ch="1">
+<div class="num">Capitolul 2</div>
+<h2>Teoria s-a născut în doi ani și a stat ascunsă douăzeci.</h2>
+<p>În 1837, Darwin desenează în carnet un arbore: specii care se despart dintr-un strămoș comun. Lipsea motorul. În 1838 îl citește pe Malthus, care scrisese despre oameni: populațiile cresc mai repede decât hrana. Darwin aplică ideea întregii naturi. Dacă nu toți pot supraviețui, câștigă cei cu mici avantaje, iar avantajele se moștenesc. Apoi tace. Strânge dovezi, scrie schițe în 1842 și 1844, studiază cirripedele opt ani.</p>
+<div class="card">
+ <h3 style="margin-top:0">Stepper: de la carnet la teorie</h3>
+ <div class="states" id="id-states"></div>
+ <div class="panel" id="id-out" aria-live="polite"></div>
+ <div class="row"><button id="id-prev" type="button">Înapoi</button><button id="id-next" type="button">Înainte</button></div>
+</div>
+<div class="note retine" data-fact-ids="darwin-originea-speciilor-f-0006 darwin-originea-speciilor-f-0007 darwin-originea-speciilor-f-0008 darwin-originea-speciilor-f-0040"><b>Reține</b><ul>
+ <li>1837: arborele din carnet, „I think”.</li>
+ <li>1838: Malthus, motorul selecției.</li>
+ <li>1842, 1844: schițe ținute aproape secrete.</li>
+ <li>Teama de reacție: ca mărturisirea unei crime.</li></ul></div>
+</section>
+
+<section class="ch" id="c3" data-ch="2">
+<div class="num">Capitolul 3</div>
+<h2>O scrisoare din Asia l-a obligat pe Darwin să publice.</h2>
+<p>În iunie 1858 sosește un eseu de la Alfred Russel Wallace, un naturalist care colecta în arhipelagul malaiez. Wallace ajunsese singur la aceeași idee. Prietenii lui Darwin, Lyell și Hooker, prezintă ambele texte la Linnean Society. Darwin scrie apoi repede „rezumatul”: cartea apare în noiembrie 1859. O revizuiește de cinci ori până în 1872.</p>
+<div class="card">
+ <h3 style="margin-top:0">Comutator: aceeași carte, patru ediții</h3>
+ <div class="row" id="ed-btns"><button type="button" data-k="0" aria-pressed="true">1859</button><button type="button" data-k="1">1861</button><button type="button" data-k="2">1869</button><button type="button" data-k="3">1872</button></div>
+ <div class="panel" id="ed-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="darwin-originea-speciilor-f-0009 darwin-originea-speciilor-f-0010 darwin-originea-speciilor-f-0011 darwin-originea-speciilor-f-0012 darwin-originea-speciilor-f-0031"><b>Reține</b><ul>
+ <li>1 iulie 1858: Darwin și Wallace la Linnean Society.</li>
+ <li>24 noiembrie 1859, John Murray, 1.250 de exemplare.</li>
+ <li>„Rase” = varietăți ale oricărui organism.</li>
+ <li>Șase ediții; în 1872, „evolution” și titlul scurt.</li>
+ <li>14 capitole: mecanism, obiecții, dovezi, concluzie.</li></ul></div>
+</section>
+
+<section class="ch" id="c4" data-ch="3">
+<div class="num">Capitolul 4</div>
+<h2>Dacă un crescător poate schimba porumbeii, natura o poate face mai bine.</h2>
+<p>Darwin începe cu ce știe orice cititor englez: crescătorii. Ei aleg în fiecare generație animalele care le plac și le împerechează. În câteva secole au obținut porumbei-pungă, porumbei-păun, jucători, toți din porumbelul de stâncă. Asta e <b>selecția artificială</b>. Darwin creștea el însuși porumbei, ca să vadă cât de mult variază.</p>
+<div class="card">
+ <h3 style="margin-top:0">Simulator: crescătorul de porumbei</h3>
+ <div class="row" id="pg-btns"><button type="button" data-k="0" aria-pressed="true">Alege coada</button><button type="button" data-k="1">Nu alege</button></div>
+ <label for="pg-r">Generația: <b id="pg-v"></b></label>
+ <input id="pg-r" type="range" min="0" max="30" step="1" value="0">
+ <svg id="pg-svg" height="120" aria-hidden="true"></svg>
+ <div class="panel" id="pg-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="darwin-originea-speciilor-f-0013 darwin-originea-speciilor-f-0014"><b>Reține</b><ul>
+ <li>Selecția artificială: crescătorul alege.</li>
+ <li>Toate rasele de porumbei, din porumbelul de stâncă.</li></ul></div>
+</section>
+
+<section class="ch" id="c5" data-ch="4">
+<div class="num">Capitolul 5</div>
+<h2>Indivizii diferă, iar mai mulți se nasc decât pot trăi.</h2>
+<p>Pe alee, niciun gândac nu are exact nuanța altuia. Asta e <b>variația</b>, iar o parte din ea se moștenește. Fiecare femelă depune zeci de ouă; dacă toate ar supraviețui, aleea ar fi acoperită în câțiva ani. Nu se întâmplă: hrana, păsările și frigul opresc cei mai mulți. Darwin numește asta <b>lupta pentru existență</b>, o metaforă largă, care include și seceta pentru o plantă.</p>
+<p>Exemplul lui: elefantul, cel mai lent animal la înmulțire. Chiar și așa, o singură pereche ar avea, după 740–750 de ani, aproape 19 milioane de urmași. Cifra corectă a apărut abia în ediția a șasea; prima ediție avea un calcul greșit.</p>
+<div class="card">
+ <h3 style="margin-top:0">Simulator: elefanții lui Darwin</h3>
+ <label for="el-r">Anii trecuți: <b id="el-v"></b></label>
+ <input id="el-r" type="range" min="0" max="750" step="50" value="0">
+ <svg id="el-svg" height="140" aria-hidden="true"></svg>
+ <div class="panel" id="el-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="darwin-originea-speciilor-f-0015 darwin-originea-speciilor-f-0016 darwin-originea-speciilor-f-0017"><b>Reține</b><ul>
+ <li>Variația ereditară e materia primă.</li>
+ <li>Suprapopulare: și elefantul ar umple lumea.</li>
+ <li>Lupta pentru existență, în sens larg.</li></ul></div>
+</section>
+
+<section class="ch" id="c6" data-ch="5">
+<div class="num">Capitolul 6</div>
+<h2>Natura „alege” fără să aleagă: rămân cei care lasă mai mulți urmași.</h2>
+<p>Pune împreună variația, ereditatea și suprapopularea și obții <b>selecția naturală</b>. Pe aleea deschisă, păsările îi văd mai ușor pe gândacii închiși; cei deschiși supraviețuiesc mai des și au mai mulți urmași, care le moștenesc nuanța. Nimeni nu alege; diferența de supraviețuire face singură lucrul crescătorului. Animația de sus arată exact asta.</p>
+<p>„<b>Cel mai apt</b>” nu înseamnă cel mai puternic, ci cel mai potrivit mediului. Când aleea devine neagră, clasamentul se inversează. Iar <b>selecția sexuală</b> are altă monedă: partenerul. Coada păunului e o povară pentru supraviețuire, dar un avantaj la femele.</p>
+<div class="card">
+ <h3 style="margin-top:0">Tester: cine e „cel mai apt”?</h3>
+ <div class="row" id="ft-btns"><button type="button" data-k="0">Gândac deschis, alee deschisă</button><button type="button" data-k="1">Gândac deschis, alee de cenușă</button><button type="button" data-k="2">Gândac mare și puternic, dar vizibil</button><button type="button" data-k="3">Păun cu coadă uriașă</button></div>
+ <div class="panel" id="ft-out" aria-live="polite">Alege un caz.</div>
+</div>
+<div class="note retine" data-fact-ids="darwin-originea-speciilor-f-0018 darwin-originea-speciilor-f-0019 darwin-originea-speciilor-f-0032 darwin-originea-speciilor-f-0033"><b>Reține</b><ul>
+ <li>Selecție naturală: variații avantajoase, mai mulți urmași, acumulare.</li>
+ <li>Selecție sexuală: coada păunului.</li>
+ <li>„Supraviețuirea celui mai apt” vine de la Spencer (1864), preluată în 1869.</li>
+ <li>Apt = potrivit mediului, nu puternic.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să spui că un animal „se adaptează” pentru că vrea sau pentru că are nevoie. Indivizii nu se schimbă; populația se schimbă, pentru că unii lasă mai mulți urmași decât alții.</div>
+</section>
+
+<section class="ch" id="c7" data-ch="6">
+<div class="num">Capitolul 7</div>
+<h2>Toate speciile sunt ramuri ale aceluiași arbore.</h2>
+<p>Singura ilustrație a cărții e o diagramă ramificată. Darwin explică prin ea <b>divergența</b>: urmașii unei specii care se diferențiază ocupă locuri diferite și concurează mai puțin, deci se despart tot mai mult. Cele mai multe ramuri se sting. Câteva cresc mai departe și devin specii noi, apoi genuri. Dacă gândacii de pe alee s-ar împărți între aleea de cenușă și pajiștea verde, în mii de generații ar putea deveni două specii.</p>
+<div class="card">
+ <h3 style="margin-top:0">Comutator: arborele în timp</h3>
+ <div class="row" id="tr-btns"><button type="button" data-k="0" aria-pressed="true">Începutul</button><button type="button" data-k="1">1.000 de generații</button><button type="button" data-k="2">10.000 de generații</button></div>
+ <svg id="tr-svg" height="200" aria-hidden="true"></svg>
+ <div class="panel" id="tr-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="darwin-originea-speciilor-f-0020 darwin-originea-speciilor-f-0021"><b>Reține</b><ul>
+ <li>Diagrama arborelui, singura ilustrație.</li>
+ <li>Divergența transformă varietăți în specii.</li></ul></div>
+</section>
+
+<section class="ch" id="c8" data-ch="7">
+<div class="num">Capitolul 8</div>
+<h2>Darwin a scris singur cele mai bune obiecții la teoria lui.</h2>
+<p>Capitolele 6–9 răspund obiecțiilor. Unele răspunsuri au fost confirmate strălucit; una a rămas deschisă până după moartea lui: ereditatea.</p>
+<div class="argmap" id="ob">
+ <button type="button" class="ob" data-k="0"><b>Obiecția:</b> un organ perfect ca ochiul nu poate apărea prin pași mici.</button>
+ <button type="button" class="rep" data-k="1"><b>Replica:</b> în natură există toate gradațiile, iar fiecare e utilă celui care o are.</button>
+ <button type="button" class="ob" data-k="2"><b>Obiecția:</b> instinctele complicate, ca celulele albinelor, nu se învață.</button>
+ <button type="button" class="rep" data-k="3"><b>Replica:</b> și instinctele variază și se moștenesc; selecția le modelează.</button>
+ <button type="button" class="ob" data-k="4"><b>Obiecția:</b> unde sunt fosilele de tranziție?</button>
+ <button type="button" class="rep" data-k="5"><b>Replica:</b> registrul geologic e foarte incomplet.</button>
+ <button type="button" class="ob" data-k="6"><b>Obiecția:</b> dacă trăsăturile părinților se amestecă, o variație nouă se diluează.</button>
+ <button type="button" class="rep" data-k="7"><b>Replica:</b> Darwin n-a avut un răspuns bun. L-a dat genetica.</button>
+</div>
+<div class="panel" id="ob-out" aria-live="polite">Atinge o piesă.</div>
+<div class="note retine" data-fact-ids="darwin-originea-speciilor-f-0022 darwin-originea-speciilor-f-0023 darwin-originea-speciilor-f-0024 darwin-originea-speciilor-f-0025"><b>Reține</b><ul>
+ <li>Ereditatea: necunoscută lui Darwin; Mendel, 1866, ignorat până în 1900.</li>
+ <li>Ochiul: gradații.</li>
+ <li>Instinctele: albine, cuc, furnici.</li>
+ <li>Registrul fosil incomplet; Archaeopteryx, 1861.</li></ul></div>
+</section>
+
+<section class="ch" id="c9" data-ch="8">
+<div class="num">Capitolul 9</div>
+<h2>Insulele, organele inutile și embrionii spun aceeași poveste.</h2>
+<p>Darwin compară două ipoteze: speciile au fost create separat, fiecare potrivită locului ei, sau descind din strămoși comuni. Apoi pune dovezile pe rând. La fiecare, a doua ipoteză explică, iar prima doar constată.</p>
+<div class="card">
+ <h3 style="margin-top:0">Comparator: creație separată sau descendență comună?</h3>
+ <div class="row" id="ev-btns"><button type="button" data-k="0" aria-pressed="true">Insulele</button><button type="button" data-k="1">Organe rudimentare</button><button type="button" data-k="2">Embrionii</button></div>
+ <div class="ab" id="ev"><div><h4>Creație separată</h4><p></p></div><div class="win"><h4>Descendență comună</h4><p></p></div></div>
+</div>
+<div class="note retine" data-fact-ids="darwin-originea-speciilor-f-0026 darwin-originea-speciilor-f-0027 darwin-originea-speciilor-f-0028"><b>Reține</b><ul>
+ <li>Insulele seamănă cu continentul cel mai apropiat.</li>
+ <li>Organele rudimentare, urme de la strămoși.</li>
+ <li>Embrionii seamănă mai mult decât adulții.</li></ul></div>
+</section>
+
+<section class="ch" id="c10" data-ch="9">
+<div class="num">Capitolul 10</div>
+<h2>Cartea a convins repede că speciile evoluează, mai greu că selecția e motorul.</h2>
+<p>Despre om, cartea are o singură frază: că se va arunca lumină asupra originii lui. Ultimul paragraf descrie o mlaștină plină de viață și se termină cu ideea că din legi simple au evoluat forme nesfârșite:</p>
+<blockquote>„Există măreție în această viziune asupra vieții.”</blockquote>
+<p>Reacția a fost imediată. La Oxford, în 1860, Huxley îl înfruntă pe episcopul Wilberforce. Majoritatea oamenilor de știință acceptă evoluția în câțiva ani, dar selecția naturală e contestată până la <b>sinteza modernă</b>, din anii 1930–1940, care o unește cu genetica.</p>
+<div class="card">
+ <h3 style="margin-top:0">Comutator: ce s-a întâmplat cu ideea</h3>
+ <div class="row" id="rc-btns"><button type="button" data-k="0" aria-pressed="true">Oxford, 1860</button><button type="button" data-k="1">Predecesorii</button><button type="button" data-k="2">Darwinismul social</button><button type="button" data-k="3">Sinteza modernă</button></div>
+ <div class="panel" id="rc-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="darwin-originea-speciilor-f-0029 darwin-originea-speciilor-f-0030 darwin-originea-speciilor-f-0034 darwin-originea-speciilor-f-0035 darwin-originea-speciilor-f-0036 darwin-originea-speciilor-f-0037 darwin-originea-speciilor-f-0038 darwin-originea-speciilor-f-0041"><b>Reține</b><ul>
+ <li>O singură frază despre om; «Descendența omului», 1871.</li>
+ <li>Oxford 1860; Huxley, „buldogul lui Darwin”; Asa Gray.</li>
+ <li>Evoluția acceptată repede; selecția, abia cu sinteza modernă.</li>
+ <li>Lamarck, 1809: Darwin a adus mecanismul și dovezile.</li>
+ <li>Darwinismul social nu vine din carte.</li></ul></div>
+<div class="note disputat"><b>Relatări disputate</b>Nu există o transcriere a dezbaterii de la Oxford. Replica lui Wilberforce despre bunica sau bunicul maimuță și răspunsul lui Huxley sunt cunoscute din amintiri scrise mai târziu, care nu se potrivesc între ele.</div>
+</section>
+
+<section class="ch" id="lab" data-ch="10">
+<div class="num">Aplicat</div>
+<h2>Laborator: fă tu selecția pe alee.</h2>
+<p>Alege culoarea aleii și cât de bine văd păsările, apoi rulează generații. Urmărește nuanța medie a gândacilor și de ce se mișcă.</p>
+<div class="card">
+ <label for="lb-env">Culoarea aleii: <b id="lb-envv"></b></label>
+ <input id="lb-env" type="range" min="0" max="10" step="1" value="2">
+ <label for="lb-s">Cât de bine văd păsările: <b id="lb-sv"></b></label>
+ <input id="lb-s" type="range" min="0" max="10" step="1" value="6">
+ <svg id="lb-svg" class="field" height="150" aria-hidden="true"></svg>
+ <div class="row"><button id="lb-1" type="button">+1 generație</button><button id="lb-10" type="button">+10 generații</button><button id="lb-0" type="button">De la capăt</button></div>
+ <div class="panel" id="lb-out" aria-live="polite"></div>
+</div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să crezi că selecția creează variația. Ea doar o filtrează. Pune păsările pe 0: populația nu se mai mișcă spre culoarea aleii, chiar dacă variația rămâne.</div>
+</section>
+
+<section class="ch" id="recap" data-ch="11">
+<div class="num">Recapitulare</div>
+<h2>Variație, ereditate, prea mulți urmași și timp: atât îi trebuie vieții ca să se ramifice.</h2>
+<div class="map">
+ <a href="#c1"><b>Beagle</b><span>Lyell, Galápagos, timpul lung.</span></a>
+ <a href="#c2"><b>Ideea</b><span>Arborele din 1837, Malthus în 1838.</span></a>
+ <a href="#c3"><b>Cartea</b><span>Wallace, 1859, șase ediții.</span></a>
+ <a href="#c4"><b>Porumbeii</b><span>Selecția artificială.</span></a>
+ <a href="#c5"><b>Lupta</b><span>Variație, suprapopulare, elefanții.</span></a>
+ <a href="#c6"><b>Selecția</b><span>Cel mai potrivit, nu cel mai puternic.</span></a>
+ <a href="#c7"><b>Arborele</b><span>Divergență și dispariție.</span></a>
+ <a href="#c8"><b>Dificultăți</b><span>Ochiul, instinctele, fosilele, ereditatea.</span></a>
+ <a href="#c9"><b>Dovezi</b><span>Insule, rudimente, embrioni.</span></a>
+ <a href="#c10"><b>După carte</b><span>Oxford, sinteza modernă.</span></a>
+</div>
+<p class="links">Gândacii variază (cap. 5) → păsările aleg (cap. 6) → aleea se înnegrește și clasamentul se inversează (cap. 6) → două alei, două specii (cap. 7)</p>
+<button id="quiz" type="button">Exersează în Quiz</button>
+<h3>Surse</h3>
+<ol class="src">
+ <li>Charles Darwin, <i>On the Origin of Species</i> (1859; ediția a 6-a, 1872); în română, „Originea speciilor”.</li>
+ <li>Janet Browne, <i>Darwin's Origin of Species: A Biography</i> (2006).</li>
+ <li><a href="https://darwin-online.org.uk/">Darwin Online – operele complete</a></li>
+ <li><a href="https://www.darwinproject.ac.uk/">Darwin Correspondence Project</a></li>
+ <li><a href="https://www.britannica.com/topic/On-the-Origin-of-Species">Encyclopaedia Britannica – On the Origin of Species</a></li>
+</ol>
+</section>
+
+</main>
+<script>
+{
+const motion = () => document.documentElement.getAttribute('data-motion') || 'full';
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const widthOf = svg => Math.max(200, svg.getBoundingClientRect().width || 320);
+const press = (sel, btn) => $$(sel).forEach(b => b.setAttribute('aria-pressed', b === btn));
+const toggles = (sel, show) => $$(sel).forEach(b => b.addEventListener('click', () => { press(sel, b); show(+b.dataset.k); }));
+const bridge = window.MindScroll;
+const tone = t => `color-mix(in srgb, var(--on-surface) ${Math.round(8 + t * 84)}%, var(--surface))`;
+const clamp = v => Math.max(0, Math.min(1, v));
+
+/* ---------- populația de gândaci (hero și laborator) ---------- */
+// generator determinist, ca aceeași rulare să arate la fel
+function rng(seed) { let s = seed >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+const N = 24;
+// o generație: păsările elimină după contrast, supraviețuitorii se înmulțesc cu mică variație
+function generation(pop, env, strength, r) {
+ const surv = pop.filter(t => r() > strength * Math.min(1, Math.abs(t - env) * 1.2));
+ const base = surv.length ? surv : pop;
+ return Array.from({ length: N }, () => clamp(base[Math.floor(r() * base.length)] + (r() - .5) * .16));
+}
+function field(svg, H) {
+ const W = widthOf(svg), h = +svg.getAttribute('height');
+ svg.innerHTML = '';
+ H.bg = el('rect', { x: 0, y: 0, width: W, height: h }, svg);
+ H.bugs = []; const r = rng(7), cols = 8, rows = 3;
+ for (let i = 0; i < N; i++) {
+  const g = el('g', {}, svg);
+  el('ellipse', { cx: 0, cy: 0, rx: 9, ry: 12 }, g);
+  el('line', { x1: 0, y1: -12, x2: 0, y2: 12, stroke: 'var(--surface)', 'stroke-width': 1, opacity: .4 }, g);
+  const x = (i % cols + .5) / cols * W + (r() - .5) * 14, y = (Math.floor(i / cols) + .5) / rows * (h - 34) + 8 + (r() - .5) * 10;
+  H.bugs.push({ g, x, y, p: r() * 6 });
+ }
+ H.label = el('text', { x: 8, y: h - 10, class: 'lbl' }, svg);
+ H.W = W;
+}
+function paint(H, pop, env, gone) {
+ H.bg.setAttribute('style', 'fill:' + tone(env));
+ H.bugs.forEach((b, i) => { b.g.setAttribute('style', 'fill:' + tone(pop[i])); b.g.setAttribute('opacity', gone && gone[i] ? .12 : 1); });
+}
+function wiggle(H, ph) { H.bugs.forEach(b => b.g.setAttribute('transform', `translate(${(b.x + Math.sin(ph + b.p) * 4).toFixed(1)} ${(b.y + Math.cos(ph * .8 + b.p) * 3).toFixed(1)}) rotate(${(Math.sin(ph * .7 + b.p) * 20).toFixed(0)})`)); }
+
+/* ---------- animația principală ---------- */
+const HS = { env: .15 };
+function heroStates() {
+ const r = rng(42);
+ const p0 = Array.from({ length: N }, (_, i) => clamp(.05 + i / (N - 1) * .9 + (r() - .5) * .05)).sort(() => r() - .5);
+ const gone = p0.map(t => Math.abs(t - .15) > .4);
+ let p = generation(p0, .15, .8, r);
+ const p2 = p;
+ for (let i = 0; i < 20; i++) p = generation(p, .15, .8, r);
+ const p3 = p;
+ let q = p3; for (let i = 0; i < 40; i++) q = generation(q, .85, .8, r);
+ return [
+  [p0, .15, null, 'generația 1', '<b>Variația.</b> Pe aleea deschisă trăiesc gândaci de toate nuanțele. Niciunul nu seamănă perfect cu altul, iar nuanța se moștenește.'],
+  [p0, .15, gone, 'generația 1', '<b>Selecția.</b> Păsările îi văd mai ușor pe gândacii închiși la culoare pe fondul deschis. Cei mai mulți dintre ei sunt mâncați înainte să se înmulțească.'],
+  [p2, .15, null, 'generația 2', '<b>Ereditatea.</b> Supraviețuitorii au urmași care le seamănă, cu mici variații. Populația e deja puțin mai deschisă.'],
+  [p3, .15, null, 'generația 22', '<b>Acumularea.</b> După 20 de generații, aproape toți gândacii au culoarea aleii. Nimeni n-a ales; diferența de supraviețuire a lucrat singură.'],
+  [p3, .85, p3.map(t => Math.abs(t - .85) > .4), 'generația 22', '<b>Mediul se schimbă.</b> Grădinarul acoperă aleea cu cenușă. Acum gândacii deschiși sunt cei vizibili. „Cel mai apt” s-a schimbat peste noapte.'],
+  [q, .85, null, 'generația 62', '<b>Din nou selecție.</b> Variantele închise, rare dar încă prezente, sunt acum avantajate. Populația se întunecă. Variația existentă a făcut posibilă schimbarea.'],
+ ];
+}
+const HERO = heroStates();
+const hs = $('#hero-svg'), hl = $('#hero-leg'), hn = $('#hero-num');
+let step = 0, playing = true, raf = 0, last = 0, ph = 0, heroVisible = true, stepTimer = 0;
+function drawHero() { field(hs, HS); applyStep(); }
+function applyStep() {
+ const [pop, env, gone, lab, txt] = HERO[step];
+ hn.textContent = 'Pasul ' + (step + 1) + ' din ' + HERO.length;
+ hl.innerHTML = txt; HS.label.textContent = lab;
+ paint(HS, pop, env, gone); wiggle(HS, ph);
+}
+function frame(ts) {
+ raf = 0;
+ if (!playing || !heroVisible || motion() !== 'full') return;
+ const dt = last ? Math.min(50, ts - last) : 16; last = ts; ph += dt / 1000;
+ wiggle(HS, ph);
+ raf = requestAnimationFrame(frame);
+}
+const startLoop = () => { if (!raf && playing && heroVisible && motion() === 'full') { last = 0; raf = requestAnimationFrame(frame); } };
+function scheduleAuto() {
+ clearTimeout(stepTimer);
+ if (playing && heroVisible && motion() !== 'off') stepTimer = setTimeout(() => { step = (step + 1) % HERO.length; applyStep(); scheduleAuto(); }, 5500);
+}
+$('#hero-play').addEventListener('click', () => { playing = !playing; $('#hero-play').textContent = playing ? 'Pauză' : 'Pornește'; if (playing) { startLoop(); scheduleAuto(); } else clearTimeout(stepTimer); });
+$('#hero-next').addEventListener('click', () => { step = (step + 1) % HERO.length; applyStep(); if (playing) scheduleAuto(); });
+$('#hero-restart').addEventListener('click', () => { step = 0; applyStep(); if (playing) scheduleAuto(); });
+if (motion() === 'off') { playing = false; $('#hero-play').textContent = 'Pornește'; }
+
+/* ---------- cap. 1: cronologie ---------- */
+const TL = [
+ [1809, 'Naștere', '<b>12 februarie 1809.</b> Se naște la Shrewsbury, în aceeași zi cu Lincoln. Același an, Lamarck își publică teoria.'],
+ [1831, 'Beagle', '<b>1831–1836.</b> Călătoria în jurul lumii. Lyell, fosile în Patagonia, cutremurul din Chile, Galápagos (1835).'],
+ [1838, 'Malthus', '<b>1837–1838.</b> Arborele din carnet, apoi lectura lui Malthus: teoria e gata în minte.'],
+ [1844, 'Eseul', '<b>1844.</b> Un eseu lung, lăsat soției cu instrucțiuni să-l publice dacă el moare.'],
+ [1858, 'Wallace', '<b>1858.</b> Eseul lui Wallace; prezentarea comună la Linnean Society.'],
+ [1859, 'Cartea', '<b>24 noiembrie 1859.</b> Apare «Originea speciilor».'],
+ [1871, 'Omul', '<b>1871.</b> «Descendența omului»: omul și selecția sexuală.'],
+ [1882, 'Moartea', '<b>1882.</b> Moare la Down House; e înmormântat în Westminster Abbey.'],
+];
+let tl = 5;
+function tlDraw() {
+ const s = $('#tl-svg'), W = widthOf(s), x = y => 10 + (y - 1809) / 73 * (W - 20);
+ s.innerHTML = '';
+ el('line', { x1: 10, y1: 30, x2: W - 10, y2: 30, class: 'axis' }, s);
+ TL.forEach(([y], i) => el('circle', { cx: x(y), cy: 30, r: i === tl ? 9 : 6, class: 'dot' + (i === tl ? ' cur' : '') }, s));
+ el('text', { x: 10, y: 62 }, s).textContent = '1809';
+ el('text', { x: W - 10, y: 62, 'text-anchor': 'end' }, s).textContent = '1882';
+ $('#tl-out').innerHTML = TL[tl][2];
+ $$('#tl-btns button').forEach((b, i) => b.setAttribute('aria-pressed', i === tl));
+}
+TL.forEach(([, n], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { tl = i; tlDraw(); }); $('#tl-btns').appendChild(b); });
+
+/* ---------- cap. 2: stepper ---------- */
+const ID = [
+ ['Insulele', 'Martie 1837: John Gould îi spune că păsările din Galápagos sunt specii diferite, nu varietăți. Darwin începe să se întrebe dacă speciile se pot transforma.'],
+ ['Arborele', 'Iulie 1837: deschide carnetul B. Desenează un arbore ramificat și scrie deasupra „I think”. Speciile ar fi ramuri ale unui strămoș comun.'],
+ ['Motorul', 'Septembrie–octombrie 1838: citește eseul lui Malthus despre populație. Dacă se nasc mai mulți decât pot trăi, variațiile favorabile se păstrează.'],
+ ['Schițele', '1842: o schiță scurtă. 1844: un eseu de peste 200 de pagini. Le arată doar câtorva prieteni.'],
+ ['Tăcerea', 'Opt ani de studiu al cirripedelor, experimente cu semințe în apă sărată, porumbei. Darwin vrea o teorie greu de respins.'],
+];
+let st = 0; const S = $('#id-states');
+ID.forEach(([n]) => { const s = document.createElement('span'); s.textContent = n; S.appendChild(s); });
+function stShow() { [...S.children].forEach((s, k) => s.className = k === st ? 'cur' : k < st ? 'was' : ''); $('#id-out').textContent = ID[st][1]; $('#id-prev').disabled = st === 0; $('#id-next').disabled = st === ID.length - 1; }
+$('#id-prev').addEventListener('click', () => { if (st > 0) { st--; stShow(); } });
+$('#id-next').addEventListener('click', () => { if (st < ID.length - 1) { st++; stShow(); } });
+
+/* ---------- cap. 3: ediții ---------- */
+const ED = [
+ '<b>1859.</b> Prima ediție: 1.250 de exemplare, 14 capitole, o diagramă. Cuvântul „evolution” lipsește; ultimul cuvânt al cărții e „evolved”.',
+ '<b>1861.</b> Ediția a treia adaugă o „Schiță istorică” despre predecesori, de la Lamarck încoace, după ce criticii i-au reproșat că i-a ignorat.',
+ '<b>1869.</b> Ediția a cincea preia expresia lui Spencer, „supraviețuirea celui mai apt”, ca sinonim pentru selecția naturală.',
+ '<b>1872.</b> Ediția a șasea: titlul scurt, «The Origin of Species», un capitol nou cu răspunsuri la obiecții, primul „evolution” și calculul corectat al elefanților.',
+];
+toggles('#ed-btns button', k => $('#ed-out').innerHTML = ED[k]);
+
+/* ---------- cap. 4: porumbei ---------- */
+let pgSel = true;
+function pgDraw() {
+ const g = +$('#pg-r').value, s = $('#pg-svg'), W = widthOf(s);
+ // coada medie: 12 pene la început; crescătorul păstrează mereu cele mai stufoase cozi
+ const tail = pgSel ? 12 + 18 * (1 - Math.exp(-g / 10)) : 12;
+ $('#pg-v').textContent = g;
+ s.innerHTML = '';
+ const cx = W / 2, cy = 70, n = Math.round(tail), spread = Math.min(160, 40 + tail * 3.2);
+ for (let i = 0; i < n; i++) { const a = (-90 - spread / 2 + i / (n - 1) * spread) * Math.PI / 180; el('line', { x1: cx, y1: cy, x2: (cx + Math.cos(a) * 55).toFixed(1), y2: (cy + Math.sin(a) * 55).toFixed(1), class: 'cA' }, s); }
+ el('ellipse', { cx, cy: cy + 12, rx: 22, ry: 16, class: 'tip' }, s);
+ el('text', { x: 8, y: 112 }, s).textContent = 'pene în coadă: ~' + n;
+ $('#pg-out').innerHTML = pgSel
+  ? (g === 0 ? 'Porumbei obișnuiți, cu 12 pene în coadă. Unii au din întâmplare 13 sau 14. Mută cursorul.' : `<b>Generația ${g}.</b> Crescătorul împerechează doar porumbeii cu cele mai multe pene. Media urcă; așa a apărut porumbelul-păun, cu până la 30–40 de pene.`)
+  : 'Fără alegere, variația rămâne, dar media nu se mișcă. Selecția nu creează variații; le păstrează pe unele.';
+}
+toggles('#pg-btns button', k => { pgSel = k === 0; pgDraw(); });
+$('#pg-r').addEventListener('input', pgDraw);
+
+/* ---------- cap. 5: elefanți ---------- */
+function elDraw() {
+ const y = +$('#el-r').value, s = $('#el-svg'), W = widthOf(s), top = 10, bot = 105;
+ // creștere calibrată pe cifra lui Darwin: ~19 milioane după 750 de ani
+ const pop = t => 2 * Math.pow(19e6 / 2, t / 750);
+ const lg = v => Math.log10(Math.max(1, v)), Y = v => bot - lg(v) / 8 * (bot - top), X = t => 8 + t / 750 * (W - 16);
+ $('#el-v').textContent = y;
+ s.innerHTML = '';
+ el('line', { x1: 8, y1: bot, x2: W - 8, y2: bot, class: 'axis' }, s);
+ let d = ''; for (let t = 0; t <= y; t += 10) d += (t ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(pop(t)).toFixed(1);
+ if (y > 0) el('path', { d, class: 'cA' }, s);
+ el('path', { d: `M8 ${Y(5e5).toFixed(1)} L${W - 8} ${Y(5e5).toFixed(1)}`, class: 'cB' }, s);
+ el('text', { x: 8, y: bot + 22 }, s).textContent = 'scară logaritmică · punctat: cât poate hrăni Pământul (ilustrativ)';
+ const n = Math.round(pop(y));
+ $('#el-out').innerHTML = y === 0 ? 'O singură pereche de elefanți. Mută cursorul.' : `<b>${n.toLocaleString('ro-RO')} de elefanți.</b> ${n > 5e5 ? 'Mult peste ce ar putea hrăni orice continent. În realitate, aproape toți puii mor înainte să se înmulțească: asta e lupta pentru existență.' : 'Creșterea pare lentă, dar se dublează mereu.'}`;
+}
+$('#el-r').addEventListener('input', elDraw);
+
+/* ---------- cap. 6: tester ---------- */
+const FT = [
+ '<b>Apt.</b> Pe aleea deschisă e greu de văzut. Lasă mai mulți urmași.',
+ '<b>Neapt acum.</b> Același gândac, aceeași nuanță, dar mediul s-a schimbat. Aptitudinea e o relație cu mediul, nu o calitate fixă.',
+ '<b>Depinde.</b> Puterea nu contează dacă păsările îl văd primul. „Cel mai apt” nu înseamnă cel mai puternic.',
+ '<b>Apt prin selecție sexuală.</b> Coada îl face mai vizibil pentru prădători, dar îi aduce perechi. Contează urmașii, nu doar supraviețuirea.',
+];
+$$('#ft-btns button').forEach(b => b.addEventListener('click', () => { press('#ft-btns button', b); $('#ft-out').innerHTML = FT[+b.dataset.k]; }));
+
+/* ---------- cap. 7: arbore ---------- */
+function trDraw(k) {
+ const s = $('#tr-svg'), W = widthOf(s), bot = 190, top = 14;
+ s.innerHTML = '';
+ const lev = [bot, bot - 60, bot - 120, top];
+ const seg = (x1, y1, x2, y2, dead) => el('path', { d: `M${x1} ${y1} Q${x1} ${(y1 + y2) / 2} ${x2} ${y2}`, class: 'br' + (dead ? ' dead' : '') }, s);
+ const cx = W / 2;
+ if (k >= 0) { seg(cx, bot, cx - W * .25, lev[1]); seg(cx, bot, cx + W * .25, lev[1]); seg(cx, bot, cx, lev[1] + 25, true); }
+ if (k >= 1) { seg(cx - W * .25, lev[1], cx - W * .38, lev[2]); seg(cx - W * .25, lev[1], cx - W * .14, lev[2] + 30, true); seg(cx + W * .25, lev[1], cx + W * .14, lev[2]); seg(cx + W * .25, lev[1], cx + W * .38, lev[2]); }
+ if (k >= 2) { seg(cx - W * .38, lev[2], cx - W * .45, top); seg(cx - W * .38, lev[2], cx - W * .3, top); seg(cx + W * .14, lev[2], cx + W * .08, top + 40, true); seg(cx + W * .38, lev[2], cx + W * .3, top); seg(cx + W * .38, lev[2], cx + W * .46, top); }
+ el('circle', { cx, cy: bot, r: 6, class: 'tip' }, s);
+ $('#tr-out').innerHTML = [
+  '<b>Începutul.</b> O singură specie de gândaci. Trei grupuri încep să trăiască în locuri diferite; unul se stinge curând (linie gri).',
+  '<b>1.000 de generații.</b> Varietățile se îndepărtează: una pe cenușă, alta pe pajiște. Concurează mai puțin între ele, deci divergența continuă.',
+  '<b>10.000 de generații.</b> Varietățile au devenit specii, iar unele au dat naștere altora. Multe ramuri s-au stins. Așa arată diagrama din carte, la scară mică.',
+ ][k];
+}
+toggles('#tr-btns button', trDraw);
+
+/* ---------- cap. 8: obiecții ---------- */
+const OB = [
+ 'Darwin recunoaște că ideea pare la început „absurdă”, apoi o demontează.',
+ 'De la o pată sensibilă la lumină, la o adâncitură, la o cameră cu deschidere, la cristalin: toate există la animale vii. Fiecare pas îi ajută pe cei care îl au.',
+ 'Cucul, furnicile care iau sclavi, albinele cu celule hexagonale sunt cazurile alese de el însuși, tocmai pentru că par cele mai grele.',
+ 'Celula hexagonală folosește cea mai puțină ceară pentru cel mai mult spațiu. Albinele care economisesc ceară au un avantaj, deci instinctul poate fi rafinat treptat.',
+ 'Obiecția cea mai incomodă pentru Darwin în 1859.',
+ 'Doar o mică parte din ființe se fosilizează, iar noi am cercetat o mică parte din roci. În 1861 a fost descris Archaeopteryx, cu pene și dinți.',
+ 'Inginerul Fleeming Jenkin a formulat obiecția clar în 1867: o variație rară s-ar „dilua” în câteva generații.',
+ 'Mendel arătase deja, în 1866, că factorii ereditari nu se amestecă, ci se transmit întregi. Lucrarea a fost redescoperită abia în 1900.',
+];
+$$('#ob button').forEach(b => b.addEventListener('click', () => { press('#ob button', b); $('#ob-out').textContent = OB[+b.dataset.k]; }));
+
+/* ---------- cap. 9: dovezi ---------- */
+const EV = [
+ ['Fiecare insulă ar avea speciile cele mai potrivite climei ei, oriunde ar fi fost create.', 'Insulele sunt populate de pe continentul vecin. Galápagos seamănă cu America de Sud, nu cu insulele din Atlantic cu climă asemănătoare.'],
+ ['De ce ar crea cineva aripi care nu zboară sau ochi care nu văd?', 'Sunt urme moștenite de la strămoși care le foloseau, păstrate pe jumătate pentru că nu mai sunt selectate.'],
+ ['Nu există un motiv ca embrionii unor animale diferite să semene.', 'Asemănarea vine din strămoșul comun; diferențele apar mai târziu în dezvoltare.'],
+];
+toggles('#ev-btns button', k => $$('#ev > div').forEach((d, i) => d.querySelector('p').textContent = EV[k][i]));
+
+/* ---------- cap. 10: receptarea ---------- */
+const RC = [
+ '<b>Oxford, iunie 1860.</b> Episcopul Samuel Wilberforce atacă teoria; Thomas Huxley o apără. Huxley devine „buldogul lui Darwin”, iar Asa Gray o susține în America. Darwin, bolnav, nu e de față.',
+ '<b>Predecesorii.</b> Lamarck propusese în 1809 transformarea speciilor, iar bunicul lui Darwin, Erasmus, scrisese despre ea. Darwin aduce mecanismul și o masă de dovezi.',
+ '<b>Darwinismul social.</b> Aplicarea luptei pentru existență la societăți și rase vine mai ales de la Spencer și alții. Ideile lui Darwin au fost folosite așa, dar cartea nu o face.',
+ '<b>Sinteza modernă.</b> În anii 1930–1940, genetica lui Mendel, matematica populațiilor și selecția naturală se unesc. Problema eredității, deschisă în 1859, e rezolvată.',
+];
+toggles('#rc-btns button', k => $('#rc-out').innerHTML = RC[k]);
+
+/* ---------- laborator ---------- */
+const LB = {};
+let lbPop, lbGen, lbR;
+function lbReset() { lbR = rng(11); lbPop = Array.from({ length: N }, (_, i) => clamp(.05 + i / (N - 1) * .9)); lbGen = 0; lbPaint(); }
+function lbPaint() {
+ const env = +$('#lb-env').value / 10, s = +$('#lb-s').value / 10;
+ $('#lb-envv').textContent = env < .35 ? 'deschisă' : env > .65 ? 'închisă' : 'medie';
+ $('#lb-sv').textContent = s === 0 ? 'deloc' : s < .5 ? 'slab' : 'bine';
+ paint(LB, lbPop, env, null); wiggle(LB, 0);
+ LB.label.textContent = 'generația ' + (lbGen + 1);
+ const m = lbPop.reduce((a, b) => a + b, 0) / N, dist = Math.abs(m - env);
+ const why = s === 0 ? 'Păsările nu văd nimic: nu există selecție, populația doar rătăcește la întâmplare.'
+  : dist < .12 ? 'Populația a ajuns de culoarea aleii. Selecția continuă, dar acum păstrează doar ce există.'
+  : `Gândacii care contrastează cu aleea sunt mâncați mai des, deci populația se mută spre culoarea aleii${s < .5 ? ', încet, pentru că păsările văd slab' : ''}.`;
+ $('#lb-out').innerHTML = `<b>Nuanța medie: ${Math.round(m * 100)}%</b> (aleea: ${Math.round(env * 100)}%). ${why}`;
+}
+function lbRun(n) { const env = +$('#lb-env').value / 10, s = +$('#lb-s').value / 10; for (let i = 0; i < n; i++) lbPop = generation(lbPop, env, s, lbR); lbGen += n; lbPaint(); }
+$('#lb-1').addEventListener('click', () => lbRun(1));
+$('#lb-10').addEventListener('click', () => lbRun(10));
+$('#lb-0').addEventListener('click', lbReset);
+$('#lb-env').addEventListener('input', lbPaint);
+$('#lb-s').addEventListener('input', lbPaint);
+
+/* ---------- desen, capitole, punte ---------- */
+function drawAll() { drawHero(); tlDraw(); pgDraw(); elDraw(); field($('#lb-svg'), LB); if (lbPop) lbPaint(); else lbReset(); $$('#tr-btns button').forEach(b => b.getAttribute('aria-pressed') === 'true' && trDraw(+b.dataset.k)); }
+let lastW = 0;
+new ResizeObserver(() => { const w = document.body.clientWidth; if (w !== lastW) { lastW = w; drawAll(); } }).observe(document.body);
+drawAll(); stShow();
+['#ed-btns', '#pg-btns', '#tr-btns', '#ev-btns', '#rc-btns'].forEach(s => $$(s + ' button')[0].click());
+
+new IntersectionObserver(es => es.forEach(e => {
+ heroVisible = e.isIntersecting;
+ if (heroVisible) { startLoop(); scheduleAuto(); } else { clearTimeout(stepTimer); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+})).observe($('#hero'));
+
+const chs = $$('section.ch');
+if (bridge && bridge.chapter) {
+ const chObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) bridge.chapter(+e.target.dataset.ch, chs.length); }), { rootMargin: '0px 0px -60% 0px' });
+ chs.forEach(c => chObs.observe(c));
+}
+if (bridge && bridge.openQuiz) $('#quiz').addEventListener('click', () => bridge.openQuiz());
+else $('#quiz').hidden = true;
+}
+</script>
+</body>
+</html>
