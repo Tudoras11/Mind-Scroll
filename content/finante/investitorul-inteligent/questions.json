@@ -1,0 +1,779 @@
+{
+  "questions": [
+    {
+      "id": "investitorul-inteligent-q-0001",
+      "type": "mcq",
+      "prompt": "Ce face, pentru Graham, ca o operațiune să fie investiție, nu speculație?",
+      "options": [
+        "Randament mare promis",
+        "Analiză temeinică, siguranța capitalului și randament adecvat",
+        "Să ții acțiunea peste un an",
+        "Să cumperi doar firme mari"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Toate trei condițiile trebuie îndeplinite; durata sau mărimea firmei nu decid.",
+      "factIds": [
+        "investitorul-inteligent-f-0006"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "investitorul-inteligent-q-0002",
+      "type": "mcq",
+      "prompt": "Ce îl deosebește pe investitorul defensiv de cel întreprinzător?",
+      "options": [
+        "Toleranța la risc",
+        "Vârsta",
+        "Câtă muncă și timp e dispus să pună",
+        "Suma investită"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Graham le separă după efort, nu după apetitul pentru risc.",
+      "factIds": [
+        "investitorul-inteligent-f-0008",
+        "investitorul-inteligent-f-0009"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "investitorul-inteligent-q-0003",
+      "type": "mcq",
+      "prompt": "Ce proporție de acțiuni recomandă Graham defensivului?",
+      "options": [
+        "0–25%",
+        "Între 25% și 75%, pornind de la 50/50",
+        "Mereu 100%",
+        "Exact 60%"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Niciodată sub 25% sau peste 75%; 50/50 e punctul de plecare.",
+      "factIds": [
+        "investitorul-inteligent-f-0010"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "investitorul-inteligent-q-0004",
+      "type": "mcq",
+      "prompt": "Piața a urcat mult și acțiunile au ajuns la 65% din portofoliul tău 50/50. Ce cere reechilibrarea?",
+      "options": [
+        "Cumperi încă acțiuni, au moment",
+        "Vinzi din acțiuni și cumperi obligațiuni",
+        "Vinzi tot",
+        "Nu faci nimic"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Reechilibrarea vinde ce s-a scumpit și cumpără ce s-a ieftinit.",
+      "factIds": [
+        "investitorul-inteligent-f-0011"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "investitorul-inteligent-q-0005",
+      "type": "mcq",
+      "prompt": "Mr. Market îți oferă azi un preț foarte mic pentru acțiunile tale bune. Ce ar face investitorul lui Graham?",
+      "options": [
+        "Vinde, prețul spune că afacerea e slabă",
+        "Ignoră oferta sau cumpără mai mult, dacă valoarea e neschimbată",
+        "Vinde jumătate, din prudență",
+        "Așteaptă știrile de mâine"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Prețul e o ofertă, nu un verdict; o ofertă proastă se refuză.",
+      "factIds": [
+        "investitorul-inteligent-f-0012",
+        "investitorul-inteligent-f-0013"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "investitorul-inteligent-q-0006",
+      "type": "mcq",
+      "prompt": "Cine e, după Graham, de obicei cel mai mare dușman al investitorului?",
+      "options": [
+        "Brokerul",
+        "Inflația",
+        "Investitorul însuși",
+        "Guvernul"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Frica și lăcomia proprii fac mai mult rău decât piața.",
+      "factIds": [
+        "investitorul-inteligent-f-0014"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "investitorul-inteligent-q-0007",
+      "type": "fill",
+      "prompt": "Cum numește Graham conceptul central al investiției, rezumat în trei cuvinte (în engleză)?",
+      "answers": [
+        "margin of safety",
+        "marja de siguranță",
+        "marjă de siguranță",
+        "marja de siguranta"
+      ],
+      "hint": "marjă...",
+      "explanation": "Cap. 20: margin of safety, diferența dintre valoare și preț.",
+      "factIds": [
+        "investitorul-inteligent-f-0016",
+        "investitorul-inteligent-f-0017"
+      ]
+    },
+    {
+      "id": "investitorul-inteligent-q-0008",
+      "type": "mcq",
+      "prompt": "Estimezi valoarea unei acțiuni la 100 lei. La ce preț ai cea mai mare marjă de siguranță?",
+      "options": [
+        "95 lei",
+        "100 lei",
+        "60 lei",
+        "120 lei"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Marja e distanța dintre valoare și preț: la 60 poți greși cu 40% fără pierdere.",
+      "factIds": [
+        "investitorul-inteligent-f-0016"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "investitorul-inteligent-q-0009",
+      "type": "mcq",
+      "prompt": "Ce ilustrează podul construit pentru 30 de tone, folosit doar de camioane de 10?",
+      "options": [
+        "Diversificarea",
+        "Marja de siguranță",
+        "Dollar-cost averaging",
+        "Efectul de levier"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Construiești cu rezervă ca să nu depinzi de un calcul exact.",
+      "factIds": [
+        "investitorul-inteligent-f-0018"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "investitorul-inteligent-q-0010",
+      "type": "mcq",
+      "prompt": "Câte acțiuni recomandă Graham defensivului pentru diversificare?",
+      "options": [
+        "Una sau două, bine alese",
+        "Între 10 și circa 30",
+        "Cel puțin 200",
+        "Exact 50"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Destul cât să nu depinzi de o firmă, puțin cât să le poți urmări.",
+      "factIds": [
+        "investitorul-inteligent-f-0019"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "investitorul-inteligent-q-0011",
+      "type": "mcq",
+      "prompt": "Ce face dollar-cost averaging?",
+      "options": [
+        "Cumpără doar la minimele pieței",
+        "Investește aceeași sumă la intervale fixe",
+        "Vinde când prețul crește cu 10%",
+        "Împrumută ca să cumpere mai mult"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Suma fixă cumpără automat mai mult când e ieftin.",
+      "factIds": [
+        "investitorul-inteligent-f-0020"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "investitorul-inteligent-q-0012",
+      "type": "fill",
+      "prompt": "Ce valoare minimă cere Graham pentru current ratio (active curente / datorii curente)?",
+      "answers": [
+        "2",
+        "doi",
+        "2:1"
+      ],
+      "hint": "un număr întreg",
+      "explanation": "Activele curente trebuie să fie cel puțin dublul datoriilor curente.",
+      "factIds": [
+        "investitorul-inteligent-f-0021"
+      ]
+    },
+    {
+      "id": "investitorul-inteligent-q-0013",
+      "type": "fill",
+      "prompt": "De câți ani neîntrerupți de dividende are nevoie o firmă pentru defensiv?",
+      "answers": [
+        "20",
+        "douăzeci"
+      ],
+      "hint": "două decenii",
+      "explanation": "Stabilitatea se arată în dividende plătite fără pauză cel puțin 20 de ani.",
+      "factIds": [
+        "investitorul-inteligent-f-0022"
+      ]
+    },
+    {
+      "id": "investitorul-inteligent-q-0014",
+      "type": "mcq",
+      "prompt": "Câți ani la rând trebuie să fi avut o firmă profit, după criteriile defensivului?",
+      "options": [
+        "3",
+        "5",
+        "10",
+        "25"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Fără pierdere în niciunul din ultimii 10 ani.",
+      "factIds": [
+        "investitorul-inteligent-f-0022"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "investitorul-inteligent-q-0015",
+      "type": "mcq",
+      "prompt": "Cu cât trebuie să fi crescut profitul pe acțiune în 10 ani?",
+      "options": [
+        "Cel puțin o treime",
+        "Cel puțin dublu",
+        "Cel puțin 10%",
+        "Nu contează creșterea"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cel puțin o treime, comparând medii pe 3 ani la capete.",
+      "factIds": [
+        "investitorul-inteligent-f-0023"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "investitorul-inteligent-q-0016",
+      "type": "mcq",
+      "prompt": "O acțiune are P/E 12 și P/B 2,0. Trece testul combinat al lui Graham?",
+      "options": [
+        "Da, 12 × 2,0 = 24 e sub limită",
+        "Nu, 12 × 2,0 = 24 depășește 22,5",
+        "Da, P/E e sub 15, deci P/B nu contează",
+        "Nu se poate spune"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Produsul P/E × P/B trebuie să fie cel mult 22,5.",
+      "factIds": [
+        "investitorul-inteligent-f-0024",
+        "investitorul-inteligent-f-0025"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "investitorul-inteligent-q-0017",
+      "type": "fill",
+      "prompt": "Care e plafonul pentru produsul P/E × P/B la Graham?",
+      "answers": [
+        "22,5",
+        "22.5"
+      ],
+      "hint": "15 × 1,5",
+      "explanation": "Rezultă din P/E 15 și P/B 1,5.",
+      "factIds": [
+        "investitorul-inteligent-f-0025"
+      ]
+    },
+    {
+      "id": "investitorul-inteligent-q-0018",
+      "type": "mcq",
+      "prompt": "În formula lui Graham, valoare = EPS × (8,5 + 2g), ce înseamnă 8,5?",
+      "options": [
+        "Randamentul obligațiunilor",
+        "P/E-ul unei firme fără creștere",
+        "Creșterea medie a pieței",
+        "Inflația"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "8,5 e punctul de plecare pentru zero creștere; 2g adaugă prețul creșterii.",
+      "factIds": [
+        "investitorul-inteligent-f-0026"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "investitorul-inteligent-q-0019",
+      "type": "fill",
+      "prompt": "Profit pe acțiune 4 lei, creștere așteptată 5%/an. Cât dă formula lui Graham, 4 × (8,5 + 2 × 5)?",
+      "answers": [
+        "74",
+        "74 lei"
+      ],
+      "hint": "8,5 + 10 = 18,5",
+      "explanation": "4 × 18,5 = 74 lei.",
+      "factIds": [
+        "investitorul-inteligent-f-0026"
+      ]
+    },
+    {
+      "id": "investitorul-inteligent-q-0020",
+      "type": "mcq",
+      "prompt": "De ce poți pierde chiar pe o firmă care chiar crește?",
+      "options": [
+        "Pentru că firmele care cresc nu plătesc dividende",
+        "Pentru că ai plătit prea mult pentru creștere",
+        "Pentru că bursa scade mereu",
+        "Pentru că creșterea aduce impozite"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Prețul plătit decide randamentul, nu doar calitatea firmei.",
+      "factIds": [
+        "investitorul-inteligent-f-0027"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "investitorul-inteligent-q-0021",
+      "type": "mcq",
+      "prompt": "Ce e un net-net la Graham?",
+      "options": [
+        "O firmă fără datorii",
+        "O firmă vândută sub două treimi din activele curente nete",
+        "Un fond index",
+        "O acțiune cu dividend dublu"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Prețul e atât de mic încât restul afacerii vine practic gratis.",
+      "factIds": [
+        "investitorul-inteligent-f-0028"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "investitorul-inteligent-q-0022",
+      "type": "mcq",
+      "prompt": "De ce e Graham prudent cu IPO-urile din piețele euforice?",
+      "options": [
+        "Sunt interzise defensivului prin lege",
+        "Vânzătorul știe mai mult și alege momentul convenabil lui",
+        "Au mereu P/E sub 5",
+        "Nu se pot vinde"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Emisiunile noi apar când prețurile favorizează emitentul.",
+      "factIds": [
+        "investitorul-inteligent-f-0029"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "investitorul-inteligent-q-0023",
+      "type": "mcq",
+      "prompt": "Ce teză susține Housel în „Psihologia banilor”?",
+      "options": [
+        "Succesul financiar ține mai ales de comportament",
+        "Doar experții câștigă la bursă",
+        "Trebuie să prezici piața",
+        "Venitul mare garantează averea"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Comportamentul cântărește mai mult decât cunoștințele.",
+      "factIds": [
+        "investitorul-inteligent-f-0033",
+        "investitorul-inteligent-f-0034",
+        "investitorul-inteligent-f-0035"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "investitorul-inteligent-q-0024",
+      "type": "mcq",
+      "prompt": "Ce arată povestea lui Ronald Read pusă lângă cea a lui Richard Fuscone?",
+      "options": [
+        "Că educația financiară e inutilă",
+        "Că răbdarea și cheltuielile mici pot bate venitul și diplomele",
+        "Că bursa e loterie",
+        "Că imobiliarele bat acțiunile"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Read a economisit și a așteptat; Fuscone s-a îndatorat și a pierdut.",
+      "factIds": [
+        "investitorul-inteligent-f-0034",
+        "investitorul-inteligent-f-0035"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "investitorul-inteligent-q-0025",
+      "type": "mcq",
+      "prompt": "Ce înseamnă „Nimeni nu e nebun” la Housel?",
+      "options": [
+        "Piața e mereu rațională",
+        "Fiecare judecă banii prin experiența lui, deci deciziile lui au sens pentru el",
+        "Toți investitorii greșesc la fel",
+        "Emoțiile nu contează"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Generații diferite au trăit piețe diferite.",
+      "factIds": [
+        "investitorul-inteligent-f-0036"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "investitorul-inteligent-q-0026",
+      "type": "mcq",
+      "prompt": "Ce legătură face Housel între Bill Gates și Kent Evans?",
+      "options": [
+        "Au fondat împreună Microsoft",
+        "Norocul și riscul sunt fețe ale aceleiași forțe",
+        "Amândoi au pierdut averi",
+        "Au mers la școli diferite"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Gates a avut norocul Lakeside; Evans, ghinionul unui accident.",
+      "factIds": [
+        "investitorul-inteligent-f-0037",
+        "investitorul-inteligent-f-0038"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "investitorul-inteligent-q-0027",
+      "type": "mcq",
+      "prompt": "Ce lecție dă povestea lui Rajat Gupta?",
+      "options": [
+        "Insider trading-ul merită",
+        "Când ținta tot se mută, riști ce ai și ai nevoie pentru ce nu-ți trebuie",
+        "Banii aduc fericirea",
+        "Consultanța e o carieră proastă"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Lipsa sentimentului de „destul” l-a dus la risc inutil.",
+      "factIds": [
+        "investitorul-inteligent-f-0039",
+        "investitorul-inteligent-f-0040"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "investitorul-inteligent-q-0028",
+      "type": "mcq",
+      "prompt": "Ce parte din averea lui Buffett a venit după 50 de ani, potrivit lui Housel?",
+      "options": [
+        "Cam jumătate",
+        "Peste 99%",
+        "Circa 10%",
+        "Toată, nimic înainte"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Compunerea are nevoie de timp: grosul vine la final.",
+      "factIds": [
+        "investitorul-inteligent-f-0041"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "investitorul-inteligent-q-0029",
+      "type": "mcq",
+      "prompt": "De ce avea Jim Simons mai puțină avere decât Buffett, deși randamente mult mai mari?",
+      "options": [
+        "Taxe mai mari",
+        "A început să compună mult mai târziu",
+        "A donat tot",
+        "A investit doar în obligațiuni"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Și-a găsit metoda pe la 50 de ani; timpul a lipsit.",
+      "factIds": [
+        "investitorul-inteligent-f-0042"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "investitorul-inteligent-q-0030",
+      "type": "fill",
+      "prompt": "Ce abilitate cere, după Housel, să rămâi bogat (nu să te îmbogățești)? Un cuvânt care înseamnă cumpătare.",
+      "answers": [
+        "frugalitate",
+        "frugalitatea",
+        "cumpătare",
+        "cumpatare"
+      ],
+      "hint": "începe cu f",
+      "explanation": "Îmbogățirea cere risc; păstrarea cere frugalitate și paranoia.",
+      "factIds": [
+        "investitorul-inteligent-f-0043",
+        "investitorul-inteligent-f-0044"
+      ]
+    },
+    {
+      "id": "investitorul-inteligent-q-0031",
+      "type": "mcq",
+      "prompt": "Ce arată exemplul Russell 3000, 1980–2014?",
+      "options": [
+        "Toate acțiunile cresc pe termen lung",
+        "Câteva firme dau majoritatea rezultatelor, multe pierd aproape tot",
+        "Indicele a scăzut",
+        "Firmele mici bat mereu firmele mari"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Coada distribuției conduce rezultatele.",
+      "factIds": [
+        "investitorul-inteligent-f-0045",
+        "investitorul-inteligent-f-0046"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "investitorul-inteligent-q-0032",
+      "type": "fill",
+      "prompt": "Ce dividend spune Housel că e cel mai mare pe care îl plătesc banii: controlul asupra propriului...?",
+      "answers": [
+        "timp",
+        "timpului",
+        "timpul"
+      ],
+      "hint": "un cuvânt",
+      "explanation": "Libertatea de a-ți folosi timpul cum vrei.",
+      "factIds": [
+        "investitorul-inteligent-f-0047"
+      ]
+    },
+    {
+      "id": "investitorul-inteligent-q-0033",
+      "type": "mcq",
+      "prompt": "Ce e averea, în sensul lui Housel?",
+      "options": [
+        "Mașina și casa pe care le vezi",
+        "Venitul anual",
+        "Banii necheltuiți, care nu se văd",
+        "Valoarea portofoliului la vârf"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Averea sunt mașinile pe care nu le-ai cumpărat.",
+      "factIds": [
+        "investitorul-inteligent-f-0048",
+        "investitorul-inteligent-f-0049"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "investitorul-inteligent-q-0034",
+      "type": "mcq",
+      "prompt": "Ce variabilă e cea mai mult sub controlul tău, după Housel?",
+      "options": [
+        "Randamentul pieței",
+        "Rata de economisire",
+        "Inflația",
+        "Dobânda băncii centrale"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Randamentul și venitul depind de mulți factori; economisirea depinde de tine.",
+      "factIds": [
+        "investitorul-inteligent-f-0050"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "investitorul-inteligent-q-0035",
+      "type": "mcq",
+      "prompt": "De ce și-a împărțit Markowitz economiile 50/50?",
+      "options": [
+        "Așa cerea teoria lui",
+        "Ca să-și reducă regretul viitor",
+        "Din obligație legală",
+        "Pentru taxe mai mici"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "O alegere rezonabilă, pe care o poți ține, bate una optimă pe hârtie.",
+      "factIds": [
+        "investitorul-inteligent-f-0051"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "investitorul-inteligent-q-0036",
+      "type": "mcq",
+      "prompt": "Unde se întâlnesc explicit cele două cărți?",
+      "options": [
+        "La IPO-uri",
+        "La marja de siguranță / locul pentru eroare",
+        "La formula 8,5 + 2g",
+        "La net-nets"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Housel îl citează pe Graham în capitolul despre loc pentru eroare.",
+      "factIds": [
+        "investitorul-inteligent-f-0016",
+        "investitorul-inteligent-f-0053"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "investitorul-inteligent-q-0037",
+      "type": "mcq",
+      "prompt": "Ce e volatilitatea pentru Housel?",
+      "options": [
+        "O amendă pentru greșeli",
+        "Taxa de intrare pentru randament",
+        "Un semn să ieși din piață",
+        "Ceva ce poți evita gratis"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Cine nu plătește taxa nu primește nici randamentul.",
+      "factIds": [
+        "investitorul-inteligent-f-0055",
+        "investitorul-inteligent-f-0060"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "investitorul-inteligent-q-0038",
+      "type": "mcq",
+      "prompt": "De ce apar bulele, după Housel?",
+      "options": [
+        "Băncile tipăresc bani",
+        "Investitorii pe termen lung copiază prețurile traderilor pe termen scurt",
+        "Firmele mint",
+        "Nu există bule"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Jocuri diferite, aceleași prețuri: semnalele se amestecă.",
+      "factIds": [
+        "investitorul-inteligent-f-0056"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "investitorul-inteligent-q-0039",
+      "type": "order",
+      "prompt": "Pune în ordine istoria cărții lui Graham:",
+      "items": [
+        "Security Analysis (cu David Dodd)",
+        "Prima ediție a «Investitorului inteligent»",
+        "Ultima ediție revizuită de Graham",
+        "Ediția comentată de Jason Zweig"
+      ],
+      "explanation": "1934, 1949, 1973, 2003.",
+      "factIds": [
+        "investitorul-inteligent-f-0002",
+        "investitorul-inteligent-f-0003"
+      ]
+    },
+    {
+      "id": "investitorul-inteligent-q-0040",
+      "type": "order",
+      "prompt": "Pune în ordine pașii de reechilibrare a unui portofoliu 50/50 după o creștere a bursei:",
+      "items": [
+        "Acțiunile urcă",
+        "Ponderea acțiunilor depășește 50%",
+        "Vinzi din acțiuni",
+        "Cumperi obligațiuni",
+        "Revii la 50/50"
+      ],
+      "explanation": "Reechilibrarea vinde scumpul și cumpără ieftinul.",
+      "factIds": [
+        "investitorul-inteligent-f-0010",
+        "investitorul-inteligent-f-0011"
+      ]
+    },
+    {
+      "id": "investitorul-inteligent-q-0041",
+      "type": "order",
+      "prompt": "Pune în ordine logica marjei de siguranță:",
+      "items": [
+        "Estimezi valoarea afacerii",
+        "Aștepți ca prețul să coboare mult sub valoare",
+        "Cumperi",
+        "Chiar dacă ai greșit estimarea, rămâi protejat"
+      ],
+      "explanation": "Marja e distanța dintre valoare și preț, cumpărată înainte de greșeală.",
+      "factIds": [
+        "investitorul-inteligent-f-0016"
+      ]
+    },
+    {
+      "id": "investitorul-inteligent-q-0042",
+      "type": "order",
+      "prompt": "Pune în ordine capitolele lui Housel:",
+      "items": [
+        "Nimeni nu e nebun",
+        "Noroc și risc",
+        "Niciodată destul",
+        "Compunerea",
+        "Libertatea"
+      ],
+      "explanation": "Cap. 1, 2, 3, 4, 7.",
+      "factIds": [
+        "investitorul-inteligent-f-0036",
+        "investitorul-inteligent-f-0037",
+        "investitorul-inteligent-f-0039",
+        "investitorul-inteligent-f-0041",
+        "investitorul-inteligent-f-0047"
+      ]
+    }
+  ]
+}

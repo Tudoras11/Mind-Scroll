@@ -1,0 +1,663 @@
+{
+  "facts": [
+    {
+      "id": "investitorul-inteligent-f-0001",
+      "text": "Benjamin Graham (1894–1976) s-a născut la Londra și a crescut la New York. A lucrat pe Wall Street, a predat la Columbia și e socotit părintele value investing: cumperi o afacere când prețul ei e sub ce valorează.",
+      "detail": null,
+      "tags": [
+        "graham",
+        "context"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0002",
+      "text": "„Investitorul inteligent” a apărut în 1949 și se adresează omului obișnuit, nu analistului. Graham l-a revizuit de mai multe ori; ultima lui ediție e din 1973.",
+      "detail": "Ediția din 2003 adaugă după fiecare capitol comentariile lui Jason Zweig, cu exemple din bula dot-com și din anii 2000.",
+      "tags": [
+        "graham",
+        "context"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0003",
+      "text": "Cu David Dodd, Graham publicase în 1934 „Security Analysis”, manualul analiștilor profesioniști. „Investitorul inteligent” e varianta mai scurtă și mai practică, pentru publicul larg.",
+      "detail": null,
+      "tags": [
+        "graham",
+        "context"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0004",
+      "text": "Warren Buffett a citit cartea pe la 19 ani, a studiat apoi cu Graham la Columbia și a lucrat la firma lui, Graham-Newman. Buffett a numit-o, de departe, cea mai bună carte despre investiții scrisă vreodată.",
+      "detail": null,
+      "tags": [
+        "graham",
+        "context"
+      ],
+      "source": "Prefața lui Buffett",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0005",
+      "text": "„Inteligent” nu înseamnă IQ mare. Pentru Graham, investitorul inteligent e răbdător, disciplinat, dornic să învețe și, mai ales, își stăpânește emoțiile.",
+      "detail": null,
+      "tags": [
+        "graham",
+        "idei"
+      ],
+      "source": "Introducere",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0006",
+      "text": "Definiția lui Graham: o investiție e o operațiune care, după o analiză temeinică, promite siguranța capitalului și un randament adecvat. Tot ce nu îndeplinește aceste condiții e speculație.",
+      "detail": "Trei condiții, toate obligatorii: analiză, siguranța sumei inițiale, randament rezonabil (nu spectaculos).",
+      "tags": [
+        "graham",
+        "investitie"
+      ],
+      "source": "Cap. 1",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0007",
+      "text": "Graham nu interzice speculația, dar cere s-o faci conștient: într-un cont separat, cu o sumă mică pe care ți-o permiți s-o pierzi, fără s-o amesteci cu investițiile.",
+      "detail": null,
+      "tags": [
+        "graham",
+        "investitie"
+      ],
+      "source": "Cap. 1",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0008",
+      "text": "Graham împarte investitorii în defensivi (pasivi) și întreprinzători (activi). Diferența nu e cât risc suportă, ci câtă muncă și timp sunt dispuși să pună.",
+      "detail": null,
+      "tags": [
+        "graham",
+        "investitori"
+      ],
+      "source": "Cap. 1",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0009",
+      "text": "Investitorul defensiv vrea în primul rând să evite greșelile grave și să nu-și petreacă timpul cu bursa. Întreprinzătorul caută titluri mai bune decât media, ceea ce cere studiu serios și continuu.",
+      "detail": "Graham avertizează că varianta de mijloc, puțin efort pentru rezultate mult peste medie, de obicei se termină mai prost decât varianta defensivă.",
+      "tags": [
+        "graham",
+        "investitori"
+      ],
+      "source": "Cap. 1",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0010",
+      "text": "Regula de alocare pentru defensiv: între 25% și 75% din bani în acțiuni, restul în obligațiuni. Punctul de plecare standard e 50/50.",
+      "detail": null,
+      "tags": [
+        "graham",
+        "alocare"
+      ],
+      "source": "Cap. 4",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0011",
+      "text": "Când acțiunile par scumpe, defensivul coboară spre 25% acțiuni; când par ieftine, urcă spre 75%. Reechilibrarea te obligă să vinzi ce s-a scumpit și să cumperi ce s-a ieftinit.",
+      "detail": null,
+      "tags": [
+        "graham",
+        "alocare"
+      ],
+      "source": "Cap. 4",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0012",
+      "text": "Mr. Market: imaginează-ți un asociat care îți propune în fiecare zi un preț pentru partea ta din afacere. Uneori e euforic și cere mult, alteori e deprimat și vinde ieftin. Ești liber să-l ignori.",
+      "detail": null,
+      "tags": [
+        "graham",
+        "mr-market"
+      ],
+      "source": "Cap. 8",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0013",
+      "text": "Lecția lui Mr. Market: prețul de azi e o ofertă, nu un verdict despre cât valorează afacerea. Îl folosești când îți convine, nu te lași condus de el.",
+      "detail": null,
+      "tags": [
+        "graham",
+        "mr-market"
+      ],
+      "source": "Cap. 8",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0014",
+      "text": "Graham observă că principala problemă a investitorului, ba chiar cel mai mare dușman al lui, e de obicei el însuși: frica și lăcomia, nu piața.",
+      "detail": null,
+      "tags": [
+        "graham",
+        "comportament"
+      ],
+      "source": "Cap. 8",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0015",
+      "text": "Cine are acțiuni solide trebuie să se aștepte la scăderi mari, chiar de o treime sau mai mult, fără să intre în panică, și la creșteri, fără să se lase luat de val.",
+      "detail": null,
+      "tags": [
+        "graham",
+        "mr-market"
+      ],
+      "source": "Cap. 8",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0016",
+      "text": "Margin of safety (marja de siguranță): cumperi doar când prețul e mult sub valoarea estimată. Diferența te apără de greșelile de calcul, de ghinion și de surprize.",
+      "detail": "Dacă estimezi valoarea la 100 și plătești 60, poți greși cu 40% și tot nu pierzi.",
+      "tags": [
+        "graham",
+        "marja"
+      ],
+      "source": "Cap. 20",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0017",
+      "text": "Graham spune că secretul investițiilor sănătoase se poate rezuma în trei cuvinte: margin of safety. Îl numește conceptul central al investiției.",
+      "detail": null,
+      "tags": [
+        "graham",
+        "marja"
+      ],
+      "source": "Cap. 20",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0018",
+      "text": "Buffett explică marja de siguranță cu un pod: îl construiești să țină 30 de tone, dar treci pe el doar cu camioane de 10. Nu ai nevoie să știi exact cât ține ca să fii în siguranță.",
+      "detail": null,
+      "tags": [
+        "graham",
+        "marja"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0019",
+      "text": "Pentru defensiv, Graham recomandă o diversificare moderată: între 10 și circa 30 de acțiuni de firme mari, cunoscute și finanțate conservator.",
+      "detail": null,
+      "tags": [
+        "graham",
+        "selectie"
+      ],
+      "source": "Cap. 5",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0020",
+      "text": "Dollar-cost averaging: investești aceeași sumă la intervale fixe, indiferent de preț. Automat cumperi mai multe unități când e ieftin și mai puține când e scump.",
+      "detail": null,
+      "tags": [
+        "graham",
+        "metoda"
+      ],
+      "source": "Cap. 5",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0021",
+      "text": "Criteriile defensivului, partea întâi: firmă de dimensiune adecvată și situație financiară solidă. Activele curente să fie cel puțin dublul datoriilor curente (current ratio ≥ 2), iar datoria pe termen lung să nu depășească activele curente nete.",
+      "detail": null,
+      "tags": [
+        "graham",
+        "criterii"
+      ],
+      "source": "Cap. 14",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0022",
+      "text": "Criteriile defensivului, stabilitatea: profit în fiecare dintre ultimii 10 ani și dividende plătite fără întrerupere de cel puțin 20 de ani.",
+      "detail": null,
+      "tags": [
+        "graham",
+        "criterii"
+      ],
+      "source": "Cap. 14",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0023",
+      "text": "Criteriile defensivului, creșterea: profitul pe acțiune să fi crescut cu cel puțin o treime în 10 ani, comparând media primilor trei ani cu media ultimilor trei.",
+      "detail": null,
+      "tags": [
+        "graham",
+        "criterii"
+      ],
+      "source": "Cap. 14",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0024",
+      "text": "Criteriile defensivului, prețul: P/E de cel mult 15 față de profitul mediu din ultimii 3 ani și preț de cel mult 1,5 ori valoarea contabilă (P/B ≤ 1,5).",
+      "detail": null,
+      "tags": [
+        "graham",
+        "criterii"
+      ],
+      "source": "Cap. 14",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0025",
+      "text": "Regula lui 22,5: un P/E mic poate compensa un P/B mai mare, cu condiția ca produsul P/E × P/B să nu treacă de 22,5, adică 15 × 1,5.",
+      "detail": "Exemplu: P/E 9 permite P/B până la 2,5, pentru că 9 × 2,5 = 22,5.",
+      "tags": [
+        "graham",
+        "criterii"
+      ],
+      "source": "Cap. 14",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0026",
+      "text": "Graham dă o formulă pentru firmele în creștere: valoare = profit pe acțiune × (8,5 + 2g). 8,5 e P/E-ul unei firme fără creștere, iar g e creșterea anuală așteptată, în procente.",
+      "detail": "Graham o prezenta ca ilustrare a cât de mult cântăresc așteptările, nu ca rețetă de folosit orbește.",
+      "tags": [
+        "graham",
+        "crestere"
+      ],
+      "source": "Cap. 11",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0027",
+      "text": "Graham era sceptic față de acțiunile de creștere scumpe: chiar dacă firma chiar crește, poți pierde bani dacă ai plătit prea mult pentru creșterea aceea.",
+      "detail": null,
+      "tags": [
+        "graham",
+        "crestere"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0028",
+      "text": "Net-nets: pentru întreprinzător, Graham căuta firme vândute sub două treimi din activele curente nete. Practic primeai fabricile și restul afacerii gratis.",
+      "detail": null,
+      "tags": [
+        "graham",
+        "intreprinzator"
+      ],
+      "source": "Cap. 15",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0029",
+      "text": "Graham avertizează asupra emisiunilor noi de acțiuni (IPO-uri) din piețele euforice: le vinde cine cunoaște afacerea mai bine decât cumpărătorul, de obicei când prețul e cel mai convenabil pentru el.",
+      "detail": null,
+      "tags": [
+        "graham",
+        "capcane"
+      ],
+      "source": "Cap. 6",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0030",
+      "text": "Inflația: Graham arată că nici obligațiunile, nici acțiunile nu apără perfect de ea. Tocmai de aceea defensivul le ține pe amândouă, nu pariază totul pe una.",
+      "detail": null,
+      "tags": [
+        "graham",
+        "alocare"
+      ],
+      "source": "Cap. 2",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0031",
+      "text": "În postfață, Graham povestește că o singură investiție a firmei lui (GEICO, deși n-o numește) a adus mai mult profit decât toate celelalte la un loc, deși încălca regulile lor de diversificare.",
+      "detail": null,
+      "tags": [
+        "graham",
+        "context"
+      ],
+      "source": "Postfață",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0032",
+      "text": "Morgan Housel, fost partener la Collaborative Fund și autor la The Motley Fool și The Wall Street Journal, a publicat „Psihologia banilor” în 2020: 20 de capitole scurte despre cum ne poartăm cu banii.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "context"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0033",
+      "text": "Teza lui Housel: să te descurci cu banii ține mai mult de comportament decât de cât știi. E o abilitate „soft”, iar comportamentul e greu de predat chiar și oamenilor foarte deștepți.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "idei"
+      ],
+      "source": "Introducere",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0034",
+      "text": "Ronald Read a fost angajat la o benzinărie și om de serviciu în Vermont. A murit în 2014 lăsând peste 8 milioane de dolari, din economii modeste investite răbdător în acțiuni, cea mai mare parte donate bibliotecii și spitalului local.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "povesti"
+      ],
+      "source": "Introducere",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0035",
+      "text": "Contrastul din carte: Richard Fuscone, director la Merrill Lynch, cu MBA la Harvard, s-a îndatorat masiv pentru o casă uriașă și a ajuns la faliment după criza din 2008. Educația nu l-a salvat de propriul comportament.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "povesti"
+      ],
+      "source": "Introducere",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0036",
+      "text": "Nimeni nu e nebun: fiecare judecă banii prin ce a trăit. Cine a prins în tinerețe inflație mare sau o bursă prăbușită tinde să investească altfel toată viața decât cine a prins doar creșteri.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "comportament"
+      ],
+      "source": "Cap. 1",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0037",
+      "text": "Noroc și risc: Bill Gates a învățat la Lakeside, una dintre puținele școli din lume cu acces la calculator în 1968. Prietenul lui, Kent Evans, la fel de talentat, a murit într-un accident pe munte înainte de facultate.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "noroc"
+      ],
+      "source": "Cap. 2",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0038",
+      "text": "Norocul și riscul sunt frați: aceeași forță, din direcții opuse. Judecă deciziile, nu doar rezultatele, și ai grijă când lauzi sau condamni pe cineva doar după cum i-a ieșit.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "noroc"
+      ],
+      "source": "Cap. 2",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0039",
+      "text": "Niciodată destul: cel mai greu lucru e să oprești ținta să se tot mute. Rajat Gupta, fost CEO al McKinsey, avea sute de milioane și a riscat totul prin insider trading, ca să aibă și mai mult.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "destul"
+      ],
+      "source": "Cap. 3",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0040",
+      "text": "Housel reia o anecdotă: la o petrecere a unui miliardar, Joseph Heller i-ar fi spus lui Kurt Vonnegut că are ceva ce gazda nu va avea niciodată: știe că are destul.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "destul"
+      ],
+      "source": "Cap. 3",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0041",
+      "text": "Compunerea: peste 99% din averea lui Warren Buffett a venit după ce a împlinit 50 de ani. Nu doar randamentul l-a făcut bogat, ci faptul că investește de copil și n-a oprit niciodată.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "compunere"
+      ],
+      "source": "Cap. 4",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0042",
+      "text": "Jim Simons a obținut în jur de 66% pe an din 1988, mult peste Buffett, dar avea doar o fracțiune din averea lui: și-a găsit metoda abia pe la 50 de ani. Timpul cântărește cât randamentul.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "compunere"
+      ],
+      "source": "Cap. 4",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0043",
+      "text": "Să te îmbogățești și să rămâi bogat sunt abilități diferite. Prima cere risc și optimism, a doua cere frugalitate și puțină paranoia. Jesse Livermore a câștigat enorm în crahul din 1929 și apoi a pierdut tot.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "supravietuire"
+      ],
+      "source": "Cap. 5",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0044",
+      "text": "Pentru Housel, strategia de bază e supraviețuirea: să nu fii scos din joc de o datorie, o vânzare în panică sau o pierdere fatală, ca să lași compunerea să lucreze zeci de ani.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "supravietuire"
+      ],
+      "source": "Cap. 5",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0045",
+      "text": "Coada distribuției: puține evenimente produc majoritatea rezultatelor. Între 1980 și 2014, circa 40% din firmele din indicele Russell 3000 au avut pierderi catastrofale, iar indicele a crescut datorită unei mici minorități.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "coada"
+      ],
+      "source": "Cap. 6",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0046",
+      "text": "Poți greși în jumătate din decizii și tot să câștigi mult. Contează ce faci în câteva momente rare, mai ales în panică, nu în majoritatea zilelor.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "coada"
+      ],
+      "source": "Cap. 6",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0047",
+      "text": "Libertatea: cel mai mare dividend pe care îl plătesc banii e controlul asupra timpului tău: să faci ce vrei, când vrei, cu cine vrei, cât timp vrei.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "libertate"
+      ],
+      "source": "Cap. 7",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0048",
+      "text": "Paradoxul omului din mașină: când vezi pe cineva într-o mașină scumpă, te imaginezi pe tine la volan, nu te gândești la el. Nimeni nu e atât de impresionat de lucrurile tale pe cât crezi.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "avere"
+      ],
+      "source": "Cap. 8",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0049",
+      "text": "Avere înseamnă ce nu se vede. Venitul mare și cheltuielile se văd; averea sunt banii necheltuiți, adică mașinile pe care nu le-ai cumpărat.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "avere"
+      ],
+      "source": "Cap. 9",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0050",
+      "text": "Rata de economisire contează mai mult decât venitul sau randamentul și e sub controlul tău. Nu ai nevoie de un motiv anume ca să economisești: rezerva îți cumpără opțiuni.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "economisire"
+      ],
+      "source": "Cap. 10",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0051",
+      "text": "Rezonabil e mai bun decât rațional: Harry Markowitz, laureat Nobel pentru teoria portofoliului, și-a împărțit economiile 50/50 între acțiuni și obligațiuni ca să-și reducă regretul viitor.",
+      "detail": "O strategie „optimă” pe hârtie e inutilă dacă n-o poți ține când piața scade.",
+      "tags": [
+        "housel",
+        "rezonabil"
+      ],
+      "source": "Cap. 11",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0052",
+      "text": "Surpriză: cele mai importante evenimente nu au precedent. Istoria te învață cum reacționează oamenii la risc și lăcomie, nu ce va urma exact.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "incertitudine"
+      ],
+      "source": "Cap. 12",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0053",
+      "text": "Loc pentru eroare: Housel îl citează pe Graham. Marja de siguranță înseamnă să nu ai nevoie de o prognoză exactă ca să-ți iasă bine. Aici cele două cărți spun același lucru.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "marja"
+      ],
+      "source": "Cap. 13",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0054",
+      "text": "Te vei schimba: subestimăm cât de mult ne vom schimba gusturile și scopurile. Planurile extreme, făcute pentru cine ești azi, devin des regretele celui care vei fi.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "incertitudine"
+      ],
+      "source": "Cap. 14",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0055",
+      "text": "Nimic nu e gratis: volatilitatea e taxa de intrare pentru randamentul acțiunilor, nu o amendă pentru o greșeală. Cine încearcă să ia randamentul fără să plătească taxa riscă să le piardă pe amândouă.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "volatilitate"
+      ],
+      "source": "Cap. 15",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0056",
+      "text": "Tu și eu: în aceeași piață joacă jocuri diferite. Bulele cresc când investitorii pe termen lung iau semnale de preț de la traderii pe termen scurt, pentru care prețul de mâine e tot ce contează.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "volatilitate"
+      ],
+      "source": "Cap. 16",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0057",
+      "text": "Pesimismul seduce: sună mai inteligent și atrage mai multă atenție decât optimismul. Progresul vine însă încet și nu se vede, pe când dezastrele vin repede și se văd.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "incertitudine"
+      ],
+      "source": "Cap. 17",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0058",
+      "text": "Cu cât îți dorești mai mult ca o poveste să fie adevărată, cu atât o crezi mai ușor și supraestimezi șansele ei. Housel arată cum umplem golurile din ce nu știm cu povești convenabile.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "comportament"
+      ],
+      "source": "Cap. 18",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0059",
+      "text": "În ultimul capitol, Housel își descrie banii: fonduri index ieftine, investiții constante, casa plătită integral și o rezervă de numerar mare. Spune deschis că sunt alegeri rezonabile, nu optime.",
+      "detail": null,
+      "tags": [
+        "housel",
+        "confesiuni"
+      ],
+      "source": "Cap. 20",
+      "quote": false
+    },
+    {
+      "id": "investitorul-inteligent-f-0060",
+      "text": "Mr. Market și „Nimic nu e gratis” spun același lucru din două unghiuri: fluctuațiile sunt prețul randamentului, iar câștigul îl ia cine le suportă calm sau chiar le folosește.",
+      "detail": null,
+      "tags": [
+        "legatura"
+      ],
+      "source": null,
+      "quote": false
+    }
+  ]
+}

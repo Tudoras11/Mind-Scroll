@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investitorul inteligent & Psihologia banilor — cursul</title>
+<style>
+*{box-sizing:border-box}
+html{background:var(--background);color:var(--on-background);font:17px/1.6 var(--font-body,system-ui,sans-serif);-webkit-text-size-adjust:100%}
+html[data-motion="full"]{scroll-behavior:smooth}
+html[data-motion="off"] *{transition:none!important;animation:none!important}
+html[data-motion="reduced"] *{transition-duration:.15s!important}
+body{margin:0;padding:0 16px 24px;overflow-x:hidden}
+main{max-width:840px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display,system-ui,sans-serif);line-height:1.25}
+h1{font-size:28px;margin:24px 0 4px;color:var(--primary)}
+h2{font-size:22px;margin:0 0 12px;color:var(--primary)}
+h3{font-size:18px;margin:20px 0 8px}
+p{margin:0 0 12px}
+.sub{font-size:15px;opacity:.8;margin:0 0 16px}
+a{color:var(--primary)}
+.mono,.calc{font-family:var(--font-mono,monospace);font-size:15px}
+.card{background:var(--surface);color:var(--on-surface);border:1px solid color-mix(in srgb,var(--primary) 25%,transparent);border-radius:12px;padding:16px;margin:16px 0;
+ background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,color-mix(in srgb,var(--primary) 7%,transparent) 31px,color-mix(in srgb,var(--primary) 7%,transparent) 32px)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.kpi{background:var(--surface);color:var(--on-surface);border-radius:12px;padding:12px;border:1px solid color-mix(in srgb,var(--primary) 20%,transparent)}
+.kpi b{display:block;font-size:24px;color:var(--primary);line-height:1.2;font-family:var(--font-mono,monospace)}
+.kpi span{font-size:14px;line-height:1.35;display:block}
+button{font:inherit;font-size:15px;color:var(--on-surface);min-height:48px;min-width:48px;padding:0 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 55%,transparent);background:color-mix(in srgb,var(--primary) 8%,var(--surface));cursor:pointer;transition:background .2s,opacity .2s}
+button[aria-pressed="true"]{background:var(--primary);color:var(--surface);border-color:var(--primary)}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.toc a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:24px;background:var(--surface);color:var(--on-surface);text-decoration:none;font-size:15px;border:1px solid color-mix(in srgb,var(--primary) 30%,transparent)}
+section.ch{padding-top:28px;margin-top:12px;border-top:1px solid color-mix(in srgb,var(--on-background) 15%,transparent)}
+.num{font-family:var(--font-mono,monospace);font-size:14px;color:var(--primary);letter-spacing:.05em}
+.note{border-radius:10px;padding:12px 14px;margin:16px 0;font-size:16px}
+.note b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:2px 0}
+.retine{background:color-mix(in srgb,var(--primary) 8%,var(--surface));border-left:4px solid var(--primary);color:var(--on-surface)}
+.retine b{color:var(--primary)}
+.gresit{background:color-mix(in srgb,var(--accent) 22%,var(--surface));border-left:4px solid var(--accent);color:var(--on-surface)}
+.legend{min-height:120px;font-size:16px;margin:8px 0}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:var(--font-body,system-ui,sans-serif);font-size:14px;fill:var(--on-surface)}
+.axis{stroke:color-mix(in srgb,var(--on-surface) 25%,transparent);stroke-width:1}
+.val{stroke:var(--primary);stroke-width:3;fill:none}
+.price{stroke:var(--accent);stroke-width:2.5;fill:none}
+.zone{fill:color-mix(in srgb,var(--primary) 14%,transparent)}
+.hi{fill:color-mix(in srgb,var(--accent) 22%,transparent)}
+.dim{opacity:.18;transition:opacity .4s}
+.on{opacity:1;transition:opacity .4s}
+.dot{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+.bar{fill:var(--primary)}
+.bar2{fill:var(--accent)}
+label{display:block;font-size:15px;margin:10px 0 2px}
+input[type=range]{width:100%;min-height:48px;accent-color:var(--primary)}
+input[type=number]{font:inherit;width:100%;min-height:48px;padding:0 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--primary) 40%,transparent);background:var(--surface);color:var(--on-surface)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.panel{background:color-mix(in srgb,var(--accent) 16%,var(--surface));border-radius:10px;padding:12px;margin-top:10px;font-size:16px;min-height:72px}
+.panel b{color:var(--primary)}
+.states{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.states span{font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--on-surface) 25%,transparent)}
+.states span.cur{background:var(--primary);color:var(--surface);border-color:var(--primary)}
+.states span.was{border-color:var(--primary);color:var(--primary)}
+ul.checks{list-style:none;padding:0;margin:8px 0 0;font-size:15px}
+ul.checks li{padding:8px 10px;border-radius:8px;margin:4px 0;background:color-mix(in srgb,var(--on-surface) 6%,transparent)}
+ul.checks li.ok{background:color-mix(in srgb,var(--primary) 14%,transparent)}
+ul.checks li.ko{background:color-mix(in srgb,var(--accent) 30%,transparent)}
+.ab{display:grid;gap:8px;margin-top:8px}
+.ab div{border-radius:10px;padding:10px 12px;background:color-mix(in srgb,var(--on-surface) 5%,transparent)}
+.ab div.win{background:color-mix(in srgb,var(--accent) 26%,transparent);outline:2px solid var(--primary)}
+.ab h4{margin:0 0 4px;font-size:15px;color:var(--primary)}
+.ab p{margin:0;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid color-mix(in srgb,var(--on-surface) 15%,transparent)}
+th:first-child,td:first-child{text-align:left}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;padding:8px 0 8px 40px;position:relative;font-size:16px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:var(--primary);color:var(--surface);font-size:14px;display:flex;align-items:center;justify-content:center}
+.map{display:grid;gap:8px}
+.map a{display:block;padding:12px;border-radius:10px;background:var(--surface);color:var(--on-surface);text-decoration:none;border:1px solid color-mix(in srgb,var(--primary) 25%,transparent)}
+.map a b{color:var(--primary);display:block}
+.map a span{font-size:15px}
+.map .link{font-size:14px;text-align:center;color:var(--primary)}
+#quiz{width:100%;min-height:56px;font-size:18px;background:var(--primary);color:var(--surface);border-color:var(--primary);margin:16px 0}
+ol.src li{margin:0;overflow-wrap:anywhere}
+ol.src a{display:block;min-height:48px;padding:12px 0}
+@media (min-width:600px){.kpis{grid-template-columns:repeat(4,1fr)}.map{grid-template-columns:1fr 1fr}.ab{grid-template-columns:1fr 1fr}}
+@media (max-width:479px){table.cards thead{display:none}table.cards tr{display:block;padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--on-surface) 15%,transparent)}table.cards td{display:flex;justify-content:space-between;border:0;padding:2px 0}table.cards td::before{content:attr(data-l);font-weight:600}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<h1>Investitorul inteligent & Psihologia banilor</h1>
+<p class="sub">Benjamin Graham (1949) și Morgan Housel (2020): metoda și omul care o aplică.</p>
+<p>Graham îți dă metoda: cum separi investiția de pariu, cum citești prețurile bursei și cât să plătești pentru o afacere. Housel arată de ce metoda e ușor de înțeles și greu de urmat: banii sunt mai mult despre comportament decât despre calcule. La final vei ști ce e marja de siguranță, cum folosești pe Mr. Market în loc să-l asculți, după ce criterii alege un investitor prudent acțiunile și de ce timpul, rezerva și calmul cântăresc mai mult decât inteligența.</p>
+<div class="kpis">
+ <div class="kpi"><b>3 cuvinte</b><span>„margin of safety”, conceptul central la Graham</span></div>
+ <div class="kpi"><b>25–75%</b><span>cât din bani ține defensivul în acțiuni</span></div>
+ <div class="kpi"><b>&gt;99%</b><span>din averea lui Buffett, făcută după 50 de ani</span></div>
+ <div class="kpi"><b>20</b><span>capitole scurte în cartea lui Housel</span></div>
+</div>
+</header>
+
+<div class="card" id="hero">
+ <div class="num" id="hero-num">Pasul 1 din 6</div>
+ <svg id="hero-svg" height="300" role="img" aria-label="Grafic: valoarea unei afaceri crește încet, prețul oferit de Mr. Market oscilează în jurul ei; zona de cumpărare cu marjă de siguranță e sub valoare"></svg>
+ <div class="legend" id="hero-leg" aria-live="polite"></div>
+ <div class="row">
+  <button id="hero-play" type="button">Pauză</button>
+  <button id="hero-next" type="button">Pas următor</button>
+  <button id="hero-restart" type="button">De la capăt</button>
+ </div>
+</div>
+
+<nav class="toc" aria-label="Cuprins">
+ <a href="#c1">1. Investiție</a><a href="#c2">2. Defensiv</a><a href="#c3">3. Mr. Market</a><a href="#c4">4. Marja</a><a href="#c5">5. Criterii</a><a href="#c6">6. Creștere</a><a href="#c7">7. Comportament</a><a href="#c8">8. Timpul</a><a href="#c9">9. Avere</a><a href="#c10">10. Incertitudine</a><a href="#calc">Calcule</a><a href="#recap">Recapitulare</a>
+</nav>
+
+<p>Exemplul-fir: <b>Ana</b> are 30 de ani, un salariu bun și 1.000 de lei pe lună de pus deoparte. Se uită la <b>Moara SA</b>, o firmă de morărit listată la bursă: acțiunea costă 54 de lei. O urmărim pe Ana prin tot cursul.</p>
+
+<section class="ch" id="c1" data-ch="0">
+<div class="num">Capitolul 1</div>
+<h2>O investiție promite siguranță și un randament rezonabil. Restul e pariu.</h2>
+<p>Benjamin Graham (1894–1976) a trecut prin crahul din 1929 și a pierdut mult. A tras concluzia că problema nu era bursa, ci felul în care oamenii cumpărau. Cu David Dodd scrisese deja în 1934 „Security Analysis”, pentru profesioniști. În 1949 a scris „Investitorul inteligent” pentru oricine: o carte despre atitudine, nu despre formule. Warren Buffett a citit-o la 19 ani, apoi a studiat și a lucrat cu Graham.</p>
+<p>Definiția lui are trei condiții. O <b>investiție</b> se face după o <b>analiză temeinică</b>, promite <b>siguranța capitalului</b> (suma pusă nu e în pericol serios) și un <b>randament adecvat</b> (rezonabil, nu spectaculos). Dacă lipsește oricare, e <b>speculație</b>. Analogia: un fermier care cumpără un teren după ce i-a măsurat recolta investește; cel care cumpără orice teren pentru că „toată lumea cumpără” pariază.</p>
+<p>„Inteligent” nu înseamnă IQ. Înseamnă răbdare, disciplină și control asupra emoțiilor. Speculația e permisă, dar separat, cu o sumă mică pe care ți-o permiți s-o pierzi.</p>
+<div class="card">
+ <h3 style="margin-top:0">Tester: investiție sau speculație?</h3>
+ <p style="font-size:15px">Alege ce vrea să facă Ana.</p>
+ <div class="row" id="t1">
+  <button type="button" data-i="0">Cumpără Moara după ce i-a citit rapoartele pe 10 ani</button>
+  <button type="button" data-i="1">Cumpără o acțiune pentru că a urcat 40% luna asta</button>
+  <button type="button" data-i="2">Pune 2% din bani pe o criptomonedă, într-un cont separat</button>
+  <button type="button" data-i="3">Cumpără Moara cu bani împrumutați, „că sigur urcă”</button>
+ </div>
+ <div class="panel" id="t1-out" aria-live="polite">Atinge un caz.</div>
+</div>
+<div class="note retine" data-fact-ids="investitorul-inteligent-f-0001 investitorul-inteligent-f-0002 investitorul-inteligent-f-0003 investitorul-inteligent-f-0004 investitorul-inteligent-f-0005 investitorul-inteligent-f-0006 investitorul-inteligent-f-0007"><b>Reține</b><ul>
+ <li>Investiție = analiză + siguranța capitalului + randament adecvat.</li>
+ <li>Speculația e acceptată doar conștient, separat și cu sume mici.</li>
+ <li>Cartea e din 1949, ultima ediție a lui Graham din 1973; Zweig a comentat-o în 2003.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>A crede că o acțiune ținută mult timp e automat investiție. Durata nu contează; contează analiza și prețul plătit.</div>
+</section>
+
+<section class="ch" id="c2" data-ch="1">
+<div class="num">Capitolul 2</div>
+<h2>Defensivul nu riscă mai puțin, ci muncește mai puțin, și compensează prin reguli.</h2>
+<p>Graham împarte investitorii după efort. <b>Defensivul</b> (pasivul) vrea să evite greșelile grave și să nu-și petreacă serile cu bursa. <b>Întreprinzătorul</b> (activul) studiază firme ca un analist și caută chilipiruri. Varianta de mijloc, puțin efort cu pretenții mari, se termină de obicei rău.</p>
+<p>Defensivul are o regulă simplă de <b>alocare</b>: între 25% și 75% în acțiuni, restul în obligațiuni (împrumuturi către stat sau firme, cu dobândă fixă). Punctul de plecare e 50/50. De ce ambele? Nici acțiunile, nici obligațiunile nu apără perfect de inflație; împreună reduc riscul de a greși tot. Pe partea de acțiuni: între 10 și circa 30 de firme mari, solide. Banii noi intră lunar, cu aceeași sumă: <b>dollar-cost averaging</b>.</p>
+<p>Ana alege să fie defensivă: are serviciu și nu vrea să analizeze firme în fiecare seară.</p>
+<div class="card">
+ <h3 style="margin-top:0">Simulator: reechilibrarea 50/50</h3>
+ <label for="rb-m">Bursa se mișcă: <b id="rb-mv">+0%</b> (obligațiunile rămân pe loc)</label>
+ <input id="rb-m" type="range" min="-50" max="80" step="5" value="0">
+ <svg id="rb-svg" height="70" aria-hidden="true"></svg>
+ <div class="panel" id="rb-out" aria-live="polite"></div>
+ <div class="row"><button id="rb-do" type="button">Reechilibrează</button></div>
+</div>
+<div class="note retine" data-fact-ids="investitorul-inteligent-f-0008 investitorul-inteligent-f-0009 investitorul-inteligent-f-0010 investitorul-inteligent-f-0011 investitorul-inteligent-f-0019 investitorul-inteligent-f-0020 investitorul-inteligent-f-0030"><b>Reține</b><ul>
+ <li>Defensiv vs întreprinzător = efort, nu toleranță la risc.</li>
+ <li>25–75% acțiuni, de obicei 50/50; reechilibrarea vinde scumpul și cumpără ieftinul.</li>
+ <li>10–30 de acțiuni, sume fixe la intervale fixe.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să crești ponderea acțiunilor după ce au urcat mult, „pentru că merg bine”. Regula lui Graham cere exact invers.</div>
+</section>
+
+<section class="ch" id="c3" data-ch="2">
+<div class="num">Capitolul 3</div>
+<h2>Prețul bursei e o ofertă de la un asociat lunatic, nu un verdict.</h2>
+<p>Graham inventează un personaj: <b>Mr. Market</b>. Ai o parte dintr-o afacere, iar asociatul tău îți strigă în fiecare zi un preț la care îți cumpără partea sau ți-o vinde pe a lui. Unele zile e euforic și cere enorm; altele e deprimat și dă pe nimic. Afacerea, în schimb, se schimbă încet.</p>
+<p>Ești liber să-l ignori. Când e deprimat și ieftin, poți cumpăra de la el; când e euforic, poți vinde. Ce nu ai voie: să crezi că starea lui de azi îți spune cât valorează afacerea. Graham adaugă că principalul dușman al investitorului e de obicei el însuși. Cine are acțiuni solide trebuie să se aștepte la scăderi de o treime sau mai mult, fără panică.</p>
+<div class="card">
+ <h3 style="margin-top:0">Experiment: o săptămână cu Mr. Market</h3>
+ <p style="font-size:15px">Ana estimează Moara la 90 de lei pe acțiune. Ce face la oferta zilei?</p>
+ <div class="num" id="mm-day"></div>
+ <p id="mm-offer" style="font-size:18px;margin:6px 0"></p>
+ <div class="row" id="mm-btns">
+  <button type="button" data-a="buy">Cumpără</button><button type="button" data-a="hold">Ignoră</button><button type="button" data-a="sell">Vinde</button>
+ </div>
+ <div class="panel" id="mm-out" aria-live="polite">Alege.</div>
+ <div class="row"><button id="mm-next" type="button">Ziua următoare</button></div>
+</div>
+<div class="note retine" data-fact-ids="investitorul-inteligent-f-0012 investitorul-inteligent-f-0013 investitorul-inteligent-f-0014 investitorul-inteligent-f-0015 investitorul-inteligent-f-0060"><b>Reține</b><ul>
+ <li>Mr. Market îți face oferte; tu decizi dacă le iei.</li>
+ <li>Scăderile de o treime sunt normale pentru acțiuni solide.</li>
+ <li>Fluctuațiile sunt prețul randamentului; câștigă cine le suportă calm.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>„A scăzut 30%, deci piața știe ceva.” Uneori știe; de cele mai multe ori e doar Mr. Market într-o zi proastă. Verifici afacerea, nu graficul.</div>
+</section>
+
+<section class="ch" id="c4" data-ch="3">
+<div class="num">Capitolul 4</div>
+<h2>Marja de siguranță: plătești atât de puțin încât poți greși fără să pierzi.</h2>
+<p>Ultimul capitol al cărții spune că secretul investițiilor sănătoase încape în trei cuvinte: <b>margin of safety</b>. Estimezi cât valorează afacerea, apoi cumperi doar mult sub acea valoare. Diferența e plasa ta: pentru erori de calcul, ghinion și surprize.</p>
+<p>Buffett o explică printr-un pod: îl construiești să țină 30 de tone și treci doar cu camioane de 10. Nu trebuie să știi exact cât ține. Housel ajunge la aceeași idee pe alt drum: „loc pentru eroare”, adică un plan care merge bine și când prognoza greșește.</p>
+<div class="card">
+ <h3 style="margin-top:0">Simulator: cât de mult poate greși Ana?</h3>
+ <label for="ms-p">Prețul plătit pe Moara: <b id="ms-pv"></b></label>
+ <input id="ms-p" type="range" min="30" max="110" step="1" value="54">
+ <label for="ms-e">Cât de optimistă a fost estimarea de 90 lei: <b id="ms-ev"></b></label>
+ <input id="ms-e" type="range" min="0" max="50" step="5" value="20">
+ <svg id="ms-svg" height="90" aria-hidden="true"></svg>
+ <div class="panel" id="ms-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="investitorul-inteligent-f-0016 investitorul-inteligent-f-0017 investitorul-inteligent-f-0018 investitorul-inteligent-f-0053"><b>Reține</b><ul>
+ <li>Marja = valoarea estimată minus prețul plătit.</li>
+ <li>Graham: conceptul central al investiției, în trei cuvinte.</li>
+ <li>Housel îl citează pe Graham: loc pentru eroare.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să crezi că o firmă excelentă nu are nevoie de marjă. Chiar și cea mai bună afacere e o investiție proastă la un preț prea mare.</div>
+</section>
+
+<section class="ch" id="c5" data-ch="4">
+<div class="num">Capitolul 5</div>
+<h2>Defensivul alege acțiuni după o listă de criterii, nu după povești.</h2>
+<p>Ca să nu aibă nevoie de talent, defensivul folosește filtre. Graham le-a fixat în ediția din 1973 (sumele de mărime erau în dolarii de atunci). Ele cer o firmă mare, solidă, stabilă, care a crescut puțin și care nu e scumpă. Câteva prescurtări: <b>P/E</b> = prețul împărțit la profitul pe acțiune; <b>P/B</b> = prețul împărțit la valoarea contabilă (activele minus datoriile) pe acțiune; <b>current ratio</b> = activele curente (bani, stocuri, creanțe) împărțite la datoriile curente.</p>
+<div class="card">
+ <h3 style="margin-top:0">Tester: trece Moara SA?</h3>
+ <div class="grid2">
+  <div><label for="g-cr">Current ratio</label><input id="g-cr" type="number" step="0.1" value="2.4"></div>
+  <div><label for="g-ltd">Datorie TL / active curente nete</label><input id="g-ltd" type="number" step="0.1" value="0.6"></div>
+  <div><label for="g-py">Ani cu profit din ultimii 10</label><input id="g-py" type="number" step="1" value="10"></div>
+  <div><label for="g-dy">Ani de dividende neîntrerupte</label><input id="g-dy" type="number" step="1" value="23"></div>
+  <div><label for="g-gr">Creșterea profitului în 10 ani (%)</label><input id="g-gr" type="number" step="1" value="45"></div>
+  <div><label for="g-pe">P/E (preț / profit mediu 3 ani)</label><input id="g-pe" type="number" step="0.1" value="13.5"></div>
+  <div><label for="g-pb">P/B</label><input id="g-pb" type="number" step="0.1" value="1.5"></div>
+ </div>
+ <ul class="checks" id="g-list" aria-live="polite"></ul>
+ <div class="panel" id="g-out"></div>
+</div>
+<div class="note retine" data-fact-ids="investitorul-inteligent-f-0021 investitorul-inteligent-f-0022 investitorul-inteligent-f-0023 investitorul-inteligent-f-0024 investitorul-inteligent-f-0025"><b>Reține</b><ul>
+ <li>Current ratio ≥ 2; datoria pe termen lung ≤ activele curente nete.</li>
+ <li>Profit 10 ani la rând; dividende 20 de ani fără pauză.</li>
+ <li>Profitul pe acțiune +⅓ în 10 ani (medii pe 3 ani).</li>
+ <li>P/E ≤ 15, P/B ≤ 1,5, sau P/E × P/B ≤ 22,5.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să calculezi P/E cu profitul unui singur an excepțional. Graham folosește media pe trei ani tocmai ca un an bun să nu facă firma să pară ieftină.</div>
+</section>
+
+<section class="ch" id="c6" data-ch="5">
+<div class="num">Capitolul 6</div>
+<h2>Creșterea are un preț, iar plătit prea mult, ea devine pierdere.</h2>
+<p>Firmele care cresc repede sunt tentante. Graham arată cât de mult cântăresc așteptările printr-o formulă simplă: <b>valoare = EPS × (8,5 + 2g)</b>. EPS e profitul pe acțiune, 8,5 e P/E-ul unei firme care nu crește deloc, iar g e creșterea anuală așteptată, în procente. Formula e o ilustrare, nu o rețetă: arată cât de repede urcă „valoarea” când ghicești g puțin prea optimist.</p>
+<div class="card">
+ <h3 style="margin-top:0">Calculator: formula lui Graham pentru Moara</h3>
+ <label for="gf-e">EPS: <b id="gf-ev"></b></label>
+ <input id="gf-e" type="range" min="1" max="10" step="0.5" value="4">
+ <label for="gf-g">Creștere așteptată g: <b id="gf-gv"></b></label>
+ <input id="gf-g" type="range" min="0" max="20" step="1" value="7">
+ <div class="panel calc" id="gf-out" aria-live="polite"></div>
+</div>
+<p>Întreprinzătorul are și alte unelte. Cea mai celebră: <b>net-nets</b>, firme vândute sub două treimi din activele curente nete (activele curente minus toate datoriile). Le cumperi și primești restul afacerii practic gratis. Iar ce trebuie evitat: emisiunile noi (IPO) din piețele euforice, vândute de cine știe mai mult decât tine, când îi convine lui.</p>
+<p>Ironia din postfață: firma lui Graham a câștigat dintr-o singură investiție (GEICO, nenumită în carte) mai mult decât din toate celelalte, deși încălca propriile reguli de diversificare.</p>
+<div class="note retine" data-fact-ids="investitorul-inteligent-f-0026 investitorul-inteligent-f-0027 investitorul-inteligent-f-0028 investitorul-inteligent-f-0029 investitorul-inteligent-f-0031"><b>Reține</b><ul>
+ <li>Valoare ≈ EPS × (8,5 + 2g): așteptările umflă repede prețul.</li>
+ <li>Net-net: sub ⅔ din activele curente nete.</li>
+ <li>IPO-urile din euforie favorizează vânzătorul.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>„Firma va crește 20% pe an, deci orice preț e bun.” La g = 20, formula dă un P/E de 48,5. Dacă creșterea vine doar 10%, valoarea scade cu peste 40%.</div>
+</section>
+
+<section class="ch" id="c7" data-ch="6">
+<div class="num">Capitolul 7</div>
+<h2>Housel: banii sunt despre comportament, iar comportamentul vine din ce ai trăit.</h2>
+<p>Morgan Housel a scris „Psihologia banilor” în 2020, în 20 de capitole scurte. Teza: să te descurci cu banii e o abilitate „soft”. Ronald Read, angajat la o benzinărie și om de serviciu în Vermont, a lăsat peste 8 milioane de dolari, economisiți și investiți răbdător. Richard Fuscone, director la Merrill Lynch cu MBA la Harvard, s-a îndatorat pentru o casă imensă și a ajuns la faliment după criza din 2008.</p>
+<p><b>Nimeni nu e nebun</b>: părinții Anei, care au trăit inflația din anii '90, nu au încredere în bursă. Nu e prostie, e experiență. <b>Norocul și riscul</b> sunt frați: Bill Gates a avut acces la calculator la Lakeside în 1968; prietenul lui Kent Evans a murit pe munte înainte de facultate. Judecă deciziile, nu doar rezultatele. Și <b>„destul”</b>: Rajat Gupta, fost CEO al McKinsey, a riscat tot ce avea pentru mai mult. Joseph Heller, în anecdota reluată de Housel, avea ceva ce miliardarul nu: știa că are destul.</p>
+<div class="card">
+ <h3 style="margin-top:0">Comparator: aceeași piață, doi oameni</h3>
+ <div class="row" id="rf-btns"><button type="button" data-k="0" aria-pressed="true">Venit</button><button type="button" data-k="1">Cheltuieli</button><button type="button" data-k="2">Datorii</button><button type="button" data-k="3">Criza</button><button type="button" data-k="4">Rezultat</button></div>
+ <div class="ab" id="rf"><div><h4>Ronald Read</h4><p></p></div><div><h4>Richard Fuscone</h4><p></p></div></div>
+</div>
+<div class="note retine" data-fact-ids="investitorul-inteligent-f-0032 investitorul-inteligent-f-0033 investitorul-inteligent-f-0034 investitorul-inteligent-f-0035 investitorul-inteligent-f-0036 investitorul-inteligent-f-0037 investitorul-inteligent-f-0038 investitorul-inteligent-f-0039 investitorul-inteligent-f-0040"><b>Reține</b><ul>
+ <li>Comportamentul bate cunoștințele.</li>
+ <li>Fiecare judecă banii prin istoria lui.</li>
+ <li>Norocul și riscul vin împreună; ținta care se mută te împinge la risc inutil.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să copiezi strategia cuiva care a câștigat, fără să vezi cât noroc a avut și cât risc a ascuns rezultatul.</div>
+</section>
+
+<section class="ch" id="c8" data-ch="7">
+<div class="num">Capitolul 8</div>
+<h2>Compunerea răsplătește timpul, iar timpul cere să supraviețuiești.</h2>
+<p><b>Compunerea</b>: câștigurile produc la rândul lor câștiguri. Pe termen scurt pare nimic; la final, curba explodează. Peste 99% din averea lui Buffett a apărut după 50 de ani. Jim Simons a obținut în jur de 66% pe an din 1988, mult peste Buffett, dar avea doar o fracțiune din averea lui: a început pe la 50 de ani.</p>
+<p>De aici, a doua lecție: să te îmbogățești cere risc și optimism, să rămâi bogat cere frugalitate și puțină paranoia. Jesse Livermore a câștigat enorm în 1929 și a pierdut tot mai târziu. Strategia de bază e să nu fii scos din joc.</p>
+<div class="card">
+ <h3 style="margin-top:0">Simulator: Ana la 30 vs Ana la 45</h3>
+ <label for="cp-r">Randament anual: <b id="cp-rv"></b></label>
+ <input id="cp-r" type="range" min="2" max="12" step="1" value="7">
+ <label for="cp-s">Vârsta la care Ana începe: <b id="cp-sv"></b></label>
+ <input id="cp-s" type="range" min="20" max="55" step="1" value="30">
+ <svg id="cp-svg" height="160" aria-hidden="true"></svg>
+ <div class="panel" id="cp-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="investitorul-inteligent-f-0041 investitorul-inteligent-f-0042 investitorul-inteligent-f-0043 investitorul-inteligent-f-0044"><b>Reține</b><ul>
+ <li>Buffett: peste 99% din avere după 50 de ani.</li>
+ <li>Simons: randament mult mai mare, timp mult mai puțin.</li>
+ <li>Îmbogățirea și păstrarea averii sunt abilități diferite.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să cauți randamentul maxim cu orice risc. Un randament mediu ținut 40 de ani bate unul spectaculos întrerupt de o pierdere fatală.</div>
+</section>
+
+<section class="ch" id="c9" data-ch="8">
+<div class="num">Capitolul 9</div>
+<h2>Averea e ce nu se vede: banii pe care nu i-ai cheltuit cumpără libertate.</h2>
+<p><b>Paradoxul omului din mașină</b>: când vezi o mașină scumpă, te imaginezi pe tine în ea; pe șofer nici nu-l observi. Nimeni nu e atât de impresionat de lucrurile tale pe cât crezi. <b>Bogat</b> înseamnă venit mare și cheltuieli vizibile; <b>avere</b> înseamnă bani necheltuiți, invizibili.</p>
+<p>De aceea <b>rata de economisire</b> e pârghia principală: nu depinde de piață și e sub controlul tău. Nu ai nevoie de un scop ca să economisești. Rezerva îți cumpără ceea ce Housel numește cel mai mare dividend al banilor: <b>controlul asupra timpului</b>.</p>
+<div class="card">
+ <h3 style="margin-top:0">Simulator: luni de libertate</h3>
+ <label for="sv-r">Ana economisește din venit: <b id="sv-rv"></b></label>
+ <input id="sv-r" type="range" min="0" max="50" step="5" value="20">
+ <div class="panel" id="sv-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="investitorul-inteligent-f-0047 investitorul-inteligent-f-0048 investitorul-inteligent-f-0049 investitorul-inteligent-f-0050"><b>Reține</b><ul>
+ <li>Cel mai mare dividend al banilor: controlul asupra timpului.</li>
+ <li>Averea sunt mașinile pe care nu le-ai cumpărat.</li>
+ <li>Rata de economisire contează mai mult decât venitul sau randamentul.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să crezi că doar un venit mare face avere. Fără economisire, venitul mare doar crește cheltuielile.</div>
+</section>
+
+<section class="ch" id="c10" data-ch="9">
+<div class="num">Capitolul 10</div>
+<h2>Viitorul surprinde mereu, deci planul trebuie să fie rezonabil și să lase loc pentru eroare.</h2>
+<p><b>Coada distribuției</b>: puține evenimente produc majoritatea rezultatelor. Între 1980 și 2014, circa 40% din firmele din Russell 3000 au avut pierderi catastrofale, iar indicele a crescut datorită unei minorități. Poți greși des și tot să câștigi, dacă nu greșești în momentele rare care contează.</p>
+<p><b>Surpriza</b>: cele mai importante evenimente nu au precedent. Istoria spune cum reacționează oamenii, nu ce urmează. <b>Te vei schimba</b>: planurile extreme făcute azi devin regretele de mâine. <b>Nimic nu e gratis</b>: volatilitatea e taxa de intrare, nu o amendă. <b>Tu și eu</b>: traderii și investitorii joacă jocuri diferite pe aceleași prețuri, iar bulele cresc când cei pe termen lung îi copiază pe cei pe termen scurt. <b>Pesimismul</b> sună inteligent, iar <b>poveștile</b> pe care ni le dorim adevărate le credem prea ușor.</p>
+<p>Răspunsul lui Housel e <b>rezonabil peste rațional</b>. Harry Markowitz, laureat Nobel pentru teoria portofoliului, și-a pus banii 50/50 ca să-și reducă regretul. Housel însuși are fonduri index ieftine, casa plătită și o rezervă mare de numerar: alegeri rezonabile, nu optime.</p>
+<div class="card">
+ <h3 style="margin-top:0">Comutator de scenarii: bursa scade 35%</h3>
+ <div class="row" id="sc-btns"><button type="button" data-k="0" aria-pressed="true">Ana vinde în panică</button><button type="button" data-k="1">Ana ține</button><button type="button" data-k="2">Ana reechilibrează</button></div>
+ <svg id="sc-svg" height="140" aria-hidden="true"></svg>
+ <div class="panel" id="sc-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="investitorul-inteligent-f-0045 investitorul-inteligent-f-0046 investitorul-inteligent-f-0051 investitorul-inteligent-f-0052 investitorul-inteligent-f-0054 investitorul-inteligent-f-0055 investitorul-inteligent-f-0056 investitorul-inteligent-f-0057 investitorul-inteligent-f-0058 investitorul-inteligent-f-0059"><b>Reține</b><ul>
+ <li>Câteva evenimente rare decid rezultatul.</li>
+ <li>Volatilitatea e taxa randamentului.</li>
+ <li>Un plan rezonabil pe care îl poți ține bate unul optim pe care îl abandonezi.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să folosești istoria ca hartă exactă. Ea arată comportamentul oamenilor, nu data următoarei crize.</div>
+</section>
+
+<section class="ch" id="calc" data-ch="10">
+<div class="num">Aplicat</div>
+<h2>Calcule pas cu pas, cu banii Anei.</h2>
+<h3>1. Dollar-cost averaging pe 4 luni</h3>
+<p>Ana pune 1.000 de lei pe lună într-un fond. Prețul unității variază.</p>
+<table class="cards"><thead><tr><th>Luna</th><th>Preț</th><th>Unități</th></tr></thead><tbody>
+<tr><td data-l="Luna">1</td><td data-l="Preț">100 lei</td><td data-l="Unități">10,00</td></tr>
+<tr><td data-l="Luna">2</td><td data-l="Preț">80 lei</td><td data-l="Unități">12,50</td></tr>
+<tr><td data-l="Luna">3</td><td data-l="Preț">125 lei</td><td data-l="Unități">8,00</td></tr>
+<tr><td data-l="Luna">4</td><td data-l="Preț">100 lei</td><td data-l="Unități">10,00</td></tr>
+</tbody></table>
+<ol class="steps">
+ <li>Total investit: 4 × 1.000 = 4.000 lei.</li>
+ <li>Total unități: 10 + 12,5 + 8 + 10 = 40,5.</li>
+ <li>Cost mediu: 4.000 / 40,5 ≈ 98,77 lei, sub media prețurilor (101,25 lei).</li>
+ <li>De ce: în luna ieftină suma fixă a cumpărat mai multe unități.</li>
+</ol>
+<h3>2. Testul de preț pentru Moara SA</h3>
+<ol class="steps">
+ <li>Profit pe acțiune, ultimii trei ani: 3,6 + 4,0 + 4,4 lei; media = 4 lei.</li>
+ <li>P/E = 54 / 4 = 13,5 (≤ 15, trece).</li>
+ <li>Valoare contabilă pe acțiune 36 lei; P/B = 54 / 36 = 1,5 (≤ 1,5, trece la limită).</li>
+ <li>Produsul: 13,5 × 1,5 = 20,25 ≤ 22,5. Trece.</li>
+</ol>
+<h3>3. Marja de siguranță</h3>
+<ol class="steps">
+ <li>Valoarea estimată prin formulă: 4 × (8,5 + 2 × 7) = 4 × 22,5 = 90 lei.</li>
+ <li>Marja: (90 − 54) / 90 = 40%.</li>
+ <li>Dacă estimarea a fost cu 30% prea optimistă, valoarea reală e 63 lei: tot peste cei 54 plătiți.</li>
+</ol>
+<h3>4. Compunerea</h3>
+<ol class="steps">
+ <li>1.000 lei pe lună = 12.000 lei pe an, la 7% pe an.</li>
+ <li>Formula: suma anuală × ((1,07ⁿ − 1) / 0,07).</li>
+ <li>De la 30 la 65 (35 de ani): ≈ 1,66 milioane lei, din care 420.000 depuși.</li>
+ <li>De la 45 la 65 (20 de ani): ≈ 0,49 milioane lei, din care 240.000 depuși. Cei 15 ani în plus au peste triplat rezultatul.</li>
+</ol>
+</section>
+
+<section class="ch" id="recap" data-ch="11">
+<div class="num">Recapitulare</div>
+<h2>Metoda lui Graham funcționează doar dacă ai comportamentul lui Housel.</h2>
+<div class="map">
+ <a href="#c1"><b>Investiție, nu pariu</b><span>Analiză, siguranță, randament adecvat.</span></a>
+ <a href="#c2"><b>Reguli pentru defensiv</b><span>25–75%, 10–30 acțiuni, sume fixe.</span></a>
+ <a href="#c3"><b>Mr. Market</b><span>Prețul e ofertă; tu alegi.</span></a>
+ <a href="#c4"><b>Marja de siguranță</b><span>Plătești sub valoare ca să poți greși.</span></a>
+ <a href="#c5"><b>Criterii</b><span>Mărime, soliditate, stabilitate, creștere, preț.</span></a>
+ <a href="#c6"><b>Prețul creșterii</b><span>8,5 + 2g; net-nets; fără IPO-uri euforice.</span></a>
+ <a href="#c7"><b>Comportamentul</b><span>Experiență, noroc, risc, „destul”.</span></a>
+ <a href="#c8"><b>Timpul</b><span>Compunere și supraviețuire.</span></a>
+ <a href="#c9"><b>Averea invizibilă</b><span>Economisire și libertate.</span></a>
+ <a href="#c10"><b>Incertitudinea</b><span>Coada, surpriza, taxa volatilității, rezonabil.</span></a>
+</div>
+<p class="map link" style="margin-top:12px">Marja lui Graham = locul pentru eroare al lui Housel · Mr. Market = taxa volatilității · defensivul = planul rezonabil</p>
+<button id="quiz" type="button">Exersează în Quiz</button>
+<h3>Surse</h3>
+<ol class="src">
+ <li>Benjamin Graham, <i>The Intelligent Investor</i> (1949; ed. rev. 1973; ed. comentată de Jason Zweig, 2003).</li>
+ <li>Morgan Housel, <i>The Psychology of Money</i> (2020).</li>
+ <li><a href="https://www.collaborativefund.com/blog/the-psychology-of-money/">Morgan Housel, „The Psychology of Money”, eseul original (Collaborative Fund, 2018)</a></li>
+ <li><a href="https://www.berkshirehathaway.com/letters/letters.html">Warren Buffett, scrisorile către acționarii Berkshire Hathaway</a></li>
+ <li><a href="https://www.britannica.com/biography/Benjamin-Graham">Encyclopaedia Britannica – Benjamin Graham</a></li>
+</ol>
+</section>
+
+</main>
+<script>
+{
+const motion = () => document.documentElement.getAttribute('data-motion') || 'full';
+const $ = s => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const fmt = (n, d = 0) => n.toLocaleString('ro-RO', { minimumFractionDigits: d, maximumFractionDigits: d });
+const widthOf = svg => Math.max(200, svg.getBoundingClientRect().width || 320);
+const bridge = window.MindScroll;
+
+/* ---------- animația principală ---------- */
+const hs = $('#hero-svg'), hl = $('#hero-leg'), hn = $('#hero-num');
+const STEPS = [
+ ['val', '<b>Valoarea afacerii.</b> Linia verde: cât valorează Moara SA după profit, active și creștere. Se mișcă încet, an cu an.'],
+ ['price', '<b>Mr. Market.</b> Linia aurie: prețul strigat zilnic de bursă. Oscilează mult mai mult decât afacerea.'],
+ ['hi', '<b>Euforie.</b> Peste valoare, Mr. Market cere prea mult. Investitorul nu cumpără; poate vinde.'],
+ ['zone', '<b>Marja de siguranță.</b> Zona verde e la cel puțin o treime sub valoare. Doar aici cumpără investitorul lui Graham.'],
+ ['buy', '<b>Cumpărarea.</b> Ana cumpără când prețul intră în zonă, apoi îl ignoră pe Mr. Market. Scăderile ulterioare nu o obligă la nimic.'],
+ ['time', '<b>Timpul.</b> Valoarea urcă ani la rând. Diferența dintre prețul plătit și valoarea viitoare e câștigul Anei: răbdare plus marjă.'],
+];
+let step = 0, playing = true, t = 0, raf = 0, last = 0, heroVisible = true, stepTimer = 0;
+const V = x => 0.35 + 0.45 * x;
+const P = x => V(x) * (1 + 0.28 * Math.sin(x * 19) + 0.12 * Math.sin(x * 47 + 1));
+let hEls = {};
+function drawHero() {
+ const W = widthOf(hs), H = 300, pad = 8, top = 16, bot = 270;
+ hs.innerHTML = '';
+ const y = v => bot - (v / 1.15) * (bot - top), x = u => pad + u * (W - 2 * pad);
+ const N = 200;
+ let dv = '', dp = '', dz = '', dh = '';
+ for (let i = 0; i <= N; i++) { const u = i / N; dv += (i ? 'L' : 'M') + x(u).toFixed(1) + ' ' + y(V(u)).toFixed(1); dp += (i ? 'L' : 'M') + x(u).toFixed(1) + ' ' + y(P(u)).toFixed(1); }
+ for (let i = 0; i <= N; i++) { const u = i / N; dz += (i ? 'L' : 'M') + x(u).toFixed(1) + ' ' + y(V(u) * 0.67).toFixed(1); }
+ for (let i = N; i >= 0; i--) { const u = i / N; dz += 'L' + x(u).toFixed(1) + ' ' + y(0.02).toFixed(1); }
+ for (let i = 0; i <= N; i++) { const u = i / N; dh += (i ? 'L' : 'M') + x(u).toFixed(1) + ' ' + y(V(u) * 1.2).toFixed(1); }
+ for (let i = N; i >= 0; i--) { const u = i / N; dh += 'L' + x(u).toFixed(1) + ' ' + y(1.15).toFixed(1); }
+ el('line', { x1: pad, y1: bot, x2: W - pad, y2: bot, class: 'axis' }, hs);
+ hEls.hi = el('path', { d: dh + 'Z', class: 'hi dim' }, hs);
+ hEls.zone = el('path', { d: dz + 'Z', class: 'zone dim' }, hs);
+ hEls.val = el('path', { d: dv, class: 'val' }, hs);
+ hEls.price = el('path', { d: dp, class: 'price dim' }, hs);
+ // primul punct în care prețul intră în zonă
+ let bu = 0; for (let i = 0; i <= N; i++) { const u = i / N; if (P(u) <= V(u) * 0.67) { bu = u; break; } }
+ hEls.bu = bu;
+ hEls.buy = el('g', { class: 'dim' }, hs);
+ el('line', { x1: x(bu), y1: y(P(bu)), x2: W - pad, y2: y(P(bu)), class: 'axis', 'stroke-dasharray': '4 4' }, hEls.buy);
+ el('circle', { cx: x(bu), cy: y(P(bu)), r: 7, class: 'dot' }, hEls.buy);
+ el('text', { x: Math.min(x(bu) + 10, W - 120), y: y(P(bu)) + 22 }, hEls.buy).textContent = 'Ana cumpără';
+ hEls.time = el('g', { class: 'dim' }, hs);
+ el('line', { x1: W - pad - 4, y1: y(P(bu)), x2: W - pad - 4, y2: y(V(1)), stroke: 'var(--primary)', 'stroke-width': 4 }, hEls.time);
+ el('text', { x: W - pad - 12, y: (y(P(bu)) + y(V(1))) / 2, 'text-anchor': 'end' }, hEls.time).textContent = 'câștigul';
+ el('text', { x: x(0.62), y: y(V(0.62)) + 26, 'text-anchor': 'middle' }, hs).textContent = 'valoare';
+ hEls.cursor = el('circle', { r: 5, class: 'dot', opacity: 0 }, hs);
+ hEls.x = x; hEls.y = y;
+ applyStep();
+}
+function applyStep() {
+ hn.textContent = 'Pasul ' + (step + 1) + ' din ' + STEPS.length;
+ hl.innerHTML = STEPS[step][1];
+ const shown = STEPS.slice(0, step + 1).map(s => s[0]);
+ ['price', 'hi', 'zone', 'buy', 'time'].forEach(k => hEls[k].setAttribute('class', hEls[k].getAttribute('class').replace(/ (dim|on)$/, '') + (shown.includes(k) ? ' on' : ' dim')));
+ if (motion() === 'off') hEls.cursor.setAttribute('opacity', 0);
+}
+function frame(ts) {
+ raf = 0;
+ if (!playing || !heroVisible || motion() !== 'full') return;
+ const dt = last ? Math.min(50, ts - last) : 16; last = ts;
+ t = (t + dt / 9000) % 1;
+ if (step >= 1) { hEls.cursor.setAttribute('cx', hEls.x(t)); hEls.cursor.setAttribute('cy', hEls.y(P(t))); hEls.cursor.setAttribute('opacity', 1); }
+ raf = requestAnimationFrame(frame);
+}
+function startLoop() { if (!raf && playing && heroVisible && motion() === 'full') { last = 0; raf = requestAnimationFrame(frame); } }
+function scheduleAuto() {
+ clearTimeout(stepTimer);
+ if (playing && heroVisible && motion() !== 'off') stepTimer = setTimeout(() => { step = (step + 1) % STEPS.length; applyStep(); scheduleAuto(); }, 5500);
+}
+$('#hero-play').addEventListener('click', () => { playing = !playing; $('#hero-play').textContent = playing ? 'Pauză' : 'Pornește'; if (playing) { startLoop(); scheduleAuto(); } else clearTimeout(stepTimer); });
+$('#hero-next').addEventListener('click', () => { step = (step + 1) % STEPS.length; applyStep(); scheduleAuto(); });
+$('#hero-restart').addEventListener('click', () => { step = 0; t = 0; applyStep(); scheduleAuto(); });
+if (motion() === 'off') { playing = false; $('#hero-play').textContent = 'Pornește'; }
+
+/* ---------- capitolul 1: tester ---------- */
+const T1 = [
+ '<b>Investiție.</b> Analiză temeinică, o firmă solidă, un randament rezonabil. Rămâne de văzut prețul (capitolul 4).',
+ '<b>Speculație.</b> Nu există nicio analiză, doar mișcarea prețului. Nimic nu promite siguranța capitalului.',
+ '<b>Speculație acceptată.</b> E pariu, dar Ana îl face conștient, separat și cu o sumă pe care și-o permite s-o piardă, exact cum cere Graham.',
+ '<b>Speculație periculoasă.</b> Chiar și o firmă bună devine pariu când împrumutul poate șterge capitalul. Lipsește siguranța.',
+];
+document.querySelectorAll('#t1 button').forEach(b => b.addEventListener('click', () => {
+ document.querySelectorAll('#t1 button').forEach(x => x.setAttribute('aria-pressed', x === b));
+ $('#t1-out').innerHTML = T1[+b.dataset.i];
+}));
+
+/* ---------- capitolul 2: reechilibrare ---------- */
+let rbS = 50, rbB = 50;
+const rbSvg = $('#rb-svg');
+function rbDraw() {
+ const m = +$('#rb-m').value; $('#rb-mv').textContent = (m > 0 ? '+' : '') + m + '%';
+ const s = rbS * (1 + m / 100), b = rbB, tot = s + b, share = s / tot * 100;
+ const W = widthOf(rbSvg); rbSvg.innerHTML = '';
+ el('rect', { x: 0, y: 10, width: W * share / 100, height: 30, class: 'bar', rx: 4 }, rbSvg);
+ el('rect', { x: W * share / 100, y: 10, width: W * (1 - share / 100), height: 30, class: 'bar2', rx: 4 }, rbSvg);
+ el('line', { x1: W / 4, y1: 4, x2: W / 4, y2: 46, class: 'axis' }, rbSvg);
+ el('line', { x1: W * .75, y1: 4, x2: W * .75, y2: 46, class: 'axis' }, rbSvg);
+ el('text', { x: 0, y: 64 }, rbSvg).textContent = 'acțiuni ' + fmt(share) + '%';
+ el('text', { x: W, y: 64, 'text-anchor': 'end' }, rbSvg).textContent = 'obligațiuni ' + fmt(100 - share) + '%';
+ let msg = 'Portofoliu: <b>' + fmt(tot * 1000) + ' lei</b>, acțiuni ' + fmt(share) + '%. ';
+ if (Math.abs(share - 50) < 5) msg += 'Aproape de 50/50: nu e nevoie de nimic.';
+ else if (share > 50) msg += 'Acțiunile s-au scumpit și au crescut ca pondere. Reechilibrarea <b>vinde din acțiuni</b> și cumpără obligațiuni.';
+ else msg += 'Acțiunile s-au ieftinit. Reechilibrarea <b>cumpără acțiuni ieftine</b> din banii obligațiunilor.';
+ $('#rb-out').innerHTML = msg;
+ return { s, b, tot };
+}
+$('#rb-m').addEventListener('input', rbDraw);
+$('#rb-do').addEventListener('click', () => { const { tot } = rbDraw(); const m = +$('#rb-m').value; rbS = tot / 2 / (1 + m / 100); rbB = tot / 2; rbDraw(); $('#rb-out').innerHTML += '<br>Gata: 50/50 la prețurile de acum.'; });
+
+/* ---------- capitolul 3: Mr. Market ---------- */
+const MM = [
+ [92, 'calm'], [128, 'euforic: „Moara va cuceri Europa!”'], [61, 'deprimat: „Recolta proastă, totul e pierdut!”'], [88, 'calm'], [47, 'panicat: „Vând orice, la orice preț!”'], [110, 'optimist'],
+];
+let mmD = 0;
+function mmShow() {
+ const [p, mood] = MM[mmD];
+ $('#mm-day').textContent = 'Ziua ' + (mmD + 1) + ' din ' + MM.length;
+ $('#mm-offer').innerHTML = 'Mr. Market e <b>' + mood + '</b>. Oferta: <b>' + p + ' lei</b>.';
+ $('#mm-out').textContent = 'Alege.';
+ document.querySelectorAll('#mm-btns button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+}
+document.querySelectorAll('#mm-btns button').forEach(b => b.addEventListener('click', () => {
+ document.querySelectorAll('#mm-btns button').forEach(x => x.setAttribute('aria-pressed', x === b));
+ const p = MM[mmD][0], a = b.dataset.a, m = Math.round((90 - p) / 90 * 100);
+ let r;
+ if (p <= 60) r = a === 'buy' ? 'Bine: marjă de ' + m + '% sub valoarea de 90. Exact momentul în care Mr. Market vinde ieftin.' : a === 'sell' ? 'Vinzi ieftin pentru că el e deprimat. Asta e greșeala de care avertizează Graham.' : 'Acceptabil, dar ratezi o ofertă cu marjă de ' + m + '%.';
+ else if (p >= 110) r = a === 'sell' ? 'Bine: Mr. Market plătește peste valoare. Poți vinde o parte.' : a === 'buy' ? 'Cumperi la euforie, peste valoare. Nicio marjă de siguranță.' : 'Acceptabil: ignori oferta. Nu ești obligat să faci nimic.';
+ else r = a === 'hold' ? 'Corect: prețul e aproape de valoare. Nicio ofertă specială, nicio acțiune.' : 'Prețul e aproape de valoare: nici chilipir, nici exces. Graham ar ignora oferta.';
+ $('#mm-out').textContent = r;
+}));
+$('#mm-next').addEventListener('click', () => { mmD = (mmD + 1) % MM.length; mmShow(); });
+
+/* ---------- capitolul 4: marja ---------- */
+const msSvg = $('#ms-svg');
+function msDraw() {
+ const p = +$('#ms-p').value, e = +$('#ms-e').value, real = 90 * (1 - e / 100), margin = (90 - p) / 90 * 100, res = (real - p) / p * 100;
+ $('#ms-pv').textContent = p + ' lei'; $('#ms-ev').textContent = e + '% (valoarea reală ' + fmt(real) + ' lei)';
+ const W = widthOf(msSvg), x = v => 4 + v / 120 * (W - 8);
+ msSvg.innerHTML = '';
+ el('line', { x1: 4, y1: 40, x2: W - 4, y2: 40, class: 'axis' }, msSvg);
+ el('rect', { x: x(Math.min(p, 90)), y: 30, width: Math.abs(x(90) - x(p)), height: 20, class: p < 90 ? 'zone' : 'hi' }, msSvg);
+ [[90, 'val', 1], [real, 'val', .55], [p, 'price', 1]].forEach(([v, c, o]) => el('line', { x1: x(v), y1: 22, x2: x(v), y2: 58, class: c, opacity: o }, msSvg));
+ const lab = (v, s, yy) => { const t = el('text', { x: Math.min(Math.max(x(v), 40), W - 40), y: yy, 'text-anchor': 'middle' }, msSvg); t.textContent = s; };
+ lab(90, 'estimat 90', 14); lab(p, 'preț ' + p, 80);
+ const out = 'Marja la cumpărare: <b>' + fmt(margin) + '%</b>. ' + (res >= 0 ? 'Chiar dacă estimarea a fost cu ' + e + '% prea optimistă, valoarea reală (' + fmt(real) + ' lei) e peste preț: <b>câștig ' + fmt(res) + '%</b>.' : 'Valoarea reală (' + fmt(real) + ' lei) e sub prețul plătit: <b>pierdere ' + fmt(-res) + '%</b>. Marja n-a acoperit eroarea.');
+ $('#ms-out').innerHTML = out;
+}
+$('#ms-p').addEventListener('input', msDraw); $('#ms-e').addEventListener('input', msDraw);
+
+/* ---------- capitolul 5: criterii ---------- */
+function gCheck() {
+ const v = id => parseFloat($(id).value.replace(',', '.'));
+ const cr = v('#g-cr'), ltd = v('#g-ltd'), py = v('#g-py'), dy = v('#g-dy'), gr = v('#g-gr'), pe = v('#g-pe'), pb = v('#g-pb');
+ const prod = pe * pb;
+ const rows = [
+  [cr >= 2, 'Current ratio ' + fmt(cr, 1) + ' (minim 2)'],
+  [ltd <= 1, 'Datoria pe termen lung = ' + fmt(ltd, 1) + ' × activele curente nete (maxim 1)'],
+  [py >= 10, py + ' ani cu profit din 10'],
+  [dy >= 20, dy + ' ani de dividende (minim 20)'],
+  [gr >= 33.3, 'Creștere ' + fmt(gr) + '% în 10 ani (minim o treime)'],
+  [pe <= 15, 'P/E ' + fmt(pe, 1) + ' (maxim 15)'],
+  [pb <= 1.5 || prod <= 22.5, 'P/B ' + fmt(pb, 1) + (pb <= 1.5 ? ' (maxim 1,5)' : '; P/E × P/B = ' + fmt(prod, 2) + ' (maxim 22,5)')],
+ ];
+ $('#g-list').innerHTML = rows.map(([ok, s]) => '<li class="' + (ok ? 'ok' : 'ko') + '">' + (ok ? 'Trece: ' : 'Pică: ') + s + '</li>').join('');
+ const fails = rows.filter(r => !r[0]).length;
+ $('#g-out').innerHTML = fails ? '<b>Respinsă</b> de ' + fails + ' criteri' + (fails > 1 ? 'i' : 'u') + '. Defensivul trece mai departe; nu face excepții „pentru că povestea e bună”.' : '<b>Acceptată.</b> Moara SA trece toate filtrele defensivului. Încearcă un P/E de 9 cu P/B 2,5: produsul e 22,5 și tot trece.';
+}
+document.querySelectorAll('#c5 input').forEach(i => i.addEventListener('input', gCheck));
+
+/* ---------- capitolul 6: formula ---------- */
+function gfDraw() {
+ const e = +$('#gf-e').value, g = +$('#gf-g').value, m = 8.5 + 2 * g, val = e * m;
+ $('#gf-ev').textContent = fmt(e, 1) + ' lei'; $('#gf-gv').textContent = g + '% pe an';
+ const half = e * (8.5 + g);
+ $('#gf-out').innerHTML = 'P/E implicit = 8,5 + 2 × ' + g + ' = <b>' + fmt(m, 1) + '</b><br>Valoare = ' + fmt(e, 1) + ' × ' + fmt(m, 1) + ' = <b>' + fmt(val, 2) + ' lei</b><br>Dacă vine doar jumătate din creștere: ' + fmt(half, 2) + ' lei (' + (g ? '−' + fmt((1 - half / val) * 100) + '%' : 'la fel') + ')';
+}
+$('#gf-e').addEventListener('input', gfDraw); $('#gf-g').addEventListener('input', gfDraw);
+
+/* ---------- capitolul 7: Read vs Fuscone ---------- */
+const RF = [
+ ['Venit modest: benzinărie, apoi om de serviciu.', 'Venit mare: director la Merrill Lynch, MBA la Harvard.', 1],
+ ['Trăia simplu, conducea o mașină la mâna a doua.', 'O casă uriașă, cu costuri lunare imense.', 0],
+ ['Fără datorii mari.', 'Împrumuturi masive pentru casă.', 0],
+ ['A ținut acțiunile, fără să fie forțat să vândă.', 'Criza din 2008 a lovit când datoriile nu mai puteau fi plătite.', 0],
+ ['Peste 8 milioane de dolari la moarte, în 2014, donați mai ales bibliotecii și spitalului.', 'Faliment. Educația nu l-a apărat de propriul comportament.', 0],
+];
+function rfShow(k) {
+ document.querySelectorAll('#rf-btns button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.k === k));
+ const d = document.querySelectorAll('#rf > div');
+ d[0].querySelector('p').textContent = RF[k][0]; d[1].querySelector('p').textContent = RF[k][1];
+ d[0].classList.toggle('win', RF[k][2] === 0); d[1].classList.toggle('win', RF[k][2] === 1);
+}
+document.querySelectorAll('#rf-btns button').forEach(b => b.addEventListener('click', () => rfShow(+b.dataset.k)));
+
+/* ---------- capitolul 8: compunere ---------- */
+const cpSvg = $('#cp-svg');
+const fv = (r, years) => 12000 * (Math.pow(1 + r, years) - 1) / r;
+function cpDraw() {
+ const r = +$('#cp-r').value / 100, s = +$('#cp-s').value;
+ $('#cp-rv').textContent = Math.round(r * 100) + '%'; $('#cp-sv').textContent = s + ' ani';
+ const W = widthOf(cpSvg), H = 160, top = 10, bot = 130, maxV = fv(r, 45);
+ const x = a => 4 + (a - 20) / 45 * (W - 8), y = v => bot - v / maxV * (bot - top);
+ cpSvg.innerHTML = '';
+ el('line', { x1: 4, y1: bot, x2: W - 4, y2: bot, class: 'axis' }, cpSvg);
+ const path = (start, cls) => { let d = ''; for (let a = start; a <= 65; a++) d += (a === start ? 'M' : 'L') + x(a).toFixed(1) + ' ' + y(fv(r, a - start) || 0).toFixed(1); el('path', { d, class: cls }, cpSvg); };
+ path(30, 'val'); path(45, 'price');
+ if (s !== 30 && s !== 45) path(s, 'val');
+ [20, 30, 45, 65].forEach(a => { const t = el('text', { x: Math.min(Math.max(x(a), 14), W - 14), y: bot + 20, 'text-anchor': 'middle' }, cpSvg); t.textContent = a; });
+ const a30 = fv(r, 35), a45 = fv(r, 20), as = fv(r, 65 - s);
+ $('#cp-out').innerHTML = 'La 65 de ani, cu 1.000 lei/lună:<br>început la 30: <b>' + fmt(a30) + ' lei</b> (depus 420.000)<br>început la 45: <b>' + fmt(a45) + ' lei</b> (depus 240.000)<br>început la ' + s + ': <b>' + fmt(as) + ' lei</b>. ' + (s >= 55 ? 'Ca Simons: randamentul nu mai are timp să lucreze.' : 'Cei din urmă ani aduc cel mai mult: asta e compunerea.');
+}
+$('#cp-r').addEventListener('input', cpDraw); $('#cp-s').addEventListener('input', cpDraw);
+
+/* ---------- capitolul 9: economisire ---------- */
+function svDraw() {
+ const r = +$('#sv-r').value, inc = 6000, saved = inc * r / 100, spend = inc - saved, months = spend ? saved * 12 / spend : 0;
+ $('#sv-rv').textContent = r + '%';
+ $('#sv-out').innerHTML = 'Venit 6.000 lei, economisește <b>' + fmt(saved) + ' lei/lună</b>, trăiește cu ' + fmt(spend) + '.<br>Un an de economii acoperă <b>' + fmt(months, 1) + ' luni</b> fără venit. ' + (r === 0 ? 'Fără rezervă, orice surpriză devine datorie.' : r >= 30 ? 'Cu cheltuieli mici, aceeași rezervă ține mai mult: economisirea lucrează din ambele părți.' : 'Fiecare procent crește rezerva și scade nevoia de bani.');
+}
+$('#sv-r').addEventListener('input', svDraw);
+
+/* ---------- capitolul 10: scenarii ---------- */
+const scSvg = $('#sc-svg');
+const SC = [
+ [[100, 90, 65, 65, 65, 65, 68, 72], 'Vinde la 65 și stă pe margine de frică. Pierderea devine definitivă; revenirea pieței o prinde fără acțiuni. A refuzat să plătească taxa volatilității.'],
+ [[100, 90, 65, 75, 88, 100, 112, 124], 'Ține. Pe hârtie a pierdut o treime, dar n-a vândut nimic. Când piața revine, și portofoliul revine: taxa a fost plătită, randamentul vine.'],
+ [[100, 90, 65, 80, 96, 112, 126, 140], 'Reechilibrează: cumpără acțiuni ieftine din obligațiuni, cum cere Graham. Revenirea o prinde cu mai multe acțiuni. Mr. Market a fost folosit, nu ascultat.'],
+];
+function scShow(k) {
+ document.querySelectorAll('#sc-btns button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.k === k));
+ const W = widthOf(scSvg), top = 10, bot = 120, x = i => 8 + i / 7 * (W - 16), y = v => bot - (v - 50) / 100 * (bot - top);
+ scSvg.innerHTML = '';
+ el('line', { x1: 4, y1: y(100), x2: W - 4, y2: y(100), class: 'axis', 'stroke-dasharray': '4 4' }, scSvg);
+ SC.forEach((s, i) => { if (i !== k) el('path', { d: s[0].map((v, j) => (j ? 'L' : 'M') + x(j) + ' ' + y(v)).join(''), class: 'price', opacity: .25 }, scSvg); });
+ el('path', { d: SC[k][0].map((v, j) => (j ? 'L' : 'M') + x(j) + ' ' + y(v)).join(''), class: 'val' }, scSvg);
+ const end = SC[k][0][7];
+ el('text', { x: W - 8, y: y(end) - 8, 'text-anchor': 'end' }, scSvg).textContent = end;
+ $('#sc-out').textContent = SC[k][1];
+}
+document.querySelectorAll('#sc-btns button').forEach(b => b.addEventListener('click', () => scShow(+b.dataset.k)));
+
+/* ---------- desen, redimensionare, capitole, punte ---------- */
+function drawAll() { drawHero(); rbDraw(); msDraw(); cpDraw(); scShow(+(document.querySelector('#sc-btns [aria-pressed="true"]') || { dataset: { k: 0 } }).dataset.k); }
+let lastW = 0;
+new ResizeObserver(() => { const w = document.body.clientWidth; if (w !== lastW) { lastW = w; drawAll(); } }).observe(document.body);
+drawAll(); mmShow(); gCheck(); gfDraw(); rfShow(0); svDraw();
+
+new IntersectionObserver(es => es.forEach(e => {
+ heroVisible = e.isIntersecting;
+ if (heroVisible) { startLoop(); scheduleAuto(); } else { clearTimeout(stepTimer); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+})).observe($('#hero'));
+
+const chs = document.querySelectorAll('section.ch');
+if (bridge && bridge.chapter) {
+ const chObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) bridge.chapter(+e.target.dataset.ch, chs.length); }), { rootMargin: '0px 0px -60% 0px' });
+ chs.forEach(c => chObs.observe(c));
+}
+if (bridge && bridge.openQuiz) $('#quiz').addEventListener('click', () => bridge.openQuiz());
+else $('#quiz').hidden = true;
+}
+</script>
+</body>
+</html>

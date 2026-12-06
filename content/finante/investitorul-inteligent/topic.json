@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "investitorul-inteligent",
+  "domainId": "finante",
+  "title": "Investitorul inteligent & Psihologia banilor",
+  "subtitle": "Benjamin Graham · Morgan Housel",
+  "emoji": "💰",
+  "order": 1,
+  "theme": {
+    "palette": {
+      "primary": "#2F6B4F",
+      "accent": "#B08D57",
+      "background": "#F4F7F1",
+      "surface": "#FFFFFF",
+      "onBackground": "#16261D",
+      "onSurface": "#16261D"
+    },
+    "font": "sans",
+    "background": {
+      "key": "ledger",
+      "speed": 0.8,
+      "density": 1.0
+    },
+    "particle": "coins"
+  },
+  "attribution": [
+    "Benjamin Graham, «The Intelligent Investor» (1949; ed. rev. 1973; ed. comentată de Jason Zweig, 2003)",
+    "Morgan Housel, «The Psychology of Money» (2020)"
+  ]
+}
