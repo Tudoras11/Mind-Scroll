@@ -108,6 +108,16 @@ class FeedComposerTest {
         assertEquals("q-linked", (quiz as FeedItem.Quiz).itemId)
     }
 
+    /** Bug raportat: cu toate topicurile selectate apăreau doar cele două care aveau carduri de recapitulat. */
+    @Test fun topics_with_only_new_items_still_rotate_when_others_have_reviews() {
+        val reviewed = listOf("a", "b").flatMap { t ->
+            List(40) { fact("$t-f$it", t, dueInHours = -1L - it) } + List(30) { question("$t-q$it", t, dueInHours = -1L - it) }
+        }
+        val fresh = listOf("c", "d", "e", "f").flatMap { t -> List(40) { fact("$t-f$it", t) } + List(30) { question("$t-q$it", t) } }
+        val topics = run(24, reviewed + fresh).mapNotNull { it.topic }
+        assertTrue(topics.toSet().size == 6, "topics: $topics")
+    }
+
     @Test fun new_items_are_random_across_all_topics() {
         val candidates = listOf("a", "b", "c").flatMap { t -> List(20) { fact("$t$it", t) } + List(5) { question("q$t$it", t) } }
         val firsts = List(30) { seed -> FeedComposer(FeedConfig(), Random(seed)).next(now, candidates, FeedSession()) }

@@ -116,6 +116,18 @@ class FeedViewModelTest {
         assertEquals(1.0, state.intervalDays)
     }
 
+    /** Bug raportat: cu toate topicurile selectate, feed-ul arăta doar două. */
+    @Test fun all_selected_topics_appear_in_feed() {
+        runBlocking {
+            val importer = TopicImporter(db)
+            listOf("c", "d").forEachIndexed { i, t -> importer.import(TopicBundle(1, meta(t, 3 + i), List(10) { Fact("$t-f-$it", "${t.uppercase()}$it") }, emptyList()), "h$t") }
+        }
+        vm.state.await { it.items.isNotEmpty() }
+        vm.onPageChanged(26)
+        val topics = vm.state.await { it.items.size >= 30 }.facts().map { it.topicId }
+        assertEquals(setOf("a", "b", "c", "d"), topics.toSet(), "topics: $topics")
+    }
+
     @Test fun page_change_keeps_three_ahead() {
         vm.state.await { it.items.size >= 4 }
         vm.onPageChanged(5)
