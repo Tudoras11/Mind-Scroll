@@ -1,0 +1,497 @@
+{
+  "facts": [
+    {
+      "id": "schopenhauer-f-0001",
+      "text": "Arthur Schopenhauer s-a născut în 1788 la Danzig, fiul unui negustor bogat, și a murit în 1860 la Frankfurt. Moștenirea tatălui i-a permis să trăiască toată viața din rentă, fără slujbă.",
+      "detail": null,
+      "tags": [
+        "autor"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0002",
+      "text": "Opera lui principală, «Lumea ca voință și reprezentare», a apărut la sfârșitul lui 1818 și aproape nu s-a vândut. Ideea centrală: în spatele lumii pe care o percepem stă o voință oarbă, care vrea fără să știe de ce.",
+      "detail": null,
+      "tags": [
+        "autor",
+        "context"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0003",
+      "text": "În 1820, ca tânăr conferențiar la Berlin, Schopenhauer și-a pus cursul la aceeași oră cu Hegel, celebru atunci. Au venit foarte puțini studenți, iar cursul n-a mai continuat.",
+      "detail": null,
+      "tags": [
+        "autor"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0004",
+      "text": "«Aforisme asupra înțelepciunii în viață» face parte din «Parerga și Paralipomena» (1851), „adăugiri și omisiuni” la opera lui. Tocmai cartea aceasta, scrisă pentru publicul larg, l-a făcut celebru, după 30 de ani de anonimat.",
+      "detail": null,
+      "tags": [
+        "carte",
+        "context"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0005",
+      "text": "În 1853, un articol anonim al englezului John Oxenford din «Westminster Review» l-a prezentat pe Schopenhauer publicului englez. Tradus apoi în germană, a contribuit la faima lui târzie.",
+      "detail": null,
+      "tags": [
+        "receptare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0006",
+      "text": "În română, cartea a fost tradusă de Titu Maiorescu: fragmente în «Convorbiri literare» din 1872, apoi volum în 1890. Traducerea lui se retipărește și azi.",
+      "detail": null,
+      "tags": [
+        "receptare",
+        "romania"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0007",
+      "text": "Eminescu l-a citit pe Schopenhauer la Viena și Berlin. Pesimismul, ideea că dorința aduce suferință și privirea detașată din «Glossă» sau «Scrisoarea I» poartă urmele lui.",
+      "detail": null,
+      "tags": [
+        "receptare",
+        "romania"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0008",
+      "text": "Cartea e o „eudemonologie”: arta de a trăi cât mai plăcut și mai fericit cu putință. Schopenhauer avertizează că, pentru asta, coboară de la propria filozofie, după care viața nu poate fi cu adevărat fericită, la punctul de vedere obișnuit.",
+      "detail": null,
+      "tags": [
+        "carte",
+        "idei"
+      ],
+      "source": "Introducere",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0009",
+      "text": "Schopenhauer împarte bunurile omului în trei: ce ești (personalitatea), ce ai (averea) și ce reprezinți în ochii altora (onoare, rang, faimă). Pornește de la împărțirea lui Aristotel, dar o refăcuse după ideea lui.",
+      "detail": null,
+      "tags": [
+        "trei-bunuri"
+      ],
+      "source": "Cap. I",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0010",
+      "text": "Prima categorie, ce ești, contează de departe cel mai mult. Aceleași întâmplări sunt trăite diferit de oameni diferiți: fiecare trăiește, de fapt, în lumea pe care și-o face propriul cap.",
+      "detail": null,
+      "tags": [
+        "trei-bunuri",
+        "ce-esti"
+      ],
+      "source": "Cap. II",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0011",
+      "text": "Ce ești include sănătatea, forța, frumusețea, temperamentul, caracterul și inteligența. Spre deosebire de avere și de faimă, nu ți le poate lua nimeni și nu ți le poate da nimeni.",
+      "detail": null,
+      "tags": [
+        "ce-esti"
+      ],
+      "source": "Cap. II",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0012",
+      "text": "Nouă zecimi din fericirea noastră se întemeiază numai pe sănătate.",
+      "detail": "Schopenhauer adaugă că un cerșetor sănătos e mai fericit decât un rege bolnav și că e o prostie să-ți sacrifici sănătatea pentru bani, carieră sau faimă.",
+      "tags": [
+        "ce-esti"
+      ],
+      "source": "Cap. II",
+      "quote": true
+    },
+    {
+      "id": "schopenhauer-f-0013",
+      "text": "Seninătatea, buna dispoziție, e singurul bun care e fericire direct, nu doar mijloc spre ea. Celelalte bunuri sunt ca niște cecuri; seninătatea e banul gata plătit. De aceea trebuie primită oricând vine, fără s-o cercetezi.",
+      "detail": null,
+      "tags": [
+        "ce-esti"
+      ],
+      "source": "Cap. II",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0014",
+      "text": "Fericirea are doi dușmani: durerea și plictiseala. Lipsa produce durere, la cei săraci; siguranța și belșugul produc plictiseală, la cei bogați. Viața oscilează între ele.",
+      "detail": "În «Lumea ca voință și reprezentare» imaginea e a unui pendul care se leagănă între durere și plictis.",
+      "tags": [
+        "ce-esti",
+        "idei"
+      ],
+      "source": "Cap. II",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0015",
+      "text": "Cine are o minte bogată nu se plictisește singur. Gândurile, lecturile și interesele lui îi țin de urât. Bogăția interioară e cea mai bună apărare contra plictiselii.",
+      "detail": null,
+      "tags": [
+        "ce-esti"
+      ],
+      "source": "Cap. II",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0016",
+      "text": "„Filistinul”, la Schopenhauer, e omul fără nevoi spirituale. Neavând nimic de făcut cu propriul cap, își caută plăcerile numai în afară: petreceri, jocuri, lux. De aceea cade mereu în plictiseală.",
+      "detail": null,
+      "tags": [
+        "ce-esti"
+      ],
+      "source": "Cap. II",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0017",
+      "text": "Timpul liber e, pentru Schopenhauer, fructul existenței. Contează însă ce faci cu el: pentru omul gol pe dinăuntru, timpul liber e o povară; pentru cel bogat pe dinăuntru, e cel mai mare câștig.",
+      "detail": null,
+      "tags": [
+        "ce-esti"
+      ],
+      "source": "Cap. II",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0018",
+      "text": "Inteligența are un preț: cine gândește mai mult simte și durerea mai intens. Omul de spirit e mai sensibil la suferință, dar mai ferit de plictiseală.",
+      "detail": null,
+      "tags": [
+        "ce-esti"
+      ],
+      "source": "Cap. II",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0019",
+      "text": "Pentru Schopenhauer, sociabilitatea unui om e invers proporțională cu valoarea lui interioară: cel care nu se suportă singur fuge în societate. Afirmația e polemică și spune multe despre autor.",
+      "detail": null,
+      "tags": [
+        "ce-esti",
+        "solitudine"
+      ],
+      "source": "Cap. II",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0020",
+      "text": "Bogăția seamănă cu apa de mare: cu cât bei mai mult, cu atât îți e mai sete. La fel și faima.",
+      "detail": null,
+      "tags": [
+        "ce-ai"
+      ],
+      "source": "Cap. III",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0021",
+      "text": "Mulțumirea nu depinde de cât ai, ci de raportul dintre ce ai și ce pretinzi. Averea singură e ca numărătorul unei fracții fără numitor: nu înseamnă nimic.",
+      "detail": "De ce nu ți-ai dorit niciodată nu simți lipsa; cine are de o sută de ori mai mult poate fi nefericit pentru un singur lucru la care pretinde.",
+      "tags": [
+        "ce-ai"
+      ],
+      "source": "Cap. III",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0022",
+      "text": "Când averea crește, cresc și pretențiile. Bucuria unui câștig ține puțin; durerea unei pierderi, la fel, se stinge după ce ne obișnuim cu noul nivel.",
+      "detail": null,
+      "tags": [
+        "ce-ai"
+      ],
+      "source": "Cap. III",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0023",
+      "text": "Schopenhauer apără averea moștenită și păstrată cu grijă: ea dă independență și timp liber. El însuși a trăit din moștenirea tatălui, căruia îi mulțumește că i-a permis să se dedice filozofiei.",
+      "detail": null,
+      "tags": [
+        "ce-ai",
+        "autor"
+      ],
+      "source": "Cap. III",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0024",
+      "text": "Cea mai mare parte a grijilor noastre vine din ce cred alții despre noi. Schopenhauer vede aici o nebunie omenească: punem prea mult preț pe o părere care stă în capul altuia.",
+      "detail": null,
+      "tags": [
+        "ce-reprezinti"
+      ],
+      "source": "Cap. IV",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0025",
+      "text": "Mândria e convingerea fermă că ai o anumită valoare. Vanitatea e dorința ca alții să-ți dea această convingere. Mândria vine din interior; vanitatea cere aplauze.",
+      "detail": null,
+      "tags": [
+        "ce-reprezinti"
+      ],
+      "source": "Cap. IV",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0026",
+      "text": "Cel mai ieftin fel de mândrie e mândria națională, spune Schopenhauer: cine n-are calități personale se agață de cele ale națiunii lui, pe care o împarte cu milioane de alții.",
+      "detail": null,
+      "tags": [
+        "ce-reprezinti"
+      ],
+      "source": "Cap. IV",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0027",
+      "text": "Onoarea e părerea celorlalți despre valoarea noastră. Are un caracter negativ: n-o câștigi printr-o faptă deosebită, ci o păstrezi neîncălcând regulile. O dată pierdută, se recâștigă foarte greu.",
+      "detail": null,
+      "tags": [
+        "ce-reprezinti"
+      ],
+      "source": "Cap. IV",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0028",
+      "text": "Schopenhauer atacă pe multe pagini „onoarea cavalerească” și duelul: o superstiție care face ca o insultă să conteze mai mult decât adevărul și care îi pune pe oameni să moară pentru un cuvânt.",
+      "detail": null,
+      "tags": [
+        "ce-reprezinti"
+      ],
+      "source": "Cap. IV",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0029",
+      "text": "Faima operelor durează mai mult decât faima faptelor. Fapta trece și rămâne doar amintirea ei; opera rămâne și poate fi judecată din nou de fiecare generație.",
+      "detail": null,
+      "tags": [
+        "ce-reprezinti"
+      ],
+      "source": "Cap. IV",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0030",
+      "text": "Faima adevărată vine încet: cu cât apare mai târziu, cu atât durează mai mult. Schopenhauer, ignorat până la 60 de ani, vorbea din experiență.",
+      "detail": null,
+      "tags": [
+        "ce-reprezinti",
+        "autor"
+      ],
+      "source": "Cap. IV",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0031",
+      "text": "Valoarea faimei stă în ce a produs-o, nu în faima însăși. Un om de merit ignorat are lucrul principal; unul faimos fără merit are doar umbra.",
+      "detail": null,
+      "tags": [
+        "ce-reprezinti"
+      ],
+      "source": "Cap. IV",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0032",
+      "text": "Regula de bază a cărții vine de la Aristotel: înțeleptul nu caută plăcerea, ci lipsa durerii. Cine urmărește plăceri adună de obicei suferințe.",
+      "detail": null,
+      "tags": [
+        "maxime"
+      ],
+      "source": "Cap. V; Aristotel, Etica nicomahică VII",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0033",
+      "text": "Pentru Schopenhauer, fericirea e negativă: o simțim doar ca absență a durerii. Corpul sănătos nu-l simți; simți doar locul unde te doare.",
+      "detail": null,
+      "tags": [
+        "maxime",
+        "idei"
+      ],
+      "source": "Cap. V",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0034",
+      "text": "Cu cât îți restrângi cercul de dorințe, relații și proiecte, cu atât ești mai puțin expus nenorocirii. Un orizont îngust, spune el, aduce mai multă liniște.",
+      "detail": null,
+      "tags": [
+        "maxime"
+      ],
+      "source": "Cap. V",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0035",
+      "text": "Doar prezentul e real. Cine trăiește mereu pentru viitor sau în regretul trecutului își pierde singura viață pe care o are. Fiecare zi e o mică viață.",
+      "detail": null,
+      "tags": [
+        "maxime"
+      ],
+      "source": "Cap. V",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0036",
+      "text": "Cine nu iubește singurătatea nu iubește nici libertatea, spune Schopenhauer: numai singur poți fi pe de-a-ntregul tu însuți. Orice societate cere compromisuri.",
+      "detail": null,
+      "tags": [
+        "maxime",
+        "solitudine"
+      ],
+      "source": "Cap. V",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0037",
+      "text": "În «Parerga» II, Schopenhauer povestește parabola porcilor spinoși: frigul îi strânge laolaltă, țepii îi depărtează, până găsesc o distanță potrivită. Distanța aceasta e politețea.",
+      "detail": null,
+      "tags": [
+        "solitudine"
+      ],
+      "source": "Parerga II, §396",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0038",
+      "text": "Politețea face pentru oameni ce face căldura pentru ceară: o materie tare și casantă devine maleabilă. Cu puțină amabilitate, chiar oamenii ostili devin îngăduitori.",
+      "detail": null,
+      "tags": [
+        "maxime"
+      ],
+      "source": "Cap. V",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0039",
+      "text": "Să nu iubești și să nu urăști e jumătate din înțelepciunea lumii, spune el; cealaltă jumătate e să nu spui nimic și să nu crezi nimic.",
+      "detail": null,
+      "tags": [
+        "maxime"
+      ],
+      "source": "Cap. V",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0040",
+      "text": "Nu clădi castele în aer. Imaginația ne face să ne bucurăm dinainte de lucruri care nu vin și să suferim dinainte de nenorociri care poate nu vin niciodată.",
+      "detail": null,
+      "tags": [
+        "maxime"
+      ],
+      "source": "Cap. V",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0041",
+      "text": "Ce s-a întâmplat deja trebuie privit ca necesar. Înainte de o decizie, gândește cu grijă; după ce lucrul s-a petrecut, nu te mai chinui cu „dacă aș fi făcut altfel”.",
+      "detail": null,
+      "tags": [
+        "maxime"
+      ],
+      "source": "Cap. V",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0042",
+      "text": "În tinerețe, viața pare un roman care urmează să înceapă, iar viitorul, nesfârșit. La bătrânețe, aceeași viață privită înapoi pare scurtă.",
+      "detail": null,
+      "tags": [
+        "varste"
+      ],
+      "source": "Cap. VI",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0043",
+      "text": "Primii patruzeci de ani ai vieții dau textul; următorii treizeci, comentariul la el, care abia te face să înțelegi sensul textului.",
+      "detail": null,
+      "tags": [
+        "varste"
+      ],
+      "source": "Cap. VI",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0044",
+      "text": "Schopenhauer potrivește vârstele cu planetele: la 10 ani Mercur, la 20 Venus, la 30 Marte, la 40 asteroizii (Ceres, Vesta, Pallas, Juno), la 50 Jupiter, la 60 Saturn, apoi Uranus.",
+      "detail": "Recunoaște că e un joc, nu astrologie: planetele nu prezic viața cuiva, ci ilustrează vârstele omului în general.",
+      "tags": [
+        "varste"
+      ],
+      "source": "Cap. VI",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0045",
+      "text": "Cu vârsta, timpul pare să curgă tot mai repede. Pentru copil, o zi e lungă pentru că totul e nou; pentru bătrân, anii seamănă și trec repede.",
+      "detail": null,
+      "tags": [
+        "varste"
+      ],
+      "source": "Cap. VI",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0046",
+      "text": "Bătrânețea are avantajul ei: patimile se liniștesc. Liber de ele, bătrânul poate vedea lucrurile limpede și poate avea o seninătate pe care tânărul n-o cunoaște.",
+      "detail": null,
+      "tags": [
+        "varste"
+      ],
+      "source": "Cap. VI",
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0047",
+      "text": "Schopenhauer i-a influențat pe Nietzsche, care i-a închinat eseul «Schopenhauer ca educator» (1874), pe Wagner, Tolstoi, Thomas Mann, Freud și Wittgenstein.",
+      "detail": null,
+      "tags": [
+        "receptare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0048",
+      "text": "Criticii au observat contrastul dintre învățătură și viață: filozoful renunțării trăia comod, din rentă, se certa aprig și era obsedat de propria faimă. Unii văd în asta ipocrizie; alții, sinceritatea unui om care știa ce e greu.",
+      "detail": null,
+      "tags": [
+        "receptare",
+        "autor"
+      ],
+      "source": null,
+      "quote": false
+    }
+  ]
+}

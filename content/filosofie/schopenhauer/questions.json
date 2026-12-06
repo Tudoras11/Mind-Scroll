@@ -1,0 +1,673 @@
+{
+  "questions": [
+    {
+      "id": "schopenhauer-q-0001",
+      "type": "mcq",
+      "prompt": "Din ce operă face parte «Aforisme asupra înțelepciunii în viață»?",
+      "options": [
+        "«Parerga și Paralipomena» (1851)",
+        "«Lumea ca voință și reprezentare» (1818)",
+        "«Despre cvadrupla rădăcină» (1813)",
+        "«Arta de a avea întotdeauna dreptate»"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Volumul de „adăugiri și omisiuni” din 1851, care l-a făcut celebru.",
+      "difficulty": 2,
+      "factIds": [
+        "schopenhauer-f-0004"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0002",
+      "type": "mcq",
+      "prompt": "Ce s-a întâmplat cu cursul lui Schopenhauer de la Berlin din 1820?",
+      "options": [
+        "L-a pus la aceeași oră cu Hegel și au venit foarte puțini studenți",
+        "A fost interzis de cenzură",
+        "A avut sute de studenți",
+        "L-a ținut împreună cu Hegel"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Confruntarea directă cu Hegel a fost un eșec.",
+      "difficulty": 2,
+      "factIds": [
+        "schopenhauer-f-0003"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0003",
+      "type": "fill",
+      "prompt": "Cine a tradus «Aforismele» în română?",
+      "answers": [
+        "Titu Maiorescu",
+        "Maiorescu"
+      ],
+      "hint": "criticul de la Junimea",
+      "explanation": "Fragmente din 1872, volum în 1890.",
+      "factIds": [
+        "schopenhauer-f-0006"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0004",
+      "type": "mcq",
+      "prompt": "Ce e „eudemonologia”, în sensul cărții?",
+      "options": [
+        "Arta de a trăi cât mai fericit cu putință",
+        "Studiul demonilor",
+        "Teoria voinței oarbe",
+        "Critica religiei"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Schopenhauer coboară la punctul de vedere obișnuit ca să dea sfaturi practice.",
+      "difficulty": 2,
+      "factIds": [
+        "schopenhauer-f-0008"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0005",
+      "type": "order",
+      "prompt": "Pune în ordinea din carte cele trei categorii de bunuri:",
+      "items": [
+        "Ce ești",
+        "Ce ai",
+        "Ce reprezinți"
+      ],
+      "explanation": "Personalitate, avere, părerea altora: de la cea mai importantă la cea mai puțin importantă.",
+      "factIds": [
+        "schopenhauer-f-0009"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0006",
+      "type": "mcq",
+      "prompt": "Care dintre cele trei categorii contează cel mai mult pentru fericire?",
+      "options": [
+        "Ce ești",
+        "Ce ai",
+        "Ce reprezinți",
+        "Toate contează la fel"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Fiecare trăiește în lumea pe care și-o face propriul cap.",
+      "difficulty": 2,
+      "factIds": [
+        "schopenhauer-f-0010",
+        "schopenhauer-f-0011"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0007",
+      "type": "mcq",
+      "prompt": "În ce categorie intră un post de director cu titlu pe ușă?",
+      "options": [
+        "Ce reprezinți",
+        "Ce ești",
+        "Ce ai",
+        "În niciuna"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Rangul există doar în ochii celorlalți.",
+      "difficulty": 2,
+      "factIds": [
+        "schopenhauer-f-0009"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0008",
+      "type": "mcq",
+      "prompt": "În ce categorie intră temperamentul vesel?",
+      "options": [
+        "Ce ești",
+        "Ce ai",
+        "Ce reprezinți",
+        "În niciuna"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Temperamentul ține de personalitate: nu ți-l poate lua nimeni.",
+      "difficulty": 2,
+      "factIds": [
+        "schopenhauer-f-0011",
+        "schopenhauer-f-0013"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0009",
+      "type": "fill",
+      "prompt": "Cât din fericirea noastră se întemeiază pe sănătate, după Schopenhauer?",
+      "answers": [
+        "nouă zecimi",
+        "9/10",
+        "noua zecimi",
+        "90%"
+      ],
+      "hint": "o fracție",
+      "explanation": "Un cerșetor sănătos e mai fericit decât un rege bolnav.",
+      "factIds": [
+        "schopenhauer-f-0012"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0010",
+      "type": "mcq",
+      "prompt": "De ce e seninătatea un bun aparte?",
+      "options": [
+        "E fericire directă, nu un mijloc spre fericire",
+        "Se poate cumpăra",
+        "Vine din faimă",
+        "Durează toată viața"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Celelalte bunuri sunt cecuri; seninătatea e banul gata plătit.",
+      "difficulty": 2,
+      "factIds": [
+        "schopenhauer-f-0013"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0011",
+      "type": "mcq",
+      "prompt": "Care sunt cei doi dușmani ai fericirii?",
+      "options": [
+        "Durerea și plictiseala",
+        "Sărăcia și boala",
+        "Invidia și frica",
+        "Singurătatea și moartea"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Lipsa aduce durere; belșugul aduce plictis.",
+      "difficulty": 2,
+      "factIds": [
+        "schopenhauer-f-0014"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0012",
+      "type": "mcq",
+      "prompt": "Cine e „filistinul” la Schopenhauer?",
+      "options": [
+        "Omul fără nevoi spirituale",
+        "Omul sărac",
+        "Străinul",
+        "Omul religios"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Își caută plăcerile doar în afară și cade în plictiseală.",
+      "difficulty": 2,
+      "factIds": [
+        "schopenhauer-f-0016"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0013",
+      "type": "mcq",
+      "prompt": "Ce îl apără cel mai bine de plictiseală pe un om?",
+      "options": [
+        "Bogăția interioară: gânduri, lecturi, interese",
+        "Banii",
+        "Compania permanentă",
+        "Faima"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cine are o minte bogată nu se plictisește singur.",
+      "difficulty": 2,
+      "factIds": [
+        "schopenhauer-f-0015",
+        "schopenhauer-f-0017"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0014",
+      "type": "mcq",
+      "prompt": "Ce preț are inteligența, după Schopenhauer?",
+      "options": [
+        "Sensibilitate mai mare la durere",
+        "Plictiseală mai mare",
+        "Lipsa prietenilor",
+        "Sărăcie"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cine gândește mai mult simte mai intens.",
+      "difficulty": 3,
+      "factIds": [
+        "schopenhauer-f-0018"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0015",
+      "type": "fill",
+      "prompt": "Cu ce seamănă bogăția: cu cât bei mai mult, cu atât ți-e mai sete?",
+      "answers": [
+        "apa de mare",
+        "apă de mare",
+        "apa sărată",
+        "apă sărată"
+      ],
+      "hint": "două cuvinte",
+      "explanation": "Dorințele cresc odată cu ce ai.",
+      "factIds": [
+        "schopenhauer-f-0020"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0016",
+      "type": "mcq",
+      "prompt": "De ce depinde mulțumirea legată de avere?",
+      "options": [
+        "De raportul dintre ce ai și ce pretinzi",
+        "Doar de cât ai",
+        "De cât au vecinii",
+        "De moștenire"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Averea singură e ca un numărător fără numitor.",
+      "difficulty": 2,
+      "factIds": [
+        "schopenhauer-f-0021"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0017",
+      "type": "mcq",
+      "prompt": "Andrei primește o mărire de salariu și, după un an, e la fel de nemulțumit. Cum ar explica Schopenhauer?",
+      "options": [
+        "Pretențiile au crescut odată cu venitul",
+        "Mărirea a fost prea mică",
+        "Andrei e bolnav",
+        "Andrei nu are faimă"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Bucuria unui câștig ține puțin; ne obișnuim cu noul nivel.",
+      "difficulty": 3,
+      "factIds": [
+        "schopenhauer-f-0022",
+        "schopenhauer-f-0021"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0018",
+      "type": "mcq",
+      "prompt": "Ce deosebește mândria de vanitate?",
+      "options": [
+        "Mândria e convingere interioară; vanitatea cere confirmarea altora",
+        "Vanitatea e mai rară",
+        "Mândria vine din avere",
+        "Nu e nicio diferență"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Mândria vine dinăuntru; vanitatea cere aplauze.",
+      "difficulty": 2,
+      "factIds": [
+        "schopenhauer-f-0025"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0019",
+      "type": "fill",
+      "prompt": "Care e, după Schopenhauer, „cel mai ieftin fel de mândrie”? (2 cuvinte)",
+      "answers": [
+        "mândria națională",
+        "mandria nationala"
+      ],
+      "hint": "o împarți cu milioane de oameni",
+      "explanation": "Cine n-are calități proprii se agață de ale națiunii.",
+      "factIds": [
+        "schopenhauer-f-0026"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0020",
+      "type": "mcq",
+      "prompt": "De ce spune Schopenhauer că onoarea are un caracter negativ?",
+      "options": [
+        "O păstrezi neîncălcând regulile, nu o câștigi prin fapte deosebite",
+        "Pentru că e rea",
+        "Pentru că o au doar nobilii",
+        "Pentru că se cumpără"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Onoarea e presupusă până la proba contrarie; pierdută, se recâștigă greu.",
+      "difficulty": 3,
+      "factIds": [
+        "schopenhauer-f-0027"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0021",
+      "type": "mcq",
+      "prompt": "Ce atacă Schopenhauer pe multe pagini, în capitolul despre onoare?",
+      "options": [
+        "Duelul și „onoarea cavalerească”",
+        "Religia",
+        "Monarhia",
+        "Comerțul"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "O superstiție care face ca o insultă să conteze mai mult decât adevărul.",
+      "difficulty": 2,
+      "factIds": [
+        "schopenhauer-f-0028"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0022",
+      "type": "mcq",
+      "prompt": "De ce durează faima operelor mai mult decât faima faptelor?",
+      "options": [
+        "Opera rămâne și poate fi judecată din nou",
+        "Faptele sunt mai mici",
+        "Operele sunt mai scumpe",
+        "Faptele nu sunt scrise"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Din faptă rămâne doar amintirea.",
+      "difficulty": 2,
+      "factIds": [
+        "schopenhauer-f-0029"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0023",
+      "type": "mcq",
+      "prompt": "Ce spune Schopenhauer despre faima care vine târziu?",
+      "options": [
+        "Cu cât vine mai târziu, cu atât durează mai mult",
+        "Nu mai are valoare",
+        "E mereu nemeritată",
+        "Trebuie refuzată"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "El însuși a devenit celebru după 60 de ani.",
+      "difficulty": 2,
+      "factIds": [
+        "schopenhauer-f-0030",
+        "schopenhauer-f-0031"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0024",
+      "type": "mcq",
+      "prompt": "Care e regula de bază a cărții, preluată de la Aristotel?",
+      "options": [
+        "Înțeleptul caută lipsa durerii, nu plăcerea",
+        "Caută plăcerea cea mai mare",
+        "Fericirea e virtute",
+        "Omul e un animal politic"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cine urmărește plăceri adună de obicei suferințe.",
+      "difficulty": 2,
+      "factIds": [
+        "schopenhauer-f-0032"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0025",
+      "type": "mcq",
+      "prompt": "Ce înseamnă că fericirea e „negativă”?",
+      "options": [
+        "O simțim doar ca absență a durerii",
+        "E mereu rea",
+        "Nu există deloc",
+        "Vine doar după moarte"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Nu simți corpul sănătos, simți doar locul unde te doare.",
+      "difficulty": 2,
+      "factIds": [
+        "schopenhauer-f-0033"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0026",
+      "type": "fill",
+      "prompt": "Ce iubește, după Schopenhauer, cel care iubește singurătatea?",
+      "answers": [
+        "libertatea",
+        "libertate"
+      ],
+      "hint": "numai singur ești pe de-a-ntregul tu",
+      "explanation": "Orice societate cere compromisuri.",
+      "factIds": [
+        "schopenhauer-f-0036"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0027",
+      "type": "mcq",
+      "prompt": "Ce e politețea, în parabola porcilor spinoși?",
+      "options": [
+        "Distanța potrivită dintre oameni",
+        "O formă de minciună",
+        "Frigul care îi apropie",
+        "Țepii care îi rănesc"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Destul de aproape ca să se încălzească, destul de departe ca să nu se înțepe.",
+      "difficulty": 2,
+      "factIds": [
+        "schopenhauer-f-0037"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0028",
+      "type": "fill",
+      "prompt": "Politețea e pentru oameni ce e căldura pentru …?",
+      "answers": [
+        "ceară",
+        "ceara"
+      ],
+      "hint": "un material care devine maleabil",
+      "explanation": "Puțină amabilitate îi face îngăduitori chiar pe cei ostili.",
+      "factIds": [
+        "schopenhauer-f-0038"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0029",
+      "type": "mcq",
+      "prompt": "Care e „jumătate din înțelepciunea lumii”?",
+      "options": [
+        "Să nu iubești și să nu urăști",
+        "Să spui mereu adevărul",
+        "Să muncești mult",
+        "Să ai mulți prieteni"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cealaltă jumătate: să nu spui nimic și să nu crezi nimic.",
+      "difficulty": 2,
+      "factIds": [
+        "schopenhauer-f-0039"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0030",
+      "type": "mcq",
+      "prompt": "Cum trebuie privit, după Schopenhauer, ce s-a întâmplat deja?",
+      "options": [
+        "Ca necesar, fără chinul lui „dacă aș fi făcut altfel”",
+        "Ca pe o greșeală de reparat",
+        "Ca pe un semn al destinului",
+        "Cu regret permanent"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Gândești înainte de decizie, nu după.",
+      "difficulty": 2,
+      "factIds": [
+        "schopenhauer-f-0041"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0031",
+      "type": "fill",
+      "prompt": "Primii patruzeci de ani dau textul. Ce dau următorii treizeci?",
+      "answers": [
+        "comentariul",
+        "comentariu"
+      ],
+      "hint": "ce scrii lângă un text",
+      "explanation": "Abia bătrânețea te face să înțelegi sensul tinereții.",
+      "factIds": [
+        "schopenhauer-f-0043"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0032",
+      "type": "order",
+      "prompt": "Pune în ordine planetele vârstelor, după Schopenhauer:",
+      "items": [
+        "Mercur",
+        "Venus",
+        "Marte",
+        "Jupiter",
+        "Saturn"
+      ],
+      "explanation": "10, 20, 30, (40: asteroizii), 50, 60 de ani.",
+      "factIds": [
+        "schopenhauer-f-0044"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0033",
+      "type": "mcq",
+      "prompt": "Ce domină la 40 de ani, în jocul planetelor?",
+      "options": [
+        "Asteroizii: Ceres, Vesta, Pallas, Juno",
+        "Venus",
+        "Saturn",
+        "Luna"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Utilul, casa, cunoașterea necesară și soția: viața „se lățește”.",
+      "difficulty": 3,
+      "factIds": [
+        "schopenhauer-f-0044"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0034",
+      "type": "mcq",
+      "prompt": "De ce pare timpul să curgă mai repede cu vârsta?",
+      "options": [
+        "Anii seamănă și nu mai e nimic nou",
+        "Ceasurile se schimbă",
+        "Bătrânii dorm mai mult",
+        "Nu pare, e o iluzie a tinerilor"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Pentru copil, totul e nou, deci ziua e lungă.",
+      "difficulty": 2,
+      "factIds": [
+        "schopenhauer-f-0045"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0035",
+      "type": "mcq",
+      "prompt": "Ce eseu i-a dedicat Nietzsche lui Schopenhauer?",
+      "options": [
+        "«Schopenhauer ca educator»",
+        "«Amurgul idolilor»",
+        "«Așa grăit-a Zarathustra»",
+        "«Ecce homo»"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Una dintre «Considerațiile inactuale» (1874).",
+      "difficulty": 2,
+      "factIds": [
+        "schopenhauer-f-0047"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0036",
+      "type": "mcq",
+      "prompt": "Ce poet român a fost puternic influențat de Schopenhauer?",
+      "options": [
+        "Mihai Eminescu",
+        "George Coșbuc",
+        "Tudor Arghezi",
+        "Vasile Alecsandri"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Urmele se văd în «Glossă» și «Scrisoarea I».",
+      "difficulty": 2,
+      "factIds": [
+        "schopenhauer-f-0007"
+      ]
+    },
+    {
+      "id": "schopenhauer-q-0037",
+      "type": "order",
+      "prompt": "Pune în ordine momentele vieții lui Schopenhauer:",
+      "items": [
+        "Nașterea la Danzig",
+        "«Lumea ca voință și reprezentare»",
+        "Cursul de la Berlin, la ora lui Hegel",
+        "«Parerga și Paralipomena»",
+        "Moartea la Frankfurt"
+      ],
+      "explanation": "1788, 1818, 1820, 1851, 1860.",
+      "factIds": [
+        "schopenhauer-f-0001",
+        "schopenhauer-f-0002",
+        "schopenhauer-f-0003",
+        "schopenhauer-f-0004"
+      ]
+    }
+  ]
+}

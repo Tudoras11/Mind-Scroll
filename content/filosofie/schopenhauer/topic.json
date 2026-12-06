@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "schopenhauer",
+  "domainId": "filosofie",
+  "title": "Aforisme asupra înțelepciunii în viață",
+  "subtitle": "Arthur Schopenhauer",
+  "emoji": "🕯️",
+  "order": 5,
+  "theme": {
+    "palette": {
+      "primary": "#5B6E9A",
+      "accent": "#8FA3C7",
+      "background": "#121826",
+      "surface": "#1B2335",
+      "onBackground": "#DCE3F0",
+      "onSurface": "#DCE3F0"
+    },
+    "font": "serif-classic",
+    "background": {
+      "key": "fog",
+      "speed": 0.6,
+      "density": 1.0
+    },
+    "particle": "dust"
+  },
+  "attribution": [
+    "Arthur Schopenhauer, «Aphorismen zur Lebensweisheit», în «Parerga und Paralipomena» I (1851)",
+    "Traducerea română: Titu Maiorescu, «Aforisme asupra înțelepciunii în viață» (1890)"
+  ]
+}

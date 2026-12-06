@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aforisme asupra înțelepciunii în viață — cursul</title>
+<style>
+*{box-sizing:border-box}
+html{background:var(--background);color:var(--on-background);font:17px/1.6 var(--font-body,Georgia,serif);-webkit-text-size-adjust:100%}
+html[data-motion="full"]{scroll-behavior:smooth}
+html[data-motion="off"] *{transition:none!important;animation:none!important}
+html[data-motion="reduced"] *{transition-duration:.15s!important}
+body{margin:0;padding:0 16px 24px;overflow-x:hidden}
+main{max-width:840px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display,Georgia,serif);line-height:1.25}
+h1{font-size:30px;margin:24px 0 4px;color:var(--accent)}
+h2{font-size:22px;margin:0 0 12px;color:var(--accent)}
+h3{font-size:18px;margin:20px 0 8px}
+p{margin:0 0 12px}
+b{color:color-mix(in srgb,var(--accent) 75%,var(--on-background))}
+.sub{font-size:15px;opacity:.85;margin:0 0 16px}
+a{color:var(--accent)}
+.card{background:var(--surface);color:var(--on-surface);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:12px;padding:16px;margin:16px 0}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.kpi{background:var(--surface);color:var(--on-surface);border-radius:12px;padding:12px;border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.kpi b{display:block;font-size:26px;color:var(--accent);line-height:1.2}
+.kpi span{font-size:14px;line-height:1.35;display:block}
+button{font:inherit;font-size:15px;color:var(--on-surface);min-height:48px;min-width:48px;padding:0 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--primary) 30%,var(--surface));cursor:pointer;transition:background .2s,opacity .2s}
+button[aria-pressed="true"]{background:var(--accent);color:var(--background);border-color:var(--accent);font-weight:600}
+button[aria-pressed="true"] b{color:var(--background)}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.toc a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:24px;background:var(--surface);color:var(--on-surface);text-decoration:none;font-size:15px;border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+section.ch{padding-top:28px;margin-top:12px;border-top:1px solid color-mix(in srgb,var(--on-background) 15%,transparent)}
+.num{font-family:var(--font-mono,monospace);font-size:14px;color:var(--accent);letter-spacing:.05em}
+.note{border-radius:10px;padding:12px 14px;margin:16px 0;font-size:16px;color:var(--on-surface)}
+.note > b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:2px 0}
+.retine{background:color-mix(in srgb,var(--primary) 30%,var(--surface));border-left:4px solid var(--accent)}
+.gresit{background:color-mix(in srgb,var(--accent) 12%,var(--surface));border-left:4px solid var(--accent)}
+.disputat{background:color-mix(in srgb,var(--on-surface) 7%,var(--surface));border-left:4px solid color-mix(in srgb,var(--on-surface) 50%,transparent)}
+.legend{min-height:120px;font-size:16px;margin:8px 0}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:var(--font-body,Georgia,serif);font-size:14px;fill:var(--on-surface)}
+.track{stroke:color-mix(in srgb,var(--on-surface) 25%,transparent);stroke-width:2;fill:none;stroke-dasharray:4 6}
+.zone{stroke:var(--accent);stroke-width:6;fill:none;stroke-linecap:round;opacity:.5}
+.rod{stroke:color-mix(in srgb,var(--on-surface) 70%,transparent);stroke-width:2}
+.bob{fill:var(--accent)}
+.pivot{fill:var(--on-surface)}
+.fog{fill:var(--on-surface);opacity:.06}
+.lbl-on{fill:var(--accent)!important;font-weight:600}
+.axis{stroke:color-mix(in srgb,var(--on-surface) 35%,transparent);stroke-width:1.5}
+.bar{fill:var(--primary)}
+.bar2{fill:var(--accent)}
+.quill{stroke:var(--accent);stroke-width:2}
+.body{fill:color-mix(in srgb,var(--primary) 60%,var(--surface));stroke:var(--accent);stroke-width:1.5}
+.panel{background:color-mix(in srgb,var(--primary) 22%,var(--surface));border-radius:10px;padding:12px;margin-top:10px;font-size:16px;min-height:96px}
+.states{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.states span{font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--on-surface) 30%,transparent)}
+.states span.cur{background:var(--accent);color:var(--background);border-color:var(--accent);font-weight:600}
+.states span.was{border-color:var(--accent)}
+.ab{display:grid;gap:8px;margin-top:8px}
+.ab div{border-radius:10px;padding:10px 12px;background:color-mix(in srgb,var(--on-surface) 6%,transparent)}
+.ab h4{margin:0 0 4px;font-size:15px;color:var(--accent)}
+.ab p{margin:0;font-size:15px}
+.argmap{display:grid;gap:8px}
+.argmap button{text-align:left;padding:10px 12px;line-height:1.4}
+.argmap .teza{border-width:2px}
+.argmap .ob{margin-left:16px;border-style:dashed}
+.argmap .rep{margin-left:32px}
+input[type=range]{width:100%;min-height:48px;accent-color:var(--accent)}
+label{display:block;font-size:15px;margin:10px 0 2px}
+.map{display:grid;gap:8px}
+.map a{display:block;padding:12px;border-radius:10px;background:var(--surface);color:var(--on-surface);text-decoration:none;border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.map a b{display:block}
+.map a span{font-size:15px}
+.links{font-size:15px;text-align:center;margin:12px 0}
+#quiz{width:100%;min-height:56px;font-size:18px;background:var(--accent);color:var(--background);border-color:var(--accent);margin:16px 0;font-weight:600}
+ol.src li{margin:0;overflow-wrap:anywhere}
+ol.src a{display:block;min-height:48px;padding:12px 0}
+@media (min-width:600px){.kpis{grid-template-columns:repeat(4,1fr)}.map{grid-template-columns:1fr 1fr}.ab{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<h1>Aforisme asupra înțelepciunii în viață</h1>
+<p class="sub">Arthur Schopenhauer, 1851. În română, prin Titu Maiorescu.</p>
+<p>Cel mai sumbru filozof al secolului al XIX-lea a scris un manual despre cum să trăiești cât mai bine. Nu promite fericire. Promite mai puțină suferință, dacă știi unde s-o cauți. La final vei ști ce contează mai mult, ce ești sau ce ai, de ce banii nu te satură, de ce părerea altora te costă și cum se schimbă viața de la o vârstă la alta.</p>
+<div class="kpis">
+ <div class="kpi"><b>3</b><span>feluri de bunuri: ce ești, ce ai, ce reprezinți</span></div>
+ <div class="kpi"><b>9/10</b><span>din fericire stă în sănătate</span></div>
+ <div class="kpi"><b>2</b><span>dușmani: durerea și plictiseala</span></div>
+ <div class="kpi"><b>63</b><span>de ani avea când a apărut cartea</span></div>
+</div>
+</header>
+
+<div class="card" id="hero">
+ <div class="num" id="hero-num">Pasul 1 din 6</div>
+ <svg id="hero-svg" height="250" role="img" aria-label="Un pendul care se leagănă între durere, în stânga, și plictiseală, în dreapta; în mijloc, liniștea"></svg>
+ <div class="legend" id="hero-leg" aria-live="polite"></div>
+ <div class="row">
+  <button id="hero-play" type="button">Pauză</button>
+  <button id="hero-next" type="button">Pas următor</button>
+  <button id="hero-restart" type="button">De la capăt</button>
+ </div>
+</div>
+
+<nav class="toc" aria-label="Cuprins">
+ <a href="#c1">1. Omul</a><a href="#c2">2. Compromisul</a><a href="#c3">3. Trei bunuri</a><a href="#c4">4. Sănătatea</a><a href="#c5">5. Plictiseala</a><a href="#c6">6. Ce ai</a><a href="#c7">7. Ce reprezinți</a><a href="#c8">8. Maxime</a><a href="#c9">9. Ceilalți</a><a href="#c10">10. Vârstele</a><a href="#arg">Argumente</a><a href="#recap">Recapitulare</a>
+</nav>
+
+<p>Firul cursului: <b>Matei</b>, 34 de ani, programator în Cluj. Tocmai a primit a treia mărire de salariu în patru ani. E sănătos, are prieteni și un apartament nou. Și totuși, duminica după-amiază nu știe ce să facă cu el însuși. Îl ducem prin carte, capitol cu capitol.</p>
+
+<section class="ch" id="c1" data-ch="0">
+<div class="num">Capitolul 1</div>
+<h2>Un filozof ignorat 30 de ani a devenit celebru cu cartea lui cea mai ușoară.</h2>
+<p>Schopenhauer e fiul unui negustor bogat din Danzig. După moartea tatălui trăiește din rentă și nu are nevoie de slujbă. La 30 de ani publică opera vieții, «Lumea ca voință și reprezentare»: lumea e manifestarea unei <b>voințe</b> oarbe, o forță care vrea fără scop. Cartea nu se vinde. La Berlin își pune cursul la aceeași oră cu Hegel și rămâne cu sala goală.</p>
+<p>Abia în 1851, la 63 de ani, publică «Parerga și Paralipomena», „adăugiri și omisiuni”. Primul volum conține «Aforismele», scrise pentru oricine. Succesul vine repede, ajutat de un articol englez din 1853. În România, Maiorescu îl traduce, iar Eminescu îl citește cu pasiune.</p>
+<div class="card">
+ <h3 style="margin-top:0">Stepper: viața lui Schopenhauer</h3>
+ <div class="states" id="vi-states"></div>
+ <div class="panel" id="vi-out" aria-live="polite"></div>
+ <div class="row"><button id="vi-prev" type="button">Înapoi</button><button id="vi-next" type="button">Înainte</button></div>
+</div>
+<div class="note retine" data-fact-ids="schopenhauer-f-0001 schopenhauer-f-0002 schopenhauer-f-0003 schopenhauer-f-0004 schopenhauer-f-0005 schopenhauer-f-0006 schopenhauer-f-0007"><b>Reține</b><ul>
+ <li>Danzig 1788 – Frankfurt 1860; trăia din moștenire.</li>
+ <li>«Lumea ca voință și reprezentare» (1818): voința oarbă.</li>
+ <li>1820: cursul la ora lui Hegel, fără studenți.</li>
+ <li>«Parerga și Paralipomena» (1851) aduce faima; Oxenford, 1853.</li>
+ <li>Maiorescu traduce «Aforismele»; Eminescu îl citește.</li></ul></div>
+</section>
+
+<section class="ch" id="c2" data-ch="1">
+<div class="num">Capitolul 2</div>
+<h2>Cartea e un compromis: sfaturi de fericire de la cineva care nu crede în ea.</h2>
+<p>În filozofia lui mare, Schopenhauer spune că viața e un pendul între durere și plictiseală. Dorești ceva și suferi că nu-l ai. Îl obții și, după o bucurie scurtă, te plictisești. Apoi dorești altceva. Pendulul din animația de sus arată asta.</p>
+<p>În «Aforisme» coboară de pe acest vârf. Își numește proiectul <b>eudemonologie</b>: arta de a trăi cât mai plăcut cu putință. Spune deschis că e un compromis. Dacă fericirea deplină e imposibilă, se poate măcar micșora suferința. Asta e ținta tuturor sfaturilor care urmează.</p>
+<p>Matei cunoaște pendulul. Fiecare mărire l-a bucurat două săptămâni.</p>
+<div class="note retine" data-fact-ids="schopenhauer-f-0008 schopenhauer-f-0014"><b>Reține</b><ul>
+ <li>Eudemonologia: arta de a trăi cât mai fericit, ca un compromis.</li>
+ <li>Durerea și plictiseala; pendulul dintre ele.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să citești cartea ca pe un manual de dezvoltare personală care promite fericire. Schopenhauer promite mai puțin: o viață cu mai puține răni.</div>
+</section>
+
+<section class="ch" id="c3" data-ch="2">
+<div class="num">Capitolul 3</div>
+<h2>Ce ești contează mai mult decât ce ai și decât ce cred alții despre tine.</h2>
+<p>Schopenhauer împarte bunurile omului în trei: <b>ce ești</b> (sănătate, temperament, caracter, inteligență), <b>ce ai</b> (avere, bunuri) și <b>ce reprezinți</b> (onoare, rang, faimă, adică ce e în capul altora). Prima categorie contează de departe cel mai mult. Aceeași ploaie e pentru unul o nenorocire, pentru altul o ocazie de citit. Fiecare trăiește în lumea pe care i-o face propriul cap.</p>
+<p>Analogie: ce ești e instrumentul; ce ai și ce reprezinți sunt sala și publicul. O vioară proastă sună prost în orice sală.</p>
+<div class="card">
+ <h3 style="margin-top:0">Tester: în ce categorie intră?</h3>
+ <div class="row" id="so-btns"><button type="button" data-k="0">Sănătatea</button><button type="button" data-k="1">Salariul</button><button type="button" data-k="2">Like-urile</button><button type="button" data-k="3">Titlul de manager</button><button type="button" data-k="4">Umorul</button><button type="button" data-k="5">Apartamentul</button></div>
+ <div class="panel" id="so-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="schopenhauer-f-0009 schopenhauer-f-0010 schopenhauer-f-0011"><b>Reține</b><ul>
+ <li>Ce ești, ce ai, ce reprezinți; după o idee a lui Aristotel.</li>
+ <li>Ce ești contează cel mai mult: lumea fiecăruia e în capul lui.</li>
+ <li>Ce ești nu ți-l poate da sau lua nimeni.</li></ul></div>
+</section>
+
+<section class="ch" id="c4" data-ch="3">
+<div class="num">Capitolul 4</div>
+<h2>Sănătatea e aproape toată fericirea, iar seninătatea e plata pe loc.</h2>
+<p>Citatul cel mai cunoscut din carte: „Nouă zecimi din fericirea noastră se întemeiază numai pe sănătate.” Un cerșetor sănătos e mai fericit decât un rege bolnav. Concluzia practică: e o prostie să-ți dai sănătatea pentru bani, carieră sau faimă.</p>
+<p>Din sănătate crește <b>seninătatea</b>, buna dispoziție. E singurul bun care e direct fericire. Celelalte sunt ca un cec: valorează ceva doar dacă le poți încasa. Seninătatea e banul gata plătit. Când vine, primește-o, fără să te întrebi dacă ai motiv.</p>
+<p>Matei lucrează a treia lună până la 22:00 ca să termine un proiect. Schopenhauer i-ar spune că face un schimb prost.</p>
+<div class="note retine" data-fact-ids="schopenhauer-f-0012 schopenhauer-f-0013"><b>Reține</b><ul>
+ <li>Nouă zecimi din fericire stau în sănătate.</li>
+ <li>Seninătatea: banul gata plătit, nu cecul.</li></ul></div>
+</section>
+
+<section class="ch" id="c5" data-ch="4">
+<div class="num">Capitolul 5</div>
+<h2>Cine e bogat pe dinăuntru nu se plictisește, dar plătește cu sensibilitate.</h2>
+<p>Lipsa aduce durere; belșugul aduce plictiseală. Matei a scăpat de lipsă și a dat de al doilea dușman. Schopenhauer spune că singura apărare reală e <b>bogăția interioară</b>: gânduri, lecturi, interese care te țin ocupat fără nimic din afară. Pentru omul gol pe dinăuntru, timpul liber e o povară. Pentru cel bogat pe dinăuntru, e chiar fructul vieții.</p>
+<p>Omul fără nevoi spirituale e numit <b>filistin</b>. El caută totul în afară: petreceri, cumpărături, distracție. Schopenhauer e dur: spune că fiecare e cu atât mai sociabil cu cât e mai sărac pe dinăuntru. Și recunoaște prețul: mintea vie simte și durerea mai tare.</p>
+<div class="card">
+ <h3 style="margin-top:0">Comutator: duminica lui Matei</h3>
+ <div class="row" id="du-btns"><button type="button" data-k="0">Ca un filistin</button><button type="button" data-k="1">Cu bogăție interioară</button></div>
+ <div class="ab" id="du"><div><h4>Ce face</h4><p></p></div><div><h4>Cum se simte luni</h4><p></p></div></div>
+</div>
+<div class="note retine" data-fact-ids="schopenhauer-f-0015 schopenhauer-f-0016 schopenhauer-f-0017 schopenhauer-f-0018 schopenhauer-f-0019"><b>Reține</b><ul>
+ <li>Bogăția interioară apără de plictiseală.</li>
+ <li>Filistinul: om fără nevoi spirituale.</li>
+ <li>Timpul liber, fructul existenței, dacă știi ce să faci cu el.</li>
+ <li>Inteligența aduce sensibilitate la durere.</li>
+ <li>Sociabilitatea e invers proporțională cu bogăția interioară (teză polemică).</li></ul></div>
+<div class="note disputat"><b>Interpretare</b>Teza despre sociabilitate e mai degrabă portretul autorului, un om singuratic și certăreț, decât o lege. Psihologia de azi leagă fericirea strâns de relațiile apropiate.</div>
+</section>
+
+<section class="ch" id="c6" data-ch="5">
+<div class="num">Capitolul 6</div>
+<h2>Mulțumirea nu ține de cât ai, ci de cât pretinzi.</h2>
+<p>Bogăția e ca apa de mare: cu cât bei mai mult, cu atât ți-e mai sete. Mulțumirea depinde de raportul dintre ce ai și ce pretinzi. Averea singură e ca numărătorul unei fracții fără numitor. Nu-ți lipsește ce nu ți-ai dorit niciodată. Iar când averea crește, cresc și pretențiile: bucuria unui câștig se stinge repede.</p>
+<p>Schopenhauer nu disprețuiește banii. Apără averea moștenită și păstrată: ea dă libertate și timp. El însuși a trăit din moștenire și i-a mulțumit tatălui pentru asta.</p>
+<div class="card">
+ <h3 style="margin-top:0">Simulator: fracția lui Matei</h3>
+ <label for="fr-a">Ce are (salariu, mii lei): <b id="fr-av"></b></label>
+ <input id="fr-a" type="range" min="2" max="20" step="1" value="8">
+ <label for="fr-p">Ce pretinde: <b id="fr-pv"></b></label>
+ <input id="fr-p" type="range" min="2" max="20" step="1" value="10">
+ <svg id="fr-svg" height="60" aria-hidden="true"></svg>
+ <div class="row"><button id="fr-year" type="button">Trece un an</button></div>
+ <div class="panel" id="fr-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="schopenhauer-f-0020 schopenhauer-f-0021 schopenhauer-f-0022 schopenhauer-f-0023"><b>Reține</b><ul>
+ <li>Bogăția, ca apa de mare; la fel faima.</li>
+ <li>Mulțumirea = raportul dintre ce ai și ce pretinzi.</li>
+ <li>Pretențiile cresc odată cu averea.</li>
+ <li>Averea păstrată dă independență.</li></ul></div>
+</section>
+
+<section class="ch" id="c7" data-ch="6">
+<div class="num">Capitolul 7</div>
+<h2>Părerea altora stă în capul lor, dar noi o plătim cu liniștea noastră.</h2>
+<p>Cele mai multe griji ale noastre vin din ce cred alții despre noi. Matei verifică de zece ori câte like-uri a primit poza din concediu. Schopenhauer ar spune că pune preț pe ceva ce nici măcar nu e al lui: e în capul altcuiva.</p>
+<p>Capitolul despre ce reprezinți desparte cu grijă patru lucruri: mândria, vanitatea, onoarea și faima. Pe drum, atacă duelul și „onoarea cavalerească”: o superstiție care pune o insultă mai presus de adevăr.</p>
+<div class="card">
+ <h3 style="margin-top:0">Comparator: patru feluri de a conta pentru alții</h3>
+ <div class="row" id="re-btns"><button type="button" data-k="0">Mândria</button><button type="button" data-k="1">Vanitatea</button><button type="button" data-k="2">Onoarea</button><button type="button" data-k="3">Faima</button></div>
+ <div class="ab" id="re"><div><h4>Ce este</h4><p></p></div><div><h4>Capcana</h4><p></p></div></div>
+</div>
+<div class="note retine" data-fact-ids="schopenhauer-f-0024 schopenhauer-f-0025 schopenhauer-f-0026 schopenhauer-f-0027 schopenhauer-f-0028 schopenhauer-f-0029 schopenhauer-f-0030 schopenhauer-f-0031"><b>Reține</b><ul>
+ <li>Majoritatea grijilor vin din părerea altora.</li>
+ <li>Mândria e convingere interioară; vanitatea cere confirmare.</li>
+ <li>Mândria națională, cea mai ieftină.</li>
+ <li>Onoarea: negativă, se păstrează, se pierde greu de recâștigat; contra duelului.</li>
+ <li>Faima operelor durează mai mult; cea târzie durează cel mai mult; contează meritul.</li></ul></div>
+</section>
+
+<section class="ch" id="c8" data-ch="7">
+<div class="num">Capitolul 8</div>
+<h2>Înțeleptul nu vânează plăceri, ci evită durerile.</h2>
+<p>Regula de bază vine de la Aristotel: omul prudent caută lipsa durerii, nu plăcerea. Motivul ține de felul în care simțim. Pentru Schopenhauer, fericirea e <b>negativă</b>: n-o simțim decât ca absență a durerii. Corpul sănătos nu-l simți; simți doar dintele care te doare.</p>
+<p>Din regulă decurg sfaturi concrete. Restrânge-ți cercul: cu cât ai mai puține proiecte și obligații, cu atât ai mai puține ocazii de necaz. Trăiește în prezent: fiecare zi e o mică viață. Ține-ți imaginația în frâu: nu clădi castele în aer. Ce s-a întâmplat, privește ca necesar: gândește înainte, nu după.</p>
+<div class="card">
+ <h3 style="margin-top:0">Experiment mental: trei alegeri ale lui Matei</h3>
+ <div class="row" id="ex-btns"><button type="button" data-k="0">Startup-ul</button><button type="button" data-k="1">Concediul</button><button type="button" data-k="2">Greșeala</button></div>
+ <p id="ex-q" style="margin:8px 0"></p>
+ <div class="row"><button id="ex-a" type="button"></button><button id="ex-b" type="button"></button></div>
+ <div class="panel" id="ex-out" aria-live="polite">Alege o variantă.</div>
+</div>
+<div class="note retine" data-fact-ids="schopenhauer-f-0032 schopenhauer-f-0033 schopenhauer-f-0034 schopenhauer-f-0035 schopenhauer-f-0040 schopenhauer-f-0041"><b>Reține</b><ul>
+ <li>Lipsa durerii, nu plăcerea (Aristotel).</li>
+ <li>Fericirea e negativă: simțim doar durerea.</li>
+ <li>Orizont restrâns; trăiește în prezent.</li>
+ <li>Fără castele în aer; trecutul, privit ca necesar.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să înțelegi că Schopenhauer cere să nu faci nimic. El cere să cântărești: un câștig posibil nu merită o suferință aproape sigură.</div>
+</section>
+
+<section class="ch" id="c9" data-ch="8">
+<div class="num">Capitolul 9</div>
+<h2>Cu ceilalți oameni, distanța potrivită se numește politețe.</h2>
+<p>Schopenhauer laudă singurătatea: numai singur poți fi pe de-a-ntregul tu, deci cine nu iubește singurătatea nu iubește nici libertatea. Dar oamenii nu pot trăi complet izolați. În al doilea volum al «Parerga», el povestește parabola porcilor spinoși: într-o zi de iarnă se strâng să se încălzească, se înțeapă, se depărtează, apoi le e frig. Până găsesc o distanță la care le e suportabil.</p>
+<p>Politețea e ca o căldură care înmoaie ceara: puțină amabilitate îi face îngăduitori chiar pe cei ostili. Iar sfatul cel mai rece: să nu iubești și să nu urăști e jumătate din înțelepciunea lumii; cealaltă jumătate, să nu spui nimic și să nu crezi nimic.</p>
+<div class="card">
+ <h3 style="margin-top:0">Simulator: porcii spinoși</h3>
+ <svg id="pc-svg" height="110" aria-hidden="true"></svg>
+ <label for="pc-r">Distanța dintre ei: <b id="pc-v"></b></label>
+ <input id="pc-r" type="range" min="0" max="100" step="5" value="10">
+ <div class="panel" id="pc-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="schopenhauer-f-0036 schopenhauer-f-0037 schopenhauer-f-0038 schopenhauer-f-0039"><b>Reține</b><ul>
+ <li>Singurătate = libertate.</li>
+ <li>Porcii spinoși (Parerga II): distanța potrivită e politețea.</li>
+ <li>Politețea e căldura care înmoaie ceara.</li>
+ <li>Nici iubire, nici ură; nimic spus, nimic crezut.</li></ul></div>
+</section>
+
+<section class="ch" id="c10" data-ch="9">
+<div class="num">Capitolul 10</div>
+<h2>Fiecare vârstă vede altă viață, iar sensul ei apare abia târziu.</h2>
+<p>Tânărul privește viața ca pe un roman care urmează să înceapă; viitorul pare nesfârșit. Bătrânul o vede scurtă. Timpul se accelerează odată cu vârsta: copilul trăiește zile lungi pentru că totul e nou, adultul vede anii semănând între ei. Primii patruzeci de ani dau textul, următorii treizeci comentariul: abia atunci înțelegi ce ai trăit. Bătrânețea are și un câștig: patimile se liniștesc.</p>
+<p>Ca joc, Schopenhauer dă fiecărui deceniu o planetă. Matei, la 34 de ani, e încă sub Marte.</p>
+<div class="card">
+ <h3 style="margin-top:0">Simulator: vârsta și planeta</h3>
+ <label for="ag-r">Vârsta: <b id="ag-v"></b></label>
+ <input id="ag-r" type="range" min="10" max="70" step="10" value="30">
+ <div class="panel" id="ag-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="schopenhauer-f-0042 schopenhauer-f-0043 schopenhauer-f-0044 schopenhauer-f-0045 schopenhauer-f-0046"><b>Reține</b><ul>
+ <li>Tinerețea: viitor nesfârșit; bătrânețea: viață scurtă.</li>
+ <li>40 de ani de text, 30 de comentariu.</li>
+ <li>Mercur, Venus, Marte, asteroizii, Jupiter, Saturn, Uranus.</li>
+ <li>Timpul se accelerează; patimile se liniștesc.</li></ul></div>
+</section>
+
+<section class="ch" id="arg" data-ch="10">
+<div class="num">Aplicat</div>
+<h2>Teza cărții rezistă la obiecții, dar nu la toate.</h2>
+<p>Harta de mai jos pune teza centrală alături de premisele ei, de obiecțiile cele mai serioase și de replicile posibile. Atinge fiecare nod.</p>
+<div class="card">
+ <div class="argmap" id="am">
+  <button type="button" class="teza" data-k="0"><b>Teză.</b> Înțeleptul caută lipsa durerii, nu plăcerea.</button>
+  <button type="button" data-k="1"><b>Premisa 1.</b> Fericirea e negativă: simțim doar durerea.</button>
+  <button type="button" data-k="2"><b>Premisa 2.</b> Ce ești contează mai mult decât ce ai sau ce reprezinți.</button>
+  <button type="button" class="ob" data-k="3"><b>Obiecție.</b> E o rețetă de mediocritate și de frică.</button>
+  <button type="button" class="rep" data-k="4"><b>Replică.</b> Nu interzice riscul, cere doar să fie cântărit.</button>
+  <button type="button" class="ob" data-k="5"><b>Obiecție.</b> Sunt sfaturile unui rentier.</button>
+  <button type="button" class="rep" data-k="6"><b>Replică.</b> Analiza pretențiilor merge la orice venit.</button>
+  <button type="button" class="ob" data-k="7"><b>Obiecție.</b> Relațiile sunt sursă de fericire, nu doar de durere.</button>
+ </div>
+ <div class="panel" id="am-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="schopenhauer-f-0047 schopenhauer-f-0048"><b>Reține</b><ul>
+ <li>Influență: Nietzsche («Schopenhauer ca educator», 1874), Wagner, Tolstoi, Thomas Mann, Freud, Wittgenstein.</li>
+ <li>Critica: contrastul dintre învățătura renunțării și viața autorului.</li></ul></div>
+</section>
+
+<section class="ch" id="recap" data-ch="11">
+<div class="num">Recapitulare</div>
+<h2>Investește în ce ești, cere puțin de la ce ai și aproape nimic de la ce cred alții.</h2>
+<div class="map">
+ <a href="#c1"><b>Omul</b><span>Danzig, Hegel, Parerga, faima târzie.</span></a>
+ <a href="#c2"><b>Compromisul</b><span>Eudemonologia și pendulul.</span></a>
+ <a href="#c3"><b>Trei bunuri</b><span>Ce ești, ce ai, ce reprezinți.</span></a>
+ <a href="#c4"><b>Sănătatea</b><span>Nouă zecimi; seninătatea plătită pe loc.</span></a>
+ <a href="#c5"><b>Plictiseala</b><span>Bogăția interioară, filistinul, timpul liber.</span></a>
+ <a href="#c6"><b>Ce ai</b><span>Apa de mare, fracția, pretențiile.</span></a>
+ <a href="#c7"><b>Ce reprezinți</b><span>Mândrie, vanitate, onoare, faimă.</span></a>
+ <a href="#c8"><b>Maxime</b><span>Lipsa durerii, prezentul, fără castele în aer.</span></a>
+ <a href="#c9"><b>Ceilalți</b><span>Singurătate, porci spinoși, politețe.</span></a>
+ <a href="#c10"><b>Vârstele</b><span>Text și comentariu; planetele.</span></a>
+</div>
+<p class="links">Pendulul lui Matei (cap. 2) → sănătatea dată pe proiect (cap. 4) → duminica goală (cap. 5) → mărirea care nu satură (cap. 6) → like-urile (cap. 7) → Marte la 34 de ani (cap. 10)</p>
+<button id="quiz" type="button">Exersează în Quiz</button>
+<h3>Surse</h3>
+<ol class="src">
+ <li>Arthur Schopenhauer, <i>Aphorismen zur Lebensweisheit</i>, în <i>Parerga und Paralipomena</i> I (1851).</li>
+ <li>Arthur Schopenhauer, <i>Aforisme asupra înțelepciunii în viață</i>, trad. Titu Maiorescu (1890).</li>
+ <li>Rüdiger Safranski, <i>Schopenhauer und die wilden Jahre der Philosophie</i> (1987).</li>
+ <li><a href="https://plato.stanford.edu/entries/schopenhauer/">Stanford Encyclopedia of Philosophy – Arthur Schopenhauer</a></li>
+ <li><a href="https://www.gutenberg.org/ebooks/47406">Project Gutenberg – Aphorismen zur Lebensweisheit (textul german)</a></li>
+</ol>
+</section>
+
+</main>
+<script>
+{
+const motion = () => document.documentElement.getAttribute('data-motion') || 'full';
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const widthOf = svg => Math.max(200, svg.getBoundingClientRect().width || 320);
+const press = (sel, btn) => $$(sel).forEach(b => b.setAttribute('aria-pressed', b === btn));
+const toggles = (sel, show) => $$(sel).forEach(b => b.addEventListener('click', () => { press(sel, b); show(+b.dataset.k); }));
+const bridge = window.MindScroll;
+
+/* ---------- animația principală: pendulul ---------- */
+// [centrul oscilației, amplitudinea] în radiani; minus = spre durere (stânga)
+const MAXA = 0.95;
+const HERO = [
+ [-0.75, 0.08, '<b>Lipsa.</b> Matei vrea o mărire și n-o are. Pendulul stă aproape de <b>durere</b>: dorința neîmplinită doare.'],
+ [0, 0.9, '<b>Împlinirea.</b> Primește mărirea. Bucuria ține cât trece pendulul prin mijloc: câteva clipe, nu o stare.'],
+ [0.75, 0.08, '<b>Obișnuința.</b> După două săptămâni, salariul nou e normal. Pendulul ajunge la <b>plictiseală</b>.'],
+ [0, 0.92, '<b>Dorința nouă.</b> Din plictis se naște altă dorință, și pendulul se întoarce spre durere. Ciclul reîncepe.'],
+ [0, 0.4, '<b>Bogăția interioară.</b> Lecturi, interese, gânduri proprii. Matei nu mai depinde doar de ce vine din afară: oscilația se micșorează.'],
+ [0, 0.08, '<b>Lipsa durerii.</b> Ținta înțeleptului: nu vârful plăcerii, ci liniștea din mijloc. Pendulul aproape stă.'],
+];
+const hs = $('#hero-svg'), hl = $('#hero-leg'), hn = $('#hero-num');
+let step = 0, playing = true, raf = 0, last = 0, ph = 0, heroVisible = true, stepTimer = 0, H = {}, cur = { c: HERO[0][0], a: HERO[0][1] };
+function drawHero() {
+ const W = widthOf(hs), cx = W / 2, cy = 20, L = Math.min(190, W * 0.5);
+ hs.innerHTML = '';
+ [[W * .2, 60, 70], [W * .75, 120, 90], [W * .45, 200, 110]].forEach(([x, y, r]) => el('ellipse', { cx: x, cy: y, rx: r, ry: r * .35, class: 'fog' }, hs));
+ const arc = a => [cx + L * Math.sin(a), cy + L * Math.cos(a)];
+ const [x1, y1] = arc(-MAXA), [x2, y2] = arc(MAXA);
+ el('path', { d: `M${x1} ${y1} A${L} ${L} 0 0 0 ${x2} ${y2}`, class: 'track' }, hs);
+ const [m1x, m1y] = arc(-.15), [m2x, m2y] = arc(.15);
+ el('path', { d: `M${m1x} ${m1y} A${L} ${L} 0 0 0 ${m2x} ${m2y}`, class: 'zone' }, hs);
+ H.lp = el('text', { x: 4, y: 40, 'text-anchor': 'start' }, hs); H.lp.textContent = 'Durere';
+ H.lb = el('text', { x: W - 4, y: 40, 'text-anchor': 'end' }, hs); H.lb.textContent = 'Plictis';
+ H.lm = el('text', { x: cx, y: cy + L + 36, 'text-anchor': 'middle' }, hs); H.lm.textContent = 'Liniște';
+ H.rod = el('line', { x1: cx, y1: cy, x2: cx, y2: cy + L, class: 'rod' }, hs);
+ el('circle', { cx, cy, r: 5, class: 'pivot' }, hs);
+ H.bob = el('circle', { r: 14, class: 'bob' }, hs);
+ H.cx = cx; H.cy = cy; H.L = L;
+ applyStep(); render();
+}
+function render() {
+ const a = Math.max(-MAXA, Math.min(MAXA, cur.c + cur.a * Math.sin(ph * 2.2))), x = H.cx + H.L * Math.sin(a), y = H.cy + H.L * Math.cos(a);
+ H.rod.setAttribute('x2', x.toFixed(1)); H.rod.setAttribute('y2', y.toFixed(1));
+ H.bob.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+ H.lp.setAttribute('class', a < -.45 ? 'lbl-on' : ''); H.lb.setAttribute('class', a > .45 ? 'lbl-on' : ''); H.lm.setAttribute('class', Math.abs(a) < .15 ? 'lbl-on' : '');
+}
+function applyStep() {
+ const [c, a, txt] = HERO[step];
+ hn.textContent = 'Pasul ' + (step + 1) + ' din ' + HERO.length;
+ hl.innerHTML = txt;
+ H.target = { c, a };
+ // fără mișcare continuă: poza fixă a pasului, cu oscilația la capăt
+ if (motion() !== 'full') { cur = { c, a }; ph = a > .3 ? Math.PI / 4.4 : 0; render(); }
+}
+function frame(ts) {
+ raf = 0;
+ if (!playing || !heroVisible || motion() !== 'full') return;
+ const dt = last ? Math.min(50, ts - last) : 16; last = ts; ph += dt / 1000;
+ const k = Math.min(1, dt / 600);
+ cur.c += (H.target.c - cur.c) * k; cur.a += (H.target.a - cur.a) * k;
+ render();
+ raf = requestAnimationFrame(frame);
+}
+const startLoop = () => { if (!raf && playing && heroVisible && motion() === 'full') { last = 0; raf = requestAnimationFrame(frame); } };
+function scheduleAuto() {
+ clearTimeout(stepTimer);
+ if (playing && heroVisible && motion() !== 'off') stepTimer = setTimeout(() => { step = (step + 1) % HERO.length; applyStep(); scheduleAuto(); }, 6000);
+}
+$('#hero-play').addEventListener('click', () => { playing = !playing; $('#hero-play').textContent = playing ? 'Pauză' : 'Pornește'; if (playing) { startLoop(); scheduleAuto(); } else clearTimeout(stepTimer); });
+$('#hero-next').addEventListener('click', () => { step = (step + 1) % HERO.length; applyStep(); if (playing) scheduleAuto(); });
+$('#hero-restart').addEventListener('click', () => { step = 0; applyStep(); if (playing) scheduleAuto(); });
+if (motion() === 'off') { playing = false; $('#hero-play').textContent = 'Pornește'; }
+
+/* ---------- steppere ---------- */
+function stepper(id, data) {
+ let i = 0; const S = $('#' + id + '-states');
+ data.forEach(([n]) => { const s = document.createElement('span'); s.textContent = n; S.appendChild(s); });
+ const show = () => { [...S.children].forEach((s, k) => s.className = k === i ? 'cur' : k < i ? 'was' : ''); $('#' + id + '-out').textContent = data[i][1]; $('#' + id + '-prev').disabled = i === 0; $('#' + id + '-next').disabled = i === data.length - 1; };
+ $('#' + id + '-prev').addEventListener('click', () => { if (i > 0) { i--; show(); } });
+ $('#' + id + '-next').addEventListener('click', () => { if (i < data.length - 1) { i++; show(); } });
+ show();
+}
+stepper('vi', [
+ ['1788', 'Se naște la Danzig, într-o familie de negustori bogați. Mama, Johanna, va deveni romancieră.'],
+ ['1805', 'Moare tatăl. Moștenirea îi va permite să trăiască fără slujbă toată viața.'],
+ ['1818', 'Termină «Lumea ca voință și reprezentare». Se vinde atât de prost încât o parte din tiraj e topită.'],
+ ['1820', 'Conferențiar la Berlin, își pune cursul la ora lui Hegel. Sala rămâne aproape goală.'],
+ ['1833', 'Se stabilește la Frankfurt. Trăiește singur, cu un pudel, după un program fix.'],
+ ['1851', '«Parerga și Paralipomena», cu «Aforismele» în primul volum. Publicul descoperă un scriitor clar și caustic.'],
+ ['1853', 'Articolul lui John Oxenford din «Westminster Review» îl face cunoscut în Anglia, apoi în Germania.'],
+ ['1860', 'Moare la Frankfurt, celebru. Faima lui crește în deceniile următoare.'],
+]);
+
+/* ---------- cap. 3: sortare ---------- */
+const SO = [
+ '<b>Ce ești.</b> Sănătatea ține de persoană, nu de cont sau de reputație. Și e cea mai importantă dintre toate.',
+ '<b>Ce ai.</b> Salariul e avere: poate crește, poate scădea, poate fi pierdut. Mulțumirea pe care o dă depinde de pretenții.',
+ '<b>Ce reprezinți.</b> Like-urile sunt părerea altora, adică ceva ce există în capul lor, nu în al tău.',
+ '<b>Ce reprezinți.</b> Rangul e o valoare convențională: contează doar cât timp ceilalți îl recunosc.',
+ '<b>Ce ești.</b> Temperamentul vesel e parte din personalitate și duce direct la seninătate, banul gata plătit al fericirii.',
+ '<b>Ce ai.</b> Locuința e avere. Utilă, chiar valoroasă pentru independență, dar nu schimbă cine ești.',
+];
+toggles('#so-btns button', k => $('#so-out').innerHTML = SO[k]);
+
+/* ---------- cap. 5: duminica ---------- */
+const DU = [
+ ['Mall, apoi trei ore de seriale, apoi scroll până la 1 noaptea. Caută ceva care să-l scoată din el însuși.', 'Obosit și vag nemulțumit. Duminica a trecut fără să rămână nimic din ea.'],
+ ['O plimbare lungă, o carte despre istoria Clujului, o oră la chitară. Timpul e al lui, nu ceva de omorât.', 'Odihnit. Nu fericit în sens mare, dar fără gol: exact ținta lui Schopenhauer.'],
+];
+toggles('#du-btns button', k => $$('#du > div').forEach((d, i) => d.querySelector('p').textContent = DU[k][i]));
+
+/* ---------- cap. 6: fracția ---------- */
+const fa = $('#fr-a'), fp = $('#fr-p'), fsvg = $('#fr-svg');
+function frShow() {
+ const a = +fa.value, p = +fp.value, r = a / p, W = widthOf(fsvg), sc = v => v / 20 * (W - 4);
+ $('#fr-av').textContent = a; $('#fr-pv').textContent = p;
+ fsvg.innerHTML = '';
+ el('rect', { x: 0, y: 6, width: sc(p), height: 18, rx: 4, class: 'bar' }, fsvg);
+ el('rect', { x: 0, y: 30, width: sc(a), height: 18, rx: 4, class: 'bar2' }, fsvg);
+ el('text', { x: Math.min(sc(p) + 6, W - 70), y: 20 }, fsvg).textContent = 'pretinde';
+ el('text', { x: Math.min(sc(a) + 6, W - 70), y: 44 }, fsvg).textContent = 'are';
+ const why = r < .8 ? 'Pretinde mult peste ce are: simte lipsa, deci durere. Nu contează că suma e mare în absolut.'
+  : r <= 1.15 ? 'Are cam cât pretinde: mulțumit. Observă că se poate ajunge aici și cu mai puțin, cu pretenții mai mici.'
+  : 'Are peste ce pretinde: mulțumire, dar numai până se obișnuiește. Apasă „Trece un an”.';
+ $('#fr-out').innerHTML = `<b>Raport: ${r.toFixed(2).replace('.', ',')}.</b> ${why}`;
+}
+fa.addEventListener('input', frShow); fp.addEventListener('input', frShow);
+$('#fr-year').addEventListener('click', () => { fp.value = Math.min(20, +fa.value + 2); frShow(); $('#fr-out').innerHTML += ' <b>Un an mai târziu:</b> pretențiile au urcat peste noul venit.'; });
+
+/* ---------- cap. 7: comparator ---------- */
+const RE = [
+ ['Convingerea fermă că ai o anumită valoare, într-o privință anume. Vine din tine.', 'Mândria națională: cea mai ieftină. Cine n-are calități proprii le împrumută de la milioane de alții.'],
+ ['Dorința ca alții să-ți dea convingerea că valorezi ceva. Are nevoie de public.', 'Nu se satură niciodată: aplauzele de azi nu ajung pentru mâine.'],
+ ['Părerea celorlalți că ești de încredere și respecți regulile. Negativă: o păstrezi, nu o câștigi.', 'Pierdută o dată, se recâștigă foarte greu. „Onoarea cavalerească” și duelul o transformă în superstiție.'],
+ ['Recunoașterea a ceva ce ai făcut. Faima operelor durează mai mult decât a faptelor; cea care vine târziu durează cel mai mult.', 'Valoarea e în merit, nu în faimă. Faima fără merit e o umbră; ca bogăția, cu cât o bei, cu atât ți-e mai sete.'],
+];
+toggles('#re-btns button', k => $$('#re > div').forEach((d, i) => d.querySelector('p').textContent = RE[k][i]));
+
+/* ---------- cap. 8: experiment ---------- */
+const EX = [
+ ['Un prieten îl cheamă pe Matei să-și lase slujba pentru un startup. Câștig posibil mare, risc mare.', 'Accept imediat', 'Cântăresc pierderile',
+  'Schopenhauer ar fi prudent: un câștig posibil nu merită o suferință probabilă. Imaginația pictează succesul; realitatea aduce mai des eșecul. Nu e un „nu” automat, e un calcul al durerii.',
+  'Exact metoda cărții: întâi ce poți pierde, apoi ce poți câștiga. Dacă pierderea e suportabilă, riscul poate fi rezonabil.'],
+ ['Matei are două săptămâni de concediu. Poate face un tur cu 9 orașe sau poate sta la munte, într-un singur loc.', 'Turul cu 9 orașe', 'Muntele',
+  'Mai multe experiențe, dar și mai multe ocazii de oboseală, întârzieri și dezamăgiri. Plăcerea căutată activ aduce, adesea, durere.',
+  'Orizont restrâns, puține lucruri de mers prost, timp liber pentru tine. Exact sfatul despre cercul restrâns.'],
+ ['Matei a vândut acțiuni cu o lună înainte să se dubleze. Se gândește la asta în fiecare seară.', 'Mă tot gândesc ce trebuia făcut', 'Accept ca necesar',
+  'Chinul lui „dacă aș fi făcut altfel” adaugă o a doua durere peste prima, fără să schimbe nimic.',
+  'Ce s-a întâmplat nu mai poate fi altfel. Lecția se învață o dată, apoi trecutul se lasă în pace.'],
+];
+let ex = 0;
+function exShow() { const d = EX[ex]; $('#ex-q').textContent = d[0]; $('#ex-a').textContent = d[1]; $('#ex-b').textContent = d[2]; $('#ex-a').setAttribute('aria-pressed', false); $('#ex-b').setAttribute('aria-pressed', false); $('#ex-out').textContent = 'Alege o variantă.'; }
+toggles('#ex-btns button', k => { ex = k; exShow(); });
+$('#ex-a').addEventListener('click', () => { press('#ex-a,#ex-b', $('#ex-a')); $('#ex-out').textContent = EX[ex][3]; });
+$('#ex-b').addEventListener('click', () => { press('#ex-a,#ex-b', $('#ex-b')); $('#ex-out').textContent = EX[ex][4]; });
+
+/* ---------- cap. 9: porcii spinoși ---------- */
+const pc = $('#pc-r'), pcs = $('#pc-svg');
+function porc(x, y, s) {
+ const g = el('g', { transform: `translate(${x.toFixed(1)} ${y})` }, pcs);
+ for (let i = 0; i < 11; i++) { const a = Math.PI * (0.05 + i * 0.09); el('line', { x1: -Math.cos(a) * 16, y1: -Math.sin(a) * 12, x2: -Math.cos(a) * 28, y2: -Math.sin(a) * 26, class: 'quill' }, g); }
+ el('ellipse', { cx: 0, cy: 0, rx: 22, ry: 16, class: 'body' }, g);
+ return g;
+}
+function pcShow() {
+ const d = +pc.value, W = widthOf(pcs), gap = 30 + d / 100 * (W / 2 - 60);
+ pcs.innerHTML = '';
+ porc(W / 2 - gap, 60); porc(W / 2 + gap, 60);
+ $('#pc-v').textContent = d < 30 ? 'aproape' : d > 70 ? 'departe' : 'potrivită';
+ $('#pc-out').innerHTML = d < 30 ? '<b>Se înțeapă.</b> Prea aproape: obligații, certuri, lipsa libertății.'
+  : d > 70 ? '<b>Le e frig.</b> Prea departe: izolare. Doar cine are multă căldură proprie rezistă aici.'
+  : '<b>Politețea.</b> Destul de aproape cât să se încălzească, destul de departe cât să nu se rănească.';
+}
+pc.addEventListener('input', pcShow);
+
+/* ---------- cap. 10: vârste ---------- */
+const AG = {
+ 10: ['Mercur', 'Iute, ușor de distras de mărunțișuri, dar învață mult și repede.'],
+ 20: ['Venus', 'Iubirea și atracția stăpânesc totul.'],
+ 30: ['Marte', 'Puternic, aprig, îndrăzneț, combativ.'],
+ 40: ['asteroizii', 'Ceres, Vesta, Pallas, Juno: utilul, casa proprie, cunoașterea necesară și soția. Viața se lățește.'],
+ 50: ['Jupiter', 'Experiență și autoritate. Nu mai vrea să i se poruncească; acum poruncește el, în sfera lui.'],
+ 60: ['Saturn', 'Greutatea, încetineala și tenacitatea plumbului.'],
+ 70: ['Uranus', 'Ultima planetă: aici, glumește el, se pleacă la cer.'],
+};
+function agShow() {
+ const v = +$('#ag-r').value, [p, t] = AG[v];
+ $('#ag-v').textContent = v + ' de ani';
+ $('#ag-out').innerHTML = `<b>${p}.</b> ${t} <br>${v <= 40 ? 'Încă scrii <b>textul</b> vieții.' : 'Acum scrii <b>comentariul</b>: înțelegi ce a însemnat textul.'}`;
+}
+$('#ag-r').addEventListener('input', agShow);
+
+/* ---------- argumente ---------- */
+const AM = [
+ 'Formulată de Aristotel, adoptată de Schopenhauer ca regulă de bază. Nu spune „fugi de viață”, ci „nu-ți măsura viața după vârfurile plăcerii”.',
+ 'Durerea se simte pozitiv, plăcerea doar ca încetare a unei dureri sau a unei lipse. Dacă e așa, a urmări plăcerea e a urmări ceva ce nu se poate păstra.',
+ 'Ce ești te însoțește peste tot; averea și părerea altora pot dispărea mâine. Investiția sigură e în ce nu ți se poate lua.',
+ 'Critica clasică, inclusiv a lui Nietzsche, care s-a despărțit de maestrul lui: o viață care evită durerea evită și creșterea, iubirea, opera.',
+ 'Schopenhauer cere doar ca riscul să fie cântărit lucid, nu pictat de imaginație. Iar el însuși vede în opera de geniu o valoare mai mare decât liniștea.',
+ 'Schopenhauer a trăit din moștenire și cere independență financiară ca bază a liniștii. Pentru cine muncește 10 ore pe zi ca să supraviețuiască, sfatul sună gol.',
+ 'Fracția dintre ce ai și ce pretinzi funcționează la orice nivel de venit; iar avertismentele despre sănătate, invidie și părerea altora nu costă nimic.',
+ 'Aici replica e slabă. Cercetarea de azi arată că relațiile apropiate sunt unul dintre cei mai buni predictori ai bunăstării. Parabola porcilor spinoși e mai nuanțată decât lauda singurătății.',
+];
+$$('#am button').forEach(b => b.addEventListener('click', () => { press('#am button', b); $('#am-out').textContent = AM[+b.dataset.k]; }));
+
+/* ---------- desen, capitole, punte ---------- */
+function drawAll() { drawHero(); frShow(); pcShow(); }
+let lastW = 0;
+new ResizeObserver(() => { const w = document.body.clientWidth; if (w !== lastW) { lastW = w; drawAll(); } }).observe(document.body);
+drawAll(); agShow(); exShow();
+['#so-btns', '#du-btns', '#re-btns', '#ex-btns', '#am'].forEach(s => $$(s + ' button')[0].click());
+
+new IntersectionObserver(es => es.forEach(e => {
+ heroVisible = e.isIntersecting;
+ if (heroVisible) { startLoop(); scheduleAuto(); } else { clearTimeout(stepTimer); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+})).observe($('#hero'));
+
+const chs = $$('section.ch');
+if (bridge && bridge.chapter) {
+ const chObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) bridge.chapter(+e.target.dataset.ch, chs.length); }), { rootMargin: '0px 0px -60% 0px' });
+ chs.forEach(c => chObs.observe(c));
+}
+if (bridge && bridge.openQuiz) $('#quiz').addEventListener('click', () => bridge.openQuiz());
+else $('#quiz').hidden = true;
+}
+</script>
+</body>
+</html>
