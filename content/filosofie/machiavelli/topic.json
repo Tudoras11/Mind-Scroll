@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "machiavelli",
+  "domainId": "filosofie",
+  "title": "Principele",
+  "subtitle": "Niccolò Machiavelli",
+  "emoji": "👑",
+  "order": 3,
+  "theme": {
+    "palette": {
+      "primary": "#9E1B1B",
+      "accent": "#C9A227",
+      "background": "#F4ECDD",
+      "surface": "#FBF6EC",
+      "onBackground": "#2A1A14",
+      "onSurface": "#2A1A14"
+    },
+    "font": "serif-renaissance",
+    "background": {
+      "key": "renaissance",
+      "speed": 0.8,
+      "density": 1.0
+    },
+    "particle": "sparks"
+  },
+  "attribution": [
+    "Niccolò Machiavelli, «Principele» (Il Principe, scris în 1513, tipărit în 1532)",
+    "Isaiah Berlin, «The Originality of Machiavelli» (1972)"
+  ]
+}

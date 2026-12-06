@@ -1,0 +1,729 @@
+{
+  "questions": [
+    {
+      "id": "machiavelli-q-0001",
+      "type": "mcq",
+      "prompt": "Ce funcție a avut Machiavelli între 1498 și 1512?",
+      "options": [
+        "Cardinal",
+        "Secretar al Cancelariei a Doua a Florenței",
+        "Duce de Urbino",
+        "Comandant de mercenari"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Diplomat și funcționar al republicii florentine.",
+      "factIds": [
+        "machiavelli-f-0001",
+        "machiavelli-f-0002"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "machiavelli-q-0002",
+      "type": "mcq",
+      "prompt": "Ce s-a întâmplat cu Machiavelli în 1513?",
+      "options": [
+        "A devenit papă",
+        "A fost închis și torturat, apoi eliberat prin amnistie",
+        "A fugit în Franța",
+        "A condus Florența"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Bănuit de complot împotriva familiei Medici.",
+      "factIds": [
+        "machiavelli-f-0004"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "machiavelli-q-0003",
+      "type": "fill",
+      "prompt": "Cui îi descrie Machiavelli, într-o scrisoare din 1513, serile petrecute cu anticii?",
+      "answers": [
+        "Vettori",
+        "Francesco Vettori"
+      ],
+      "hint": "prieten, ambasador la Roma",
+      "explanation": "Scrisoarea din 10 decembrie 1513.",
+      "factIds": [
+        "machiavelli-f-0005"
+      ]
+    },
+    {
+      "id": "machiavelli-q-0004",
+      "type": "mcq",
+      "prompt": "Care era titlul inițial, în latină?",
+      "options": [
+        "De Re Publica",
+        "De Principatibus",
+        "Il Principe Novo",
+        "De Monarchia"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "„Despre principate”.",
+      "factIds": [
+        "machiavelli-f-0006"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "machiavelli-q-0005",
+      "type": "fill",
+      "prompt": "Câte capitole are „Principele”?",
+      "answers": [
+        "26",
+        "douăzeci și șase"
+      ],
+      "hint": "peste douăzeci",
+      "explanation": "26 de capitole scurte.",
+      "factIds": [
+        "machiavelli-f-0006",
+        "machiavelli-f-0009"
+      ]
+    },
+    {
+      "id": "machiavelli-q-0006",
+      "type": "mcq",
+      "prompt": "Cui e dedicat „Principele”?",
+      "options": [
+        "Lui Cesare Borgia",
+        "Lui Lorenzo de' Medici, duce de Urbino",
+        "Papei Leon al X-lea",
+        "Regelui Franței"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Spera la o funcție; n-a primit-o.",
+      "factIds": [
+        "machiavelli-f-0007"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "machiavelli-q-0007",
+      "type": "mcq",
+      "prompt": "Când a fost tipărită cartea?",
+      "options": [
+        "1513",
+        "1527",
+        "1532",
+        "1559"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Postum, în 1532; în 1559 a intrat pe Index.",
+      "factIds": [
+        "machiavelli-f-0008"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "machiavelli-q-0008",
+      "type": "mcq",
+      "prompt": "De ce se păstrează ușor un principat ereditar?",
+      "options": [
+        "Are armată mai mare",
+        "Oamenii sunt obișnuiți cu familia domnitoare",
+        "E mai bogat",
+        "E aliat cu papa"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Obișnuința face supunerea firească.",
+      "factIds": [
+        "machiavelli-f-0010"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "machiavelli-q-0009",
+      "type": "mcq",
+      "prompt": "Ce recomandă Machiavelli pentru un teritoriu cucerit cu altă limbă și alte obiceiuri?",
+      "options": [
+        "Să fie lăsat în pace",
+        "Principele să se mute acolo sau să trimită colonii",
+        "Să fie vândut",
+        "Să fie condus de mercenari"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Coloniile sunt mai ieftine decât garnizoanele.",
+      "factIds": [
+        "machiavelli-f-0011"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "machiavelli-q-0010",
+      "type": "mcq",
+      "prompt": "Ce înseamnă virtù la Machiavelli?",
+      "options": [
+        "Virtute morală creștină",
+        "Energie, pricepere, curaj de a acționa",
+        "Noroc",
+        "Credință"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Nu e morală, e capacitate.",
+      "factIds": [
+        "machiavelli-f-0013"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "machiavelli-q-0011",
+      "type": "mcq",
+      "prompt": "Ce le-a dat norocul lui Moise, Cirus, Romulus și Tezeu?",
+      "options": [
+        "Totul",
+        "Doar ocazia",
+        "Armate",
+        "Nimic"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Restul a fost virtù.",
+      "factIds": [
+        "machiavelli-f-0014"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "machiavelli-q-0012",
+      "type": "mcq",
+      "prompt": "Ce spune Machiavelli despre profeți?",
+      "options": [
+        "Toți pier",
+        "Cei înarmați au învins, cei neînarmați au pierit",
+        "Cei neînarmați durează mai mult",
+        "Profeții nu contează în politică"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Exemplul lui Savonarola.",
+      "factIds": [
+        "machiavelli-f-0015"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "machiavelli-q-0013",
+      "type": "fill",
+      "prompt": "Ce călugăr florentin e exemplul de „profet neînarmat”?",
+      "answers": [
+        "Savonarola",
+        "Girolamo Savonarola"
+      ],
+      "hint": "ars pe rug în 1498",
+      "explanation": "A căzut când oamenii au încetat să-l creadă.",
+      "factIds": [
+        "machiavelli-f-0015"
+      ]
+    },
+    {
+      "id": "machiavelli-q-0014",
+      "type": "mcq",
+      "prompt": "Ce face Cesare Borgia cu Remirro de Orco?",
+      "options": [
+        "Îl promovează",
+        "Îl execută și îi expune trupul în piața din Cesena",
+        "Îl exilează",
+        "Îl iartă"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ca ura pentru asprimea lui să nu cadă pe Borgia.",
+      "factIds": [
+        "machiavelli-f-0017"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "machiavelli-q-0015",
+      "type": "mcq",
+      "prompt": "Ce greșeală îi reproșează Machiavelli lui Borgia?",
+      "options": [
+        "Că a avut încredere în mercenari",
+        "Că a lăsat să fie ales papă Iulius al II-lea",
+        "Că a fost prea blând",
+        "Că a atacat Florența"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Un dușman devenit papă.",
+      "factIds": [
+        "machiavelli-f-0019"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "machiavelli-q-0016",
+      "type": "mcq",
+      "prompt": "Ce câștigă, după Machiavelli, cine ajunge la putere prin crimă, ca Agatocle?",
+      "options": [
+        "Putere și glorie",
+        "Putere, dar nu glorie",
+        "Nici putere, nici glorie",
+        "Doar glorie"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Puterea se poate lua prin crimă; gloria nu.",
+      "factIds": [
+        "machiavelli-f-0020"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "machiavelli-q-0017",
+      "type": "mcq",
+      "prompt": "Cum se folosește „bine” cruzimea, după capitolul 8?",
+      "options": [
+        "Puțin câte puțin",
+        "O singură dată, toată deodată, apoi încetează",
+        "Doar împotriva străinilor",
+        "Niciodată"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Binefacerile, invers, se dau treptat.",
+      "factIds": [
+        "machiavelli-f-0021"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "machiavelli-q-0018",
+      "type": "mcq",
+      "prompt": "De ce e mai sigur un principe sprijinit de popor decât unul sprijinit de cei mari?",
+      "options": [
+        "Poporul e mai bogat",
+        "Poporul vrea doar să nu fie asuprit, cei mari vor să asuprească",
+        "Poporul are armată",
+        "Cei mari sunt puțini"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Dorințele poporului sunt mai ușor de mulțumit.",
+      "factIds": [
+        "machiavelli-f-0022"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "machiavelli-q-0019",
+      "type": "mcq",
+      "prompt": "Care sunt, după Machiavelli, temeliile oricărui stat?",
+      "options": [
+        "Religia și familia",
+        "Legile bune și armele bune",
+        "Banii și alianțele",
+        "Nobilimea și Biserica"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Iar fără arme bune nu există legi bune.",
+      "factIds": [
+        "machiavelli-f-0023"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "machiavelli-q-0020",
+      "type": "mcq",
+      "prompt": "De ce sunt mercenarii periculoși?",
+      "options": [
+        "Sunt prea scumpi",
+        "Au doar soldă, nu loialitate; curajoși în pace, lași în război",
+        "Sunt prea bine pregătiți",
+        "Vorbesc altă limbă"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Machiavelli le atribuie ruina Italiei.",
+      "factIds": [
+        "machiavelli-f-0024"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "machiavelli-q-0021",
+      "type": "mcq",
+      "prompt": "De ce sunt trupele auxiliare și mai rele?",
+      "options": [
+        "Pentru că lipsesc",
+        "Dacă pierzi, ești înfrânt; dacă învingi, ești prizonierul lor",
+        "Pentru că sunt prost plătite",
+        "Pentru că nu ascultă de nimeni"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Doar armele proprii sunt sigure.",
+      "factIds": [
+        "machiavelli-f-0025"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "machiavelli-q-0022",
+      "type": "mcq",
+      "prompt": "Ce e „adevărul efectiv” din capitolul 15?",
+      "options": [
+        "Revelația divină",
+        "Cum stau lucrurile de fapt, nu cum ar trebui să stea",
+        "Adevărul istoric",
+        "Opinia poporului"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ruptura cu republicile imaginate.",
+      "factIds": [
+        "machiavelli-f-0027",
+        "machiavelli-f-0028"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "machiavelli-q-0023",
+      "type": "mcq",
+      "prompt": "Ce reputație recomandă Machiavelli: de generos sau de zgârcit?",
+      "options": [
+        "De generos, mereu",
+        "De zgârcit, care nu aduce ura",
+        "Niciuna",
+        "Depinde de vreme"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Generozitatea ostentativă duce la taxe și ură.",
+      "factIds": [
+        "machiavelli-f-0029"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "machiavelli-q-0024",
+      "type": "mcq",
+      "prompt": "Dacă nu poate fi și iubit, și temut, ce alege principele?",
+      "options": [
+        "Iubirea",
+        "Frica",
+        "Indiferența",
+        "Ura"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Iubirea se rupe când le convine oamenilor; frica nu.",
+      "factIds": [
+        "machiavelli-f-0030",
+        "machiavelli-f-0031"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "machiavelli-q-0025",
+      "type": "mcq",
+      "prompt": "Cum evită principele să fie urât?",
+      "options": [
+        "Dând petreceri",
+        "Nu se atinge de averile și de femeile supușilor",
+        "Ascunzându-se",
+        "Iertând pe toată lumea"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Oamenii uită mai repede moartea tatălui decât pierderea moștenirii.",
+      "factIds": [
+        "machiavelli-f-0032"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "machiavelli-q-0026",
+      "type": "mcq",
+      "prompt": "Ce exemplu dă Machiavelli pentru o armată imensă ținută unită prin cruzime?",
+      "options": [
+        "Scipio",
+        "Hanibal",
+        "Cezar",
+        "Alexandru"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Scipio, prea îngăduitor, a avut o răscoală.",
+      "factIds": [
+        "machiavelli-f-0033"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "machiavelli-q-0027",
+      "type": "mcq",
+      "prompt": "De ce trebuie principele să fie și vulpe, și leu?",
+      "options": [
+        "Vulpea vede capcanele, leul sperie lupii",
+        "Vulpea e rapidă, leul e frumos",
+        "Pentru vânătoare",
+        "E doar o metaforă religioasă"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Legea și forța, combinate.",
+      "factIds": [
+        "machiavelli-f-0034"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "machiavelli-q-0028",
+      "type": "mcq",
+      "prompt": "Ce trebuie principele să pară, după capitolul 18?",
+      "options": [
+        "Crud și temut",
+        "Milos, de cuvânt, uman, cinstit, religios",
+        "Bogat",
+        "Modest"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Oamenii judecă după ochi și după rezultat.",
+      "factIds": [
+        "machiavelli-f-0036"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "machiavelli-q-0029",
+      "type": "mcq",
+      "prompt": "Apare formula „scopul scuză mijloacele” în „Principele”?",
+      "options": [
+        "Da, în capitolul 18",
+        "Da, în dedicație",
+        "Nu, e o simplificare de mai târziu",
+        "Da, în capitolul 26"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Machiavelli spune doar că lumea judecă principii după rezultat.",
+      "factIds": [
+        "machiavelli-f-0037"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "machiavelli-q-0030",
+      "type": "mcq",
+      "prompt": "Care e cea mai bună fortăreață, după Machiavelli?",
+      "options": [
+        "Zidurile groase",
+        "Să nu fii urât de popor",
+        "Armata de mercenari",
+        "Alianța cu papa"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Zidurile nu apără un principe urât.",
+      "factIds": [
+        "machiavelli-f-0038"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "machiavelli-q-0031",
+      "type": "mcq",
+      "prompt": "Ce spune Machiavelli despre neutralitate?",
+      "options": [
+        "E cea mai sigură",
+        "Neutrul e prada învingătorului și disprețuit de învins",
+        "E recomandată principilor mici",
+        "Nu o discută"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Exemplul lui Ferdinand de Aragon și sfatul de a lua partea cuiva.",
+      "factIds": [
+        "machiavelli-f-0039"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "machiavelli-q-0032",
+      "type": "mcq",
+      "prompt": "Cu ce compară Machiavelli fortuna?",
+      "options": [
+        "Cu un munte",
+        "Cu un râu care inundă, împotriva căruia construiești diguri",
+        "Cu un joc de zaruri",
+        "Cu vremea"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Controlează cam jumătate; restul e al nostru.",
+      "factIds": [
+        "machiavelli-f-0041"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "machiavelli-q-0033",
+      "type": "mcq",
+      "prompt": "Ce recomandă capitolul 25 în fața fortunei?",
+      "options": [
+        "Prudența mereu",
+        "Mai bine impetuos decât prudent",
+        "Resemnarea",
+        "Rugăciunea"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Fortuna îi preferă pe cei îndrăzneți, spune Machiavelli.",
+      "factIds": [
+        "machiavelli-f-0042"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "machiavelli-q-0034",
+      "type": "mcq",
+      "prompt": "Cu ce se încheie cartea?",
+      "options": [
+        "Cu o rugăciune",
+        "Cu un apel la eliberarea Italiei și versuri de Petrarca",
+        "Cu o listă de reguli",
+        "Cu moartea lui Borgia"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Capitolul 26.",
+      "factIds": [
+        "machiavelli-f-0043"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "machiavelli-q-0035",
+      "type": "mcq",
+      "prompt": "Ce arată „Discursurile” despre Titus Livius?",
+      "options": [
+        "Că Machiavelli prefera monarhia absolută",
+        "Că Machiavelli prefera republica",
+        "Că renunțase la politică",
+        "Că era religios"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "De aici dezbaterea despre intenția „Principelui”.",
+      "factIds": [
+        "machiavelli-f-0044"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "machiavelli-q-0036",
+      "type": "mcq",
+      "prompt": "Cine a scris un „Anti-Machiavel”?",
+      "options": [
+        "Rousseau",
+        "Frederic cel Mare",
+        "Voltaire singur",
+        "Isaiah Berlin"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "În 1740, publicat cu ajutorul lui Voltaire.",
+      "factIds": [
+        "machiavelli-f-0045"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "machiavelli-q-0037",
+      "type": "order",
+      "prompt": "Pune în ordine viața lui Machiavelli:",
+      "items": [
+        "Nașterea la Florența",
+        "Secretar al Cancelariei a Doua",
+        "Înfrângerea de la Prato și revenirea familiei Medici",
+        "Închisoarea și scrierea „Principelui”",
+        "Moartea",
+        "Tipărirea „Principelui”"
+      ],
+      "explanation": "1469, 1498, 1512, 1513, 1527, 1532.",
+      "factIds": [
+        "machiavelli-f-0001",
+        "machiavelli-f-0003",
+        "machiavelli-f-0004",
+        "machiavelli-f-0005",
+        "machiavelli-f-0008"
+      ]
+    },
+    {
+      "id": "machiavelli-q-0038",
+      "type": "order",
+      "prompt": "Pune în ordine părțile cărții:",
+      "items": [
+        "Tipurile de principate",
+        "Armatele",
+        "Calitățile principelui",
+        "Italia și fortuna"
+      ],
+      "explanation": "Cap. 1–11, 12–14, 15–23, 24–26.",
+      "factIds": [
+        "machiavelli-f-0009"
+      ]
+    },
+    {
+      "id": "machiavelli-q-0039",
+      "type": "order",
+      "prompt": "Pune în ordine strategia lui Borgia în Romagna:",
+      "items": [
+        "Îl numește pe dur Remirro de Orco",
+        "Remirro impune ordinea",
+        "Asprimea lui naște ură",
+        "Borgia îl execută public la Cesena",
+        "Poporul e mulțumit și uimit"
+      ],
+      "explanation": "Ura cade pe ministru, meritul rămâne la principe.",
+      "factIds": [
+        "machiavelli-f-0017"
+      ]
+    }
+  ]
+}

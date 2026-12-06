@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Principele — cursul</title>
+<style>
+*{box-sizing:border-box}
+html{background:var(--background);color:var(--on-background);font:17px/1.6 var(--font-body,Georgia,serif);-webkit-text-size-adjust:100%}
+html[data-motion="full"]{scroll-behavior:smooth}
+html[data-motion="off"] *{transition:none!important;animation:none!important}
+html[data-motion="reduced"] *{transition-duration:.15s!important}
+body{margin:0;padding:0 16px 24px;overflow-x:hidden}
+main{max-width:840px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display,Georgia,serif);line-height:1.25}
+h1{font-size:30px;margin:24px 0 4px;color:var(--primary)}
+h2{font-size:22px;margin:0 0 12px;color:var(--primary)}
+h3{font-size:18px;margin:20px 0 8px}
+p{margin:0 0 12px}
+.sub{font-size:15px;opacity:.85;margin:0 0 16px}
+a{color:var(--primary)}
+.card{background:var(--surface);color:var(--on-surface);border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:12px;padding:16px;margin:16px 0;box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--accent) 10%,transparent)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.kpi{background:var(--surface);color:var(--on-surface);border-radius:12px;padding:12px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}
+.kpi b{display:block;font-size:26px;color:var(--primary);line-height:1.2}
+.kpi span{font-size:14px;line-height:1.35;display:block}
+button{font:inherit;font-size:15px;color:var(--on-surface);min-height:48px;min-width:48px;padding:0 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 55%,transparent);background:color-mix(in srgb,var(--primary) 6%,var(--surface));cursor:pointer;transition:background .2s,opacity .2s}
+button[aria-pressed="true"]{background:var(--primary);color:var(--surface);border-color:var(--primary)}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.toc a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:24px;background:var(--surface);color:var(--on-surface);text-decoration:none;font-size:15px;border:1px solid color-mix(in srgb,var(--accent) 50%,transparent)}
+section.ch{padding-top:28px;margin-top:12px;border-top:1px solid color-mix(in srgb,var(--on-background) 15%,transparent)}
+.num{font-family:var(--font-mono,monospace);font-size:14px;color:var(--primary);letter-spacing:.05em}
+.note{border-radius:10px;padding:12px 14px;margin:16px 0;font-size:16px}
+.note b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:2px 0}
+.retine{background:color-mix(in srgb,var(--primary) 7%,var(--surface));border-left:4px solid var(--primary);color:var(--on-surface)}
+.retine b{color:var(--primary)}
+.gresit{background:color-mix(in srgb,var(--accent) 22%,var(--surface));border-left:4px solid var(--accent);color:var(--on-surface)}
+.disputat{background:color-mix(in srgb,var(--on-surface) 6%,var(--surface));border-left:4px solid color-mix(in srgb,var(--on-surface) 50%,transparent);color:var(--on-surface)}
+.legend{min-height:130px;font-size:16px;margin:8px 0}
+svg{display:block;width:100%;overflow:visible}
+#hero-svg{overflow:hidden}
+svg text{font-family:var(--font-body,Georgia,serif);font-size:14px;fill:var(--on-surface)}
+.water{fill:color-mix(in srgb,var(--primary) 22%,var(--surface))}
+.wave{stroke:var(--primary);stroke-width:2;fill:none;opacity:.6}
+.land{fill:color-mix(in srgb,var(--accent) 25%,var(--surface));stroke:color-mix(in srgb,var(--accent) 70%,transparent)}
+.dike{fill:var(--primary)}
+.house{fill:var(--surface);stroke:var(--on-surface);stroke-width:1.5}
+.roof{fill:var(--primary)}
+.axis{stroke:color-mix(in srgb,var(--on-surface) 30%,transparent);stroke-width:1.5}
+.cA{stroke:var(--primary);stroke-width:3;fill:none}
+.cB{stroke:var(--accent);stroke-width:3;fill:none;stroke-dasharray:7 5}
+.dim{opacity:.12;transition:opacity .4s}
+.on{opacity:1;transition:opacity .4s}
+.panel{background:color-mix(in srgb,var(--accent) 16%,var(--surface));border-radius:10px;padding:12px;margin-top:10px;font-size:16px;min-height:96px}
+.panel b{color:var(--primary)}
+.states{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.states span{font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--on-surface) 25%,transparent)}
+.states span.cur{background:var(--primary);color:var(--surface);border-color:var(--primary)}
+.states span.was{border-color:var(--primary);color:var(--primary)}
+.ab{display:grid;gap:8px;margin-top:8px}
+.ab div{border-radius:10px;padding:10px 12px;background:color-mix(in srgb,var(--on-surface) 5%,transparent)}
+.ab div.win{background:color-mix(in srgb,var(--accent) 26%,transparent);outline:2px solid var(--primary)}
+.ab h4{margin:0 0 4px;font-size:15px;color:var(--primary)}
+.ab p{margin:0;font-size:15px}
+.meters{display:grid;gap:6px;margin:10px 0}
+.meter{display:grid;grid-template-columns:70px 1fr 36px;gap:8px;align-items:center;font-size:15px}
+.meter i{display:block;height:14px;border-radius:7px;background:color-mix(in srgb,var(--on-surface) 10%,transparent);overflow:hidden}
+.meter i b{display:block;height:100%;background:var(--primary);transform-origin:left;transition:transform .4s}
+.meter.hate i b{background:var(--accent)}
+.argmap{display:grid;gap:8px}
+.argmap button{text-align:left;padding:10px 12px;line-height:1.4}
+.argmap .teza{border-width:2px}
+.argmap .ob{margin-left:16px;border-style:dashed}
+.argmap .rep{margin-left:32px}
+input[type=range]{width:100%;min-height:48px;accent-color:var(--primary)}
+label{display:block;font-size:15px;margin:10px 0 2px}
+.map{display:grid;gap:8px}
+.map a{display:block;padding:12px;border-radius:10px;background:var(--surface);color:var(--on-surface);text-decoration:none;border:1px solid color-mix(in srgb,var(--accent) 50%,transparent)}
+.map a b{color:var(--primary);display:block}
+.map a span{font-size:15px}
+.links{font-size:15px;text-align:center;color:var(--primary);margin:12px 0}
+blockquote{margin:16px 0;padding:8px 16px;border-left:4px solid var(--accent);font-size:20px;font-style:italic}
+#quiz{width:100%;min-height:56px;font-size:18px;background:var(--primary);color:var(--surface);border-color:var(--primary);margin:16px 0}
+ol.src li{margin:0;overflow-wrap:anywhere}
+ol.src a{display:block;min-height:48px;padding:12px 0}
+@media (min-width:600px){.kpis{grid-template-columns:repeat(4,1fr)}.map{grid-template-columns:1fr 1fr}.ab{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<h1>Principele</h1>
+<p class="sub">Niccolò Machiavelli, scris în 1513, tipărit în 1532. Puterea așa cum e, nu cum ar trebui să fie.</p>
+<p>Un funcționar florentin, scos din funcție și torturat, scrie la țară o carte mică despre cum se câștigă și se păstrează puterea. O dedică familiei care l-a înlăturat. Cartea devine una dintre cele mai citite și mai detestate din istoria gândirii politice. La final vei ști ce sunt virtù și fortuna, de ce Machiavelli alege frica în locul iubirii, ce înseamnă să fii vulpe și leu, ce spune de fapt cartea despre „scop și mijloace” și de ce cititorii se ceartă și azi asupra intenției ei.</p>
+<div class="kpis">
+ <div class="kpi"><b>1513</b><span>scris în exil, la San Casciano</span></div>
+ <div class="kpi"><b>26</b><span>capitole scurte</span></div>
+ <div class="kpi"><b>1532</b><span>tipărit, postum</span></div>
+ <div class="kpi"><b>1559</b><span>pus pe Indexul cărților interzise</span></div>
+</div>
+</header>
+
+<div class="card" id="hero">
+ <div class="num" id="hero-num">Pasul 1 din 6</div>
+ <svg id="hero-svg" height="200" role="img" aria-label="Un râu lângă două cetăți: una fără diguri, una cu diguri construite din timp; râul se umflă și inundă doar cetatea nepregătită"></svg>
+ <div class="legend" id="hero-leg" aria-live="polite"></div>
+ <div class="row">
+  <button id="hero-play" type="button">Pauză</button>
+  <button id="hero-next" type="button">Pas următor</button>
+  <button id="hero-restart" type="button">De la capăt</button>
+ </div>
+</div>
+
+<nav class="toc" aria-label="Cuprins">
+ <a href="#c1">1. Autorul</a><a href="#c2">2. Cartea</a><a href="#c3">3. Principatele</a><a href="#c4">4. Borgia</a><a href="#c5">5. Cruzimea</a><a href="#c6">6. Armele</a><a href="#c7">7. Adevărul efectiv</a><a href="#c8">8. Temut sau iubit</a><a href="#c9">9. Vulpea și leul</a><a href="#c10">10. Fortuna</a><a href="#arg">Argumente</a><a href="#recap">Recapitulare</a>
+</nav>
+
+<p>Firul cursului: <b>Marco</b>, un principe imaginar care tocmai a cucerit <b>Valdoro</b>, o mică cetate toscană. La fiecare capitol, Marco are o decizie de luat, iar Machiavelli îi dă sfatul.</p>
+
+<section class="ch" id="c1" data-ch="0">
+<div class="num">Capitolul 1</div>
+<h2>Cartea vine din paisprezece ani de diplomație și dintr-o cădere bruscă.</h2>
+<p>Machiavelli s-a născut în 1469 la Florența. Din 1498 până în 1512 a fost secretar al Cancelariei a Doua a republicii: diplomat, redactor de rapoarte, om de încredere. L-a văzut de aproape pe regele Franței, pe împărat, pe papa Iulius al II-lea și pe Cesare Borgia. A organizat o miliție florentină, convins că un stat are nevoie de propria armată. În 1512 miliția a fost înfrântă la Prato, iar familia Medici a revenit.</p>
+<p>În 1513, bănuit de complot, a fost închis și torturat, apoi eliberat printr-o amnistie, când un Medici a devenit papa Leon al X-lea. Retras la moșia de lângă San Casciano, a scris „Principele”. Într-o scrisoare către prietenul Francesco Vettori, povestește cum ziua se pierde în taverne și jocuri de cărți, iar seara își pune haine de curte și „stă de vorbă” cu anticii.</p>
+<div class="note retine" data-fact-ids="machiavelli-f-0001 machiavelli-f-0002 machiavelli-f-0003 machiavelli-f-0004 machiavelli-f-0005"><b>Reține</b><ul>
+ <li>Secretar al Cancelariei a Doua, 1498–1512.</li>
+ <li>Experiența directă cu regi, papi și Borgia.</li>
+ <li>1512: Prato și revenirea familiei Medici; 1513: închisoare, tortură, amnistie.</li>
+ <li>Scrisoarea către Vettori: serile cu anticii.</li></ul></div>
+</section>
+
+<section class="ch" id="c2" data-ch="1">
+<div class="num">Capitolul 2</div>
+<h2>O carte scurtă, gândită ca un cadou util, ajunsă o carte interzisă.</h2>
+<p>Titlul inițial era în latină, „De Principatibus”. Cartea are 26 de capitole scurte și e dedicată lui Lorenzo de' Medici, duce de Urbino: un dar prin care Machiavelli spera să primească o funcție. N-a primit-o. Cartea a circulat în manuscris și a fost tipărită abia în 1532, la cinci ani după moartea autorului. În 1559 a ajuns pe Indexul cărților interzise.</p>
+<div class="card">
+ <h3 style="margin-top:0">Harta cărții</h3>
+ <div class="row" id="bk-btns"><button type="button" data-k="0" aria-pressed="true">Cap. 1–11</button><button type="button" data-k="1">Cap. 12–14</button><button type="button" data-k="2">Cap. 15–23</button><button type="button" data-k="3">Cap. 24–26</button></div>
+ <div class="panel" id="bk-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="machiavelli-f-0006 machiavelli-f-0007 machiavelli-f-0008 machiavelli-f-0009"><b>Reține</b><ul>
+ <li>„De Principatibus”, 26 de capitole.</li>
+ <li>Dedicată lui Lorenzo de' Medici, duce de Urbino.</li>
+ <li>Tipărită în 1532, pe Index din 1559.</li>
+ <li>Patru blocuri: principate, arme, calitățile principelui, Italia și fortuna.</li></ul></div>
+</section>
+
+<section class="ch" id="c3" data-ch="2">
+<div class="num">Capitolul 3</div>
+<h2>Felul în care ai luat puterea decide cât de greu o păstrezi.</h2>
+<p>Principatele ereditare se păstrează ușor: oamenii sunt obișnuiți cu familia domnitoare. Greutățile vin cu cele <b>noi</b>. Un teritoriu cu altă limbă și alte obiceiuri cere ca principele să se mute acolo sau să trimită colonii, mai ieftine decât garnizoanele. Cetățile obișnuite cu libertatea nu uită niciodată acea amintire.</p>
+<p>Două concepte străbat cartea. <b>Virtù</b> nu e virtutea morală, ci energia, priceperea și curajul de a acționa. <b>Fortuna</b> e norocul, împrejurările. Moise, Cirus, Romulus și Tezeu au primit de la fortuna doar ocazia; restul a fost virtù. Iar profeții înarmați au învins, cei neînarmați au pierit, ca Savonarola. Cine urcă însă sprijinit de popor e mai sigur decât cine urcă prin cei mari: poporul vrea doar să nu fie asuprit, cei mari vor să asuprească.</p>
+<div class="card">
+ <h3 style="margin-top:0">Tester: cum a luat Marco Valdoro?</h3>
+ <div class="row" id="pr-btns"><button type="button" data-k="0">A moștenit-o</button><button type="button" data-k="1">Cu propria armată</button><button type="button" data-k="2">Cu armata și banii altuia</button><button type="button" data-k="3">Prin crimă</button><button type="button" data-k="4">Ales de popor</button></div>
+ <div class="panel" id="pr-out" aria-live="polite">Alege.</div>
+</div>
+<div class="note retine" data-fact-ids="machiavelli-f-0010 machiavelli-f-0011 machiavelli-f-0012 machiavelli-f-0013 machiavelli-f-0014 machiavelli-f-0015 machiavelli-f-0022"><b>Reține</b><ul>
+ <li>Ereditar: ușor; nou: greu.</li>
+ <li>Teritoriu străin: te muți acolo sau trimiți colonii.</li>
+ <li>Virtù = pricepere și energie; fortuna = împrejurări.</li>
+ <li>Profeții neînarmați pier (Savonarola).</li>
+ <li>Sprijinul poporului e mai sigur decât al celor mari.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să traduci virtù prin „virtute”. La Machiavelli, un om crud poate avea multă virtù, iar unul cinstit, deloc.</div>
+</section>
+
+<section class="ch" id="c4" data-ch="3">
+<div class="num">Capitolul 4</div>
+<h2>Cesare Borgia e modelul: a primit statul prin noroc și l-a ținut prin pricepere.</h2>
+<p>Cesare Borgia, fiul papei Alexandru al VI-lea, a primit Romagna prin norocul tatălui. Dar a pus temelii solide, iar Machiavelli, care i-a fost alături ca trimis al Florenței, îl dă drept model de principe nou. Căderea lui vine după moartea tatălui, în 1503, când el însuși era grav bolnav. Singura greșeală pe care i-o reproșează Machiavelli: a lăsat să fie ales papă Iulius al II-lea, un dușman.</p>
+<div class="card">
+ <h3 style="margin-top:0">Stepper: Borgia în Romagna</h3>
+ <div class="states" id="bo-states"></div>
+ <div class="panel" id="bo-out" aria-live="polite"></div>
+ <div class="row"><button id="bo-prev" type="button">Înapoi</button><button id="bo-next" type="button">Înainte</button></div>
+</div>
+<div class="note retine" data-fact-ids="machiavelli-f-0016 machiavelli-f-0017 machiavelli-f-0018 machiavelli-f-0019"><b>Reține</b><ul>
+ <li>Borgia: noroc la început, virtù după.</li>
+ <li>Remirro de Orco: ordinea, apoi execuția publică la Cesena.</li>
+ <li>Senigallia, 1502: conspiratorii atrași și uciși.</li>
+ <li>Greșeala: alegerea lui Iulius al II-lea.</li></ul></div>
+</section>
+
+<section class="ch" id="c5" data-ch="4">
+<div class="num">Capitolul 5</div>
+<h2>Cruzimea „bine folosită” e una singură, deodată; cea rău folosită crește.</h2>
+<p>Capitolul 8 vorbește despre cei care urcă prin crimă, ca Agatocle din Siracuza. Machiavelli recunoaște că un asemenea om poate câștiga puterea, dar nu și gloria. Apoi face o distincție rece: cruzimea „bine folosită” se face o singură dată, toată, din necesitate, apoi încetează și se transformă în folos pentru supuși. Cea rău folosită începe mică și crește. Binefacerile, invers: puțin câte puțin, ca să fie gustate.</p>
+<div class="card">
+ <h3 style="margin-top:0">Simulator: frica locuitorilor din Valdoro în timp</h3>
+ <label for="cr-r">Luna: <b id="cr-v"></b></label>
+ <input id="cr-r" type="range" min="0" max="12" step="1" value="0">
+ <svg id="cr-svg" height="150" aria-hidden="true"></svg>
+ <div class="panel" id="cr-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="machiavelli-f-0020 machiavelli-f-0021"><b>Reține</b><ul>
+ <li>Prin crimă: putere, dar nu glorie (Agatocle).</li>
+ <li>Cruzimea o dată, deodată; binefacerile treptat.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să crezi că Machiavelli laudă cruzimea. El o tratează ca pe un instrument costisitor, de folosit cât mai puțin, și distinge clar între putere și glorie.</div>
+</section>
+
+<section class="ch" id="c6" data-ch="5">
+<div class="num">Capitolul 6</div>
+<h2>Fără arme proprii, niciun stat nu e sigur.</h2>
+<p>Temeliile oricărui stat sunt legile bune și armele bune; iar fără arme bune nu există legi bune. <b>Mercenarii</b> au doar soldă, nu loialitate: curajoși în pace, lași în război. Machiavelli le atribuie ruina Italiei. <b>Auxiliarii</b>, trupele împrumutate de la un aliat puternic, sunt și mai răi: dacă pierzi, ești înfrânt; dacă învingi, ești prizonierul lor. Principele are o singură artă: războiul, la care se pregătește și în pace.</p>
+<div class="card">
+ <h3 style="margin-top:0">Comparator: cine apără Valdoro?</h3>
+ <div class="row" id="ar-btns"><button type="button" data-k="0" aria-pressed="true">Pace</button><button type="button" data-k="1">Război pierdut</button><button type="button" data-k="2">Război câștigat</button></div>
+ <div class="ab" id="ar"><div><h4>Mercenari</h4><p></p></div><div><h4>Auxiliari</h4><p></p></div><div><h4>Arme proprii</h4><p></p></div></div>
+</div>
+<div class="note retine" data-fact-ids="machiavelli-f-0023 machiavelli-f-0024 machiavelli-f-0025 machiavelli-f-0026"><b>Reține</b><ul>
+ <li>Legi bune și arme bune.</li>
+ <li>Mercenari: inutili și periculoși.</li>
+ <li>Auxiliari: și mai răi.</li>
+ <li>Principele: arta războiului, și în pace.</li></ul></div>
+</section>
+
+<section class="ch" id="c7" data-ch="6">
+<div class="num">Capitolul 7</div>
+<h2>Machiavelli scrie despre cum se face politica, nu despre cum ar trebui făcută.</h2>
+<p>Capitolul 15 e ruptura cu o tradiție de secole a „oglinzilor principilor”, care descriau domnitorul ideal. Machiavelli vrea „adevărul efectiv” al lucrurilor, nu republici imaginate. Cine face ce ar trebui, în loc de ce se face, se pierde printre atâția care nu sunt buni. De aceea principele trebuie să învețe să poată să nu fie bun și să folosească asta după necesitate.</p>
+<p>Exemplul următor e banal și tocmai de aceea convingător: generozitatea. Cea făcută ca să se vadă te ruinează și te obligă să-ți împovărezi supușii cu taxe. Mai bine reputația de zgârcit, care nu aduce ura.</p>
+<div class="note retine" data-fact-ids="machiavelli-f-0027 machiavelli-f-0028 machiavelli-f-0029"><b>Reține</b><ul>
+ <li>„Adevărul efectiv”, nu republici imaginate.</li>
+ <li>Să poți să nu fii bun, după necesitate.</li>
+ <li>Zgârcenia e mai sigură decât generozitatea ostentativă.</li></ul></div>
+</section>
+
+<section class="ch" id="c8" data-ch="7">
+<div class="num">Capitolul 8</div>
+<h2>Frica e mai sigură decât iubirea, dar ura e fatală.</h2>
+<p>Ideal ar fi să fii și iubit, și temut. Dacă trebuie ales:</p>
+<blockquote>„Este mult mai sigur să fii temut decât iubit.”</blockquote>
+<p>Motivul: iubirea e o legătură de recunoștință pe care oamenii o rup când le convine; frica e ținută de teama pedepsei, care nu te părăsește. Dar frica nu trebuie să devină <b>ură</b>. Principele o evită dacă nu se atinge de averile și de femeile supușilor: oamenii uită mai repede moartea tatălui decât pierderea moștenirii. Hanibal a ținut unită o armată din multe neamuri prin cruzime; Scipio, prea îngăduitor, a avut o răscoală. Iar cea mai bună fortăreață e să nu fii urât de popor.</p>
+<div class="card">
+ <h3 style="margin-top:0">Simulator: un an al lui Marco</h3>
+ <p style="font-size:15px">Alege ce face Marco. Urmărește iubirea, frica și ura.</p>
+ <div class="row" id="lf-btns">
+  <button type="button" data-k="0">Execută conspiratorii</button><button type="button" data-k="1">Confiscă averile nobililor</button><button type="button" data-k="2">Dă o mare serbare</button><button type="button" data-k="3">Scade taxele</button><button type="button" data-k="4">Îi iartă pe trădători</button>
+ </div>
+ <div class="meters" id="lf-m"></div>
+ <div class="panel" id="lf-out" aria-live="polite">Alege o acțiune.</div>
+ <div class="row"><button id="lf-reset" type="button">De la capăt</button></div>
+</div>
+<div class="note retine" data-fact-ids="machiavelli-f-0030 machiavelli-f-0031 machiavelli-f-0032 machiavelli-f-0033 machiavelli-f-0038"><b>Reține</b><ul>
+ <li>Temut, dacă nu se poate amândouă.</li>
+ <li>Fără ură: nu atinge averile și femeile supușilor.</li>
+ <li>Hanibal vs Scipio.</li>
+ <li>Cea mai bună fortăreață: să nu fii urât.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să rezumi capitolul ca „fii temut”. Jumătate din el e despre cum să nu fii urât; fără asta, frica te distruge.</div>
+</section>
+
+<section class="ch" id="c9" data-ch="8">
+<div class="num">Capitolul 9</div>
+<h2>Principele luptă și cu legea, și cu forța, și pare mereu virtuos.</h2>
+<p>Există două feluri de a lupta: prin legi, al oamenilor, și prin forță, al fiarelor. Principele trebuie să le stăpânească pe amândouă și, dintre fiare, să fie <b>vulpe</b> ca să vadă capcanele și <b>leu</b> ca să sperie lupii. Machiavelli scrie că un principe prudent nu-și ține cuvântul când asta îl dezavantajează și motivele promisiunii au dispărut. Regula ar fi proastă dacă oamenii ar fi buni; dar nu sunt.</p>
+<p>Nu trebuie să ai toate virtuțile, dar trebuie să pari că le ai: milos, de cuvânt, uman, cinstit, religios. Oamenii judecă după ochi și după rezultat; puțini pot atinge ce ești de fapt. Formula „scopul scuză mijloacele” nu apare în carte. Machiavelli spune doar că, la principi, lumea se uită la rezultat. La fel de practic: nu rămâi neutru, pentru că neutrul e prada învingătorului, iar inteligența unui principe se vede întâi în oamenii cu care se înconjoară.</p>
+<div class="card">
+ <h3 style="margin-top:0">Comutator: vulpe sau leu?</h3>
+ <div class="row" id="fx-btns"><button type="button" data-k="0" aria-pressed="true">Un aliat propune un tratat</button><button type="button" data-k="1">Nobilii se înarmează</button><button type="button" data-k="2">Doi vecini se războiesc</button></div>
+ <div class="panel" id="fx-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="machiavelli-f-0034 machiavelli-f-0035 machiavelli-f-0036 machiavelli-f-0037 machiavelli-f-0039 machiavelli-f-0040"><b>Reține</b><ul>
+ <li>Vulpea vede capcanele, leul sperie lupii.</li>
+ <li>Cuvântul dat nu e absolut, pentru că oamenii nu sunt buni.</li>
+ <li>Să pari virtuos; oamenii judecă după aparență și rezultat.</li>
+ <li>„Scopul scuză mijloacele” nu e în carte.</li>
+ <li>Fără neutralitate; consilieri buni, fără lingușitori.</li></ul></div>
+</section>
+
+<section class="ch" id="c10" data-ch="9">
+<div class="num">Capitolul 10</div>
+<h2>Fortuna e un râu: nu-l poți opri, dar poți construi diguri.</h2>
+<p>Capitolul 25 răspunde celor care cred că totul e în mâna norocului. Machiavelli concede doar jumătate: fortuna controlează cam jumătate din faptele noastre, cealaltă jumătate ne-o lasă nouă. Ea e ca un râu care inundă câmpia; când e liniște, oamenii prevăzători ridică diguri și canale. Animația de la început arată exact asta. Mai mult: timpurile se schimbă, iar cine nu-și schimbă purtarea cade. Machiavelli conchide că e mai bine să fii impetuos decât prudent și o descrie pe Fortuna ca pe o femeie care îi preferă pe cei îndrăzneți, imagine care azi sună datată.</p>
+<p>Ultimul capitol e un apel pasionat: o familie Medici să elibereze Italia de armatele străine. Cartea se încheie cu versuri de Petrarca.</p>
+<div class="note retine" data-fact-ids="machiavelli-f-0041 machiavelli-f-0042 machiavelli-f-0043"><b>Reține</b><ul>
+ <li>Fortuna: jumătate; râul și digurile.</li>
+ <li>Mai bine impetuos decât prudent.</li>
+ <li>Cap. 26: eliberarea Italiei, versuri de Petrarca.</li></ul></div>
+</section>
+
+<section class="ch" id="arg" data-ch="10">
+<div class="num">Aplicat</div>
+<h2>Argumentul fricii, piesă cu piesă, și cum a fost citită cartea.</h2>
+<div class="argmap" id="am">
+ <button type="button" class="teza" data-k="0"><b>Teza:</b> e mai sigur să fii temut decât iubit.</button>
+ <button type="button" data-k="1"><b>Premisa:</b> oamenii sunt nerecunoscători, schimbători, prefăcuți, lacomi de câștig.</button>
+ <button type="button" data-k="2"><b>Premisa:</b> iubirea depinde de ei; frica depinde de principe.</button>
+ <button type="button" class="ob" data-k="3"><b>Obiecție:</b> frica nu naște ură și revoltă?</button>
+ <button type="button" class="rep" data-k="4"><b>Replica:</b> ura vine din atingerea averilor și a familiei; frica fără ură e posibilă.</button>
+ <button type="button" class="ob" data-k="5"><b>Obiecția morală:</b> nu e asta tiranie?</button>
+ <button type="button" class="rep" data-k="6"><b>Replica:</b> Machiavelli judecă după „adevărul efectiv”: un principe căzut nu mai protejează pe nimeni.</button>
+</div>
+<div class="panel" id="am-out" aria-live="polite">Atinge o piesă.</div>
+<div class="card">
+ <h3 style="margin-top:0">Trei lecturi ale cărții</h3>
+ <div class="row" id="rd-btns"><button type="button" data-k="0" aria-pressed="true">Manual de tiranie</button><button type="button" data-k="1">Carte a republicanilor</button><button type="button" data-k="2">Două morale</button></div>
+ <div class="panel" id="rd-out" aria-live="polite"></div>
+</div>
+<div class="note disputat"><b>Interpretare disputată</b>Nu se știe sigur dacă „Principele” e un manual sincer, un text de circumstanță scris pentru o slujbă sau o critică deghizată. Toate trei pozițiile au susținători serioși.</div>
+<div class="note retine" data-fact-ids="machiavelli-f-0044 machiavelli-f-0045 machiavelli-f-0046 machiavelli-f-0047 machiavelli-f-0048"><b>Reține</b><ul>
+ <li>„Discursurile”: preferința pentru republică.</li>
+ <li>Rousseau: carte a republicanilor; Frederic cel Mare: „Anti-Machiavel” (1740).</li>
+ <li>Isaiah Berlin: două morale incompatibile.</li>
+ <li>„Machiavelic” simplifică un gânditor complex.</li>
+ <li>Și „Mandragora”, „Arta războiului”, „Istoriile florentine”.</li></ul></div>
+</section>
+
+<section class="ch" id="recap" data-ch="11">
+<div class="num">Recapitulare</div>
+<h2>Machiavelli schimbă întrebarea: nu „ce e bine?”, ci „ce funcționează?”.</h2>
+<div class="map">
+ <a href="#c1"><b>Autorul</b><span>Diplomat, căzut în 1512–1513.</span></a>
+ <a href="#c2"><b>Cartea</b><span>26 de capitole, Lorenzo de' Medici, Index.</span></a>
+ <a href="#c3"><b>Principatele</b><span>Ereditare și noi; virtù și fortuna.</span></a>
+ <a href="#c4"><b>Borgia</b><span>Remirro, Senigallia, căderea.</span></a>
+ <a href="#c5"><b>Cruzimea</b><span>O dată, deodată.</span></a>
+ <a href="#c6"><b>Armele</b><span>Proprii, nu mercenari.</span></a>
+ <a href="#c7"><b>Adevărul efectiv</b><span>Cum e, nu cum ar trebui.</span></a>
+ <a href="#c8"><b>Temut sau iubit</b><span>Frică fără ură.</span></a>
+ <a href="#c9"><b>Vulpea și leul</b><span>Lege și forță, aparență și rezultat.</span></a>
+ <a href="#c10"><b>Fortuna</b><span>Râul și digurile.</span></a>
+</div>
+<p class="links">Marco cucerește Valdoro (cap. 3) → cruzimea o dată (cap. 5) → arme proprii (cap. 6) → frică fără ură (cap. 8) → diguri în vreme bună (cap. 10)</p>
+<button id="quiz" type="button">Exersează în Quiz</button>
+<h3>Surse</h3>
+<ol class="src">
+ <li>Niccolò Machiavelli, <i>Il Principe</i> (scris în 1513, tipărit în 1532); în română, „Principele”.</li>
+ <li>Niccolò Machiavelli, scrisoarea către Francesco Vettori, 10 decembrie 1513.</li>
+ <li>Isaiah Berlin, „The Originality of Machiavelli” (1972).</li>
+ <li><a href="https://plato.stanford.edu/entries/machiavelli/">Stanford Encyclopedia of Philosophy – Niccolò Machiavelli</a></li>
+ <li><a href="https://www.britannica.com/topic/The-Prince">Encyclopaedia Britannica – The Prince</a></li>
+</ol>
+</section>
+
+</main>
+<script>
+{
+const motion = () => document.documentElement.getAttribute('data-motion') || 'full';
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const widthOf = svg => Math.max(200, svg.getBoundingClientRect().width || 320);
+const press = (sel, btn) => $$(sel).forEach(b => b.setAttribute('aria-pressed', b === btn));
+const toggles = (sel, show) => $$(sel).forEach(b => b.addEventListener('click', () => { press(sel, b); show(+b.dataset.k); }));
+const bridge = window.MindScroll;
+
+/* ---------- animația principală: râul și digurile ---------- */
+// nivel 0 = albie, 1 = inundație; apa urcă doar prin translateY
+const HERO = [
+ [0.1, false, '<b>Vremuri liniștite.</b> Râul curge cuminte. Două cetăți pe mal: în stânga, principele se bucură de pace; în dreapta, Marco ridică diguri.'],
+ [0.1, true, '<b>Virtù.</b> Digurile se construiesc când e liniște, nu când vine apa. Asta e pricepere: să vezi furtuna înainte să înceapă.'],
+ [0.85, true, '<b>Fortuna.</b> Râul se umflă. Nimeni nu-l poate opri: e partea lumii pe care n-o controlezi.'],
+ [0.85, true, '<b>Fără diguri.</b> Cetatea din stânga e luată de apă. Principele ei dă vina pe noroc, dar norocul doar a găsit locul neapărat.'],
+ [0.85, true, '<b>Cu diguri.</b> Valdoro rămâne în picioare. Apa trece pe lângă ziduri, pe canalele pregătite.'],
+ [0.35, true, '<b>Jumătate-jumătate.</b> Fortuna hotărăște cam jumătate din ce ni se întâmplă; cealaltă jumătate e a noastră. Machiavelli scrie pentru jumătatea aceasta.'],
+];
+const hs = $('#hero-svg'), hl = $('#hero-leg'), hn = $('#hero-num');
+let step = 0, playing = true, raf = 0, last = 0, ph = 0, heroVisible = true, stepTimer = 0, H = {}, level = 0.1;
+function city(g, cx, base) {
+ [[-34, 26], [-8, 34], [18, 22]].forEach(([dx, h]) => {
+  el('rect', { x: cx + dx, y: base - h, width: 22, height: h, class: 'house' }, g);
+  el('path', { d: `M${cx + dx - 3} ${base - h} L${cx + dx + 11} ${base - h - 12} L${cx + dx + 25} ${base - h} Z`, class: 'roof' }, g);
+ });
+}
+function drawHero() {
+ const W = widthOf(hs), base = 135;
+ hs.innerHTML = '';
+ H.W = W; H.base = base;
+ // apa e desenată peste malul stâng; când există diguri, e tăiată înainte de Valdoro
+ const clip = el('clipPath', { id: 'hclip' }, el('defs', {}, hs));
+ H.clipRect = el('rect', { x: 0, y: 0, width: W, height: 300 }, clip);
+ el('rect', { x: 0, y: base, width: W * 0.44, height: 100, class: 'land' }, hs);
+ el('rect', { x: W * 0.56, y: base, width: W * 0.44, height: 100, class: 'land' }, hs);
+ H.left = el('g', {}, hs); city(H.left, W * 0.22, base);
+ const wclip = el('g', { 'clip-path': 'url(#hclip)', opacity: .85 }, hs);
+ H.water = el('g', {}, wclip);
+ el('rect', { x: -10, y: 0, width: W + 20, height: 320, class: 'water' }, H.water);
+ let d = ''; for (let x = -20; x <= W + 20; x += 10) d += (x === -20 ? 'M' : 'L') + x + ' ' + (3 * Math.sin(x / 14)).toFixed(1);
+ H.wave = el('path', { d, class: 'wave' }, H.water);
+ H.right = el('g', {}, hs); city(H.right, W * 0.78, base);
+ H.dikes = el('g', { class: 'dim' }, hs);
+ el('rect', { x: W * 0.56, y: base - 58, width: 8, height: 58, class: 'dike' }, H.dikes);
+ el('rect', { x: W - 8, y: base - 58, width: 8, height: 58, class: 'dike' }, H.dikes);
+ el('text', { x: W * 0.22, y: base + 40, 'text-anchor': 'middle' }, hs).textContent = 'fără diguri';
+ el('text', { x: W * 0.78, y: base + 40, 'text-anchor': 'middle' }, hs).textContent = 'Valdoro';
+ applyStep(true);
+}
+function waterAt(l) { return H.base + 20 - l * 80; } // y-ul suprafeței
+function render() {
+ const y = waterAt(level), inBed = y > H.base - 2;
+ // sub nivelul malului apa stă în albie; peste, se revarsă, iar digurile o opresc la Valdoro
+ H.clipRect.setAttribute('x', inBed ? H.W * 0.44 : 0);
+ H.clipRect.setAttribute('width', inBed ? H.W * 0.12 : HERO[step][1] ? H.W * 0.56 + 4 : H.W);
+ H.water.setAttribute('transform', `translate(${motion() === 'full' ? Math.sin(ph * 2) * 8 : 0} ${y})`);
+ const flooded = level > 0.6 && step === 3;
+ H.left.setAttribute('opacity', flooded ? .25 : 1);
+}
+function applyStep(snap) {
+ hn.textContent = 'Pasul ' + (step + 1) + ' din ' + HERO.length;
+ hl.innerHTML = HERO[step][2];
+ H.dikes.setAttribute('class', HERO[step][1] ? 'on' : 'dim');
+ if (snap || motion() !== 'full') level = HERO[step][0];
+ render();
+}
+function frame(ts) {
+ raf = 0;
+ if (!playing || !heroVisible || motion() !== 'full') return;
+ const dt = last ? Math.min(50, ts - last) : 16; last = ts; ph += dt / 1000;
+ level += (HERO[step][0] - level) * Math.min(1, dt / 600);
+ render();
+ raf = requestAnimationFrame(frame);
+}
+const startLoop = () => { if (!raf && playing && heroVisible && motion() === 'full') { last = 0; raf = requestAnimationFrame(frame); } };
+function scheduleAuto() {
+ clearTimeout(stepTimer);
+ if (playing && heroVisible && motion() !== 'off') stepTimer = setTimeout(() => { step = (step + 1) % HERO.length; applyStep(); startLoop(); scheduleAuto(); }, 5500);
+}
+$('#hero-play').addEventListener('click', () => { playing = !playing; $('#hero-play').textContent = playing ? 'Pauză' : 'Pornește'; if (playing) { startLoop(); scheduleAuto(); } else clearTimeout(stepTimer); });
+$('#hero-next').addEventListener('click', () => { step = (step + 1) % HERO.length; applyStep(); startLoop(); scheduleAuto(); });
+$('#hero-restart').addEventListener('click', () => { step = 0; applyStep(true); scheduleAuto(); });
+if (motion() === 'off') { playing = false; $('#hero-play').textContent = 'Pornește'; }
+
+/* ---------- cap. 2: harta cărții ---------- */
+const BK = [
+ '<b>Principatele (1–11).</b> Ereditare, mixte, noi; cucerite prin arme proprii, prin noroc, prin crimă; civile și ecleziastice. Cum le iei și cum le păstrezi.',
+ '<b>Armele (12–14).</b> Mercenari, auxiliari, arme proprii. Principele și arta războiului.',
+ '<b>Principele (15–23).</b> Adevărul efectiv; generozitate și zgârcenie; temut sau iubit; vulpea și leul; ura și disprețul; fortărețe; consilieri și lingușitori.',
+ '<b>Italia și fortuna (24–26).</b> De ce și-au pierdut principii italieni statele; fortuna ca râu; apelul la eliberarea Italiei.',
+];
+toggles('#bk-btns button', k => $('#bk-out').innerHTML = BK[k]);
+
+/* ---------- cap. 3: tester principate ---------- */
+const PR = [
+ '<b>Ereditar.</b> Cel mai ușor de păstrat: oamenii sunt obișnuiți cu familia ta. Ajunge să nu schimbi rânduielile strămoșilor și să te adaptezi la evenimente.',
+ '<b>Nou, prin arme proprii și virtù.</b> Greu de cucerit, ușor de păstrat. Modelul lui Moise, Cirus, Romulus și Tezeu. Atenție: noile rânduieli au dușmani în toți cei care profitau de cele vechi.',
+ '<b>Nou, prin noroc și armele altuia.</b> Ușor de luat, greu de păstrat. Depinzi de voința și norocul celui care ți l-a dat. Doar o virtù excepțională, ca a lui Borgia, poate pune temelii la timp.',
+ '<b>Prin crimă.</b> Putere, nu glorie, ca la Agatocle. Dacă totuși o faci, cruzimea o dată, toată, apoi binefaceri treptate (capitolul 5).',
+ '<b>Civil, prin popor.</b> Cel mai sigur: poporul vrea doar să nu fie asuprit. Păstrează-i prietenia și te va apăra la nevoie.',
+];
+$$('#pr-btns button').forEach(b => b.addEventListener('click', () => { press('#pr-btns button', b); $('#pr-out').innerHTML = PR[+b.dataset.k]; }));
+
+/* ---------- cap. 4: Borgia ---------- */
+const BO = [
+ ['Norocul', 'Cesare Borgia primește Romagna prin influența tatălui său, papa Alexandru al VI-lea. Un stat luat cu armele și norocul altuia.'],
+ ['Haosul', 'Romagna era plină de jafuri și certuri, condusă de seniori slabi care își jefuiau supușii în loc să-i guverneze.'],
+ ['Remirro', 'Borgia îl numește guvernator pe Remirro de Orco, om crud și expeditiv, cu puteri depline. În scurt timp, provincia e liniștită.'],
+ ['Cesena', 'Asprimea lui Remirro născuse ură. Borgia îl execută și îi expune trupul tăiat în două în piața din Cesena. Poporul e mulțumit și uimit; ura nu mai cade pe principe.'],
+ ['Senigallia', '1502: căpitanii care conspiraseră împotriva lui sunt atrași la o întâlnire de împăcare și uciși. Machiavelli era atunci trimisul Florenței pe lângă Borgia.'],
+ ['Căderea', '1503: moare papa, iar Borgia e grav bolnav. Lasă să fie ales Iulius al II-lea, un dușman. Statul lui se destramă. Singura greșeală mare, spune Machiavelli.'],
+];
+let bo = 0; const boS = $('#bo-states');
+BO.forEach(([n]) => { const s = document.createElement('span'); s.textContent = n; boS.appendChild(s); });
+function boShow() { [...boS.children].forEach((s, i) => s.className = i === bo ? 'cur' : i < bo ? 'was' : ''); $('#bo-out').textContent = BO[bo][1]; $('#bo-prev').disabled = bo === 0; $('#bo-next').disabled = bo === BO.length - 1; }
+$('#bo-prev').addEventListener('click', () => { if (bo > 0) { bo--; boShow(); } });
+$('#bo-next').addEventListener('click', () => { if (bo < BO.length - 1) { bo++; boShow(); } });
+
+/* ---------- cap. 5: cruzime ---------- */
+const crSvg = $('#cr-svg');
+const good = m => m === 0 ? 0 : 8 * Math.exp(-(m - 1) / 1.6) + 1;   // un șoc, apoi scade
+const bad = m => Math.min(10, 1 + m * 0.75);                      // crește lună de lună
+function crDraw() {
+ const m = +$('#cr-r').value, W = widthOf(crSvg), top = 10, bot = 120, x = v => 8 + v / 12 * (W - 16), y = v => bot - v / 10 * (bot - top);
+ $('#cr-v').textContent = m;
+ crSvg.innerHTML = '';
+ el('line', { x1: 8, y1: bot, x2: W - 8, y2: bot, class: 'axis' }, crSvg);
+ const path = f => { let d = ''; for (let i = 0; i <= m; i++) d += (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(f(i)).toFixed(1); return d; };
+ if (m > 0) { el('path', { d: path(good), class: 'cA' }, crSvg); el('path', { d: path(bad), class: 'cB' }, crSvg); }
+ el('text', { x: 8, y: bot + 22 }, crSvg).textContent = 'linie plină: o dată · punctată: treptat';
+ let t;
+ if (m === 0) t = 'Marco a cucerit Valdoro. Are de pedepsit câțiva dușmani. Mută cursorul ca să vezi lunile.';
+ else if (m <= 2) t = '<b>O dată:</b> pedepsele sunt date toate deodată; frica sare brusc. <b>Treptat:</b> câte o pedeapsă pe lună, încă suportabil.';
+ else if (m <= 6) t = '<b>O dată:</b> frica scade; oamenii se liniștesc și încep să primească binefaceri. <b>Treptat:</b> nimeni nu știe cine urmează; neliniștea crește.';
+ else t = '<b>O dată:</b> cruzimea s-a transformat în ordine și siguranță. <b>Treptat:</b> frica a devenit ură. Machiavelli: cine procedează așa trebuie să țină mereu cuțitul în mână.';
+ $('#cr-out').innerHTML = t;
+}
+$('#cr-r').addEventListener('input', crDraw);
+
+/* ---------- cap. 6: arme ---------- */
+const AR = [
+ [['Cer soldă, petrec, par viteji.', 0], ['Aliatul e prietenos; nimic nu se vede.', 0], ['Costă, dar sunt ai tăi: se antrenează.', 1]],
+ [['Fug de pe câmp; banii s-au dus.', 0], ['Ai pierdut cu ei: ești înfrânt.', 0], ['Pierzi, dar armata rămâne a ta și se reface.', 1]],
+ [['Căpitanul victorios poate deveni stăpânul tău.', 0], ['Ai câștigat, dar ești prizonierul aliatului.', 0], ['Victoria e a ta, și statul la fel.', 1]],
+];
+toggles('#ar-btns button', k => $$('#ar > div').forEach((d, i) => { d.querySelector('p').textContent = AR[k][i][0]; d.classList.toggle('win', AR[k][i][1] === 1); }));
+
+/* ---------- cap. 8: simulator iubire/frică/ură ---------- */
+const LF = [
+ [0, 3, 0, 'Pedeapsă rapidă și publică pentru o vină reală. Frica crește, ura nu: e cruzimea „bine folosită”.'],
+ [-1, 2, 4, 'Ai atins averile oamenilor. Frica crește, dar ura crește mult mai repede: oamenii uită moartea tatălui mai ușor decât moștenirea.'],
+ [2, 0, 0, 'Iubirea crește, dar costul serbării apasă vistieria. Generozitatea ostentativă duce la taxe noi și, apoi, la ură.'],
+ [2, 0, -1, 'Iubirea crește și ura scade. Dar iubirea e o legătură pe care oamenii o rup când le convine.'],
+ [1, -3, 0, 'Trădătorii iertați te disprețuiesc și conspiră din nou. Frica scade, iar disprețul e la fel de periculos ca ura.'],
+];
+let lf = { iubire: 3, frica: 2, ura: 0 };
+const lfM = $('#lf-m');
+function lfDraw() {
+ lfM.innerHTML = Object.entries(lf).map(([k, v]) => `<div class="meter${k === 'ura' ? ' hate' : ''}"><span>${k === 'frica' ? 'frică' : k}</span><i><b style="transform:scaleX(${Math.max(0, Math.min(10, v)) / 10})"></b></i><span>${Math.max(0, Math.min(10, v))}</span></div>`).join('');
+}
+$$('#lf-btns button').forEach(b => b.addEventListener('click', () => {
+ const [a, f, u, t] = LF[+b.dataset.k];
+ lf.iubire = Math.max(0, Math.min(10, lf.iubire + a)); lf.frica = Math.max(0, Math.min(10, lf.frica + f)); lf.ura = Math.max(0, Math.min(10, lf.ura + u));
+ let v = t;
+ if (lf.ura >= 6) v += ' <b>Pericol:</b> ura a trecut de jumătate. Nicio fortăreață nu te mai apără.';
+ else if (lf.frica >= 5 && lf.ura <= 2) v += ' <b>Machiavelli ar fi mulțumit:</b> frică fără ură.';
+ $('#lf-out').innerHTML = v; lfDraw();
+}));
+$('#lf-reset').addEventListener('click', () => { lf = { iubire: 3, frica: 2, ura: 0 }; $('#lf-out').textContent = 'Alege o acțiune.'; lfDraw(); });
+
+/* ---------- cap. 9: vulpe sau leu ---------- */
+const FX = [
+ '<b>Vulpe.</b> Tratatul poate fi o capcană. Marco citește ce nu se spune, păstrează aparența prieteniei și nu se leagă de o promisiune care l-ar dezavantaja când împrejurările se schimbă.',
+ '<b>Leu.</b> Cu lupii nu negociezi. Marco acționează repede și vizibil, o singură dată, ca restul să înțeleagă. Vulpea singură n-ar speria pe nimeni.',
+ '<b>Nici neutru.</b> Marco ia partea unuia. Dacă stă deoparte, învingătorul îl va vedea ca pe o pradă, iar învinsul nu-l va ajuta. Ferdinand de Aragon știa asta.',
+];
+toggles('#fx-btns button', k => $('#fx-out').innerHTML = FX[k]);
+
+/* ---------- argumente și lecturi ---------- */
+const AM = [
+ 'Teza e condiționată: ideal ar fi amândouă. Doar dacă trebuie ales, frica e mai sigură.',
+ 'Premisa antropologică a cărții: Machiavelli nu crede că oamenii sunt răi din naștere, dar crede că un principe nu-și poate permite să parieze pe bunătatea lor.',
+ 'Argumentul de control: iubirea o dau ceilalți, frica o produci tu. Un principe înțelept se sprijină pe ce depinde de el.',
+ 'Obiecția e luată în serios chiar de Machiavelli: frica ce devine ură îl ruinează pe principe.',
+ 'Granița e precisă: averile și femeile supușilor. Pedeapsa trebuie să aibă un motiv vizibil și să fie rară.',
+ 'Obiecția morală e cea a tradiției creștine și a „oglinzilor principilor”.',
+ 'Răspunsul ține de capitolul 15: principele care face doar ce e bine, printre atâția care nu sunt buni, își pierde statul și pe cei pe care îi apăra.',
+];
+$$('#am button').forEach(b => b.addEventListener('click', () => { press('#am button', b); $('#am-out').textContent = AM[+b.dataset.k]; }));
+const RD = [
+ '<b>Manual de tiranie.</b> Lectura tradițională: cartea învață principii să mintă și să ucidă. De aici adjectivul „machiavelic” și „Anti-Machiavel”-ul lui Frederic cel Mare (1740).',
+ '<b>Carte a republicanilor.</b> Rousseau: Machiavelli, prefăcându-se că îi învață pe principi, le arată popoarelor cum gândesc tiranii. „Discursurile”, scrise în aceiași ani, preferă republica.',
+ '<b>Două morale.</b> Isaiah Berlin: Machiavelli nu e imoral, ci pune față în față două morale incompatibile, a sufletului creștin și a statului, fără s-o declare falsă pe vreuna.',
+];
+toggles('#rd-btns button', k => $('#rd-out').innerHTML = RD[k]);
+
+/* ---------- desen, capitole, punte ---------- */
+function drawAll() { drawHero(); crDraw(); }
+let lastW = 0;
+new ResizeObserver(() => { const w = document.body.clientWidth; if (w !== lastW) { lastW = w; drawAll(); } }).observe(document.body);
+drawAll(); boShow(); lfDraw();
+['#bk-btns', '#ar-btns', '#fx-btns', '#rd-btns'].forEach(s => $$(s + ' button')[0].click());
+
+new IntersectionObserver(es => es.forEach(e => {
+ heroVisible = e.isIntersecting;
+ if (heroVisible) { startLoop(); scheduleAuto(); } else { clearTimeout(stepTimer); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+})).observe($('#hero'));
+
+const chs = $$('section.ch');
+if (bridge && bridge.chapter) {
+ const chObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) bridge.chapter(+e.target.dataset.ch, chs.length); }), { rootMargin: '0px 0px -60% 0px' });
+ chs.forEach(c => chObs.observe(c));
+}
+if (bridge && bridge.openQuiz) $('#quiz').addEventListener('click', () => bridge.openQuiz());
+else $('#quiz').hidden = true;
+}
+</script>
+</body>
+</html>
