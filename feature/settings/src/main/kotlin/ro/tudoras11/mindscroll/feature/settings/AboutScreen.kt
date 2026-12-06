@@ -42,6 +42,9 @@ fun AboutScreen(viewModel: SettingsViewModel, onBack: () -> Unit) {
             }
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(stringResource(R.string.about_text), style = MaterialTheme.typography.bodyLarge, color = colors.onBackground)
+                val context = LocalContext.current
+                val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty() }
+                Text(stringResource(R.string.version, version), style = MaterialTheme.typography.bodyMedium, color = colors.onBackground)
                 if (attributions.isNotEmpty()) {
                     Text(stringResource(R.string.sources), style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
                     attributions.forEach { a ->

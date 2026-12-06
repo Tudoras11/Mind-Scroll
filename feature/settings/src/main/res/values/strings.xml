@@ -19,6 +19,7 @@
     <string name="copy_list">Copiază lista</string>
     <string name="no_flags">Niciun card semnalat.</string>
     <string name="about_text">Mind-Scroll: fapte și quiz-uri pe topicurile alese, cu repetiție spațiată. Conținutul e scris cu cuvinte proprii.</string>
+    <string name="version">Versiunea %1$s</string>
     <string name="sources">Surse</string>
     <string name="fonts">Fonturi (SIL Open Font License)</string>
     <string name="license">Licență</string>
