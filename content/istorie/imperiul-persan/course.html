@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imperiul Persan — cursul</title>
+<style>
+*{box-sizing:border-box}
+html{--ink:color-mix(in srgb,var(--primary) 62%,var(--on-background));--gold:color-mix(in srgb,var(--accent) 80%,var(--on-background));background:var(--background);color:var(--on-background);font:17px/1.6 var(--font-body,system-ui,sans-serif);-webkit-text-size-adjust:100%}
+html[data-motion="full"]{scroll-behavior:smooth}
+html[data-motion="off"] *{transition:none!important;animation:none!important}
+html[data-motion="reduced"] *{transition-duration:.15s!important}
+body{margin:0;padding:0 16px 24px;overflow-x:hidden}
+main{max-width:840px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display,system-ui,sans-serif);line-height:1.25}
+h1{font-size:30px;margin:24px 0 4px;color:var(--ink)}
+h2{font-size:22px;margin:0 0 12px;color:var(--ink)}
+h3{font-size:18px;margin:20px 0 8px}
+p{margin:0 0 12px}
+b{color:var(--ink)}
+.sub{font-size:15px;opacity:.85;margin:0 0 16px}
+a{color:var(--ink)}
+.card{background:var(--surface);color:var(--on-surface);border:1px solid color-mix(in srgb,var(--primary) 35%,transparent);border-radius:12px;padding:16px;margin:16px 0}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.kpi{background:var(--surface);color:var(--on-surface);border-radius:12px;padding:12px;border:1px solid color-mix(in srgb,var(--primary) 35%,transparent);border-top:4px solid var(--accent)}
+.kpi b{display:block;font-size:26px;line-height:1.2}
+.kpi span{font-size:14px;line-height:1.35;display:block}
+button{font:inherit;font-size:15px;color:var(--on-surface);min-height:48px;min-width:48px;padding:0 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 50%,transparent);background:color-mix(in srgb,var(--primary) 10%,var(--surface));cursor:pointer;transition:background .2s,opacity .2s}
+button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink);font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.toc a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:24px;background:var(--surface);color:var(--on-surface);text-decoration:none;font-size:15px;border:1px solid color-mix(in srgb,var(--primary) 35%,transparent)}
+section.ch{padding-top:28px;margin-top:12px;border-top:1px solid color-mix(in srgb,var(--on-background) 15%,transparent)}
+.num{font-family:var(--font-mono,monospace);font-size:14px;color:var(--ink);letter-spacing:.05em}
+.note{border-radius:10px;padding:12px 14px;margin:16px 0;font-size:16px;color:var(--on-surface)}
+.note > b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:2px 0}
+.retine{background:color-mix(in srgb,var(--primary) 12%,var(--surface));border-left:4px solid var(--primary)}
+.gresit{background:color-mix(in srgb,var(--accent) 18%,var(--surface));border-left:4px solid var(--accent)}
+.disputat{background:color-mix(in srgb,var(--on-surface) 6%,var(--surface));border-left:4px solid color-mix(in srgb,var(--on-surface) 45%,transparent)}
+.legend{min-height:120px;font-size:16px;margin:8px 0}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:var(--font-body,system-ui,sans-serif);font-size:14px;fill:var(--on-surface)}
+.road{stroke:var(--accent);stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.road2{stroke:var(--primary);stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.st{fill:var(--surface);stroke:var(--primary);stroke-width:3}
+.st.on{fill:var(--accent)}
+.rider{fill:var(--ink)}
+.day{font-size:24px!important;fill:var(--ink)!important;font-weight:600}
+.axis{stroke:color-mix(in srgb,var(--on-surface) 35%,transparent);stroke-width:1.5}
+.dot{fill:color-mix(in srgb,var(--primary) 45%,var(--surface))}
+.dot.cur{fill:var(--accent);stroke:var(--on-surface);stroke-width:2}
+.bar{fill:var(--primary)}
+.bar2{fill:var(--accent)}
+.panel{background:color-mix(in srgb,var(--primary) 8%,var(--surface));border-radius:10px;padding:12px;margin-top:10px;font-size:16px;min-height:96px}
+.states{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.states span{font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--on-surface) 30%,transparent)}
+.states span.cur{background:var(--ink);color:var(--surface);border-color:var(--ink);font-weight:600}
+.states span.was{border-color:var(--primary)}
+.ab{display:grid;gap:8px;margin-top:8px}
+.ab div{border-radius:10px;padding:10px 12px;background:color-mix(in srgb,var(--primary) 7%,transparent)}
+.ab div.win{outline:2px solid var(--accent)}
+.ab h4{margin:0 0 4px;font-size:15px;color:var(--ink)}
+.ab p{margin:0;font-size:15px}
+.tab{font-family:var(--font-mono,monospace);font-size:15px;background:color-mix(in srgb,var(--accent) 16%,var(--surface));border-radius:8px;padding:12px;margin-top:10px;white-space:pre-wrap}
+input[type=range]{width:100%;min-height:48px;accent-color:var(--primary)}
+label{display:block;font-size:15px;margin:10px 0 2px}
+.map{display:grid;gap:8px}
+.map a{display:block;padding:12px;border-radius:10px;background:var(--surface);color:var(--on-surface);text-decoration:none;border:1px solid color-mix(in srgb,var(--primary) 35%,transparent)}
+.map a b{display:block}
+.map a span{font-size:15px}
+.links{font-size:15px;text-align:center;margin:12px 0}
+#quiz{width:100%;min-height:56px;font-size:18px;background:var(--ink);color:var(--surface);border-color:var(--ink);margin:16px 0;font-weight:600}
+ol.src li{margin:0;overflow-wrap:anywhere}
+ol.src a{display:block;min-height:48px;padding:12px 0}
+@media (min-width:600px){.kpis{grid-template-columns:repeat(4,1fr)}.map{grid-template-columns:1fr 1fr}.ab{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<h1>Imperiul Persan</h1>
+<p class="sub">Ahemenizii și urmașii lor, de la Cirus (cca. 550 î.Hr.) la căderea sasanizilor (651).</p>
+<p>Primul imperiu care a ținut sub o singură coroană Egiptul, Mesopotamia, Asia Mică și valea Indusului. Nu a durat prin teroare, ci prin drumuri, scribi, monedă și toleranță calculată. La final vei ști cum a fost construit, cum era condus, de ce l-au văzut grecii ca pe un dușman, cum l-a luat Alexandru și ce a rămas din el până azi.</p>
+<div class="kpis">
+ <div class="kpi"><b>~5,5 mil.</b><span>km² sub Darius I</span></div>
+ <div class="kpi"><b>111</b><span>stații pe Drumul Regal, după Herodot</span></div>
+ <div class="kpi"><b>3</b><span>limbi pe stânca de la Behistun</span></div>
+ <div class="kpi"><b>1.200</b><span>de ani de imperii iraniene, cu pauze</span></div>
+</div>
+</header>
+
+<div class="card" id="hero">
+ <div class="num" id="hero-num">Pasul 1 din 6</div>
+ <svg id="hero-svg" height="250" role="img" aria-label="Drumul Regal de la Sardes la Susa, cu stații; un curier duce un mesaj și schimbă calul la fiecare stație"></svg>
+ <div class="legend" id="hero-leg" aria-live="polite"></div>
+ <div class="row">
+  <button id="hero-play" type="button">Pauză</button>
+  <button id="hero-next" type="button">Pas următor</button>
+  <button id="hero-restart" type="button">De la capăt</button>
+ </div>
+</div>
+
+<nav class="toc" aria-label="Cuprins">
+ <a href="#c1">1. Cirus</a><a href="#c2">2. Darius</a><a href="#c3">3. Satrapiile</a><a href="#c4">4. Drumul Regal</a><a href="#c5">5. Persepolis</a><a href="#c6">6. Zei și adevăr</a><a href="#c7">7. Grecii</a><a href="#c8">8. Aurul</a><a href="#c9">9. Alexandru</a><a href="#c10">10. Urmașii</a><a href="#doc">Documente</a><a href="#recap">Recapitulare</a>
+</nav>
+
+<p>Firul cursului: <b>Mitradata</b>, un țăran din Pars, sapă pe vremea lui Cirus un <b>qanat</b>, un canal subteran care aduce apă pe pământul lui uscat. Regele îi dă dreptul să folosească pământul cinci generații. Urmărim familia lui cât curge apa.</p>
+
+<section class="ch" id="c1" data-ch="0">
+<div class="num">Capitolul 1</div>
+<h2>Cirus a construit un imperiu în douăzeci de ani, cucerind regate întregi dintr-o lovitură.</h2>
+<p>Pe la 550 î.Hr., perșii din Pars sunt vasalii mezilor. Cirus al II-lea îl învinge pe regele med Astyages și preia tot regatul lui. Urmează Lidia bogatului Cresus, apoi Babilonul, cel mai mare oraș al lumii. Babilonul se predă aproape fără luptă: preoții lui îl urau pe propriul rege. Cirus intră ca eliberator ales de zeul Marduk.</p>
+<p>Metoda lui Cirus e nouă. Nu deportează popoare, cum făceau asirienii, ci le lasă să se întoarcă acasă, cu zeii lor. Evreii din exil se întorc la Ierusalim. Pentru Biblie, Cirus e „unsul” lui Dumnezeu. Numele „Persia” vine chiar de la Pars, provincia lui; grecii l-au întins pe tot imperiul.</p>
+<p>La Pasargade, capitala lui Cirus, regele face grădini împărțite în patru de canale. Apa vine din qanaturi ca al lui Mitradata.</p>
+<div class="card">
+ <h3 style="margin-top:0">Cronologie la scară: 550 î.Hr.–651 d.Hr.</h3>
+ <svg id="tl-svg" height="70" aria-hidden="true"></svg>
+ <div class="row" id="tl-btns"></div>
+ <div class="panel" id="tl-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="imperiul-persan-f-0001 imperiul-persan-f-0002 imperiul-persan-f-0003 imperiul-persan-f-0004 imperiul-persan-f-0005 imperiul-persan-f-0006 imperiul-persan-f-0007 imperiul-persan-f-0008"><b>Reține</b><ul>
+ <li>Persia vine de la Pars; iranienii spun Iran.</li>
+ <li>Cirus: Media (cca. 550), Lidia (cca. 547–546), Babilon (539).</li>
+ <li>Cilindrul lui Cirus (găsit în 1879): propagandă regală, nu „cartă a drepturilor omului”.</li>
+ <li>Evreii se întorc la Ierusalim; Isaia îl numește pe Cirus „unsul”.</li>
+ <li>Moare în 530 î.Hr.; mormântul de la Pasargade. Paradeisos = grădină împrejmuită.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să citești Cilindrul lui Cirus ca pe o declarație modernă. E un text de propagandă în stil mesopotamian: noul rege spune că a adus ordinea. Ce e remarcabil e practica, nu limbajul.</div>
+</section>
+
+<section class="ch" id="c2" data-ch="1">
+<div class="num">Capitolul 2</div>
+<h2>Darius a ajuns rege printr-o lovitură de palat și a scris el însuși povestea.</h2>
+<p>Fiul lui Cirus, Cambise, cucerește Egiptul în 525 î.Hr. Herodot îl face nebun; documentele egiptene arată un rege care a respectat templele. În 522, Cambise moare pe drum spre casă. Pe tron stă un om care spune că e fratele lui, Bardiya. Un nobil dintr-o ramură laterală, Darius, îl ucide cu șase complici.</p>
+<p>Versiunea lui Darius e săpată pe stânca de la Behistun, la o înălțime la care n-o putea citi nimeni de jos, în trei limbi. Peste două milenii, aceeași inscripție a permis descifrarea cuneiformei.</p>
+<div class="card">
+ <h3 style="margin-top:0">Stepper: anul 522 î.Hr.</h3>
+ <div class="states" id="da-states"></div>
+ <div class="panel" id="da-out" aria-live="polite"></div>
+ <div class="row"><button id="da-prev" type="button">Înapoi</button><button id="da-next" type="button">Înainte</button></div>
+</div>
+<div class="note disputat"><b>Disputat</b>Darius spune că omul ucis era magul Gaumata, un impostor. Singura sursă e Darius însuși, iar Herodot îl copiază. Mulți istorici cred că victima era adevăratul Bardiya, iar „impostorul” e justificarea unei uzurpări.</div>
+<div class="note retine" data-fact-ids="imperiul-persan-f-0009 imperiul-persan-f-0010 imperiul-persan-f-0011"><b>Reține</b><ul>
+ <li>Cambise cucerește Egiptul în 525 î.Hr. (Pelusium).</li>
+ <li>522: Darius ia tronul; Gaumata sau Bardiya?</li>
+ <li>Behistun: persana veche, elamita, babiloniana; Rawlinson, anii 1830–1840.</li></ul></div>
+</section>
+
+<section class="ch" id="c3" data-ch="2">
+<div class="num">Capitolul 3</div>
+<h2>Imperiul a fost ținut cu provincii, scribi și puteri împărțite cu grijă.</h2>
+<p>Darius împarte imperiul în <b>satrapii</b>, provincii conduse de un <b>satrap</b>, un guvernator. Herodot numără 20, fiecare cu tributul ei fixat. Satrapul e puternic, dar nu are totul: garnizoanele și strângătorii de taxe răspund adesea direct regelui. Grecii vorbesc de „ochii și urechile regelui”, oameni care raportează la curte.</p>
+<p>Ordinele circulă în <b>aramaică</b>, limba comună a Orientului Apropiat. Plățile se socotesc în argint și în <b>dareici</b>, monedele de aur cu regele arcaș. Peste toate stă „regele regilor”, de la Indus la Marea Egee.</p>
+<p>Analogia: un holding cu directori locali, dar cu contabilul și șeful de pază numiți de la centru.</p>
+<div class="card">
+ <h3 style="margin-top:0">Tester: cine se ocupă?</h3>
+ <div class="row" id="wh-btns"><button type="button" data-k="0">O revoltă locală</button><button type="button" data-k="1">Tributul anual</button><button type="button" data-k="2">Un templu cere bani</button><button type="button" data-k="3">Un satrap prea ambițios</button></div>
+ <div class="panel" id="wh-out" aria-live="polite">Alege o situație.</div>
+</div>
+<div class="note retine" data-fact-ids="imperiul-persan-f-0012 imperiul-persan-f-0013 imperiul-persan-f-0016 imperiul-persan-f-0017 imperiul-persan-f-0026 imperiul-persan-f-0027"><b>Reține</b><ul>
+ <li>Satrapii conduse de satrapi; Herodot numără 20.</li>
+ <li>Comandanți și strângători de taxe răspund regelui; „ochii și urechile regelui”.</li>
+ <li>Aramaica, limba administrației; dareicul de aur.</li>
+ <li>„Regele regilor”; ~5,5 milioane km² sub Darius.</li></ul></div>
+</section>
+
+<section class="ch" id="c4" data-ch="3">
+<div class="num">Capitolul 4</div>
+<h2>Viteza mesajelor a ținut imperiul unit mai bine decât armata.</h2>
+<p>Drumul Regal leagă Sardes, în vest, de Susa, una dintre capitale. Herodot numără 111 stații și 90 de zile de mers pe jos. Curierii regali fac același drum în circa o săptămână: la fiecare stație îi așteaptă un cal odihnit, iar mesajul trece din mână în mână, zi și noapte. Herodot e impresionat că nimic nu-i oprește. O frază inspirată de el e gravată azi pe poșta centrală din New York.</p>
+<p>Strănepotul lui Mitradata, Arta, e curier pe ultimul tronson, spre Susa.</p>
+<div class="card">
+ <h3 style="margin-top:0">Simulator: cât durează Sardes–Susa (~2.500 km)?</h3>
+ <label for="rd-r">Kilometri pe zi: <b id="rd-v"></b></label>
+ <input id="rd-r" type="range" min="20" max="360" step="10" value="28">
+ <div class="panel" id="rd-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="imperiul-persan-f-0014 imperiul-persan-f-0015"><b>Reține</b><ul>
+ <li>Sardes–Susa: 111 stații, 90 de zile pe jos, ~2.500 km.</li>
+ <li>Curierii schimbă caii la stații: circa o săptămână.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să crezi că un curier galopa singur tot drumul. Viteza venea din sistem: stații, cai de schimb, oameni de schimb. Un călăreț singur obosește calul în câteva zile.</div>
+</section>
+
+<section class="ch" id="c5" data-ch="4">
+<div class="num">Capitolul 5</div>
+<h2>Persepolis a fost construit de muncitori plătiți, iar socotelile lor s-au păstrat.</h2>
+<p>Darius începe Persepolisul pe la 518 î.Hr.; Xerxes îl continuă. Pe scările Apadanei, sala de audiențe, delegații din tot imperiul urcă în piatră cu darurile lor: cai, vase, țesături, animale. Unii cercetători leagă ceremonia de Nowruz, dar e o ipoteză.</p>
+<p>În 1933, arheologii găsesc zeci de mii de tăblițe de lut: contabilitatea administrației. Ele arată rații de grâne, vin și bere pentru muncitori și călători, femei plătite și rații în plus pentru mamele care tocmai au născut. Nepoata lui Mitradata, Irdabama, conduce o echipă de țesătoare.</p>
+<p>Tot Darius termină canalul dintre Nil și Marea Roșie. Apa e și aici o chestiune de stat: Polibiu spune că cei care aduceau apă prin qanaturi primeau pământul pe cinci generații.</p>
+<div class="card">
+ <h3 style="margin-top:0">Trei tipuri de înregistrări</h3>
+ <div class="row" id="tb-btns"><button type="button" data-k="0">Rație lunară</button><button type="button" data-k="1">Călător</button><button type="button" data-k="2">Naștere</button></div>
+ <div class="tab" id="tb-out" aria-live="polite"></div>
+ <p style="font-size:15px;margin:8px 0 0">Reconstituire după tipurile de texte, nu traducerea unei tăblițe anume.</p>
+</div>
+<div class="note retine" data-fact-ids="imperiul-persan-f-0018 imperiul-persan-f-0019 imperiul-persan-f-0020 imperiul-persan-f-0021 imperiul-persan-f-0022"><b>Reține</b><ul>
+ <li>Canalul Nil–Marea Roșie, terminat de Darius.</li>
+ <li>Persepolis, început pe la 518 î.Hr.; reliefurile Apadanei.</li>
+ <li>Tăblițele din 1933: rații, femei muncitoare, rații pentru mame.</li>
+ <li>Qanaturile: apă subterană fără pompe; drept pe cinci generații (Polibiu).</li></ul></div>
+</section>
+
+<section class="ch" id="c6" data-ch="5">
+<div class="num">Capitolul 6</div>
+<h2>Perșii au lăsat fiecărui popor zeii lui și au cerut de la toți loialitate.</h2>
+<p>Inscripțiile regale îl invocă pe <b>Ahura Mazda</b>, zeul suprem al tradiției zoroastriene. Darius își prezintă domnia ca luptă a adevărului (arta) cu minciuna (drauga): rebelii sunt „mincinoși”. Herodot confirmă valoarea: băieții perși învață să călărească, să tragă cu arcul și să spună adevărul.</p>
+<p>Dar regele nu-și impune zeul. În Egipt apare ca faraon, la Babilon onorează pe Marduk, la Ierusalim plătește templul. E toleranță, dar una calculată: un popor care își păstrează zeii plătește tributul mai liniștit.</p>
+<div class="card">
+ <h3 style="margin-top:0">Comparator: ce faci cu un popor cucerit?</h3>
+ <div class="row" id="cp-btns"><button type="button" data-k="0">Zeii</button><button type="button" data-k="1">Elitele</button><button type="button" data-k="2">Oamenii</button></div>
+ <div class="ab" id="cp"><div><h4>Asiria (sec. VIII–VII î.Hr.)</h4><p></p></div><div class="win"><h4>Persia ahemenidă</h4><p></p></div></div>
+</div>
+<div class="note disputat"><b>Disputat</b>Erau ahemenizii zoroastrieni? Invocă pe Ahura Mazda și opun adevărul minciunii, ca Avesta. Dar nu-l numesc niciodată pe Zarathustra, iar unele practici, cum ar fi îngroparea regilor, nu se potrivesc cu ritualul de mai târziu. Răspunsul depinde de ce numești „zoroastrism” în secolul al VI-lea î.Hr.</div>
+<div class="note retine" data-fact-ids="imperiul-persan-f-0023 imperiul-persan-f-0024 imperiul-persan-f-0025"><b>Reține</b><ul>
+ <li>Ahura Mazda; adevărul (arta) contra minciunii (drauga).</li>
+ <li>Temple locale finanțate; regele ca faraon în Egipt.</li>
+ <li>Călărie, arc, adevăr; datoria, a doua rușine după minciună.</li></ul></div>
+</section>
+
+<section class="ch" id="c7" data-ch="6">
+<div class="num">Capitolul 7</div>
+<h2>Pentru greci, războaiele medice au fost totul; pentru Persia, o frontieră.</h2>
+<p>Pe la 513 î.Hr., Darius trece Bosforul și Dunărea contra sciților. Pe drum, geții îi stau în cale. Herodot îi numește „cei mai viteji și mai drepți dintre traci”. E una dintre primele mențiuni ale unui popor de pe teritoriul României.</p>
+<p>În 499, cetățile grecești din Ionia se răscoală, cu ajutor de la Atena. După înăbușire, Darius trimite o expediție: pierde la Maraton în 490. Xerxes vine în 480 cu o armată uriașă, pe poduri de vase peste Hellespont. Câștigă la Termopile, arde Atena, dar pierde flota la Salamina și armata la Plateea, în 479. Un nepot al lui Mitradata, vâslaș pe o corabie feniciană, se întoarce acasă cu o poveste pe care inscripțiile regelui n-o vor spune niciodată.</p>
+<div class="card">
+ <h3 style="margin-top:0">Comutator: patru bătălii</h3>
+ <div class="row" id="bt-btns"><button type="button" data-k="0">Maraton 490</button><button type="button" data-k="1">Termopile 480</button><button type="button" data-k="2">Salamina 480</button><button type="button" data-k="3">Plateea 479</button></div>
+ <div class="panel" id="bt-out" aria-live="polite"></div>
+</div>
+<div class="card">
+ <h3 style="margin-top:0">Câți au venit cu Xerxes?</h3>
+ <svg id="ar-svg" height="130" aria-hidden="true"></svg>
+ <p style="font-size:15px;margin:8px 0 0">Herodot: peste 1,7 milioane de luptători. Estimările moderne: de obicei 100.000–300.000. O armată de milioane n-ar fi avut ce bea pe drum.</p>
+</div>
+<div class="note retine" data-fact-ids="imperiul-persan-f-0028 imperiul-persan-f-0029 imperiul-persan-f-0030 imperiul-persan-f-0031 imperiul-persan-f-0032 imperiul-persan-f-0033 imperiul-persan-f-0034 imperiul-persan-f-0035 imperiul-persan-f-0036 imperiul-persan-f-0037"><b>Reține</b><ul>
+ <li>Cca. 513 î.Hr.: campania scitică; geții se împotrivesc.</li>
+ <li>499–494: răscoala ionienilor; 490: Maraton (Miltiade).</li>
+ <li>480: Hellespont, canalul de la Athos, Termopile (Leonida, Efialte), Salamina (Temistocle, Artemisia).</li>
+ <li>Herodot exagerează cifrele; Nemuritorii, 10.000.</li>
+ <li>Le știm aproape numai din surse grecești.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să vezi războaiele medice ca „Occidentul contra barbarilor”. E perspectiva grecilor, scrisă după victorie. Pentru Persia, înfrângerea a costat o armată la marginea imperiului, nu imperiul.</div>
+</section>
+
+<section class="ch" id="c8" data-ch="7">
+<div class="num">Capitolul 8</div>
+<h2>După 479, Persia a câștigat în Grecia cu aur ce nu câștigase cu armele.</h2>
+<p>Cetățile grecești se bat apoi între ele: Atena contra Spartei. Regele finanțează când pe unii, când pe alții. În 387/386 î.Hr., Pacea Regelui îi dă înapoi cetățile din Asia Mică. Satrapii devin dinaști bogați: Mausolus, satrapul Cariei, își face la Halicarnas un mormânt care dă numele „mausoleu”.</p>
+<p>Marile probleme vin dinăuntru. În 401, Cirus cel Tânăr se răscoală contra fratelui său, regele, cu 10.000 de mercenari greci. Moare la Cunaxa, iar Xenofon povestește retragerea grecilor în «Anabasis». Lecția pentru greci: o armată mică poate străbate imperiul.</p>
+<div class="note retine" data-fact-ids="imperiul-persan-f-0038 imperiul-persan-f-0039 imperiul-persan-f-0040"><b>Reține</b><ul>
+ <li>Pacea Regelui (387/386 î.Hr.): aur în loc de arme.</li>
+ <li>Mausolus → „mausoleu”.</li>
+ <li>401: Cunaxa; «Anabasis» lui Xenofon.</li></ul></div>
+</section>
+
+<section class="ch" id="c9" data-ch="8">
+<div class="num">Capitolul 9</div>
+<h2>Alexandru a cucerit imperiul în trei bătălii și apoi a încercat să devină rege persan.</h2>
+<p>Urmașii lui Mitradata trăiesc acum din pământul pe care strămoșul lor l-a făcut roditor. Alexandru învinge armatele lui Darius al III-lea de trei ori. Darius e ucis în fugă de propriul satrap. Persepolis arde. Apoi învingătorul se îmbracă în persan, păstrează satrapiile și se însoară cu prințese persane.</p>
+<div class="card">
+ <h3 style="margin-top:0">Stepper: 334–324 î.Hr.</h3>
+ <div class="states" id="al-states"></div>
+ <div class="panel" id="al-out" aria-live="polite"></div>
+ <div class="row"><button id="al-prev" type="button">Înapoi</button><button id="al-next" type="button">Înainte</button></div>
+</div>
+<div class="note disputat"><b>Disputat</b>De ce a ars Persepolis? Arrian vede un act politic: răzbunarea pentru Atena arsă în 480. Alții, între care Plutarh și Diodor, povestesc un ospăț în care curtezana Thais a propus focul. Cele două versiuni nu se exclud.</div>
+<div class="note retine" data-fact-ids="imperiul-persan-f-0041 imperiul-persan-f-0042 imperiul-persan-f-0043"><b>Reține</b><ul>
+ <li>Granic 334, Issos 333, Gaugamela 331; Bessos îl ucide pe Darius al III-lea în 330.</li>
+ <li>Persepolis ars în 330 î.Hr.: răzbunare sau beție?</li>
+ <li>Nunțile de la Susa (324); mormântul lui Cirus restaurat.</li></ul></div>
+</section>
+
+<section class="ch" id="c10" data-ch="9">
+<div class="num">Capitolul 10</div>
+<h2>Imperiul a renăscut de două ori și a supraviețuit în limbă după ultima cădere.</h2>
+<p>După urmașii lui Alexandru vin <b>parții</b>, călăreți-arcași care țin Roma în loc aproape cinci secole. Apoi <b>sasanizii</b>, din același Pars ca Cirus, care se socotesc moștenitorii lui. Ultimul lor mare război, cu Bizanțul, îi sleiește pe amândoi. Arabii cuceresc Iranul între 636 și 651. Dar limba persană rămâne, iar Ferdowsi îi cântă pe regi în «Șahnameh». Qanatul lui Mitradata, reparat de zeci de generații, încă poate curge.</p>
+<div class="card">
+ <div class="row" id="ur-btns"><button type="button" data-k="0">Parții</button><button type="button" data-k="1">Sasanizii</button><button type="button" data-k="2">602–651</button><button type="button" data-k="3">Ce a rămas</button></div>
+ <div class="panel" id="ur-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="imperiul-persan-f-0044 imperiul-persan-f-0045 imperiul-persan-f-0046 imperiul-persan-f-0047 imperiul-persan-f-0048 imperiul-persan-f-0049"><b>Reține</b><ul>
+ <li>Parții: Carrhae, 53 î.Hr., moartea lui Crassus.</li>
+ <li>Sasanizii din 224; Valerian capturat în 260; zoroastrism de stat; Mani.</li>
+ <li>Khosrau al II-lea contra lui Heraclius (602–628).</li>
+ <li>Qadisiyya, Nahavand; Yazdegerd al III-lea ucis la Merv în 651.</li>
+ <li>«Șahnameh» (cca. 1010) și Nowruz.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să crezi că „Imperiul Persan” e un singur stat care a durat 1.200 de ani. Sunt trei dinastii, cu o pauză greco-macedoneană, legate de aceeași țară și de aceeași idee de „rege al regilor”.</div>
+</section>
+
+<section class="ch" id="doc" data-ch="10">
+<div class="num">Aplicat</div>
+<h2>Cinci documente și cât te poți baza pe fiecare.</h2>
+<p>Imperiul a scris puțin despre sine în proză. Avem inscripții regale, socoteli, istorici greci și o epopee scrisă după 1.500 de ani. Pentru fiecare, întreabă: cine scrie, pentru cine și ce vrea.</p>
+<div class="card">
+ <div class="row" id="dc-btns"><button type="button" data-k="0">Behistun</button><button type="button" data-k="1">Cilindrul lui Cirus</button><button type="button" data-k="2">Tăblițele</button><button type="button" data-k="3">Herodot</button><button type="button" data-k="4">Șahnameh</button></div>
+ <div class="ab" id="dc"><div><h4>Ce ne spune</h4><p></p></div><div><h4>Cât de credibil</h4><p></p></div></div>
+</div>
+<div class="note retine" data-fact-ids="imperiul-persan-f-0005 imperiul-persan-f-0011 imperiul-persan-f-0020 imperiul-persan-f-0036 imperiul-persan-f-0049"><b>Reține</b><ul>
+ <li>Inscripțiile spun ce voia regele să se creadă.</li>
+ <li>Socotelile spun ce se plătea cu adevărat.</li>
+ <li>Herodot e indispensabil și părtinitor; Ferdowsi e memorie, nu cronică.</li></ul></div>
+</section>
+
+<section class="ch" id="recap" data-ch="11">
+<div class="num">Recapitulare</div>
+<h2>Persia a durat prin organizare și toleranță și a căzut în fața unor adversari care îi foloseau slăbiciunile interne.</h2>
+<div class="map">
+ <a href="#c1"><b>Cirus</b><span>Media, Lidia, Babilon; întoarcerea exilaților.</span></a>
+ <a href="#c2"><b>Darius</b><span>522, Behistun, povestea scrisă de câștigător.</span></a>
+ <a href="#c3"><b>Satrapiile</b><span>Puteri împărțite, aramaică, dareic.</span></a>
+ <a href="#c4"><b>Drumul Regal</b><span>111 stații, 90 de zile sau o săptămână.</span></a>
+ <a href="#c5"><b>Persepolis</b><span>Reliefuri, tăblițe, qanaturi.</span></a>
+ <a href="#c6"><b>Zei și adevăr</b><span>Ahura Mazda și toleranța calculată.</span></a>
+ <a href="#c7"><b>Grecii</b><span>Geții, Maraton, Termopile, Salamina.</span></a>
+ <a href="#c8"><b>Aurul</b><span>Pacea Regelui, Mausolus, Anabasis.</span></a>
+ <a href="#c9"><b>Alexandru</b><span>Trei bătălii, Persepolis ars, Susa.</span></a>
+ <a href="#c10"><b>Urmașii</b><span>Parți, sasanizi, 651, Șahnameh.</span></a>
+</div>
+<p class="links">Qanatul lui Mitradata sub Cirus (cap. 1) → curierul Arta (cap. 4) → Irdabama la Persepolis (cap. 5) → vâslașul de la Salamina (cap. 7) → urmașii sub Alexandru (cap. 9) → apa încă curge (cap. 10)</p>
+<button id="quiz" type="button">Exersează în Quiz</button>
+<h3>Surse</h3>
+<ol class="src">
+ <li>Pierre Briant, <i>From Cyrus to Alexander: A History of the Persian Empire</i> (2002).</li>
+ <li>Herodot, <i>Istorii</i>, cărțile I, III–IX.</li>
+ <li>Maria Brosius, <i>The Persians: An Introduction</i> (2006).</li>
+ <li><a href="https://www.iranicaonline.org/articles/achaemenid-dynasty">Encyclopaedia Iranica – Achaemenid Dynasty</a></li>
+ <li><a href="https://isac.uchicago.edu/research/projects/persepolis-fortification-archive">University of Chicago – Persepolis Fortification Archive</a></li>
+</ol>
+</section>
+
+</main>
+<script>
+{
+const motion = () => document.documentElement.getAttribute('data-motion') || 'full';
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const widthOf = svg => Math.max(200, svg.getBoundingClientRect().width || 320);
+const press = (sel, btn) => $$(sel).forEach(b => b.setAttribute('aria-pressed', b === btn));
+const toggles = (sel, show) => $$(sel).forEach(b => b.addEventListener('click', () => { press(sel, b); show(+b.dataset.k); }));
+const bridge = window.MindScroll;
+
+/* ---------- animația principală: ștafeta pe Drumul Regal ---------- */
+// stații [nume, x 0..1, y 0..1, ziua aproximativă a curierului]
+const ST = [['Sardes', .06, .22, 0], ['Halys', .38, .12, 1.5], ['Capadocia', .7, .26, 3], ['Eufrat', .9, .55, 4.5], ['Tigru', .58, .7, 6], ['Susa', .2, .78, 7]];
+const HERO = [
+ 'La <b>Sardes</b>, satrapul Lidiei scrie un raport în aramaică pe piele, îl sigilează și îl dă primului curier. Pe jos, drumul până la Susa ar dura 90 de zile.',
+ 'Prima schimbare la <b>Halys</b>. Curierul nu merge mai departe: predă mesajul unui om odihnit, cu un cal odihnit. Stațiile sunt la circa o zi de mers pe jos una de alta.',
+ 'Prin <b>Capadocia</b>. Fiecare stație are grajduri, provizii și o garnizoană. Călătorii oficiali arată un document sigilat și primesc rații, ca în tăblițele de la Persepolis.',
+ 'La <b>Eufrat</b>, trecerea se face cu bacul, pe la vaduri păzite. Mesajul merge zi și noapte: curierii de noapte îi preiau pe cei de zi.',
+ 'Peste <b>Tigru</b>, pe ultimul tronson. Aici călărește Arta, strănepotul lui Mitradata.',
+ 'La <b>Susa</b>, după circa o săptămână. Regele răspunde pe același drum. Imperiul e prea mare ca să fie condus din șa; e condus prin mesaje.',
+];
+const hs = $('#hero-svg'), hl = $('#hero-leg'), hn = $('#hero-num');
+let step = 0, playing = true, raf = 0, last = 0, ph = 1, heroVisible = true, stepTimer = 0, H = {};
+function drawHero() {
+ const W = widthOf(hs), Hh = 250, P = ST.map(([, x, y]) => [x * W, y * Hh]);
+ hs.innerHTML = '';
+ const d = 'M' + P.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L');
+ el('path', { d, class: 'road' }, hs);
+ H.done = el('path', { d: '', class: 'road2' }, hs);
+ H.st = P.map(p => el('circle', { cx: p[0], cy: p[1], r: 9, class: 'st' }, hs));
+ ST.forEach(([n], i) => { const p = P[i], below = i !== 1, right = p[0] < W * .5; el('text', { x: p[0] + (right ? 14 : -14), y: p[1] + (below ? 26 : -14), 'text-anchor': right ? 'start' : 'end' }, hs).textContent = n; });
+ H.day = el('text', { x: W - 4, y: 34, 'text-anchor': 'end', class: 'day' }, hs);
+ H.rider = el('circle', { r: 7, class: 'rider' }, hs);
+ H.P = P;
+ applyStep(false);
+}
+// poziția curierului: între stația step-1 și step, după progresul ph (0..1)
+function riderAt(t) {
+ const P = H.P, a = P[Math.max(0, step - 1)], b = P[step];
+ return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+}
+function render() {
+ const t = Math.min(1, ph), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, p = riderAt(e);
+ H.rider.setAttribute('transform', `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`);
+ const pts = H.P.slice(0, step).concat([p]);
+ H.done.setAttribute('d', 'M' + pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L'));
+ H.st.forEach((c, i) => c.setAttribute('class', 'st' + (i < step || (i === step && t >= 1) ? ' on' : '')));
+ const day = ST[Math.max(0, step - 1)][3] + (ST[step][3] - ST[Math.max(0, step - 1)][3]) * e;
+ H.day.textContent = 'ziua ' + day.toFixed(1).replace('.', ',');
+}
+function applyStep(animate) {
+ hn.textContent = 'Pasul ' + (step + 1) + ' din ' + HERO.length;
+ hl.innerHTML = HERO[step];
+ ph = animate && motion() === 'full' && step > 0 ? 0 : 1;
+ render(); startLoop();
+}
+function frame(ts) {
+ raf = 0;
+ if (!heroVisible || ph >= 1) return;
+ const dt = last ? Math.min(50, ts - last) : 16; last = ts; ph += dt / 1800;
+ render();
+ raf = requestAnimationFrame(frame);
+}
+const startLoop = () => { if (!raf && heroVisible && ph < 1) { last = 0; raf = requestAnimationFrame(frame); } };
+const nextStep = () => { step = (step + 1) % HERO.length; applyStep(true); };
+function scheduleAuto() {
+ clearTimeout(stepTimer);
+ if (playing && heroVisible && motion() !== 'off') stepTimer = setTimeout(() => { nextStep(); scheduleAuto(); }, 5000);
+}
+$('#hero-play').addEventListener('click', () => { playing = !playing; $('#hero-play').textContent = playing ? 'Pauză' : 'Pornește'; if (playing) scheduleAuto(); else clearTimeout(stepTimer); });
+$('#hero-next').addEventListener('click', () => { nextStep(); if (playing) scheduleAuto(); });
+$('#hero-restart').addEventListener('click', () => { step = 0; applyStep(false); if (playing) scheduleAuto(); });
+if (motion() === 'off') { playing = false; $('#hero-play').textContent = 'Pornește'; }
+
+/* ---------- cap. 1: cronologie (ani negativi = î.Hr.) ---------- */
+const yr = y => y < 0 ? -y + ' î.Hr.' : y + '';
+const TL = [
+ [-550, '<b>Cca. 550 î.Hr.</b> Cirus îl învinge pe Astyages. Începe Imperiul Ahemenid.'],
+ [-539, '<b>539 î.Hr.</b> Babilonul se predă. Exilații se pot întoarce acasă.'],
+ [-522, '<b>522 î.Hr.</b> Darius ia tronul. Organizează satrapiile și Drumul Regal.'],
+ [-480, '<b>480 î.Hr.</b> Xerxes în Grecia: Termopile și Salamina.'],
+ [-330, '<b>330 î.Hr.</b> Moartea lui Darius al III-lea; Persepolis arde.'],
+ [-53, '<b>53 î.Hr.</b> Parții îl înving pe Crassus la Carrhae.'],
+ [224, '<b>224.</b> Ardașir I fondează dinastia sasanidă.'],
+ [651, '<b>651.</b> Yazdegerd al III-lea e ucis la Merv. Sfârșitul sasanizilor.'],
+];
+let tl = 0;
+function tlDraw() {
+ const s = $('#tl-svg'), W = widthOf(s), x = y => 10 + (y + 550) / 1201 * (W - 20);
+ s.innerHTML = '';
+ el('line', { x1: 10, y1: 30, x2: W - 10, y2: 30, class: 'axis' }, s);
+ el('line', { x1: x(0), y1: 20, x2: x(0), y2: 40, class: 'axis' }, s);
+ TL.forEach(([y], i) => el('circle', { cx: x(y), cy: 30, r: i === tl ? 9 : 6, class: 'dot' + (i === tl ? ' cur' : '') }, s));
+ el('text', { x: 10, y: 62 }, s).textContent = '550 î.Hr.';
+ el('text', { x: W - 10, y: 62, 'text-anchor': 'end' }, s).textContent = '651';
+ $('#tl-out').innerHTML = TL[tl][1];
+ $$('#tl-btns button').forEach((b, i) => b.setAttribute('aria-pressed', i === tl));
+}
+TL.forEach(([y], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = y < 0 ? -y : y; b.setAttribute('aria-label', yr(y)); b.addEventListener('click', () => { tl = i; tlDraw(); }); $('#tl-btns').appendChild(b); });
+
+/* ---------- steppere ---------- */
+function stepper(id, data) {
+ let i = 0; const S = $('#' + id + '-states');
+ data.forEach(([n]) => { const s = document.createElement('span'); s.textContent = n; S.appendChild(s); });
+ const show = () => { [...S.children].forEach((s, k) => s.className = k === i ? 'cur' : k < i ? 'was' : ''); $('#' + id + '-out').textContent = data[i][1]; $('#' + id + '-prev').disabled = i === 0; $('#' + id + '-next').disabled = i === data.length - 1; };
+ $('#' + id + '-prev').addEventListener('click', () => { if (i > 0) { i--; show(); } });
+ $('#' + id + '-next').addEventListener('click', () => { if (i < data.length - 1) { i++; show(); } });
+ show();
+}
+stepper('da', [
+ ['Martie', 'În absența lui Cambise, aflat în Egipt, un om care se prezintă drept Bardiya, fratele regelui, preia puterea. Scutește provinciile de taxe trei ani.'],
+ ['Vara', 'Cambise pornește spre casă și moare pe drum, în Siria, dintr-o rană. Noul rege pare să fie acceptat.'],
+ ['Septembrie', 'Darius și șase nobili pătrund în fortăreața regelui, în Media, și îl ucid. Darius e proclamat rege.'],
+ ['522–521', 'Provinciile se răscoală una după alta: Babilon, Media, Elam, chiar Pars. Darius le înfrânge în aproximativ un an.'],
+ ['Behistun', 'Darius își sapă versiunea pe stâncă: magul Gaumata, un impostor mincinos; el, Darius, ales de Ahura Mazda să restabilească adevărul.'],
+]);
+stepper('al', [
+ ['334', 'Granic, în Asia Mică. Alexandru trece Hellespontul în sens invers față de Xerxes și învinge armata satrapilor.'],
+ ['333', 'Issos. Darius al III-lea fuge de pe câmpul de luptă; familia lui e capturată.'],
+ ['331', 'Gaugamela, lângă Tigru. Ultima mare armată persană e învinsă. Babilonul și Susa se predau.'],
+ ['330', 'Persepolis e ocupat, apoi palatele ard. Darius fuge spre est și e ucis de satrapul Bessos.'],
+ ['324', 'La Susa, Alexandru și ofițerii lui se căsătoresc cu femei din nobilimea persană. Cere ca mormântul lui Cirus, jefuit, să fie refăcut.'],
+]);
+
+/* ---------- cap. 3: cine se ocupă ---------- */
+const WH = [
+ '<b>Satrapul, dar nu singur.</b> El răspunde de ordine, dar garnizoanele din cetăți au adesea comandanți numiți de rege. Pentru o revoltă mare, regele trimite armata imperială.',
+ '<b>Strângătorii de taxe și scribii.</b> Suma e fixată pentru fiecare satrapie. Socotelile se țin în aramaică, iar plata merge la centru, în argint sau în produse.',
+ '<b>Regele, prin satrap.</b> Templele locale primesc bani și privilegii. Un templu mulțumit e o sursă de legitimitate.',
+ '<b>„Ochii și urechile regelui”.</b> Raportează la curte, iar regele poate chema satrapul sau îl poate înlocui. Puterile împărțite fac o revoltă mai greu de organizat.',
+];
+toggles('#wh-btns button', k => $('#wh-out').innerHTML = WH[k]);
+
+/* ---------- cap. 4: simulator drum ---------- */
+function rdShow() {
+ const v = +$('#rd-r').value, d = 2500 / v;
+ $('#rd-v').textContent = v + ' km';
+ const why = v <= 30 ? 'Ritmul unui om pe jos. Herodot socotea 90 de zile.'
+  : v <= 60 ? 'O caravană sau un călăreț care își cruță calul. Încă peste o lună de drum.'
+  : v <= 150 ? 'Un călăreț singur, cu un singur cal. Nu poate ține ritmul: calul are nevoie de odihnă.'
+  : 'Posibil doar cu ștafetă: cai și oameni schimbați la stații, zi și noapte. Așa mergeau curierii regali.';
+ $('#rd-out').innerHTML = `<b>${d < 10 ? d.toFixed(1).replace('.', ',') : Math.round(d)} zile.</b> ${why}`;
+}
+$('#rd-r').addEventListener('input', rdShow);
+
+/* ---------- cap. 5: tăblițe ---------- */
+const TB = [
+ 'Lună: a 7-a, anul 22\nDe la: magazia din Parsa\nPentru: 12 țesătoare, echipa Irdabamei\nRație: 30 de măsuri de orz fiecare\nȘefa de echipă: 50 de măsuri',
+ 'Lună: a 3-a, anul 22\nPentru: 1 curier, cu document sigilat\nDe la: Sardes, spre Susa\nRație: 1,5 măsuri de făină\npentru o zi, la această stație',
+ 'Lună: a 9-a, anul 23\nPentru: o femeie care a născut\nRație suplimentară: grâne și vin\n(mai mult dacă s-a născut un băiat)',
+];
+toggles('#tb-btns button', k => $('#tb-out').textContent = TB[k]);
+
+/* ---------- cap. 6: comparator ---------- */
+const CP = [
+ ['Statuile zeilor erau luate ca trofee în capitala învingătorului.', 'Statuile se întorc în templele lor; regele aduce ofrande zeilor locali.'],
+ ['Regii învinși erau executați sau înlocuiți cu guvernatori asirieni.', 'Elitele locale rămân, adesea în funcții; regele ia titluri locale, ca faraon sau rege al Babilonului.'],
+ ['Deportări în masă, ca să rupă legătura oamenilor cu pământul lor.', 'Exilații se pot întoarce. În schimb: tribut, soldați și loialitate.'],
+];
+toggles('#cp-btns button', k => $$('#cp > div').forEach((d, i) => d.querySelector('p').textContent = CP[k][i]));
+
+/* ---------- cap. 7: bătălii și armată ---------- */
+const BT = [
+ '<b>Maraton, 490 î.Hr.</b> O expediție de pe mare, condusă de Datis și Artafernes, debarcă lângă Atena. Hopliții lui Miltiade atacă în fugă și câștigă. Pentru Persia, o expediție punitivă eșuată.',
+ '<b>Termopile, 480 î.Hr.</b> Câteva mii de greci, între care 300 de spartani ai lui Leonida, țin trecătoarea trei zile. Efialte arată perșilor o potecă de munte; ariergarda e încercuită.',
+ '<b>Salamina, 480 î.Hr.</b> Atena e deja arsă. Temistocle atrage flota persană în strâmtoare, unde numărul îi încurcă. Artemisia din Halicarnas luptă de partea lui Xerxes.',
+ '<b>Plateea, 479 î.Hr.</b> Armata rămasă în Grecia, sub Mardonios, e învinsă. Invazia se încheie.',
+];
+toggles('#bt-btns button', k => $('#bt-out').innerHTML = BT[k]);
+function arDraw() {
+ const s = $('#ar-svg'), W = widthOf(s), sc = v => v / 1700000 * (W - 8);
+ s.innerHTML = '';
+ el('rect', { x: 0, y: 10, width: sc(1700000), height: 26, rx: 4, class: 'bar2' }, s);
+ el('text', { x: 0, y: 58 }, s).textContent = 'Herodot: peste 1.700.000';
+ el('rect', { x: 0, y: 74, width: sc(300000), height: 26, rx: 4, class: 'bar' }, s);
+ el('rect', { x: 0, y: 74, width: sc(100000), height: 26, rx: 4, class: 'bar2' }, s);
+ el('text', { x: 0, y: 122 }, s).textContent = 'Estimări moderne: 100.000–300.000';
+}
+
+/* ---------- cap. 10: urmașii ---------- */
+const UR = [
+ '<b>Parții (cca. 247 î.Hr.–224 d.Hr.).</b> Dinastia arsacidă, din nord-estul Iranului. La Carrhae, în 53 î.Hr., arcașii lor călare distrug legiunile lui Crassus. „Lovitura partă”: săgeata trasă peste umăr, în retragere.',
+ '<b>Sasanizii (224–651).</b> Ardașir I, din Pars, îl învinge pe ultimul rege part. Fiul lui, Șapur I, îl capturează în 260 pe împăratul Valerian. Zoroastrismul devine religie de stat; profetul Mani moare în închisoare.',
+ '<b>602–651.</b> Khosrau al II-lea ia de la Bizanț Ierusalimul (614) și Egiptul. Heraclius contraatacă și câștigă la Ninive (627). Sleiți, sasanizii pierd în fața arabilor la Qadisiyya și Nahavand. Yazdegerd al III-lea e ucis la Merv în 651.',
+ '<b>Ce a rămas.</b> Limba persană, care a primit scrierea arabă, dar nu limba araba. «Șahnameh» lui Ferdowsi (cca. 1010). Nowruz, la echinocțiul de primăvară. Qanaturile, în patrimoniul UNESCO din 2016.',
+];
+toggles('#ur-btns button', k => $('#ur-out').innerHTML = UR[k]);
+
+/* ---------- documente ---------- */
+const DC = [
+ ['Cum a ajuns Darius rege, cum a înfrânt răscoalele și cum își justifica puterea: Ahura Mazda, adevărul contra minciunii.', 'Excelent pentru ideologia regală. Slab pentru fapte: e versiunea câștigătorului, fără nicio sursă independentă care s-o verifice.'],
+ ['Cucerirea Babilonului și întoarcerea zeilor și a popoarelor deportate.', 'Propagandă în formula tradițională mesopotamiană. Practica descrisă e confirmată de alte surse, de exemplu întoarcerea evreilor.'],
+ ['Cine primea ce, când și unde: muncitori, femei, călători, animale, temple.', 'Foarte credibile: sunt socoteli interne, nu texte pentru public. Limita: acoperă doar câțiva ani și regiunea din jurul Persepolisului.'],
+ ['Cirus, Cambise, Darius, Xerxes; obiceiuri, drumuri, războaie. Fără el n-am ști aproape nimic narativ.', 'Indispensabil, dar grec, scriind pentru greci după victorie. Cifrele armatelor sunt exagerate; anecdotele despre regi trebuie verificate.'],
+ ['Istoria legendară a regilor Iranului, de la începuturi la sasanizi.', 'Memorie culturală, nu cronică. Ahemenizii aproape lipsesc: amintirea lor se pierduse până în epoca islamică.'],
+];
+toggles('#dc-btns button', k => $$('#dc > div').forEach((d, i) => d.querySelector('p').textContent = DC[k][i]));
+
+/* ---------- desen, capitole, punte ---------- */
+function drawAll() { drawHero(); tlDraw(); arDraw(); }
+let lastW = 0;
+new ResizeObserver(() => { const w = document.body.clientWidth; if (w !== lastW) { lastW = w; drawAll(); } }).observe(document.body);
+drawAll(); rdShow();
+['#wh-btns', '#tb-btns', '#cp-btns', '#bt-btns', '#ur-btns', '#dc-btns'].forEach(s => $$(s + ' button')[0].click());
+
+new IntersectionObserver(es => es.forEach(e => {
+ heroVisible = e.isIntersecting;
+ if (heroVisible) { startLoop(); scheduleAuto(); } else { clearTimeout(stepTimer); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+})).observe($('#hero'));
+
+const chs = $$('section.ch');
+if (bridge && bridge.chapter) {
+ const chObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) bridge.chapter(+e.target.dataset.ch, chs.length); }), { rootMargin: '0px 0px -60% 0px' });
+ chs.forEach(c => chObs.observe(c));
+}
+if (bridge && bridge.openQuiz) $('#quiz').addEventListener('click', () => bridge.openQuiz());
+else $('#quiz').hidden = true;
+}
+</script>
+</body>
+</html>

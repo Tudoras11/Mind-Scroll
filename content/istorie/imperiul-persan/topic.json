@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "imperiul-persan",
+  "domainId": "istorie",
+  "title": "Imperiul Persan",
+  "subtitle": "Ahemenizii și urmașii lor (550 î.Hr.–651 d.Hr.)",
+  "emoji": "🏛️",
+  "order": 4,
+  "theme": {
+    "palette": {
+      "primary": "#1F8A8A",
+      "accent": "#E0B04A",
+      "background": "#F2F7F6",
+      "surface": "#FFFFFF",
+      "onBackground": "#0F2A2E",
+      "onSurface": "#0F2A2E"
+    },
+    "font": "display",
+    "background": {
+      "key": "tiles",
+      "speed": 0.6,
+      "density": 1.0
+    },
+    "particle": "petals"
+  },
+  "attribution": [
+    "Pierre Briant, «From Cyrus to Alexander: A History of the Persian Empire» (2002)",
+    "Herodot, «Istorii» (sec. al V-lea î.Hr.)",
+    "Encyclopaedia Iranica"
+  ]
+}

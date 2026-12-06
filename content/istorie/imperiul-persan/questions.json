@@ -1,0 +1,659 @@
+{
+  "questions": [
+    {
+      "id": "imperiul-persan-q-0001",
+      "type": "mcq",
+      "prompt": "Cine a fondat Imperiul Ahemenid?",
+      "options": [
+        "Cirus al II-lea",
+        "Darius I",
+        "Xerxes",
+        "Ahemene"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cirus i-a învins pe mezi pe la 550 î.Hr. Ahemene e strămoșul care dă numele dinastiei.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-persan-f-0002"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0002",
+      "type": "mcq",
+      "prompt": "De unde vine numele „Persia”?",
+      "options": [
+        "De la provincia Pars (Persis)",
+        "De la un rege numit Perses",
+        "De la grecescul pentru „munte”",
+        "De la râul Persis"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Pars, azi Fars, era patria dinastiei; grecii au extins numele la tot imperiul.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-persan-f-0001"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0003",
+      "type": "mcq",
+      "prompt": "De ce a căzut Babilonul aproape fără luptă în 539 î.Hr.?",
+      "options": [
+        "Preoții îl detestau pe regele Nabonid",
+        "Orașul fusese distrus de un cutremur",
+        "Babilonienii erau deja perși",
+        "Cirus a cumpărat zidurile"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cirus s-a prezentat ca ales al lui Marduk, în fața unui rege nepopular la cler.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-persan-f-0004"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0004",
+      "type": "mcq",
+      "prompt": "Cum privesc istoricii, de regulă, Cilindrul lui Cirus?",
+      "options": [
+        "Ca propagandă regală în tradiția mesopotamiană",
+        "Ca prima constituție democratică",
+        "Ca un fals modern",
+        "Ca o scrisoare către greci"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Textul urmează modelul inscripțiilor regale; eticheta de „cartă a drepturilor omului” e anacronică.",
+      "difficulty": 3,
+      "factIds": [
+        "imperiul-persan-f-0005"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0005",
+      "type": "fill",
+      "prompt": "Cum îl numește Cartea lui Isaia pe Cirus? (un cuvânt)",
+      "answers": [
+        "unsul",
+        "uns",
+        "mesia"
+      ],
+      "hint": "un titlu dat de obicei regilor lui Israel",
+      "explanation": "Cirus a permis întoarcerea evreilor și reconstruirea Templului.",
+      "factIds": [
+        "imperiul-persan-f-0006"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0006",
+      "type": "fill",
+      "prompt": "Din ce cuvânt grecesc, la rândul lui de origine persană, vine „paradis”?",
+      "answers": [
+        "paradeisos"
+      ],
+      "hint": "grădină împrejmuită",
+      "explanation": "Grădinile regale persane, ca cea de la Pasargade, i-au dat numele.",
+      "factIds": [
+        "imperiul-persan-f-0008"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0007",
+      "type": "mcq",
+      "prompt": "Ce spun documentele egiptene despre Cambise, față de Herodot?",
+      "options": [
+        "Că a respectat în bună măsură cultele locale",
+        "Că n-a ajuns niciodată în Egipt",
+        "Că a distrus toate templele",
+        "Că era egiptean"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Herodot îl face nebun și sacrileg; sursele egiptene sunt mult mai nuanțate.",
+      "difficulty": 3,
+      "factIds": [
+        "imperiul-persan-f-0009"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0008",
+      "type": "mcq",
+      "prompt": "Ce bănuiesc mulți istorici despre urcarea pe tron a lui Darius I?",
+      "options": [
+        "Că omul ucis era chiar Bardiya, fratele lui Cambise",
+        "Că Darius era fiul lui Cirus",
+        "Că Gaumata a domnit 20 de ani",
+        "Că Darius a fost ales de greci"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Versiunea cu „magul impostor” vine din inscripția lui Darius, adică de la câștigător.",
+      "difficulty": 3,
+      "factIds": [
+        "imperiul-persan-f-0010"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0009",
+      "type": "mcq",
+      "prompt": "De ce e importantă inscripția de la Behistun pentru istorici?",
+      "options": [
+        "E trilingvă și a permis descifrarea cuneiformei",
+        "E singura sursă despre Alexandru",
+        "E scrisă în greacă",
+        "Conține harta Drumului Regal"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Persana veche, elamita și babiloniana, una lângă alta: ca Piatra de la Rosetta pentru cuneiformă.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-persan-f-0011"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0010",
+      "type": "fill",
+      "prompt": "Cum se numea guvernatorul unei provincii persane?",
+      "answers": [
+        "satrap",
+        "satrapul"
+      ],
+      "hint": "provincia lui se numea satrapie",
+      "explanation": "Darius a împărțit imperiul în satrapii, cu tribut fixat.",
+      "factIds": [
+        "imperiul-persan-f-0012"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0011",
+      "type": "mcq",
+      "prompt": "De ce comandanții militari și strângătorii de taxe răspundeau adesea direct regelui?",
+      "options": [
+        "Ca satrapul să nu adune toată puterea",
+        "Pentru că satrapii nu știau să scrie",
+        "Pentru că regele locuia în fiecare provincie",
+        "Ca taxele să fie mai mici"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Separarea puterilor în provincie limita riscul revoltelor.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-persan-f-0012",
+        "imperiul-persan-f-0013"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0012",
+      "type": "mcq",
+      "prompt": "Cât dura drumul Sardes–Susa pe jos, după Herodot?",
+      "options": [
+        "Circa 90 de zile",
+        "Circa 9 zile",
+        "Circa un an",
+        "Circa 30 de zile"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Pe jos 90 de zile; curierii cu ștafete de cai, circa o săptămână.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-persan-f-0014"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0013",
+      "type": "fill",
+      "prompt": "Câte stații numără Herodot pe Drumul Regal?",
+      "answers": [
+        "111",
+        "o sută unsprezece"
+      ],
+      "hint": "peste o sută",
+      "explanation": "O stație la circa o zi de mers pe jos.",
+      "factIds": [
+        "imperiul-persan-f-0014"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0014",
+      "type": "mcq",
+      "prompt": "Ce limbă folosea administrația persană ca limbă comună?",
+      "options": [
+        "Aramaica",
+        "Persana veche",
+        "Greaca",
+        "Latina"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Aramaica era deja răspândită în Orientul Apropiat; persana veche apare mai ales în inscripțiile regale.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-persan-f-0016"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0015",
+      "type": "fill",
+      "prompt": "Cum se numea moneda de aur introdusă de Darius?",
+      "answers": [
+        "dareic",
+        "dareicul",
+        "daric"
+      ],
+      "hint": "numele vine, probabil, de la rege",
+      "explanation": "Pe ea apare regele arcaș.",
+      "factIds": [
+        "imperiul-persan-f-0017"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0016",
+      "type": "mcq",
+      "prompt": "Ce arată tăblițele de la Persepolis despre muncitori?",
+      "options": [
+        "Că primeau rații, inclusiv femei, și rații în plus după naștere",
+        "Că erau toți sclavi neplătiți",
+        "Că erau toți greci",
+        "Că lucrau doar iarna"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Socotelile administrației arată o forță de muncă plătită și organizată.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-persan-f-0020",
+        "imperiul-persan-f-0021"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0017",
+      "type": "mcq",
+      "prompt": "Ce e un qanat?",
+      "options": [
+        "Un canal subteran care aduce apă din pânza freatică",
+        "Un turn de pază",
+        "O monedă de argint",
+        "Un templu al focului"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Funcționează prin gravitație, fără pompe; multe merg și azi.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-persan-f-0022"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0018",
+      "type": "mcq",
+      "prompt": "Ce opun inscripțiile lui Darius, ca principiu?",
+      "options": [
+        "Adevărul (arta) și minciuna (drauga)",
+        "Grecii și barbarii",
+        "Orașul și satul",
+        "Soarele și luna"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Minciuna e, pentru Darius, rădăcina revoltelor.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-persan-f-0023",
+        "imperiul-persan-f-0025"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0019",
+      "type": "mcq",
+      "prompt": "Cum se purtau perșii cu religiile popoarelor cucerite?",
+      "options": [
+        "Finanțau temple locale și luau titluri locale",
+        "Impuneau cultul lui Ahura Mazda",
+        "Interziceau toate templele",
+        "Deportau preoții"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "În Egipt, regii perși apăreau ca faraoni.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-persan-f-0024",
+        "imperiul-persan-f-0006"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0020",
+      "type": "fill",
+      "prompt": "Ce titlu purta regele persan, care arăta că domnea peste alți regi? (3 cuvinte)",
+      "answers": [
+        "regele regilor",
+        "rege al regilor"
+      ],
+      "hint": "șahanșah",
+      "explanation": "Titlul a fost păstrat de parți, sasanizi și șahii moderni.",
+      "factIds": [
+        "imperiul-persan-f-0026"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0021",
+      "type": "mcq",
+      "prompt": "Ce popor de pe teritoriul României de azi i s-a împotrivit lui Darius, după Herodot?",
+      "options": [
+        "Geții",
+        "Dacii lui Burebista",
+        "Romanii",
+        "Celții"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "În campania contra sciților, pe la 513 î.Hr.; Burebista e cu patru secole mai târziu.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-persan-f-0028"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0022",
+      "type": "mcq",
+      "prompt": "Ce i-a dat lui Darius motivul unei expediții în Grecia?",
+      "options": [
+        "Ajutorul atenian pentru răscoala ionienilor",
+        "Uciderea unui rege persan la Atena",
+        "Pierderea Egiptului",
+        "Jocurile Olimpice"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Atena trimisese corăbii în sprijinul ionienilor răsculați în 499.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-persan-f-0029"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0023",
+      "type": "mcq",
+      "prompt": "Care e estimarea modernă obișnuită a armatei lui Xerxes?",
+      "options": [
+        "Între 100.000 și 300.000 de oameni",
+        "Peste 1,7 milioane",
+        "Circa 10.000",
+        "Peste 5 milioane"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cifrele lui Herodot sunt considerate mult exagerate.",
+      "difficulty": 3,
+      "factIds": [
+        "imperiul-persan-f-0032"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0024",
+      "type": "mcq",
+      "prompt": "De ce a fost decisivă strâmtoarea de la Salamina?",
+      "options": [
+        "Numărul mare de corăbii persane devenea un dezavantaj",
+        "Apa era prea mică pentru corăbiile grecești",
+        "Perșii n-aveau flotă",
+        "Vântul bătea mereu spre Persia"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Într-un spațiu îngust, flota mai mare nu se putea desfășura.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-persan-f-0034"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0025",
+      "type": "fill",
+      "prompt": "Ce regină comanda corăbii de partea lui Xerxes la Salamina?",
+      "answers": [
+        "Artemisia"
+      ],
+      "hint": "din Halicarnas",
+      "explanation": "Herodot, compatriotul ei, o laudă.",
+      "factIds": [
+        "imperiul-persan-f-0035"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0026",
+      "type": "mcq",
+      "prompt": "De ce știm războaiele medice aproape numai din perspectivă grecească?",
+      "options": [
+        "Inscripțiile persane nu povestesc înfrângerile, iar Grecia era o frontieră îndepărtată",
+        "Perșii nu știau să scrie",
+        "Arhivele persane au fost toate arse de greci",
+        "Herodot era persan"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Imaginea „lupta civilizației cu barbaria” e o perspectivă, nu un fapt neutru.",
+      "difficulty": 3,
+      "factIds": [
+        "imperiul-persan-f-0036"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0027",
+      "type": "mcq",
+      "prompt": "Cum a câștigat Persia, până la urmă, în lumea greacă după 479 î.Hr.?",
+      "options": [
+        "Cu aur și diplomație, prin Pacea Regelui",
+        "Printr-o nouă invazie victorioasă",
+        "Prin cucerirea Spartei",
+        "Nu a mai avut niciun rol"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Finanțând pe rând Sparta și Atena, regele a recuperat Asia Mică în 387/386 î.Hr.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-persan-f-0038"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0028",
+      "type": "fill",
+      "prompt": "Ce cuvânt vine de la numele satrapului Cariei?",
+      "answers": [
+        "mausoleu",
+        "mausoleul"
+      ],
+      "hint": "un mormânt monumental",
+      "explanation": "Mormântul lui Mausolus de la Halicarnas era una dintre minunile lumii antice.",
+      "factIds": [
+        "imperiul-persan-f-0039"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0029",
+      "type": "mcq",
+      "prompt": "Cine l-a ucis pe Darius al III-lea?",
+      "options": [
+        "Propriul satrap, Bessos",
+        "Alexandru cel Mare, la Gaugamela",
+        "Un soldat grec la Issos",
+        "Regina Tomiris"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Darius fugea după Gaugamela; Bessos l-a ucis în 330 î.Hr.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-persan-f-0041"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0030",
+      "type": "mcq",
+      "prompt": "În ce bătălie au nimicit parții armata lui Crassus?",
+      "options": [
+        "Carrhae",
+        "Gaugamela",
+        "Maraton",
+        "Nahavand"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "53 î.Hr.: arcașii călare parți împotriva legiunilor.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-persan-f-0044"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0031",
+      "type": "mcq",
+      "prompt": "Ce împărat roman a fost capturat de Șapur I în 260?",
+      "options": [
+        "Valerian",
+        "Traian",
+        "Heraclius",
+        "Iustinian"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Scena e sculptată la Naqsh-e Rostam.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-persan-f-0045"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0032",
+      "type": "order",
+      "prompt": "Pune în ordine cuceririle lui Cirus:",
+      "items": [
+        "Media",
+        "Lidia (Sardes)",
+        "Babilon"
+      ],
+      "explanation": "Cca. 550, cca. 547–546, 539 î.Hr.",
+      "factIds": [
+        "imperiul-persan-f-0002",
+        "imperiul-persan-f-0003",
+        "imperiul-persan-f-0004"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0033",
+      "type": "order",
+      "prompt": "Pune în ordine bătăliile războaielor medice:",
+      "items": [
+        "Maraton",
+        "Termopile",
+        "Salamina",
+        "Plateea"
+      ],
+      "explanation": "490, 480 (vara), 480 (septembrie), 479 î.Hr.",
+      "factIds": [
+        "imperiul-persan-f-0030",
+        "imperiul-persan-f-0033",
+        "imperiul-persan-f-0034"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0034",
+      "type": "order",
+      "prompt": "Pune în ordine victoriile lui Alexandru asupra lui Darius al III-lea:",
+      "items": [
+        "Granic",
+        "Issos",
+        "Gaugamela"
+      ],
+      "explanation": "334, 333, 331 î.Hr.",
+      "factIds": [
+        "imperiul-persan-f-0041"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0035",
+      "type": "order",
+      "prompt": "Pune în ordine dinastiile iraniene:",
+      "items": [
+        "Ahemenizii",
+        "Parții (arsacizii)",
+        "Sasanizii"
+      ],
+      "explanation": "550–330 î.Hr.; sec. III î.Hr.–224 d.Hr.; 224–651 d.Hr.",
+      "factIds": [
+        "imperiul-persan-f-0002",
+        "imperiul-persan-f-0044",
+        "imperiul-persan-f-0045"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0036",
+      "type": "mcq",
+      "prompt": "Ce a urmat ultimului mare război dintre sasanizi și Bizanț (602–628)?",
+      "options": [
+        "Cucerirea arabă a Iranului",
+        "Unirea celor două imperii",
+        "O pace de 500 de ani",
+        "Cucerirea mongolă"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ambele imperii erau sleite; arabii au învins la Qadisiyya și Nahavand.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-persan-f-0047",
+        "imperiul-persan-f-0048"
+      ]
+    },
+    {
+      "id": "imperiul-persan-q-0037",
+      "type": "mcq",
+      "prompt": "Ce a păstrat Iranul după cucerirea arabă?",
+      "options": [
+        "Limba persană, epopeea «Șahnameh» și Nowruz",
+        "Religia zoroastriană ca religie majoritară",
+        "Dinastia sasanidă",
+        "Scrierea cuneiformă"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Iranul a devenit musulman, dar și-a păstrat limba și memoria regilor.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-persan-f-0049"
+      ]
+    }
+  ]
+}
