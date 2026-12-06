@@ -1,0 +1,595 @@
+{
+  "questions": [
+    {
+      "id": "imperiul-bizantin-q-0001",
+      "type": "mcq",
+      "prompt": "Cum își spuneau locuitorii imperiului?",
+      "options": [
+        "Bizantini",
+        "Romani (rhomaioi)",
+        "Greci (hellenes)",
+        "Constantinopolitani"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "„Bizantin” e un termen modern; ei se socoteau Imperiul Roman.",
+      "difficulty": 1,
+      "factIds": [
+        "imperiul-bizantin-f-0001"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0002",
+      "type": "mcq",
+      "prompt": "Ce s-a întâmplat în 395?",
+      "options": [
+        "Constantinopolul a fost inaugurat",
+        "Imperiul a fost împărțit definitiv între fiii lui Teodosie I",
+        "A căzut Roma",
+        "A început iconoclasmul"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Arcadius a primit Răsăritul, Honorius Apusul.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-bizantin-f-0005"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0003",
+      "type": "mcq",
+      "prompt": "Cine a convins-o pe Iustinian să nu fugă în timpul răscoalei Nika, după Procopius?",
+      "options": [
+        "Belisarie",
+        "Teodora",
+        "Papa",
+        "Patriarhul"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Teodora l-a convins să rămână; răscoala s-a încheiat în Hipodrom.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-bizantin-f-0008"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0004",
+      "type": "mcq",
+      "prompt": "De ce e important Corpus Juris Civilis pentru Europa de azi?",
+      "options": [
+        "A introdus feudalismul",
+        "A devenit baza dreptului civil european după redescoperirea de la Bologna",
+        "A creat dreptul canonic ortodox",
+        "A interzis sclavia"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Juriștii de la Bologna l-au studiat din secolul al XI-lea.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-bizantin-f-0009"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0005",
+      "type": "mcq",
+      "prompt": "Ce a confirmat ADN-ul extras din victimele ciumei lui Iustinian?",
+      "options": [
+        "Că era variolă",
+        "Că era Yersinia pestis, ca la Moartea Neagră",
+        "Că era gripă",
+        "Că nu fusese epidemie"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "E prima pandemie de ciumă bubonică cunoscută.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-bizantin-f-0012"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0006",
+      "type": "mcq",
+      "prompt": "Ce limbă a devenit oficială sub Heraclius?",
+      "options": [
+        "Latina",
+        "Greaca",
+        "Siriaca",
+        "Armeana"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Greaca înlocuiește latina; împăratul devine basileus.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-bizantin-f-0015"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0007",
+      "type": "mcq",
+      "prompt": "Ce avea special focul grecesc?",
+      "options": [
+        "Era un tun",
+        "Ardea chiar și pe apă",
+        "Era otravă",
+        "Se folosea doar pe uscat"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Era aruncat prin sifoane asupra corăbiilor.",
+      "difficulty": 1,
+      "factIds": [
+        "imperiul-bizantin-f-0016"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0008",
+      "type": "mcq",
+      "prompt": "Ce erau themele?",
+      "options": [
+        "Teme de poezie",
+        "Provincii militare unde soldații primeau pământ pentru serviciu",
+        "Mănăstiri",
+        "Taxe pe comerț"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Sistemul a ținut armata și apărarea în provincii.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-bizantin-f-0018"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0009",
+      "type": "mcq",
+      "prompt": "Ce a fost „Triumful Ortodoxiei” din 843?",
+      "options": [
+        "Victoria asupra arabilor",
+        "Restabilirea cultului icoanelor",
+        "Botezul bulgarilor",
+        "Schisma"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Împărăteasa Teodora a încheiat al doilea iconoclasm.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-bizantin-f-0020"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0010",
+      "type": "mcq",
+      "prompt": "Ce alfabet poartă numele unuia dintre frații trimiși în Moravia în 863?",
+      "options": [
+        "Latin",
+        "Chirilic",
+        "Grec",
+        "Armean"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Chiril a creat glagolitica; ucenicii au dezvoltat chirilica, numită după el.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-bizantin-f-0022"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0011",
+      "type": "mcq",
+      "prompt": "Cum a primit Rusia creștinismul de rit bizantin?",
+      "options": [
+        "Prin cucerire",
+        "Prin botezul lui Vladimir și căsătoria cu Ana, sora lui Vasile al II-lea",
+        "Prin Chiril și Metodiu direct",
+        "Prin cruciade"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Botezul, în jurul anului 988.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-bizantin-f-0024"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0012",
+      "type": "mcq",
+      "prompt": "De unde vine porecla „Bulgaroctonul” a lui Vasile al II-lea?",
+      "options": [
+        "De la un tratat de pace",
+        "De la anexarea Bulgariei și orbirea prizonierilor după Kleidion",
+        "De la o căsătorie",
+        "De la o bătălie navală"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Cifrele cronicarilor sunt probabil exagerate.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-bizantin-f-0026"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0013",
+      "type": "mcq",
+      "prompt": "Ce s-a întâmplat la Manzikert, în 1071?",
+      "options": [
+        "Bizanțul i-a învins pe arabi",
+        "Romanos al IV-lea a fost capturat de selgiucizi, iar Anatolia s-a deschis turcilor",
+        "Cruciații au cucerit capitala",
+        "Venețienii au primit privilegii"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Alp Arslan l-a capturat pe împărat.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-bizantin-f-0030"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0014",
+      "type": "mcq",
+      "prompt": "Ce ceruse de fapt Alexios I Occidentului?",
+      "options": [
+        "O cruciadă de sute de mii",
+        "Mercenari împotriva turcilor",
+        "Unirea bisericilor",
+        "Bani"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Răspunsul lui Urban al II-lea a depășit cu mult cererea.",
+      "difficulty": 3,
+      "factIds": [
+        "imperiul-bizantin-f-0031"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0015",
+      "type": "mcq",
+      "prompt": "Unde trebuia să meargă, inițial, a Patra Cruciadă?",
+      "options": [
+        "În Egipt",
+        "La Constantinopol",
+        "În Spania",
+        "În Ungaria"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A fost deturnată și a cucerit Constantinopolul în 1204.",
+      "difficulty": 3,
+      "factIds": [
+        "imperiul-bizantin-f-0034"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0016",
+      "type": "mcq",
+      "prompt": "Care NU a fost un stat bizantin de după 1204?",
+      "options": [
+        "Niceea",
+        "Epirul",
+        "Trapezuntul",
+        "Imperiul Latin"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Imperiul Latin a fost statul cruciaților.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-bizantin-f-0035"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0017",
+      "type": "mcq",
+      "prompt": "Cum au ocolit otomanii lanțul de la intrarea în Cornul de Aur, în 1453?",
+      "options": [
+        "L-au tăiat cu foc grecesc",
+        "Au tras corăbii pe uscat",
+        "Au săpat un canal",
+        "Au mituit paza"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Corăbiile au fost trase pe uscat, pe deasupra dealurilor de la Galata.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-bizantin-f-0038"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0018",
+      "type": "mcq",
+      "prompt": "Ce a însemnat „Bizanț după Bizanț”, în formula lui Iorga?",
+      "options": [
+        "Un imperiu nou",
+        "Continuarea tradițiilor bizantine după 1453, inclusiv prin domnii români",
+        "Imperiul Latin",
+        "Renașterea italiană"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Domnii români au protejat Athosul și patriarhiile.",
+      "difficulty": 2,
+      "factIds": [
+        "imperiul-bizantin-f-0042",
+        "imperiul-bizantin-f-0023"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0019",
+      "type": "mcq",
+      "prompt": "Care e explicația cea mai corectă pentru cauzele iconoclasmului?",
+      "options": [
+        "E clar că a fost influența islamului",
+        "Sunt disputate: islam, înfrângeri, conflict cu mănăstirile",
+        "A fost o decizie a papei",
+        "A fost o revoltă țărănească"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Și sursele sunt aproape doar ale învingătorilor.",
+      "difficulty": 3,
+      "factIds": [
+        "imperiul-bizantin-f-0021"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0020",
+      "type": "mcq",
+      "prompt": "Ce era Hipodromul în viața Constantinopolului?",
+      "options": [
+        "Doar un loc de curse",
+        "Centrul vieții publice: curse, ceremonii, revolte",
+        "Palatul imperial",
+        "Portul militar"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Verzii și Albaștrii erau și grupări politice.",
+      "difficulty": 1,
+      "factIds": [
+        "imperiul-bizantin-f-0047"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0021",
+      "type": "fill",
+      "prompt": "În ce an a fost inaugurat Constantinopolul?",
+      "answers": [
+        "330"
+      ],
+      "hint": "secolul IV",
+      "explanation": "11 mai 330, de Constantin cel Mare.",
+      "factIds": [
+        "imperiul-bizantin-f-0002"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0022",
+      "type": "fill",
+      "prompt": "Cum se numea moneda de aur stabilă vreme de aproape 700 de ani?",
+      "answers": [
+        "solidus",
+        "solidul",
+        "solid"
+      ],
+      "hint": "„dolarul Evului Mediu”",
+      "explanation": "Introdus de Constantin, cam 4,5 g.",
+      "factIds": [
+        "imperiul-bizantin-f-0019"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0023",
+      "type": "fill",
+      "prompt": "Ce biserică a fost construită între 532 și 537?",
+      "answers": [
+        "Sfânta Sofia",
+        "Hagia Sofia",
+        "Hagia Sophia",
+        "Sfanta Sofia"
+      ],
+      "hint": "înțelepciunea divină",
+      "explanation": "Anthemius din Tralles și Isidor din Milet.",
+      "factIds": [
+        "imperiul-bizantin-f-0010"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0024",
+      "type": "fill",
+      "prompt": "În ce an a avut loc schisma dintre Roma și Constantinopol?",
+      "answers": [
+        "1054"
+      ],
+      "hint": "secolul XI",
+      "explanation": "Excomunicări reciproce, ridicate în 1965.",
+      "factIds": [
+        "imperiul-bizantin-f-0028"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0025",
+      "type": "fill",
+      "prompt": "Ce oraș a primit caii de bronz luați din Constantinopol în 1204?",
+      "answers": [
+        "Veneția",
+        "Venetia"
+      ],
+      "hint": "orașul dogelui Dandolo",
+      "explanation": "Caii de la San Marco.",
+      "factIds": [
+        "imperiul-bizantin-f-0034"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0026",
+      "type": "fill",
+      "prompt": "Cine a scris «Alexiada»?",
+      "answers": [
+        "Ana Comnena",
+        "Anna Comnena",
+        "Anna Komnene"
+      ],
+      "hint": "fiica unui împărat",
+      "explanation": "Istoria domniei lui Alexios I.",
+      "factIds": [
+        "imperiul-bizantin-f-0032"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0027",
+      "type": "fill",
+      "prompt": "În ce an a cucerit Mehmed al II-lea Constantinopolul?",
+      "answers": [
+        "1453"
+      ],
+      "hint": "29 mai",
+      "explanation": "Constantin al XI-lea a murit luptând.",
+      "factIds": [
+        "imperiul-bizantin-f-0038"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0028",
+      "type": "fill",
+      "prompt": "Ce umanist german a răspândit termenul „bizantin”?",
+      "answers": [
+        "Hieronymus Wolf",
+        "Wolf"
+      ],
+      "hint": "1557",
+      "explanation": "Bizantinii înșiși se numeau romani.",
+      "factIds": [
+        "imperiul-bizantin-f-0001"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0029",
+      "type": "fill",
+      "prompt": "Cine a recucerit Constantinopolul în 1261?",
+      "answers": [
+        "Mihail al VIII-lea Paleologul",
+        "Mihail al VIII-lea",
+        "Mihail Paleologul",
+        "Mihail VIII"
+      ],
+      "hint": "fondatorul ultimei dinastii",
+      "explanation": "De la Niceea, după 57 de ani de stăpânire latină.",
+      "factIds": [
+        "imperiul-bizantin-f-0035"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0030",
+      "type": "order",
+      "prompt": "Pune în ordine evenimentele:",
+      "items": [
+        "Inaugurarea Constantinopolului",
+        "Împărțirea definitivă a imperiului",
+        "Căderea Romei în Apus",
+        "Domnia lui Iustinian",
+        "Domnia lui Heraclius"
+      ],
+      "explanation": "330, 395, 476, 527–565, 610–641.",
+      "factIds": [
+        "imperiul-bizantin-f-0002",
+        "imperiul-bizantin-f-0005",
+        "imperiul-bizantin-f-0006",
+        "imperiul-bizantin-f-0007",
+        "imperiul-bizantin-f-0014"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0031",
+      "type": "order",
+      "prompt": "Pune în ordine evenimentele:",
+      "items": [
+        "Triumful Ortodoxiei",
+        "Misiunea lui Chiril și Metodiu",
+        "Botezul lui Vladimir",
+        "Kleidion",
+        "Schisma",
+        "Manzikert"
+      ],
+      "explanation": "843, 863, cca. 988, 1014, 1054, 1071.",
+      "factIds": [
+        "imperiul-bizantin-f-0020",
+        "imperiul-bizantin-f-0022",
+        "imperiul-bizantin-f-0024",
+        "imperiul-bizantin-f-0026",
+        "imperiul-bizantin-f-0028",
+        "imperiul-bizantin-f-0030"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0032",
+      "type": "order",
+      "prompt": "Pune în ordine sfârșitul imperiului:",
+      "items": [
+        "Prima Cruciadă",
+        "Jefuirea Constantinopolului de cruciați",
+        "Recucerirea capitalei de Mihail al VIII-lea",
+        "Conciliul de la Florența",
+        "Căderea Constantinopolului",
+        "Căderea Trapezuntului"
+      ],
+      "explanation": "1095, 1204, 1261, 1439, 1453, 1461.",
+      "factIds": [
+        "imperiul-bizantin-f-0031",
+        "imperiul-bizantin-f-0034",
+        "imperiul-bizantin-f-0035",
+        "imperiul-bizantin-f-0037",
+        "imperiul-bizantin-f-0038",
+        "imperiul-bizantin-f-0039"
+      ]
+    },
+    {
+      "id": "imperiul-bizantin-q-0033",
+      "type": "order",
+      "prompt": "Pune în ordine destinul Sfintei Sofia:",
+      "items": [
+        "Construită de Iustinian",
+        "Prima cupolă se prăbușește",
+        "Devine moschee",
+        "Devine muzeu",
+        "Redevine moschee"
+      ],
+      "explanation": "537, 558, 1453, 1934, 2020.",
+      "factIds": [
+        "imperiul-bizantin-f-0010",
+        "imperiul-bizantin-f-0044"
+      ]
+    }
+  ]
+}

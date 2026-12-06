@@ -1,0 +1,487 @@
+{
+  "facts": [
+    {
+      "id": "imperiul-bizantin-f-0001",
+      "text": "Bizantinii nu și-au spus niciodată „bizantini”. Se numeau romani (rhomaioi), iar statul lor era Imperiul Roman. Termenul „bizantin” s-a răspândit după 1557, de la umanistul german Hieronymus Wolf.",
+      "detail": null,
+      "tags": [
+        "identitate"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0002",
+      "text": "Pe 11 mai 330, Constantin cel Mare a inaugurat noua capitală pe locul vechii colonii grecești Byzantion. Orașul a primit numele lui, Constantinopol, și a fost gândit ca o „Nouă Romă”.",
+      "detail": null,
+      "tags": [
+        "inceputuri"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0003",
+      "text": "Constantinopolul stă pe o peninsulă între Europa și Asia: Bosforul îl leagă de Marea Neagră, iar Cornul de Aur e un port natural adăpostit. Controla drumurile comerțului dintre continente.",
+      "detail": null,
+      "tags": [
+        "geografie"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0004",
+      "text": "Zidurile lui Teodosie al II-lea, ridicate în secolul al V-lea, aveau trei linii: un șanț, un zid exterior și unul interior, mai înalt. Dinspre uscat, n-au fost cucerite prin asalt până în 1453.",
+      "detail": "În 1204, cruciații au intrat dinspre Cornul de Aur, pe la zidurile maritime, mai slabe.",
+      "tags": [
+        "geografie",
+        "aparare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0005",
+      "text": "În 395, la moartea lui Teodosie I, imperiul a fost împărțit definitiv între fiii lui: Arcadius a primit Răsăritul, Honorius Apusul. Cele două jumătăți n-au mai fost reunite sub un singur împărat.",
+      "detail": null,
+      "tags": [
+        "inceputuri"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0006",
+      "text": "În 476, ultimul împărat din Apus, Romulus Augustulus, a fost înlăturat de Odoacru. Jumătatea răsăriteană a continuat aproape o mie de ani: imperiul a durat, în total, de la 330 la 1453.",
+      "detail": null,
+      "tags": [
+        "inceputuri"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0007",
+      "text": "Iustinian a domnit între 527 și 565, alături de împărăteasa Teodora, o fostă actriță. Ambiția lui era să refacă Imperiul Roman în întregime.",
+      "detail": null,
+      "tags": [
+        "iustinian"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0008",
+      "text": "În 532, răscoala Nika a pus pe foc jumătate din Constantinopol. După Procopius, Iustinian se pregătea să fugă, iar Teodora l-a convins să rămână. Răscoala s-a încheiat cu un masacru în Hipodrom.",
+      "detail": "Numele vine de la strigătul mulțimii, «Nika!», adică «Învinge!».",
+      "tags": [
+        "iustinian"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0009",
+      "text": "Corpus Juris Civilis (529–534) a adunat și ordonat dreptul roman. Redescoperit la Bologna în secolul al XI-lea, a devenit baza dreptului civil european, inclusiv a celui românesc.",
+      "detail": null,
+      "tags": [
+        "iustinian",
+        "drept"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0010",
+      "text": "Sfânta Sofia a fost construită în doar cinci ani, între 532 și 537, de Anthemius din Tralles și Isidor din Milet. Cupola, de circa 31 de metri, a fost timp de secole cea mai mare din lume.",
+      "detail": "Prima cupolă s-a prăbușit în 558, după cutremure, și a fost refăcută mai înaltă.",
+      "tags": [
+        "iustinian",
+        "arta"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0011",
+      "text": "Generalul Belisarie a recucerit Africa de nord de la vandali (533–534) și Italia de la ostrogoți, într-un război lung (535–554). Victoriile au epuizat însă tezaurul și armata.",
+      "detail": null,
+      "tags": [
+        "iustinian"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0012",
+      "text": "Ciuma lui Iustinian, din 541, e prima pandemie de ciumă bubonică cunoscută. ADN-ul extras din schelete a confirmat bacteria: Yersinia pestis, aceeași ca la Moartea Neagră.",
+      "detail": null,
+      "tags": [
+        "iustinian"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0013",
+      "text": "Procopius din Cezareea a scris istoriile oficiale ale războaielor lui Iustinian, dar și «Istoria secretă», un pamflet plin de calomnii despre Iustinian și Teodora, publicat abia după moartea lor.",
+      "detail": null,
+      "tags": [
+        "surse"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0014",
+      "text": "Heraclius (610–641) i-a învins pe perși la Ninive, în 627, și a recuperat Sfânta Cruce. Câțiva ani mai târziu, armatele arabe i-au luat Siria, Palestina și Egiptul.",
+      "detail": "Bătălia decisivă a fost la Yarmuk, în 636.",
+      "tags": [
+        "supravietuire"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0015",
+      "text": "Sub Heraclius, greaca a înlocuit latina ca limbă oficială, iar împăratul a început să fie numit basileus. Imperiul rămânea roman ca identitate, dar devenea grec ca limbă.",
+      "detail": null,
+      "tags": [
+        "identitate",
+        "supravietuire"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0016",
+      "text": "Focul grecesc era un lichid incendiar aruncat prin sifoane, care ardea chiar și pe apă. E atribuit lui Kallinikos, un refugiat din Siria, prin anii 670. Rețeta s-a pierdut.",
+      "detail": null,
+      "tags": [
+        "aparare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0017",
+      "text": "Constantinopolul a respins două asedii arabe, în 674–678 și în 717–718, al doilea sub Leon al III-lea. Mulți istorici văd aici un moment în care s-a decis soarta sud-estului Europei.",
+      "detail": null,
+      "tags": [
+        "aparare",
+        "supravietuire"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0018",
+      "text": "Themele erau provincii conduse de un general, unde soldații primeau pământ în schimbul serviciului militar. Originea și data apariției lor sunt dezbătute, dar au ținut imperiul în viață secole.",
+      "detail": null,
+      "tags": [
+        "supravietuire"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0019",
+      "text": "Solidul de aur, introdus de Constantin, avea în jur de 4,5 grame și și-a păstrat valoarea aproape 700 de ani. A fost numit „dolarul Evului Mediu”, până la devalorizarea din secolul al XI-lea.",
+      "detail": null,
+      "tags": [
+        "economie"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0020",
+      "text": "Iconoclasmul a interzis cultul icoanelor în două valuri: cam 730–787 și 814–843. În 843, împărăteasa Teodora a restabilit icoanele: „Triumful Ortodoxiei”, sărbătorit și azi în prima duminică din Postul Mare.",
+      "detail": null,
+      "tags": [
+        "iconoclasm"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0021",
+      "text": "Cauzele iconoclasmului sunt disputate: influența islamului, înfrângerile citite ca pedeapsă divină pentru idolatrie sau conflictul dintre împărat și mănăstiri. Sursele sunt scrise aproape doar de învingători.",
+      "detail": null,
+      "tags": [
+        "iconoclasm"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0022",
+      "text": "În 863, frații Chiril și Metodiu au fost trimiși în Moravia Mare. Pentru slavi, Chiril a creat alfabetul glagolitic; ucenicii lor, ajunși în Bulgaria, au dezvoltat alfabetul chirilic, numit după el.",
+      "detail": null,
+      "tags": [
+        "slavi"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0023",
+      "text": "Hanul bulgar Boris s-a creștinat de la Constantinopol în anii 860. Slavona bisericească, venită pe această cale, a fost limba bisericii și a cancelariei în Țările Române timp de secole.",
+      "detail": null,
+      "tags": [
+        "slavi",
+        "romania"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0024",
+      "text": "Vladimir, cneazul Kievului, s-a botezat în jurul anului 988 și s-a căsătorit cu Ana, sora împăratului Vasile al II-lea. Rusia a primit astfel creștinismul de rit bizantin.",
+      "detail": "Vladimir i-a trimis lui Vasile 6.000 de războinici; din ei s-a format garda varegă, garda personală a împăraților.",
+      "tags": [
+        "slavi"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0025",
+      "text": "Dinastia macedoneană (867–1056) marchează apogeul medieval al Bizanțului: recuceriri în est, o renaștere a culturii clasice și un stat bogat.",
+      "detail": null,
+      "tags": [
+        "apogeu"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0026",
+      "text": "Vasile al II-lea (976–1025) a anexat Bulgaria după decenii de război. După bătălia de la Kleidion (1014), cronicarii spun că a orbit mii de prizonieri; de aici porecla „Bulgaroctonul”, ucigașul de bulgari.",
+      "detail": "Cifra de 14.000–15.000 de orbiți vine din surse târzii și e probabil exagerată.",
+      "tags": [
+        "apogeu"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0027",
+      "text": "Constantin al VII-lea Porfirogenetul, „născut în purpură”, a scris pentru fiul lui un manual de politică externă, cunoscut ca «De administrando imperio», o sursă prețioasă despre popoarele vecine.",
+      "detail": null,
+      "tags": [
+        "surse",
+        "apogeu"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0028",
+      "text": "În 1054, cardinalul Humbert și patriarhul Mihail Cerularie s-au excomunicat reciproc. Disputele: autoritatea papei, Filioque și pâinea dospită. Ruptura s-a adâncit abia treptat, iar excomunicările au fost ridicate în 1965.",
+      "detail": null,
+      "tags": [
+        "schisma"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0029",
+      "text": "Împăratul era socotit ales de Dumnezeu, dar nu exista o regulă fixă de succesiune. Armata, Senatul și poporul puteau aclama un nou împărat, iar mulți au fost detronați, orbiți sau uciși.",
+      "detail": "Mutilarea descalifica: un împărat trebuia să fie fără defecte. Iustinian al II-lea, cu nasul tăiat în 695, a revenit totuși la tron în 705.",
+      "tags": [
+        "putere"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0030",
+      "text": "În 1071, la Manzikert, împăratul Romanos al IV-lea Diogenes a fost învins și capturat de sultanul selgiucid Alp Arslan. Anatolia, rezervorul de soldați și grâne, s-a deschis turcilor.",
+      "detail": null,
+      "tags": [
+        "declin"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0031",
+      "text": "Alexios I Comnenul (1081–1118) a cerut Occidentului mercenari împotriva turcilor. Papa Urban al II-lea a răspuns în 1095 chemând la Prima Cruciadă, mult mai mare decât ceruse Alexios.",
+      "detail": null,
+      "tags": [
+        "declin",
+        "cruciade"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0032",
+      "text": "Ana Comnena, fiica lui Alexios, a scris «Alexiada», istoria domniei tatălui ei. E una dintre primele opere istorice scrise de o femeie.",
+      "detail": null,
+      "tags": [
+        "surse"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0033",
+      "text": "În 1082, Alexios a dat Veneției privilegii comerciale largi în schimbul ajutorului naval. Negustorii italieni au ajuns să domine comerțul imperiului, iar tensiunile cu ei au crescut.",
+      "detail": null,
+      "tags": [
+        "economie",
+        "declin"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0034",
+      "text": "În aprilie 1204, a Patra Cruciadă, deturnată de la drumul spre Egipt, a cucerit și jefuit Constantinopolul. Dogele Enrico Dandolo a dus la Veneția, între altele, caii de bronz de la San Marco.",
+      "detail": null,
+      "tags": [
+        "cruciade"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0035",
+      "text": "După 1204, cruciații au întemeiat Imperiul Latin. Bizantinii au supraviețuit în trei state: Niceea, Epir și Trapezunt. De la Niceea, Mihail al VIII-lea Paleologul a recucerit capitala în 1261.",
+      "detail": null,
+      "tags": [
+        "cruciade",
+        "declin"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0036",
+      "text": "Sub Paleologi, imperiul s-a redus la capitală și câteva teritorii. Războaie civile, ciuma din 1347 și otomanii, trecuți în Europa la Gallipoli în 1354, l-au strâns din toate părțile.",
+      "detail": null,
+      "tags": [
+        "declin"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0037",
+      "text": "La Conciliul de la Florența (1439), împăratul a acceptat unirea cu Roma, sperând în ajutor militar. Populația și mare parte din cler au respins-o; ajutorul n-a venit decât în număr mic.",
+      "detail": null,
+      "tags": [
+        "schisma",
+        "declin"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0038",
+      "text": "Asediul din 1453 a durat de la începutul lui aprilie până pe 29 mai. Mehmed al II-lea a folosit tunuri uriașe și a tras corăbii pe uscat în Cornul de Aur, ocolind lanțul. Constantin al XI-lea a murit luptând.",
+      "detail": null,
+      "tags": [
+        "sfarsit"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0039",
+      "text": "Ultimele fragmente au căzut curând: Mistra, în Peloponez, în 1460 și Trapezuntul, la Marea Neagră, în 1461.",
+      "detail": null,
+      "tags": [
+        "sfarsit"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0040",
+      "text": "Învățați bizantini au dus greaca și manuscrisele clasice în Italia. Manuel Chrysoloras a predat greaca la Florența din 1397, iar cardinalul Bessarion și-a lăsat biblioteca Veneției. Renașterea le datorează mult.",
+      "detail": null,
+      "tags": [
+        "mostenire"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0041",
+      "text": "Ivan al III-lea al Moscovei s-a căsătorit în 1472 cu Sofia Paleolog, nepoata ultimului împărat. La începutul secolului al XVI-lea, călugărul Filotei a formulat ideea Moscovei ca „a treia Romă”.",
+      "detail": null,
+      "tags": [
+        "mostenire"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0042",
+      "text": "Nicolae Iorga a numit „Bizanț după Bizanț” (1935) continuarea tradițiilor bizantine după 1453. Domnii români au fost printre marii protectori ai mănăstirilor de la Muntele Athos și ai patriarhiilor răsăritene.",
+      "detail": null,
+      "tags": [
+        "mostenire",
+        "romania"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0043",
+      "text": "Mozaicurile de la San Vitale din Ravenna, terminate în jurul anului 547, îi arată pe Iustinian și Teodora cu suitele lor. Sunt printre cele mai cunoscute portrete ale Evului Mediu timpuriu.",
+      "detail": null,
+      "tags": [
+        "arta"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0044",
+      "text": "Sfânta Sofia a devenit moschee în 1453, muzeu în 1934 și din nou moschee în 2020. Mozaicurile creștine au fost acoperite, nu distruse, și multe au fost redescoperite în secolul XX.",
+      "detail": null,
+      "tags": [
+        "arta",
+        "mostenire"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0045",
+      "text": "Împărăteasa Irina a domnit singură între 797 și 802. Unii în Occident au considerat tronul vacant, una dintre justificările încoronării lui Carol cel Mare ca împărat la Roma, în anul 800.",
+      "detail": null,
+      "tags": [
+        "putere"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0046",
+      "text": "Eunucii puteau ajunge în funcții foarte înalte, inclusiv generali și miniștri. Pentru că nu puteau deveni împărați, erau socotiți mai puțin periculoși pentru tron.",
+      "detail": null,
+      "tags": [
+        "putere"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0047",
+      "text": "Hipodromul, lângă palat, era centrul vieții publice: curse de care, ceremonii și uneori revolte. Facțiunile Verzilor și Albaștrilor erau ceva între galerii sportive și grupări politice.",
+      "detail": null,
+      "tags": [
+        "putere"
+      ],
+      "source": null,
+      "quote": false
+    }
+  ]
+}

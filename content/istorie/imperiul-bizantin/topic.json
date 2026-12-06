@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "imperiul-bizantin",
+  "domainId": "istorie",
+  "title": "Imperiul Bizantin",
+  "subtitle": "Roma de Răsărit (330–1453)",
+  "emoji": "☦️",
+  "order": 2,
+  "theme": {
+    "palette": {
+      "primary": "#6B2D8C",
+      "accent": "#D4AF37",
+      "background": "#1E1028",
+      "surface": "#2A1838",
+      "onBackground": "#F3E9D2",
+      "onSurface": "#F3E9D2"
+    },
+    "font": "serif-renaissance",
+    "background": {
+      "key": "mosaic",
+      "speed": 0.8,
+      "density": 1.0
+    },
+    "particle": "sparks"
+  },
+  "attribution": [
+    "Judith Herrin, «Byzantium: The Surprising Life of a Medieval Empire» (2007)",
+    "Nicolae Iorga, «Bizanț după Bizanț» (Byzance après Byzance, 1935)"
+  ]
+}

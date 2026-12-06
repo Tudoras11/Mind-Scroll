@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imperiul Bizantin — cursul</title>
+<style>
+*{box-sizing:border-box}
+html{background:var(--background);color:var(--on-background);font:17px/1.6 var(--font-body,Georgia,serif);-webkit-text-size-adjust:100%}
+html[data-motion="full"]{scroll-behavior:smooth}
+html[data-motion="off"] *{transition:none!important;animation:none!important}
+html[data-motion="reduced"] *{transition-duration:.15s!important}
+body{margin:0;padding:0 16px 24px;overflow-x:hidden}
+main{max-width:840px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display,Georgia,serif);line-height:1.25}
+h1{font-size:30px;margin:24px 0 4px;color:var(--accent)}
+h2{font-size:22px;margin:0 0 12px;color:var(--accent)}
+h3{font-size:18px;margin:20px 0 8px}
+p{margin:0 0 12px}
+b{color:color-mix(in srgb,var(--accent) 70%,var(--on-background))}
+.sub{font-size:15px;opacity:.85;margin:0 0 16px}
+a{color:var(--accent)}
+.card{background:var(--surface);color:var(--on-surface);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:12px;padding:16px;margin:16px 0}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.kpi{background:var(--surface);color:var(--on-surface);border-radius:12px;padding:12px;border:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+.kpi b{display:block;font-size:26px;color:var(--accent);line-height:1.2}
+.kpi span{font-size:14px;line-height:1.35;display:block}
+button{font:inherit;font-size:15px;color:var(--on-surface);min-height:48px;min-width:48px;padding:0 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--primary) 30%,var(--surface));cursor:pointer;transition:background .2s,opacity .2s}
+button[aria-pressed="true"]{background:var(--accent);color:var(--background);border-color:var(--accent);font-weight:600}
+button[aria-pressed="true"] b{color:var(--background)}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.toc a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:24px;background:var(--surface);color:var(--on-surface);text-decoration:none;font-size:15px;border:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+section.ch{padding-top:28px;margin-top:12px;border-top:1px solid color-mix(in srgb,var(--on-background) 15%,transparent)}
+.num{font-family:var(--font-mono,monospace);font-size:14px;color:var(--accent);letter-spacing:.05em}
+.note{border-radius:10px;padding:12px 14px;margin:16px 0;font-size:16px}
+.note > b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:2px 0}
+.retine{background:color-mix(in srgb,var(--primary) 30%,var(--surface));border-left:4px solid var(--accent);color:var(--on-surface)}
+.gresit{background:color-mix(in srgb,var(--accent) 14%,var(--surface));border-left:4px solid var(--accent);color:var(--on-surface)}
+.disputat{background:color-mix(in srgb,var(--on-surface) 7%,var(--surface));border-left:4px solid color-mix(in srgb,var(--on-surface) 50%,transparent);color:var(--on-surface)}
+.legend{min-height:120px;font-size:16px;margin:8px 0}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:var(--font-body,Georgia,serif);font-size:14px;fill:var(--on-surface)}
+.tile{stroke:color-mix(in srgb,var(--accent) 50%,transparent);stroke-width:1;transition:opacity .6s,fill .6s}
+.t2{fill:var(--accent)}
+.t1{fill:color-mix(in srgb,var(--accent) 45%,var(--primary))}
+.t0{fill:color-mix(in srgb,var(--on-surface) 8%,var(--surface))}
+.tl2{fill:var(--background)}
+.sea{fill:color-mix(in srgb,var(--primary) 35%,var(--surface))}
+.glint{fill:var(--on-surface);opacity:.55}
+.year{font-size:28px!important;fill:var(--accent)!important}
+.axis{stroke:color-mix(in srgb,var(--on-surface) 35%,transparent);stroke-width:1.5}
+.dot{fill:color-mix(in srgb,var(--accent) 50%,var(--surface))}
+.dot.cur{fill:var(--accent);stroke:var(--on-surface);stroke-width:2}
+.curve{stroke:var(--accent);stroke-width:3;fill:none}
+.mark{fill:var(--accent)}
+.panel{background:color-mix(in srgb,var(--primary) 22%,var(--surface));border-radius:10px;padding:12px;margin-top:10px;font-size:16px;min-height:96px}
+.states{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.states span{font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--on-surface) 30%,transparent)}
+.states span.cur{background:var(--accent);color:var(--background);border-color:var(--accent);font-weight:600}
+.states span.was{border-color:var(--accent)}
+.ab{display:grid;gap:8px;margin-top:8px}
+.ab div{border-radius:10px;padding:10px 12px;background:color-mix(in srgb,var(--on-surface) 6%,transparent)}
+.ab div.win{outline:2px solid var(--accent)}
+.ab h4{margin:0 0 4px;font-size:15px;color:var(--accent)}
+.ab p{margin:0;font-size:15px}
+.cmp{display:grid;gap:6px;margin-top:8px}
+.cmp div{display:grid;grid-template-columns:1fr;gap:2px;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--on-surface) 5%,transparent);font-size:15px}
+.cmp div.hot{outline:2px solid var(--accent)}
+.cmp i{font-style:normal;color:var(--accent);font-size:14px}
+.argmap{display:grid;gap:8px}
+.argmap button{text-align:left;padding:10px 12px;line-height:1.4}
+.argmap .teza{border-width:2px}
+.argmap .ob{margin-left:16px;border-style:dashed}
+.argmap .rep{margin-left:32px}
+input[type=range]{width:100%;min-height:48px;accent-color:var(--accent)}
+label{display:block;font-size:15px;margin:10px 0 2px}
+.map{display:grid;gap:8px}
+.map a{display:block;padding:12px;border-radius:10px;background:var(--surface);color:var(--on-surface);text-decoration:none;border:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+.map a b{display:block}
+.map a span{font-size:15px}
+.links{font-size:15px;text-align:center;margin:12px 0}
+#quiz{width:100%;min-height:56px;font-size:18px;background:var(--accent);color:var(--background);border-color:var(--accent);margin:16px 0;font-weight:600}
+ol.src li{margin:0;overflow-wrap:anywhere}
+ol.src a{display:block;min-height:48px;padding:12px 0}
+@media (min-width:600px){.kpis{grid-template-columns:repeat(4,1fr)}.map{grid-template-columns:1fr 1fr}.ab{grid-template-columns:1fr 1fr}.cmp div{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<h1>Imperiul Bizantin</h1>
+<p class="sub">Roma de Răsărit, de la 330 la 1453.</p>
+<p>Un imperiu care și-a spus mereu „roman”, a vorbit grecește și a durat peste o mie de ani după căderea Romei. A dat Europei dreptul civil, Rusiei și Balcanilor creștinismul și alfabetul, iar Țărilor Române un model de domnie și de biserică. La final vei ști cum a supraviețuit atâtea asedii, de ce s-a rupt de Roma, cine l-a lovit cel mai greu în 1204 și ce a rămas din el după 1453.</p>
+<div class="kpis">
+ <div class="kpi"><b>1123</b><span>de ani, de la 330 la 1453</span></div>
+ <div class="kpi"><b>3</b><span>linii de ziduri dinspre uscat</span></div>
+ <div class="kpi"><b>~700</b><span>de ani de solid stabil</span></div>
+ <div class="kpi"><b>1204</b><span>prima cucerire a capitalei, de cruciați</span></div>
+</div>
+</header>
+
+<div class="card" id="hero">
+ <div class="num" id="hero-num">Pasul 1 din 7</div>
+ <svg id="hero-svg" height="250" role="img" aria-label="Un mozaic de regiuni în jurul Mediteranei; plăcile aurii arată ce controla imperiul la fiecare dată, de la 395 la 1453"></svg>
+ <div class="legend" id="hero-leg" aria-live="polite"></div>
+ <div class="row">
+  <button id="hero-play" type="button">Pauză</button>
+  <button id="hero-next" type="button">Pas următor</button>
+  <button id="hero-restart" type="button">De la capăt</button>
+ </div>
+</div>
+
+<nav class="toc" aria-label="Cuprins">
+ <a href="#c1">1. Noua Romă</a><a href="#c2">2. Iustinian</a><a href="#c3">3. Supraviețuirea</a><a href="#c4">4. Icoanele</a><a href="#c5">5. Slavii</a><a href="#c6">6. Puterea</a><a href="#c7">7. Schisma</a><a href="#c8">8. Manzikert</a><a href="#c9">9. 1204</a><a href="#c10">10. Sfârșitul</a><a href="#doc">Documente</a><a href="#recap">Recapitulare</a>
+</nav>
+
+<p>Firul cursului: un <b>solid de aur</b> bătut în 565, ultimul an al lui Iustinian, rămâne în familia negustorului <b>Teodor</b> din Constantinopol. Urmărim moneda și urmașii lui Teodor până în 1453.</p>
+
+<section class="ch" id="c1" data-ch="0">
+<div class="num">Capitolul 1</div>
+<h2>Bizanțul e Imperiul Roman care n-a căzut în 476.</h2>
+<p>În 330, Constantin cel Mare mută centrul imperiului într-un oraș nou, pe locul coloniei grecești Byzantion: Constantinopolul, „Noua Romă”. Locul e ales bine. Orașul stă pe o peninsulă între Europa și Asia, cu Bosforul spre Marea Neagră și cu un port adăpostit, Cornul de Aur. Dinspre uscat, Teodosie al II-lea îl închide cu trei linii de apărare.</p>
+<p>În 395 imperiul se împarte definitiv. Apusul cade în 476; Răsăritul continuă. Locuitorii lui se numesc <b>rhomaioi</b>, romani. Cuvântul „bizantin” e inventat mai târziu, de umaniști.</p>
+<div class="card">
+ <h3 style="margin-top:0">Cronologie la scară: 330–1453</h3>
+ <svg id="tl-svg" height="70" aria-hidden="true"></svg>
+ <div class="row" id="tl-btns"></div>
+ <div class="panel" id="tl-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="imperiul-bizantin-f-0001 imperiul-bizantin-f-0002 imperiul-bizantin-f-0003 imperiul-bizantin-f-0004 imperiul-bizantin-f-0005 imperiul-bizantin-f-0006"><b>Reține</b><ul>
+ <li>Romani (rhomaioi); „bizantin” vine de la Hieronymus Wolf, 1557.</li>
+ <li>11 mai 330: Constantinopolul, Noua Romă.</li>
+ <li>Bosforul, Cornul de Aur, zidurile lui Teodosie.</li>
+ <li>395: împărțirea; 476: sfârșitul Apusului.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să crezi că Bizanțul e „alt imperiu” decât cel roman. Pentru contemporani, inclusiv pentru dușmanii lui, era Imperiul Roman. Otomanii îi spuneau „Rum”.</div>
+</section>
+
+<section class="ch" id="c2" data-ch="1">
+<div class="num">Capitolul 2</div>
+<h2>Iustinian a vrut să refacă Roma și a plătit scump pentru asta.</h2>
+<p>Iustinian domnește între 527 și 565, împreună cu Teodora. Lasă trei lucruri durabile: codul de legi, Sfânta Sofia și mozaicurile de la Ravenna, unde apar amândoi. Lasă și un imperiu epuizat: războaie lungi în Italia și o pandemie de ciumă. Solidul lui Teodor e bătut în ultimul an al domniei. E o monedă bună: aur aproape pur.</p>
+<div class="card">
+ <h3 style="margin-top:0">Stepper: domnia lui Iustinian</h3>
+ <div class="states" id="iu-states"></div>
+ <div class="panel" id="iu-out" aria-live="polite"></div>
+ <div class="row"><button id="iu-prev" type="button">Înapoi</button><button id="iu-next" type="button">Înainte</button></div>
+</div>
+<div class="note retine" data-fact-ids="imperiul-bizantin-f-0007 imperiul-bizantin-f-0008 imperiul-bizantin-f-0009 imperiul-bizantin-f-0010 imperiul-bizantin-f-0011 imperiul-bizantin-f-0012 imperiul-bizantin-f-0013 imperiul-bizantin-f-0043"><b>Reține</b><ul>
+ <li>Răscoala Nika (532) și Teodora.</li>
+ <li>Corpus Juris Civilis (529–534), baza dreptului civil european.</li>
+ <li>Sfânta Sofia (532–537); mozaicurile de la Ravenna.</li>
+ <li>Recuceriri costisitoare; ciuma din 541.</li>
+ <li>Procopius: istorii oficiale și «Istoria secretă».</li></ul></div>
+</section>
+
+<section class="ch" id="c3" data-ch="2">
+<div class="num">Capitolul 3</div>
+<h2>Ziduri, foc grecesc și soldați-țărani au ținut imperiul în viață.</h2>
+<p>Secolul al VII-lea aproape îl distruge. Heraclius învinge Persia în 627, apoi pierde Siria, Palestina și Egiptul în fața arabilor. Imperiul se strânge, devine grec ca limbă, dar rezistă. Constantinopolul respinge două asedii arabe, iar în provincii apar <b>themele</b>: soldații primesc pământ și își apără singuri regiunea.</p>
+<p>Familia lui Teodor păstrează solidul. Moneda nu-și pierde valoarea: e unul dintre puținele lucruri stabile într-o lume care se clatină.</p>
+<div class="card">
+ <h3 style="margin-top:0">Comutator: asediul din 717, apărare cu apărare</h3>
+ <div class="row" id="df-btns"><button type="button" data-k="0" aria-pressed="true">Zidurile</button><button type="button" data-k="1">Focul grecesc</button><button type="button" data-k="2">Themele</button></div>
+ <div class="ab" id="df"><div><h4>Fără ea</h4><p></p></div><div class="win"><h4>Cu ea</h4><p></p></div></div>
+</div>
+<div class="note retine" data-fact-ids="imperiul-bizantin-f-0014 imperiul-bizantin-f-0015 imperiul-bizantin-f-0016 imperiul-bizantin-f-0017 imperiul-bizantin-f-0018 imperiul-bizantin-f-0019"><b>Reține</b><ul>
+ <li>Heraclius: Ninive (627), apoi pierderile în fața arabilor.</li>
+ <li>Greaca devine limba oficială; împăratul e basileus.</li>
+ <li>Focul grecesc ardea pe apă; asediile din 674–678 și 717–718.</li>
+ <li>Themele: pământ pentru serviciu militar.</li>
+ <li>Solidul, stabil aproape 700 de ani.</li></ul></div>
+<div class="note disputat"><b>Interpretare disputată</b>Când și cum au apărut themele e o dezbatere veche. Unii istorici le pun în secolul al VII-lea, ca reformă; alții văd o evoluție lentă, pe parcursul a două secole.</div>
+</section>
+
+<section class="ch" id="c4" data-ch="3">
+<div class="num">Capitolul 4</div>
+<h2>Un secol întreg, bizantinii s-au certat dacă icoanele sunt credință sau idolatrie.</h2>
+<p><b>Iconoclasmul</b> („spargerea icoanelor”) e politica împăraților care au interzis cultul imaginilor sfinte, în două valuri: cam 730–787 și 814–843. Apărătorii icoanelor, mulți călugări, au răspuns cu o teologie: cinstirea trece de la imagine la cel reprezentat. În 843, împărăteasa Teodora restabilește icoanele. Bunica lui Teodor ascunsese, ca alții, o icoană mică lângă moneda familiei.</p>
+<div class="card">
+ <h3 style="margin-top:0">Harta argumentelor</h3>
+ <div class="argmap" id="ic">
+  <button type="button" class="teza" data-k="0"><b>Iconoclaștii:</b> icoanele sunt idoli; Dumnezeu nu poate fi pictat.</button>
+  <button type="button" data-k="1"><b>Premisa lor:</b> porunca biblică interzice chipurile cioplite.</button>
+  <button type="button" class="ob" data-k="2"><b>Răspunsul iconodulilor:</b> Hristos s-a întrupat, deci poate fi reprezentat.</button>
+  <button type="button" class="rep" data-k="3"><b>Distincția:</b> icoana e cinstită, nu adorată; cinstirea trece la persoana din ea.</button>
+  <button type="button" class="ob" data-k="4"><b>Contextul politic:</b> împărat contra mănăstiri.</button>
+ </div>
+ <div class="panel" id="ic-out" aria-live="polite">Atinge o piesă.</div>
+</div>
+<div class="note retine" data-fact-ids="imperiul-bizantin-f-0020 imperiul-bizantin-f-0021"><b>Reține</b><ul>
+ <li>Două valuri: cam 730–787 și 814–843.</li>
+ <li>843: Triumful Ortodoxiei, sărbătorit și azi.</li>
+ <li>Cauzele sunt disputate; sursele sunt ale învingătorilor.</li></ul></div>
+</section>
+
+<section class="ch" id="c5" data-ch="4">
+<div class="num">Capitolul 5</div>
+<h2>Bizanțul a dat slavilor credința, alfabetul și limba bisericii.</h2>
+<p>În 863, frații Chiril și Metodiu, din Tesalonic, pleacă în Moravia Mare. Chiril creează un alfabet pentru slavi, glagolitica. Misiunea din Moravia eșuează, dar ucenicii lor ajung în Bulgaria, creștinată de curând, unde se dezvoltă alfabetul chirilic. De acolo, slavona bisericească ajunge și în Țările Române, unde va fi secole întregi limba slujbei și a cancelariei. Spre 988, Kievul primește și el creștinismul, prin cneazul Vladimir.</p>
+<div class="card">
+ <h3 style="margin-top:0">Comutator: trei botezuri, trei consecințe</h3>
+ <div class="row" id="sl-btns"><button type="button" data-k="0" aria-pressed="true">Moravia, 863</button><button type="button" data-k="1">Bulgaria, anii 860</button><button type="button" data-k="2">Kiev, cca. 988</button></div>
+ <div class="panel" id="sl-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="imperiul-bizantin-f-0022 imperiul-bizantin-f-0023 imperiul-bizantin-f-0024"><b>Reține</b><ul>
+ <li>Chiril: glagolitica; ucenicii: chirilica.</li>
+ <li>Slavona, limba bisericii și a cancelariei în Țările Române.</li>
+ <li>Vladimir, Ana și garda varegă.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să crezi că Chiril a inventat alfabetul chirilic. A creat glagolitica; chirilica, mai apropiată de greacă, s-a format în Bulgaria, în cercul ucenicilor, și i-a primit numele în cinstea lui.</div>
+</section>
+
+<section class="ch" id="c6" data-ch="5">
+<div class="num">Capitolul 6</div>
+<h2>Împăratul era ales de Dumnezeu, dar trebuia să supraviețuiască oamenilor.</h2>
+<p>Ideologia era limpede: împăratul e alesul lui Dumnezeu. Practica era alta: nu exista o lege a succesiunii. Armata, Senatul și poporul din Hipodrom puteau aclama un nou împărat. Cine pierdea tronul era des orbit, pentru că un om mutilat nu mai putea domni. Eunucii, care nu puteau deveni împărați, ajungeau miniștri și generali. Iar o femeie, Irina, a domnit singură.</p>
+<p>Sub dinastia macedoneană, imperiul ajunge la apogeu. Vasile al II-lea anexează Bulgaria. Fiul lui Teodor, negustor de mătase, trăiește cel mai bun secol al familiei.</p>
+<div class="card">
+ <h3 style="margin-top:0">Tester: cine poate ajunge pe tron?</h3>
+ <div class="row" id="th-btns"><button type="button" data-k="0">Un general aclamat de trupe</button><button type="button" data-k="1">Un eunuc puternic</button><button type="button" data-k="2">Un fost împărat orbit</button><button type="button" data-k="3">O împărăteasă văduvă</button></div>
+ <div class="panel" id="th-out" aria-live="polite">Alege un candidat.</div>
+</div>
+<div class="note retine" data-fact-ids="imperiul-bizantin-f-0025 imperiul-bizantin-f-0026 imperiul-bizantin-f-0029 imperiul-bizantin-f-0045 imperiul-bizantin-f-0046 imperiul-bizantin-f-0047"><b>Reține</b><ul>
+ <li>Dinastia macedoneană (867–1056), apogeul medieval.</li>
+ <li>Vasile al II-lea Bulgaroctonul; Kleidion, 1014.</li>
+ <li>Fără regulă de succesiune; mutilarea descalifica.</li>
+ <li>Irina (797–802) și încoronarea lui Carol cel Mare.</li>
+ <li>Eunucii în funcții înalte; Hipodromul și facțiunile.</li></ul></div>
+<div class="note disputat"><b>Cifră disputată</b>Miile de prizonieri orbiți după Kleidion apar în surse scrise la zeci de ani după bătălie. Faptul pare real; amploarea e probabil exagerată.</div>
+</section>
+
+<section class="ch" id="c7" data-ch="6">
+<div class="num">Capitolul 7</div>
+<h2>Schisma din 1054 a fost un moment; ruptura a durat secole.</h2>
+<p>Pe 16 iulie 1054, legatul papal Humbert depune pe altarul Sfintei Sofia o bulă de excomunicare a patriarhului Mihail Cerularie, care răspunde la fel. La acea vreme, puțini au văzut în asta o ruptură definitivă. Ea s-a adâncit prin cruciade și mai ales prin 1204. Încercarea de unire de la Florența, din 1439, a fost respinsă de cei mai mulți ortodocși.</p>
+<div class="card">
+ <h3 style="margin-top:0">Comparator: Roma și Constantinopolul</h3>
+ <div class="row" id="sc-btns"><button type="button" data-k="0" aria-pressed="true">Autoritatea</button><button type="button" data-k="1">Filioque</button><button type="button" data-k="2">Ritul</button></div>
+ <div class="cmp" id="sc"></div>
+</div>
+<div class="note retine" data-fact-ids="imperiul-bizantin-f-0028 imperiul-bizantin-f-0037"><b>Reține</b><ul>
+ <li>1054: excomunicări reciproce, ridicate în 1965.</li>
+ <li>Papa, Filioque, pâinea dospită.</li>
+ <li>Florența, 1439: unire acceptată de împărat, respinsă de popor.</li></ul></div>
+</section>
+
+<section class="ch" id="c8" data-ch="7">
+<div class="num">Capitolul 8</div>
+<h2>După 1071, imperiul a pierdut inima Anatoliei și a chemat ajutor din Apus.</h2>
+<p>La Manzikert, împăratul Romanos al IV-lea e capturat de selgiucizi. Anatolia, de unde veneau soldații și grânele, e pierdută treptat. Criza se vede și în bani: solidul, stabil de secole, își pierde aurul. Nepotul lui Teodor observă că moneda bunicului valorează acum de câteva ori mai mult decât cele noi, de aceeași mărime.</p>
+<p>Alexios I Comnenul stabilizează imperiul, reformează moneda și cere Occidentului mercenari. Primește în schimb Prima Cruciadă. Veneția obține privilegii comerciale în schimbul flotei.</p>
+<div class="card">
+ <h3 style="margin-top:0">Simulator: cât aur are solidul?</h3>
+ <label for="au-r">Anul: <b id="au-v"></b></label>
+ <input id="au-r" type="range" min="0" max="7" step="1" value="0">
+ <svg id="au-svg" height="150" aria-hidden="true"></svg>
+ <div class="panel" id="au-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="imperiul-bizantin-f-0030 imperiul-bizantin-f-0031 imperiul-bizantin-f-0032 imperiul-bizantin-f-0033"><b>Reține</b><ul>
+ <li>Manzikert, 1071: Alp Arslan îl capturează pe Romanos al IV-lea.</li>
+ <li>Alexios I cere mercenari; vine Prima Cruciadă (1095).</li>
+ <li>Ana Comnena scrie «Alexiada».</li>
+ <li>1082: privilegiile Veneției.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să crezi că Bizanțul a pornit cruciadele ca pe un plan al lui. Alexios voia trupe de mercenari sub comanda lui, nu armate independente de sute de mii de oameni.</div>
+</section>
+
+<section class="ch" id="c9" data-ch="8">
+<div class="num">Capitolul 9</div>
+<h2>În 1204, capitala n-a fost cucerită de musulmani, ci de cruciați creștini.</h2>
+<p>A Patra Cruciadă pornește spre Egipt. Datoriile față de Veneția și promisiunile unui pretendent bizantin o deturnează spre Constantinopol. În aprilie 1204, orașul e cucerit și jefuit trei zile. Caii de bronz de la Hipodrom ajung pe fațada San Marco. Nepoții lui Teodor fug la Niceea; solidul e cusut într-o haină.</p>
+<div class="card">
+ <h3 style="margin-top:0">Stepper: drumul spre 1204</h3>
+ <div class="states" id="cr-states"></div>
+ <div class="panel" id="cr-out" aria-live="polite"></div>
+ <div class="row"><button id="cr-prev" type="button">Înapoi</button><button id="cr-next" type="button">Înainte</button></div>
+</div>
+<div class="note retine" data-fact-ids="imperiul-bizantin-f-0034 imperiul-bizantin-f-0035"><b>Reține</b><ul>
+ <li>Aprilie 1204: jaful; Enrico Dandolo; caii de la San Marco.</li>
+ <li>Imperiul Latin; Niceea, Epir, Trapezunt.</li>
+ <li>1261: Mihail al VIII-lea Paleologul recucerește capitala.</li></ul></div>
+</section>
+
+<section class="ch" id="c10" data-ch="9">
+<div class="num">Capitolul 10</div>
+<h2>Imperiul a căzut în 1453, dar tradiția lui a mers mai departe.</h2>
+<p>Paleologii conduc un stat mic, sărăcit de războaie civile și de ciumă, înconjurat de otomani. În 1453, Mehmed al II-lea asediază capitala aproape două luni, cu tunuri uriașe, și trage corăbii pe uscat ca să intre în Cornul de Aur. Pe 29 mai orașul cade; Constantin al XI-lea moare luptând. Mistra cade în 1460, Trapezuntul în 1461.</p>
+<p>Moștenirea pleacă în trei direcții. Învățații duc greaca în Italia. Moscova se proclamă „a treia Romă”. Iar domnii români devin protectorii Athosului și ai bisericilor răsăritene: „Bizanț după Bizanț”, cum îl numește Nicolae Iorga. Ultimul urmaș al lui Teodor ajunge la Iași, cu solidul de 888 de ani.</p>
+<div class="card">
+ <h3 style="margin-top:0">Comutator: unde a mers Bizanțul după 1453?</h3>
+ <div class="row" id="lg-btns"><button type="button" data-k="0" aria-pressed="true">Italia</button><button type="button" data-k="1">Moscova</button><button type="button" data-k="2">Țările Române</button><button type="button" data-k="3">Sfânta Sofia</button></div>
+ <div class="panel" id="lg-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="imperiul-bizantin-f-0036 imperiul-bizantin-f-0038 imperiul-bizantin-f-0039 imperiul-bizantin-f-0040 imperiul-bizantin-f-0041 imperiul-bizantin-f-0042 imperiul-bizantin-f-0044"><b>Reține</b><ul>
+ <li>Paleologii: ciumă, războaie civile, otomani la Gallipoli (1354).</li>
+ <li>29 mai 1453; Mistra 1460, Trapezunt 1461.</li>
+ <li>Chrysoloras, Bessarion și Renașterea.</li>
+ <li>Sofia Paleolog și „a treia Romă”.</li>
+ <li>„Bizanț după Bizanț”; Sfânta Sofia: moschee, muzeu, moschee.</li></ul></div>
+</section>
+
+<section class="ch" id="doc" data-ch="10">
+<div class="num">Aplicat</div>
+<h2>Patru documente și cât te poți baza pe fiecare.</h2>
+<p>Istoria bizantină se scrie din texte ale unor oameni cu interese. Pentru fiecare document, întreabă: cine a scris, pentru cine și ce avea de câștigat.</p>
+<div class="card">
+ <div class="row" id="dc-btns"><button type="button" data-k="0" aria-pressed="true">Corpus Juris</button><button type="button" data-k="1">Istoria secretă</button><button type="button" data-k="2">De administrando imperio</button><button type="button" data-k="3">Alexiada</button></div>
+ <div class="ab" id="dc"><div><h4>Ce ne spune</h4><p></p></div><div><h4>Cât de credibil</h4><p></p></div></div>
+</div>
+<div class="note retine" data-fact-ids="imperiul-bizantin-f-0009 imperiul-bizantin-f-0013 imperiul-bizantin-f-0027 imperiul-bizantin-f-0032"><b>Reține</b><ul>
+ <li>Legea arată ce voia statul, nu neapărat ce se întâmpla.</li>
+ <li>Procopius: laudă oficială și pamflet secret.</li>
+ <li>Constantin al VII-lea: manual pentru fiul lui.</li>
+ <li>Ana Comnena: fiica scrie despre tată.</li></ul></div>
+</section>
+
+<section class="ch" id="recap" data-ch="11">
+<div class="num">Recapitulare</div>
+<h2>Bizanțul a supraviețuit adaptându-se și a căzut când n-a mai avut ce adapta.</h2>
+<div class="map">
+ <a href="#c1"><b>Noua Romă</b><span>330, locul, zidurile, numele.</span></a>
+ <a href="#c2"><b>Iustinian</b><span>Legi, Sfânta Sofia, războaie, ciumă.</span></a>
+ <a href="#c3"><b>Supraviețuirea</b><span>Heraclius, focul grecesc, themele, solidul.</span></a>
+ <a href="#c4"><b>Icoanele</b><span>Iconoclasmul și 843.</span></a>
+ <a href="#c5"><b>Slavii</b><span>Chiril, Metodiu, Vladimir.</span></a>
+ <a href="#c6"><b>Puterea</b><span>Aclamare, orbire, eunuci, apogeu.</span></a>
+ <a href="#c7"><b>Schisma</b><span>1054 și Florența.</span></a>
+ <a href="#c8"><b>Manzikert</b><span>Anatolia, moneda, cruciada.</span></a>
+ <a href="#c9"><b>1204</b><span>Jaful și exilul.</span></a>
+ <a href="#c10"><b>Sfârșitul</b><span>1453 și Bizanț după Bizanț.</span></a>
+</div>
+<p class="links">Solidul bătut sub Iustinian (cap. 2) → stabil prin crize (cap. 3) → devalorizarea din jurul lui 1071 (cap. 8) → fuga la Niceea (cap. 9) → Iași (cap. 10)</p>
+<button id="quiz" type="button">Exersează în Quiz</button>
+<h3>Surse</h3>
+<ol class="src">
+ <li>Judith Herrin, <i>Byzantium: The Surprising Life of a Medieval Empire</i> (2007).</li>
+ <li>Nicolae Iorga, <i>Byzance après Byzance</i> (1935); în română, „Bizanț după Bizanț”.</li>
+ <li>Averil Cameron, <i>The Byzantines</i> (2006).</li>
+ <li><a href="https://www.britannica.com/place/Byzantine-Empire">Encyclopaedia Britannica – Byzantine Empire</a></li>
+ <li><a href="https://www.doaks.org/resources/coins">Dumbarton Oaks – colecția de monede bizantine</a></li>
+</ol>
+</section>
+
+</main>
+<script>
+{
+const motion = () => document.documentElement.getAttribute('data-motion') || 'full';
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const widthOf = svg => Math.max(200, svg.getBoundingClientRect().width || 320);
+const press = (sel, btn) => $$(sel).forEach(b => b.setAttribute('aria-pressed', b === btn));
+const toggles = (sel, show) => $$(sel).forEach(b => b.addEventListener('click', () => { press(sel, b); show(+b.dataset.k); }));
+const bridge = window.MindScroll;
+
+/* ---------- animația principală: mozaicul teritoriilor ---------- */
+// regiuni [nume, coloană, rând]; stări: 2 = controlată, 1 = parțial, 0 = pierdută
+const REG = [['Italia', 1, 0], ['Balcani', 2, 0], ['Capitala', 3, 0], ['Anatolia', 4, 0], ['Spania', 0, 1], ['Grecia', 2, 1], ['Siria', 4, 1], ['Africa', 1, 2], ['Egipt', 3, 2]];
+const HERO = [
+ ['395', [0, 2, 2, 2, 0, 2, 2, 0, 2], '<b>395.</b> Împărțirea. Răsăritul ține Balcanii, Grecia, Anatolia, Siria și Egiptul, cu grânarul lui. Capitala are 65 de ani.'],
+ ['565', [2, 2, 2, 2, 1, 2, 2, 2, 2], '<b>565.</b> Moartea lui Iustinian. Italia, Africa și o fâșie din Spania au fost recucerite. E cea mai mare întindere, dar și cea mai scumpă. Solidul lui Teodor e bătut acum.'],
+ ['650', [1, 1, 2, 2, 0, 2, 0, 1, 0], '<b>650.</b> După Heraclius. Arabii au luat Siria și Egiptul; slavii s-au așezat în Balcani. Imperiul se strânge în jurul Anatoliei și al Mării Egee.'],
+ ['1025', [1, 2, 2, 2, 0, 2, 1, 0, 0], '<b>1025.</b> Moartea lui Vasile al II-lea. Bulgaria e anexată, Antiohia recucerită. Apogeul medieval.'],
+ ['1081', [0, 2, 2, 1, 0, 2, 0, 0, 0], '<b>1081.</b> După Manzikert. Anatolia e pierdută în mare parte, iar sudul Italiei a căzut în mâna normanzilor. Alexios I preia un stat în criză.'],
+ ['1204', [0, 0, 0, 1, 0, 1, 0, 0, 0], '<b>1204.</b> Cruciații iau capitala. Rămân fragmente: Niceea în Anatolia, Epirul în Grecia, Trapezuntul la Marea Neagră.'],
+ ['1453', [0, 0, 0, 0, 0, 0, 0, 0, 0], '<b>1453.</b> Capitala, recucerită în 1261, cade în fața otomanilor. Mistra și Trapezuntul vor urma în 1460 și 1461.'],
+];
+const hs = $('#hero-svg'), hl = $('#hero-leg'), hn = $('#hero-num');
+let step = 0, playing = true, raf = 0, last = 0, ph = 0, heroVisible = true, stepTimer = 0, H = {};
+function drawHero() {
+ const W = widthOf(hs), cw = (W - 8) / 5, th = 56, top = 50;
+ hs.innerHTML = ''; H.tiles = []; H.labels = [];
+ el('rect', { x: cw * 0.6, y: top + th + 8, width: cw * 3.8, height: th + 6, rx: 10, class: 'sea' }, hs);
+ H.year = el('text', { x: 6, y: 34, class: 'year' }, hs);
+ REG.forEach(([n, c, r], i) => {
+  const x = 4 + c * cw + 3, y = top + r * (th + 10);
+  H.tiles.push(el('rect', { x, y, width: cw - 6, height: th, rx: 6, class: 'tile t0' }, hs));
+  const t = el('text', { x: x + (cw - 6) / 2, y: y + th / 2 + 5, 'text-anchor': 'middle' }, hs); t.textContent = n; H.labels.push(t);
+ });
+ H.glint = el('rect', { x: 0, y: top - 4, width: 10, height: th * 3 + 28, class: 'glint' }, hs);
+ H.W = W; H.cw = cw;
+ applyStep();
+}
+function applyStep() {
+ const [y, st, txt] = HERO[step];
+ hn.textContent = 'Pasul ' + (step + 1) + ' din ' + HERO.length;
+ hl.innerHTML = txt; H.year.textContent = y;
+ H.tiles.forEach((t, i) => t.setAttribute('class', 'tile t' + st[i]));
+ H.labels.forEach((t, i) => t.setAttribute('class', st[i] === 2 ? 'tl2' : ''));
+ renderGlint();
+}
+// o sclipire trece peste mozaic, ca lumina pe tesserae
+function renderGlint() { const x = ((ph * 60) % (H.W + 80)) - 40; H.glint.setAttribute('transform', `translate(${x.toFixed(1)} 0) skewX(-12)`); H.glint.style.opacity = motion() === 'full' ? .18 : 0; }
+function frame(ts) {
+ raf = 0;
+ if (!playing || !heroVisible || motion() !== 'full') return;
+ const dt = last ? Math.min(50, ts - last) : 16; last = ts; ph += dt / 1000;
+ renderGlint();
+ raf = requestAnimationFrame(frame);
+}
+const startLoop = () => { if (!raf && playing && heroVisible && motion() === 'full') { last = 0; raf = requestAnimationFrame(frame); } };
+function scheduleAuto() {
+ clearTimeout(stepTimer);
+ if (playing && heroVisible && motion() !== 'off') stepTimer = setTimeout(() => { step = (step + 1) % HERO.length; applyStep(); scheduleAuto(); }, 5500);
+}
+$('#hero-play').addEventListener('click', () => { playing = !playing; $('#hero-play').textContent = playing ? 'Pauză' : 'Pornește'; if (playing) { startLoop(); scheduleAuto(); } else clearTimeout(stepTimer); });
+$('#hero-next').addEventListener('click', () => { step = (step + 1) % HERO.length; applyStep(); if (playing) scheduleAuto(); });
+$('#hero-restart').addEventListener('click', () => { step = 0; applyStep(); if (playing) scheduleAuto(); });
+if (motion() === 'off') { playing = false; $('#hero-play').textContent = 'Pornește'; }
+
+/* ---------- cap. 1: cronologie ---------- */
+const TL = [
+ [330, '330', '<b>330.</b> Constantin inaugurează Constantinopolul, Noua Romă.'],
+ [395, '395', '<b>395.</b> Imperiul se împarte definitiv între Arcadius și Honorius.'],
+ [476, '476', '<b>476.</b> Odoacru îl înlătură pe Romulus Augustulus. Apusul se încheie; Răsăritul continuă.'],
+ [565, '565', '<b>565.</b> Moare Iustinian. Solidul lui Teodor e bătut în acest an.'],
+ [843, '843', '<b>843.</b> Triumful Ortodoxiei: sfârșitul iconoclasmului.'],
+ [1054, '1054', '<b>1054.</b> Excomunicările reciproce dintre Roma și Constantinopol.'],
+ [1204, '1204', '<b>1204.</b> A Patra Cruciadă cucerește capitala.'],
+ [1453, '1453', '<b>1453.</b> Mehmed al II-lea cucerește Constantinopolul pe 29 mai.'],
+];
+let tl = 0;
+function tlDraw() {
+ const s = $('#tl-svg'), W = widthOf(s), x = y => 10 + (y - 330) / 1123 * (W - 20);
+ s.innerHTML = '';
+ el('line', { x1: 10, y1: 30, x2: W - 10, y2: 30, class: 'axis' }, s);
+ TL.forEach(([y], i) => el('circle', { cx: x(y), cy: 30, r: i === tl ? 9 : 6, class: 'dot' + (i === tl ? ' cur' : '') }, s));
+ el('text', { x: 10, y: 62 }, s).textContent = '330';
+ el('text', { x: W - 10, y: 62, 'text-anchor': 'end' }, s).textContent = '1453';
+ $('#tl-out').innerHTML = TL[tl][2];
+ $$('#tl-btns button').forEach((b, i) => b.setAttribute('aria-pressed', i === tl));
+}
+TL.forEach(([, n], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { tl = i; tlDraw(); }); $('#tl-btns').appendChild(b); });
+
+/* ---------- steppere ---------- */
+function stepper(id, data) {
+ let i = 0; const S = $('#' + id + '-states');
+ data.forEach(([n]) => { const s = document.createElement('span'); s.textContent = n; S.appendChild(s); });
+ const show = () => { [...S.children].forEach((s, k) => s.className = k === i ? 'cur' : k < i ? 'was' : ''); $('#' + id + '-out').textContent = data[i][1]; $('#' + id + '-prev').disabled = i === 0; $('#' + id + '-next').disabled = i === data.length - 1; };
+ $('#' + id + '-prev').addEventListener('click', () => { if (i > 0) { i--; show(); } });
+ $('#' + id + '-next').addEventListener('click', () => { if (i < data.length - 1) { i++; show(); } });
+ show();
+}
+stepper('iu', [
+ ['527', 'Iustinian urcă pe tron, alături de Teodora. Vrea un imperiu roman întreg, o lege și o credință.'],
+ ['529–534', 'Juriștii conduși de Tribonian adună dreptul roman în Corpus Juris Civilis: codul, Digestele, Instituțiile și, mai târziu, Novelele.'],
+ ['532', 'Răscoala Nika. Orașul arde. Teodora îl convinge pe Iustinian să rămână; Belisarie îi închide pe răsculați în Hipodrom.'],
+ ['532–537', 'Pe ruinele lăsate de răscoală se ridică Sfânta Sofia, în doar cinci ani.'],
+ ['533–554', 'Belisarie ia Africa de la vandali, apoi începe un război de aproape douăzeci de ani în Italia.'],
+ ['541', 'Ciuma lovește Constantinopolul. Revine în valuri timp de două secole.'],
+ ['547', 'La Ravenna, mozaicurile de la San Vitale îi arată pe Iustinian și Teodora, deși niciunul n-a fost acolo.'],
+ ['565', 'Iustinian moare. Lasă legi pentru o mie de ani și un tezaur gol.'],
+]);
+stepper('cr', [
+ ['1202', 'Cruciații nu pot plăti Veneției flota comandată. Dogele Enrico Dandolo le cere, în schimb, să cucerească Zara, un oraș creștin.'],
+ ['Pretendentul', 'Un prinț bizantin, Alexios, promite bani, trupe și unirea bisericilor dacă e pus pe tron. Cruciada se îndreaptă spre Constantinopol.'],
+ ['1203', 'Alexios e pus pe tron, dar nu poate plăti. E înlăturat și ucis la începutul lui 1204. Cruciații rămân fără bani, sub zidurile capitalei.'],
+ ['Aprilie 1204', 'Atacul vine dinspre Cornul de Aur, pe la zidurile maritime. Orașul e jefuit trei zile: biserici, biblioteci, relicve.'],
+ ['După', 'Se întemeiază Imperiul Latin. Bizantinii rezistă la Niceea, în Epir și la Trapezunt.'],
+ ['1261', 'Mihail al VIII-lea Paleologul recucerește capitala. Dar imperiul nu-și mai revine pe deplin.'],
+]);
+
+/* ---------- cap. 3: apărarea ---------- */
+const DF = [
+ ['Armata arabă ar fi putut asalta direct orașul dinspre Tracia.', 'Șanț, zid exterior, zid interior: asediatorii n-au putut forța linia de uscat și au fost loviți de foamete și de o iarnă grea.'],
+ ['O flotă arabă uriașă ar fi blocat Bosforul și ar fi înfometat orașul.', 'Sifoanele cu foc grecesc au incendiat corăbiile. Flota n-a mai putut închide strâmtorile.'],
+ ['Un singur dezastru în câmp ar fi lăsat Anatolia fără apărare.', 'Fiecare provincie își avea armata ei de soldați-țărani, interesați să-și apere pământul. Asta a permis rezistența pe termen lung.'],
+];
+toggles('#df-btns button', k => $$('#df > div').forEach((d, i) => d.querySelector('p').textContent = DF[k][i]));
+
+/* ---------- cap. 4: argumente ---------- */
+const IC = [
+ 'Poziția oficială a împăraților iconoclaști, susținută de un conciliu în 754.',
+ 'Exodul interzice chipurile cioplite. Iconoclaștii vedeau în cultul icoanelor o întoarcere la idolatrie.',
+ 'Ioan Damaschin, un călugăr care trăia pe teritoriu arab, scrie apărarea clasică: dacă Dumnezeu s-a făcut om, chipul lui omenesc poate fi pictat.',
+ 'Conciliul de la Niceea din 787 fixează distincția: venerare pentru icoană, adorare doar pentru Dumnezeu.',
+ 'Mănăstirile aveau prestigiu, pământuri și icoane făcătoare de minuni. Unii istorici văd în iconoclasm și o luptă a statului cu această putere. Interpretarea e disputată.',
+];
+$$('#ic button').forEach(b => b.addEventListener('click', () => { press('#ic button', b); $('#ic-out').textContent = IC[+b.dataset.k]; }));
+
+/* ---------- cap. 5: slavii ---------- */
+const SL = [
+ '<b>Moravia, 863.</b> Cneazul Rastislav cere misionari care să predice în limba slavilor. Chiril creează glagolitica. Misiunea e oprită de clerul franc, iar ucenicii sunt alungați.',
+ '<b>Bulgaria, anii 860.</b> Hanul Boris se creștinează de la Constantinopol. Ucenicii lui Chiril și Metodiu își găsesc refugiu aici; se dezvoltă chirilica. Slavona ajunge apoi în Țările Române.',
+ '<b>Kiev, cca. 988.</b> Vladimir se botează și se căsătorește cu Ana, sora lui Vasile al II-lea. Cei 6.000 de războinici trimiși împăratului devin garda varegă.',
+];
+toggles('#sl-btns button', k => $('#sl-out').innerHTML = SL[k]);
+
+/* ---------- cap. 6: tester tron ---------- */
+const TH = [
+ '<b>Da, frecvent.</b> Aclamarea de către armată era una dintre căile clasice. Mulți împărați au fost generali ridicați de trupe.',
+ '<b>Nu.</b> Un eunuc nu putea fi împărat. Tocmai de aceea i se încredințau funcții uriașe: nu putea fonda o dinastie.',
+ '<b>De regulă, nu.</b> Mutilarea descalifica. Excepția celebră: Iustinian al II-lea, cu nasul tăiat în 695, a revenit în 705.',
+ '<b>Ca regentă, des; singură, rar.</b> Irina a domnit singură între 797 și 802. Unii în Occident au socotit tronul vacant și l-au încoronat pe Carol cel Mare în 800.',
+];
+$$('#th-btns button').forEach(b => b.addEventListener('click', () => { press('#th-btns button', b); $('#th-out').innerHTML = TH[+b.dataset.k]; }));
+
+/* ---------- cap. 7: comparator ---------- */
+const SC = [
+ ['Papa, urmașul lui Petru, are autoritate asupra întregii Biserici.', 'Cei cinci patriarhi sunt egali ca rang; Roma are doar întâietate de onoare.', 'Criteriul decisiv: aici s-a rupt totul.'],
+ ['Duhul Sfânt purcede de la Tatăl „și de la Fiul” (Filioque), adăugat în Crez în Apus.', 'Crezul nu poate fi schimbat fără un conciliu ecumenic; Duhul purcede de la Tatăl.', 'Teologic, cea mai discutată diferență.'],
+ ['Pâine nedospită (azimă) la împărtășanie; preoți fără familie.', 'Pâine dospită; preoții pot fi căsătoriți.', 'Diferențe de practică, folosite ca argumente în polemică.'],
+];
+toggles('#sc-btns button', k => { const d = SC[k]; $('#sc').innerHTML = `<div class="${k === 0 ? 'hot' : ''}"><i>Roma</i>${d[0]}</div><div class="${k === 0 ? 'hot' : ''}"><i>Constantinopol</i>${d[1]}</div><div><i>Notă</i>${d[2]}</div>`; });
+
+/* ---------- cap. 8: aurul solidului ---------- */
+// valori aproximative, rotunjite, după studiile numismatice
+const AU = [[330, 98], [565, 98], [1025, 97], [1050, 90], [1065, 75], [1075, 55], [1081, 30], [1092, 85]];
+const auSvg = $('#au-svg');
+function auDraw() {
+ const k = +$('#au-r').value, W = widthOf(auSvg), top = 10, bot = 110, x = i => 14 + i / 7 * (W - 28), y = v => bot - v / 100 * (bot - top);
+ auSvg.innerHTML = '';
+ el('line', { x1: 14, y1: bot, x2: W - 14, y2: bot, class: 'axis' }, auSvg);
+ let d = ''; for (let i = 0; i <= k; i++) d += (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(AU[i][1]).toFixed(1);
+ el('path', { d, class: 'curve' }, auSvg);
+ el('circle', { cx: x(k), cy: y(AU[k][1]), r: 7, class: 'mark' }, auSvg);
+ el('text', { x: 14, y: bot + 24 }, auSvg).textContent = 'aur în monedă, aproximativ (%)';
+ $('#au-v').textContent = AU[k][0];
+ const t = [
+  'Constantin introduce solidul: cam 4,5 g de aur aproape pur.',
+  'Solidul lui Teodor, bătut sub Iustinian: aceeași greutate, același aur.',
+  'Moartea lui Vasile al II-lea. Moneda e la fel ca acum șapte secole.',
+  'Încep primele scăderi, sub presiunea cheltuielilor.',
+  'Scăderea se accelerează: războaie, plăți către mercenari.',
+  'După Manzikert, moneda își pierde rapid aurul.',
+  'Alexios I preia un solid devalorizat masiv. Nepotul lui Teodor are acum o monedă rară.',
+  'Reforma lui Alexios: hyperpyronul, o nouă monedă de aur, mai puțin pură decât solidul vechi, dar stabilă.',
+ ][k];
+ $('#au-out').innerHTML = `<b>${AU[k][0]}: ~${AU[k][1]}%.</b> ${t}`;
+}
+$('#au-r').addEventListener('input', auDraw);
+
+/* ---------- cap. 10: moștenirea ---------- */
+const LG = [
+ '<b>Italia.</b> Manuel Chrysoloras predă greaca la Florența din 1397. Cardinalul Bessarion își lasă biblioteca Veneției. Umaniștii citesc din nou pe Platon și pe Homer în original.',
+ '<b>Moscova.</b> Ivan al III-lea se căsătorește în 1472 cu Sofia Paleolog și preia vulturul bicefal. Călugărul Filotei: două Rome au căzut, a treia stă în picioare.',
+ '<b>Țările Române.</b> Domnii munteni și moldoveni dăruiesc mănăstirilor de la Athos, ajută patriarhiile și copiază ceremonialul curții bizantine. Iorga: „Bizanț după Bizanț”.',
+ '<b>Sfânta Sofia.</b> Moschee din 1453, muzeu din 1934, din nou moschee din 2020. Mozaicurile au fost acoperite, nu distruse.',
+];
+toggles('#lg-btns button', k => $('#lg-out').innerHTML = LG[k]);
+
+/* ---------- documente ---------- */
+const DC = [
+ ['Cum voia statul să funcționeze societatea: proprietate, familie, contracte, sclavie, statutul femeilor.', 'Foarte bun pentru norme. Slab pentru practică: o lege repetată des arată adesea că nu era respectată.'],
+ ['Un Iustinian demonic și o Teodora desfrânată, din culisele palatului.', 'De folosit cu mare prudență: același autor laudă împăratul în alte cărți. Pamfletul are detalii reale, amestecate cu calomnii.'],
+ ['Cum vedea Constantinopolul popoarele vecine: pecenegi, ruși, maghiari, croați, sârbi. Cum să-i manipulezi unii împotriva altora.', 'Valoros pentru mentalitatea curții. Informațiile despre popoare vin uneori din surse vechi și neverificate.'],
+ ['Domnia lui Alexios I, Prima Cruciadă văzută din Bizanț, portrete vii ale cruciaților.', 'Scrisă de fiica lui, decenii mai târziu: părtinitoare față de tată, dar informată din documentele curții.'],
+];
+toggles('#dc-btns button', k => $$('#dc > div').forEach((d, i) => d.querySelector('p').textContent = DC[k][i]));
+
+/* ---------- desen, capitole, punte ---------- */
+function drawAll() { drawHero(); tlDraw(); auDraw(); }
+let lastW = 0;
+new ResizeObserver(() => { const w = document.body.clientWidth; if (w !== lastW) { lastW = w; drawAll(); } }).observe(document.body);
+drawAll();
+['#df-btns', '#sl-btns', '#sc-btns', '#lg-btns', '#dc-btns'].forEach(s => $$(s + ' button')[0].click());
+
+new IntersectionObserver(es => es.forEach(e => {
+ heroVisible = e.isIntersecting;
+ if (heroVisible) { startLoop(); scheduleAuto(); } else { clearTimeout(stepTimer); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+})).observe($('#hero'));
+
+const chs = $$('section.ch');
+if (bridge && bridge.chapter) {
+ const chObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) bridge.chapter(+e.target.dataset.ch, chs.length); }), { rootMargin: '0px 0px -60% 0px' });
+ chs.forEach(c => chObs.observe(c));
+}
+if (bridge && bridge.openQuiz) $('#quiz').addEventListener('click', () => bridge.openQuiz());
+else $('#quiz').hidden = true;
+}
+</script>
+</body>
+</html>
