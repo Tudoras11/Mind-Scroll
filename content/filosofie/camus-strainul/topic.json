@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "camus-strainul",
+  "domainId": "filosofie",
+  "title": "Străinul",
+  "subtitle": "Albert Camus",
+  "emoji": "☀️",
+  "order": 1,
+  "theme": {
+    "palette": {
+      "primary": "#C8781E",
+      "accent": "#E0A43A",
+      "background": "#F7F0E1",
+      "surface": "#FFFAF0",
+      "onBackground": "#2B2218",
+      "onSurface": "#2B2218"
+    },
+    "font": "serif-classic",
+    "background": {
+      "key": "heat-haze",
+      "speed": 0.8,
+      "density": 1.0
+    },
+    "particle": "dust"
+  },
+  "attribution": [
+    "Albert Camus, «Străinul» (L'Étranger, 1942)",
+    "Albert Camus, prefața la ediția americană (1955)",
+    "Jean-Paul Sartre, «Explication de L'Étranger» (1943)"
+  ]
+}

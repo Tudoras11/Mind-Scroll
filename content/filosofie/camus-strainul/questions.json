@@ -1,0 +1,661 @@
+{
+  "questions": [
+    {
+      "id": "camus-strainul-q-0001",
+      "type": "mcq",
+      "prompt": "În ce an a apărut „Străinul”?",
+      "options": [
+        "1936",
+        "1942",
+        "1951",
+        "1957"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A apărut în 1942, la Gallimard, în Franța ocupată.",
+      "factIds": [
+        "camus-strainul-f-0002"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "camus-strainul-q-0002",
+      "type": "mcq",
+      "prompt": "Din ce „ciclu” al lui Camus face parte romanul?",
+      "options": [
+        "Ciclul revoltei",
+        "Ciclul absurdului",
+        "Ciclul iubirii",
+        "Ciclul exilului"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Alături de „Mitul lui Sisif” și „Caligula”.",
+      "factIds": [
+        "camus-strainul-f-0003"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "camus-strainul-q-0003",
+      "type": "mcq",
+      "prompt": "Ce ne spune prima frază despre narator?",
+      "options": [
+        "Că e copleșit de durere",
+        "Că nu dă evenimentului greutatea pe care o așteaptă ceilalți",
+        "Că își urăște mama",
+        "Că minte"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Nesiguranța asupra zilei arată un ton neutru, nu ură.",
+      "factIds": [
+        "camus-strainul-f-0005"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-strainul-q-0004",
+      "type": "fill",
+      "prompt": "În ce oraș trăiește și lucrează Meursault?",
+      "answers": [
+        "Alger",
+        "Algiers"
+      ],
+      "hint": "capitala Algeriei",
+      "explanation": "Acțiunea se petrece în Algerul colonial.",
+      "factIds": [
+        "camus-strainul-f-0006"
+      ]
+    },
+    {
+      "id": "camus-strainul-q-0005",
+      "type": "fill",
+      "prompt": "În ce localitate e azilul în care moare mama lui Meursault?",
+      "answers": [
+        "Marengo"
+      ],
+      "hint": "la 80 km de Alger",
+      "explanation": "Azilul e la Marengo.",
+      "factIds": [
+        "camus-strainul-f-0008"
+      ]
+    },
+    {
+      "id": "camus-strainul-q-0006",
+      "type": "mcq",
+      "prompt": "Care dintre gesturile de la priveghi NU apare în roman?",
+      "options": [
+        "Bea cafea cu lapte",
+        "Fumează",
+        "Refuză să-și vadă mama în sicriu",
+        "Ține un discurs la mormânt"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Meursault nu vorbește la înmormântare; celelalte gesturi vor fi folosite la proces.",
+      "factIds": [
+        "camus-strainul-f-0009"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-strainul-q-0007",
+      "type": "mcq",
+      "prompt": "Cine leșină în convoiul funerar?",
+      "options": [
+        "Meursault",
+        "Thomas Pérez",
+        "Directorul azilului",
+        "Raymond"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Pérez, prietenul mamei, pe căldura copleșitoare.",
+      "factIds": [
+        "camus-strainul-f-0010"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "camus-strainul-q-0008",
+      "type": "mcq",
+      "prompt": "Ce face Meursault a doua zi după înmormântare?",
+      "options": [
+        "Merge la muncă",
+        "Merge la ștrand, apoi la un film de comedie cu Marie",
+        "Pleacă la Paris",
+        "Rămâne în doliu acasă"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Detaliu folosit apoi de procuror ca dovadă de insensibilitate.",
+      "factIds": [
+        "camus-strainul-f-0011",
+        "camus-strainul-f-0026"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "camus-strainul-q-0009",
+      "type": "fill",
+      "prompt": "Cu ce actor e comedia pe care Meursault o vede cu Marie?",
+      "answers": [
+        "Fernandel"
+      ],
+      "hint": "comic francez celebru",
+      "explanation": "Un film cu Fernandel, a doua zi după înmormântare.",
+      "factIds": [
+        "camus-strainul-f-0011"
+      ]
+    },
+    {
+      "id": "camus-strainul-q-0010",
+      "type": "mcq",
+      "prompt": "Ce îi răspunde Meursault lui Marie când îl întreabă dacă o iubește?",
+      "options": [
+        "Da, foarte mult",
+        "Că nu înseamnă nimic, dar probabil nu",
+        "Că o va iubi după nuntă",
+        "Nu răspunde"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Refuză să spună un sentiment pe care nu-l simte.",
+      "factIds": [
+        "camus-strainul-f-0012",
+        "camus-strainul-f-0038"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-strainul-q-0011",
+      "type": "mcq",
+      "prompt": "De ce îl ajută Meursault pe Raymond cu scrisoarea?",
+      "options": [
+        "Din prietenie profundă",
+        "Pentru bani",
+        "Nu vede de ce ar refuza",
+        "Ca să se răzbune pe femeie"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Indiferența, nu loialitatea, îl împinge.",
+      "factIds": [
+        "camus-strainul-f-0014",
+        "camus-strainul-f-0015"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-strainul-q-0012",
+      "type": "mcq",
+      "prompt": "Ce arată relația lui Salamano cu câinele lui?",
+      "options": [
+        "Cruzime pură",
+        "Că obișnuința poate ține loc de iubire",
+        "Că Salamano e nebun",
+        "Nimic important"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Își bate câinele, dar e devastat când îl pierde.",
+      "factIds": [
+        "camus-strainul-f-0013"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-strainul-q-0013",
+      "type": "mcq",
+      "prompt": "Cum reacționează Meursault la oferta unui post la Paris?",
+      "options": [
+        "O acceptă imediat",
+        "Spune că o viață valorează cât alta",
+        "Cere mai mulți bani",
+        "Demisionează"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Nu vede motiv să-și schimbe viața.",
+      "factIds": [
+        "camus-strainul-f-0016"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "camus-strainul-q-0014",
+      "type": "fill",
+      "prompt": "Cu câte focuri de armă în total îl împușcă Meursault pe arab?",
+      "answers": [
+        "5",
+        "cinci"
+      ],
+      "hint": "unul, apoi încă patru",
+      "explanation": "Un foc, apoi patru în corpul nemișcat.",
+      "factIds": [
+        "camus-strainul-f-0019"
+      ]
+    },
+    {
+      "id": "camus-strainul-q-0015",
+      "type": "mcq",
+      "prompt": "Ce element natural apasă pe Meursault în momentul crimei?",
+      "options": [
+        "Ploaia",
+        "Vântul",
+        "Soarele și lumina orbitoare",
+        "Frigul"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Soarele e aproape un personaj; la proces el chiar spune „din cauza soarelui”.",
+      "factIds": [
+        "camus-strainul-f-0018",
+        "camus-strainul-f-0021"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "camus-strainul-q-0016",
+      "type": "mcq",
+      "prompt": "Ce e neobișnuit la victima crimei, din punctul de vedere al narațiunii?",
+      "options": [
+        "E prietenul lui Meursault",
+        "Nu are nume",
+        "E francez",
+        "Supraviețuiește"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Arabul nu e numit niciodată; Daoud îi va da numele Moussa.",
+      "factIds": [
+        "camus-strainul-f-0020",
+        "camus-strainul-f-0044"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-strainul-q-0017",
+      "type": "mcq",
+      "prompt": "Ce îi flutură judecătorul de instrucție lui Meursault?",
+      "options": [
+        "Revolverul",
+        "Un crucifix",
+        "Scrisoarea lui Raymond",
+        "O fotografie a mamei"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Și îl numește „domnul Antihrist” când află că nu crede.",
+      "factIds": [
+        "camus-strainul-f-0022"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-strainul-q-0018",
+      "type": "mcq",
+      "prompt": "Ce povestea tăietura de ziar găsită în celulă?",
+      "options": [
+        "O evadare",
+        "Un bărbat ucis din greșeală de mama și sora lui",
+        "Procesul unui paricid",
+        "O execuție publică"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Subiectul piesei „Neînțelegerea”.",
+      "factIds": [
+        "camus-strainul-f-0024"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "camus-strainul-q-0019",
+      "type": "mcq",
+      "prompt": "Despre ce vorbesc mai ales martorii la proces?",
+      "options": [
+        "Despre crimă",
+        "Despre comportamentul lui Meursault la înmormântare",
+        "Despre arma folosită",
+        "Despre trecutul arabului"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Crima trece pe planul al doilea.",
+      "factIds": [
+        "camus-strainul-f-0025"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-strainul-q-0020",
+      "type": "mcq",
+      "prompt": "Cum descrie procurorul felul în care Meursault și-a îngropat mama?",
+      "options": [
+        "Cu demnitate",
+        "Cu o inimă de criminal",
+        "Cu durere ascunsă",
+        "Cu grabă"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Leagă direct înmormântarea de crimă.",
+      "factIds": [
+        "camus-strainul-f-0026",
+        "camus-strainul-f-0027"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-strainul-q-0021",
+      "type": "mcq",
+      "prompt": "Ce încearcă să spună Céleste la proces?",
+      "options": [
+        "Că Meursault e vinovat",
+        "Că a fost o nenorocire, ghinion",
+        "Că arabul a atacat primul",
+        "Că nu-l cunoaște"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Mărturia lui sinceră nu cântărește.",
+      "factIds": [
+        "camus-strainul-f-0028"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-strainul-q-0022",
+      "type": "mcq",
+      "prompt": "La ce e condamnat Meursault?",
+      "options": [
+        "Închisoare pe viață",
+        "Să i se taie capul într-o piață publică",
+        "Muncă silnică",
+        "Exil"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "„În numele poporului francez”.",
+      "factIds": [
+        "camus-strainul-f-0030"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "camus-strainul-q-0023",
+      "type": "mcq",
+      "prompt": "Ce se întâmplă când preotul insistă să-i vorbească despre Dumnezeu?",
+      "options": [
+        "Meursault se convertește",
+        "Meursault izbucnește și îl apucă de guler",
+        "Meursault plânge",
+        "Meursault doarme"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "E singurul moment în care își strigă convingerile.",
+      "factIds": [
+        "camus-strainul-f-0032",
+        "camus-strainul-f-0033"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "camus-strainul-q-0024",
+      "type": "fill",
+      "prompt": "Completează: la final, Meursault se deschide către „tandra ... a lumii”.",
+      "answers": [
+        "indiferență",
+        "indiferenta",
+        "indiferența"
+      ],
+      "hint": "un cuvânt cheie al romanului",
+      "explanation": "Indiferența lumii, odată acceptată, îl împacă.",
+      "factIds": [
+        "camus-strainul-f-0034"
+      ]
+    },
+    {
+      "id": "camus-strainul-q-0025",
+      "type": "mcq",
+      "prompt": "Ce își dorește Meursault la execuție?",
+      "options": [
+        "Să fie singur",
+        "Să vină Marie",
+        "Mulți spectatori care să-l întâmpine cu strigăte de ură",
+        "Să fie grațiat"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Așa s-ar simți mai puțin singur.",
+      "factIds": [
+        "camus-strainul-f-0035"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-strainul-q-0026",
+      "type": "mcq",
+      "prompt": "Ce e absurdul, la Camus?",
+      "options": [
+        "Lipsa de logică a unui om",
+        "Ruptura dintre nevoia omului de sens și tăcerea lumii",
+        "O formă de nebunie",
+        "Un curent religios"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Nu e o trăsătură a omului, ci a relației lui cu lumea.",
+      "factIds": [
+        "camus-strainul-f-0036"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-strainul-q-0027",
+      "type": "mcq",
+      "prompt": "Ce spune Camus, în prefața din 1955, despre Meursault?",
+      "options": [
+        "Că e un monstru",
+        "Că refuză să mintă și nu joacă jocul societății",
+        "Că e nebun",
+        "Că e un erou religios"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Nu spune mai mult decât simte.",
+      "factIds": [
+        "camus-strainul-f-0038",
+        "camus-strainul-f-0039"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-strainul-q-0028",
+      "type": "mcq",
+      "prompt": "Ce caracterizează stilul romanului?",
+      "options": [
+        "Fraze lungi și metaforice",
+        "Fraze scurte, la trecutul compus, rar legate prin cauze",
+        "Dialoguri teatrale",
+        "Monolog interior torențial"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Sartre vedea frazele ca pe niște insule.",
+      "factIds": [
+        "camus-strainul-f-0040",
+        "camus-strainul-f-0041"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "camus-strainul-q-0029",
+      "type": "fill",
+      "prompt": "Ce filozof a scris în 1943 „Explicația «Străinului»”?",
+      "answers": [
+        "Sartre",
+        "Jean-Paul Sartre"
+      ],
+      "hint": "autorul „Greața”",
+      "explanation": "Sartre, care a comparat stilul cu Hemingway.",
+      "factIds": [
+        "camus-strainul-f-0041"
+      ]
+    },
+    {
+      "id": "camus-strainul-q-0030",
+      "type": "fill",
+      "prompt": "Ce nume îi dă Kamel Daoud arabului ucis?",
+      "answers": [
+        "Moussa"
+      ],
+      "hint": "fratele lui e naratorul",
+      "explanation": "În „Meursault, contra-anchetă” (2013).",
+      "factIds": [
+        "camus-strainul-f-0044"
+      ]
+    },
+    {
+      "id": "camus-strainul-q-0031",
+      "type": "mcq",
+      "prompt": "Cine a ecranizat romanul în 1967?",
+      "options": [
+        "François Truffaut",
+        "Luchino Visconti",
+        "Federico Fellini",
+        "Jean-Luc Godard"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Cu Marcello Mastroianni ca Meursault.",
+      "factIds": [
+        "camus-strainul-f-0045"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "camus-strainul-q-0032",
+      "type": "mcq",
+      "prompt": "Care NU e o lectură reală a romanului?",
+      "options": [
+        "Martor sincer al absurdului",
+        "Om indiferent",
+        "Produs al Algeriei coloniale",
+        "Roman polițist cu final fericit"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Finalul e condamnarea la moarte.",
+      "factIds": [
+        "camus-strainul-f-0046"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "camus-strainul-q-0033",
+      "type": "order",
+      "prompt": "Pune evenimentele din Partea I în ordine:",
+      "items": [
+        "Înmormântarea mamei",
+        "Ziua cu Marie la ștrand și la film",
+        "Scrisoarea pentru Raymond",
+        "Duminica la cabana lui Masson",
+        "Crima de pe plajă"
+      ],
+      "explanation": "Partea I se termină cu cele cinci focuri.",
+      "factIds": [
+        "camus-strainul-f-0009",
+        "camus-strainul-f-0011",
+        "camus-strainul-f-0014",
+        "camus-strainul-f-0017",
+        "camus-strainul-f-0019"
+      ]
+    },
+    {
+      "id": "camus-strainul-q-0034",
+      "type": "order",
+      "prompt": "Pune momentele din Partea a II-a în ordine:",
+      "items": [
+        "Interogatoriile cu judecătorul de instrucție",
+        "Viața în celulă și tăietura de ziar",
+        "Procesul",
+        "Condamnarea",
+        "Izbucnirea în fața preotului"
+      ],
+      "explanation": "Romanul se încheie cu împăcarea după izbucnire.",
+      "factIds": [
+        "camus-strainul-f-0022",
+        "camus-strainul-f-0024",
+        "camus-strainul-f-0025",
+        "camus-strainul-f-0030",
+        "camus-strainul-f-0032"
+      ]
+    },
+    {
+      "id": "camus-strainul-q-0035",
+      "type": "order",
+      "prompt": "Pune în ordine biografia lui Camus:",
+      "items": [
+        "Nașterea în Algeria",
+        "Apariția „Străinului”",
+        "Cearta publică cu Sartre",
+        "Premiul Nobel",
+        "Moartea în accident"
+      ],
+      "explanation": "1913, 1942, 1952, 1957, 1960.",
+      "factIds": [
+        "camus-strainul-f-0001",
+        "camus-strainul-f-0002",
+        "camus-strainul-f-0042",
+        "camus-strainul-f-0004"
+      ]
+    },
+    {
+      "id": "camus-strainul-q-0036",
+      "type": "order",
+      "prompt": "Pune în ordine cum e transformat un detaliu în acuzație:",
+      "items": [
+        "Meursault bea o cafea la priveghi",
+        "Portarul povestește asta la proces",
+        "Procurorul o leagă de „inima de criminal”",
+        "Juriul îl condamnă"
+      ],
+      "explanation": "Mecanismul central al Părții a II-a.",
+      "factIds": [
+        "camus-strainul-f-0009",
+        "camus-strainul-f-0025",
+        "camus-strainul-f-0026",
+        "camus-strainul-f-0030"
+      ]
+    }
+  ]
+}

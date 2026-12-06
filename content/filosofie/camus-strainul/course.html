@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Străinul — cursul</title>
+<style>
+*{box-sizing:border-box}
+html{background:var(--background);color:var(--on-background);font:17px/1.6 var(--font-body,Georgia,serif);-webkit-text-size-adjust:100%}
+html[data-motion="full"]{scroll-behavior:smooth}
+html[data-motion="off"] *{transition:none!important;animation:none!important}
+html[data-motion="reduced"] *{transition-duration:.15s!important}
+body{margin:0;padding:0 16px 24px;overflow-x:hidden}
+main{max-width:840px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display,Georgia,serif);line-height:1.25}
+h1{font-size:30px;margin:24px 0 4px;color:var(--primary)}
+h2{font-size:22px;margin:0 0 12px;color:var(--primary)}
+h3{font-size:18px;margin:20px 0 8px}
+p{margin:0 0 12px}
+.sub{font-size:15px;opacity:.8;margin:0 0 16px}
+a{color:var(--primary)}
+.card{background:var(--surface);color:var(--on-surface);border:1px solid color-mix(in srgb,var(--primary) 25%,transparent);border-radius:12px;padding:16px;margin:16px 0}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.kpi{background:var(--surface);color:var(--on-surface);border-radius:12px;padding:12px;border:1px solid color-mix(in srgb,var(--primary) 20%,transparent)}
+.kpi b{display:block;font-size:26px;color:var(--primary);line-height:1.2}
+.kpi span{font-size:14px;line-height:1.35;display:block}
+button{font:inherit;font-size:15px;color:var(--on-surface);min-height:48px;min-width:48px;padding:0 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 55%,transparent);background:color-mix(in srgb,var(--primary) 8%,var(--surface));cursor:pointer;transition:background .2s,opacity .2s}
+button[aria-pressed="true"]{background:var(--primary);color:var(--surface);border-color:var(--primary)}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.toc a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:24px;background:var(--surface);color:var(--on-surface);text-decoration:none;font-size:15px;border:1px solid color-mix(in srgb,var(--primary) 30%,transparent)}
+section.ch{padding-top:28px;margin-top:12px;border-top:1px solid color-mix(in srgb,var(--on-background) 15%,transparent)}
+.num{font-family:var(--font-mono,monospace);font-size:14px;color:var(--primary);letter-spacing:.05em}
+.note{border-radius:10px;padding:12px 14px;margin:16px 0;font-size:16px}
+.note b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:2px 0}
+.retine{background:color-mix(in srgb,var(--primary) 8%,var(--surface));border-left:4px solid var(--primary);color:var(--on-surface)}
+.retine b{color:var(--primary)}
+.gresit{background:color-mix(in srgb,var(--accent) 22%,var(--surface));border-left:4px solid var(--accent);color:var(--on-surface)}
+.disputat{background:color-mix(in srgb,var(--on-surface) 6%,var(--surface));border-left:4px solid color-mix(in srgb,var(--on-surface) 50%,transparent);color:var(--on-surface)}
+.legend{min-height:130px;font-size:16px;margin:8px 0}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:var(--font-body,Georgia,serif);font-size:14px;fill:var(--on-surface)}
+.lane{fill:color-mix(in srgb,var(--on-surface) 4%,var(--surface));stroke:color-mix(in srgb,var(--on-surface) 18%,transparent)}
+.nb{fill:var(--surface);stroke:color-mix(in srgb,var(--primary) 55%,transparent);stroke-width:1.5;transition:fill .3s}
+.nb.hot{fill:color-mix(in srgb,var(--accent) 50%,var(--surface));stroke:var(--primary);stroke-width:2.5}
+.lk{stroke:color-mix(in srgb,var(--on-surface) 25%,transparent);stroke-width:2;fill:none;stroke-dasharray:4 5}
+.lk.hot{stroke:var(--primary);stroke-width:3.5;stroke-dasharray:none}
+.sun{fill:var(--accent)}
+.ray{stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+.haze{stroke:color-mix(in srgb,var(--accent) 55%,transparent);stroke-width:2;fill:none}
+.axis{stroke:color-mix(in srgb,var(--on-surface) 30%,transparent);stroke-width:2}
+.tick{fill:var(--primary)}
+.tick.on{fill:var(--accent);stroke:var(--on-surface);stroke-width:2}
+.panel{background:color-mix(in srgb,var(--accent) 16%,var(--surface));border-radius:10px;padding:12px;margin-top:10px;font-size:16px;min-height:96px}
+.panel b{color:var(--primary)}
+.states{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.states span{font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--on-surface) 25%,transparent)}
+.states span.cur{background:var(--primary);color:var(--surface);border-color:var(--primary)}
+.states span.was{border-color:var(--primary);color:var(--primary)}
+.ab{display:grid;gap:8px;margin-top:8px}
+.ab div{border-radius:10px;padding:10px 12px;background:color-mix(in srgb,var(--on-surface) 5%,transparent)}
+.ab div.win{background:color-mix(in srgb,var(--accent) 26%,transparent);outline:2px solid var(--primary)}
+.ab h4{margin:0 0 4px;font-size:15px;color:var(--primary)}
+.ab p{margin:0;font-size:16px}
+.argmap{display:grid;gap:8px}
+.argmap button{text-align:left;padding:10px 12px;line-height:1.4}
+.argmap .teza{border-width:2px}
+.argmap .ob{margin-left:16px;border-style:dashed}
+.argmap .rep{margin-left:32px}
+input[type=range]{width:100%;min-height:48px;accent-color:var(--primary)}
+label{display:block;font-size:15px;margin:10px 0 2px}
+.map{display:grid;gap:8px}
+.map a{display:block;padding:12px;border-radius:10px;background:var(--surface);color:var(--on-surface);text-decoration:none;border:1px solid color-mix(in srgb,var(--primary) 25%,transparent)}
+.map a b{color:var(--primary);display:block}
+.map a span{font-size:15px}
+.links{font-size:15px;text-align:center;color:var(--primary);margin:12px 0}
+blockquote{margin:16px 0;padding:8px 16px;border-left:4px solid var(--accent);font-size:20px;font-style:italic}
+#quiz{width:100%;min-height:56px;font-size:18px;background:var(--primary);color:var(--surface);border-color:var(--primary);margin:16px 0}
+ol.src li{margin:0;overflow-wrap:anywhere}
+ol.src a{display:block;min-height:48px;padding:12px 0}
+@media (min-width:600px){.kpis{grid-template-columns:repeat(4,1fr)}.map{grid-template-columns:1fr 1fr}.ab{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<h1>Străinul</h1>
+<p class="sub">Albert Camus, 1942. Un om judecat nu pentru ce a făcut, ci pentru ce n-a simțit.</p>
+<p>Meursault, un funcționar din Alger, își îngroapă mama fără să plângă, își începe o iubire a doua zi și, câteva săptămâni mai târziu, ucide un om pe o plajă. La proces, nimeni nu vorbește prea mult despre crimă. Toți vorbesc despre înmormântare. La final vei înțelege cum e construit romanul, de ce stilul lui sec contează, ce înseamnă absurdul la Camus și de ce cartea e citită astăzi și altfel decât în 1942.</p>
+<div class="kpis">
+ <div class="kpi"><b>1942</b><span>apariția, la Gallimard, în Franța ocupată</span></div>
+ <div class="kpi"><b>2 părți</b><span>despărțite de cele cinci focuri de pe plajă</span></div>
+ <div class="kpi"><b>0 nume</b><span>pentru arabul ucis</span></div>
+ <div class="kpi"><b>1957</b><span>Nobelul pentru Camus, la 44 de ani</span></div>
+</div>
+</header>
+
+<div class="card" id="hero">
+ <div class="num" id="hero-num">Pasul 1 din 6</div>
+ <svg id="hero-svg" height="300" role="img" aria-label="Două benzi: sus, gesturile lui Meursault din Partea I; jos, cum sunt citite ca acuzații la proces, în Partea a II-a"></svg>
+ <div class="legend" id="hero-leg" aria-live="polite"></div>
+ <div class="row">
+  <button id="hero-play" type="button">Pauză</button>
+  <button id="hero-next" type="button">Pas următor</button>
+  <button id="hero-restart" type="button">De la capăt</button>
+ </div>
+</div>
+
+<nav class="toc" aria-label="Cuprins">
+ <a href="#c1">1. Camus</a><a href="#c2">2. Stilul</a><a href="#c3">3. Înmormântarea</a><a href="#c4">4. Ceilalți</a><a href="#c5">5. Plaja</a><a href="#c6">6. Celula</a><a href="#c7">7. Procesul</a><a href="#c8">8. Preotul</a><a href="#c9">9. Absurdul</a><a href="#c10">10. Lecturi</a><a href="#arg">Argumente</a><a href="#recap">Recapitulare</a>
+</nav>
+
+<p>Firul cursului: <b>o ceașcă de cafea cu lapte</b>. Meursault o bea la priveghiul mamei, fără să se gândească. O urmărim până în sala de judecată, unde devine dovadă.</p>
+
+<section class="ch" id="c1" data-ch="0">
+<div class="num">Capitolul 1</div>
+<h2>Camus scrie din Algeria săracă, iar romanul e prima formă a unei idei: absurdul.</h2>
+<p>Albert Camus s-a născut în 1913 în Algeria, pe atunci colonie franceză. Tatăl i-a murit în primul an de război; mama, aproape surdă și analfabetă, făcea menaj. A crescut în Belcourt, un cartier sărac al Algerului, între mare și soare, cele două lucruri pe care Meursault le iubește.</p>
+<p>„Străinul” apare în 1942, la Gallimard, în Franța ocupată. Camus avea 28 de ani. Romanul e o parte dintr-un plan în trei forme, pe care el îl numea <b>ciclul absurdului</b>: un roman („Străinul”), un eseu („Mitul lui Sisif”) și o piesă („Caligula”). Aceeași idee, spusă o dată prin poveste, o dată prin argument, o dată pe scenă.</p>
+<div class="card">
+ <h3 style="margin-top:0">Cronologie la scară: 1913–1960</h3>
+ <svg id="tl-svg" height="90" aria-hidden="true"></svg>
+ <div class="row" id="tl-btns"></div>
+ <div class="panel" id="tl-out" aria-live="polite">Atinge un an.</div>
+</div>
+<div class="note retine" data-fact-ids="camus-strainul-f-0001 camus-strainul-f-0002 camus-strainul-f-0003 camus-strainul-f-0004 camus-strainul-f-0042"><b>Reține</b><ul>
+ <li>Camus: 1913–1960, născut în Algeria, Nobel în 1957.</li>
+ <li>„Străinul”, 1942: roman din ciclul absurdului, cu „Mitul lui Sisif” și „Caligula”.</li>
+ <li>A respins eticheta de existențialist; ruptura cu Sartre a venit în 1952.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să-l numești pe Camus existențialist ca pe Sartre. El a refuzat explicit eticheta; vorbea despre absurd și, mai târziu, despre revoltă.</div>
+</section>
+
+<section class="ch" id="c2" data-ch="1">
+<div class="num">Capitolul 2</div>
+<h2>Stilul e chiar sensul: fraze scurte, fără „pentru că”, ca o lume fără logică ascunsă.</h2>
+<blockquote>„Azi a murit mama. Sau poate ieri, nu știu.”</blockquote>
+<p>Prima frază spune deja totul. Nu ura, nu durerea, ci o nesiguranță calmă: data morții nu i se pare lui Meursault atât de importantă cum li se pare altora. Naratorul povestește la persoana întâi, la <b>trecutul compus</b> (timpul conversației, nu al romanului clasic), fără să explice ce simte și fără să judece.</p>
+<p>Sartre a observat în 1943, în „Explicația «Străinului»”, că fiecare frază stă singură, ca o insulă, și a apropiat stilul de Hemingway. Lipsesc legăturile cauzale: „pentru că”, „deci”, „de aceea”. Efectul: evenimentele par să se întâmple unul după altul, fără un sens care să le lege. Asta e, în formă, lumea absurdă.</p>
+<div class="card">
+ <h3 style="margin-top:0">Comparator: același moment, doi naratori</h3>
+ <div class="row" id="st-btns"><button type="button" data-k="0" aria-pressed="true">Meursault</button><button type="button" data-k="1">Un narator convențional</button></div>
+ <div class="panel" id="st-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="camus-strainul-f-0005 camus-strainul-f-0006 camus-strainul-f-0040 camus-strainul-f-0041"><b>Reține</b><ul>
+ <li>Prima frază: nesiguranța asupra zilei morții.</li>
+ <li>Persoana întâi, trecut compus, fraze scurte, fără cauze.</li>
+ <li>Sartre (1943): fraze-insule, ca la Hemingway.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să citești stilul ca sărăcie a scrisului. E o alegere: ce lipsește din fraze (explicațiile, emoțiile declarate) e exact ce societatea îi va cere lui Meursault.</div>
+</section>
+
+<section class="ch" id="c3" data-ch="2">
+<div class="num">Capitolul 3</div>
+<h2>La înmormântare, Meursault nu face nimic rău; face doar ce simte, iar asta va conta.</h2>
+<p>Mama lui murise la azilul din Marengo, la vreo 80 km de Alger. Meursault o dusese acolo pentru că nu avea bani s-o îngrijească, iar acasă nu mai aveau ce să-și spună. Ia autobuzul, ajunge obosit, iar căldura îl apasă tot drumul.</p>
+<p>Aici apare firul nostru. La priveghi, portarul îi oferă o cafea cu lapte; Meursault o bea, apoi fumează o țigară și ațipește. Refuză să-și vadă mama în sicriu. Thomas Pérez, prietenul mamei de la azil, merge în urma convoiului pe căldură și leșină. Meursault notează totul exact, ca un martor, nu ca un fiu îndurerat.</p>
+<div class="card">
+ <h3 style="margin-top:0">Stepper: priveghiul și înmormântarea</h3>
+ <div class="states" id="fu-states"></div>
+ <div class="panel" id="fu-out" aria-live="polite"></div>
+ <div class="row"><button id="fu-prev" type="button">Înapoi</button><button id="fu-next" type="button">Înainte</button></div>
+</div>
+<div class="note retine" data-fact-ids="camus-strainul-f-0007 camus-strainul-f-0008 camus-strainul-f-0009 camus-strainul-f-0010"><b>Reține</b><ul>
+ <li>Două părți, despărțite de crimă.</li>
+ <li>Azilul din Marengo, la vreo 80 km de Alger.</li>
+ <li>Cafeaua, țigara, somnul, sicriul nedeschis: gesturi mărunte, folosite apoi la proces.</li>
+ <li>Pérez leșină în convoi.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să spui că Meursault își ura mama. Romanul nu arată ură; arată un om care nu simte nevoia să afișeze doliul.</div>
+</section>
+
+<section class="ch" id="c4" data-ch="3">
+<div class="num">Capitolul 4</div>
+<h2>Fiecare personaj îi cere lui Meursault un sentiment; el dă doar adevărul.</h2>
+<p>A doua zi după înmormântare, Meursault merge la ștrand, o reîntâlnește pe <b>Marie Cardona</b>, fostă dactilografă la biroul lui, merge cu ea la o comedie cu Fernandel, iar ea rămâne la el. Când îl întreabă dacă o iubește, el spune că asta nu înseamnă nimic, dar că probabil nu. Când vrea să se căsătorească, el acceptă: îi e totuna.</p>
+<p>Vecinii completează tabloul. <b>Salamano</b> își bate câinele bolnav, dar plânge când îl pierde: obișnuința ține loc de iubire. <b>Raymond Sintès</b>, cu reputație de proxenet, își bătuse amanta arabă; Meursault îi scrie scrisoarea care s-o aducă înapoi și apoi depune mărturie pentru el. Nu din prietenie: nu vede de ce ar refuza. Iar când șeful îi oferă un post la Paris, răspunde că o viață valorează cât alta.</p>
+<p>Meursault nu e însă un om rece la tot. E foarte atent la senzații: mare, soare, trupul lui Marie, aerul serii. Refuză doar sentimentele declarate pe care nu le simte.</p>
+<div class="card">
+ <h3 style="margin-top:0">Ce i se cere și ce răspunde</h3>
+ <div class="row" id="pe-btns"><button type="button" data-k="0" aria-pressed="true">Marie</button><button type="button" data-k="1">Raymond</button><button type="button" data-k="2">Șeful</button><button type="button" data-k="3">Salamano</button></div>
+ <div class="ab" id="pe"><div><h4>Ce așteaptă celălalt</h4><p></p></div><div><h4>Ce face Meursault</h4><p></p></div></div>
+</div>
+<div class="note retine" data-fact-ids="camus-strainul-f-0011 camus-strainul-f-0012 camus-strainul-f-0013 camus-strainul-f-0014 camus-strainul-f-0015 camus-strainul-f-0016 camus-strainul-f-0037"><b>Reține</b><ul>
+ <li>Marie, ștrandul, Fernandel: a doua zi după înmormântare.</li>
+ <li>„Te iubesc?” — nu înseamnă nimic, probabil nu.</li>
+ <li>Scrisoarea pentru Raymond și mărturia: indiferență, nu loialitate.</li>
+ <li>Atent la senzații, refractar la sentimentele declarate.</li></ul></div>
+</section>
+
+<section class="ch" id="c5" data-ch="4">
+<div class="num">Capitolul 5</div>
+<h2>Pe plajă, soarele apasă până când gestul pare să se facă singur.</h2>
+<p>Într-o duminică, Meursault, Marie și Raymond merg la cabana lui Masson, pe o plajă de lângă Alger. Doi arabi, printre care fratele femeii bătute de Raymond, îi urmăresc. Urmează o încăierare; Raymond e tăiat cu un cuțit. Mai târziu, Meursault se întoarce singur pe plajă, cu revolverul lui Raymond în buzunar. Lângă un izvor îl găsește pe arab.</p>
+<p>Căldura e enormă. Sudoarea îi intră în ochi, lumina se reflectă în lama cuțitului. Meursault trage o dată, apoi încă de patru ori în corpul nemișcat. Compară cele patru focuri cu patru bătăi scurte în ușa nefericirii. Aici se termină Partea I. Arabul nu are nume; nici în roman, nici la proces.</p>
+<div class="card">
+ <h3 style="margin-top:0">Soarele, pas cu pas</h3>
+ <label for="sun-r">Momentul: <b id="sun-v"></b></label>
+ <input id="sun-r" type="range" min="0" max="4" step="1" value="0">
+ <svg id="sun-svg" height="120" aria-hidden="true"></svg>
+ <div class="panel" id="sun-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="camus-strainul-f-0017 camus-strainul-f-0018 camus-strainul-f-0019 camus-strainul-f-0020 camus-strainul-f-0021"><b>Reține</b><ul>
+ <li>Cabana lui Masson, încăierarea, Raymond rănit.</li>
+ <li>Meursault revine singur, cu revolverul; izvorul, lumina, cuțitul.</li>
+ <li>Un foc, apoi încă patru: „bătăi în ușa nefericirii”.</li>
+ <li>Victima nu are nume.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să crezi că romanul îl scuză pe Meursault prin soare. Soarele explică atmosfera, nu absolvă fapta; Meursault însuși nu caută scuze.</div>
+</section>
+
+<section class="ch" id="c6" data-ch="5">
+<div class="num">Capitolul 6</div>
+<h2>În închisoare, Meursault învață că și o viață scurtă ajunge pentru a o retrăi la nesfârșit.</h2>
+<p>Partea a II-a începe cu interogatoriile. Judecătorul de instrucție (cel care pregătește dosarul) îi flutură un crucifix și îl întreabă dacă crede în Dumnezeu. Când Meursault spune că nu, judecătorul e îngrozit și îl poreclește „domnul Antihrist”. Ce-l scandalizează nu e crima, ci lipsa căinței și a credinței.</p>
+<p>În celulă, Meursault își omoară timpul amintindu-și fiecare obiect din camera lui și dormind mult. Ajunge la o concluzie: cine a trăit o singură zi ar putea rezista o sută de ani în închisoare, cu amintiri. Găsește și o tăietură de ziar: un bărbat întors bogat acasă, ucis din greșeală de mama și sora lui, care nu-l recunosc. E subiectul piesei lui Camus „Neînțelegerea”. Mai târziu, își amintește că tatăl lui fusese la o execuție și vomitase după aceea.</p>
+<div class="note retine" data-fact-ids="camus-strainul-f-0022 camus-strainul-f-0023 camus-strainul-f-0024 camus-strainul-f-0031"><b>Reține</b><ul>
+ <li>Crucifixul și „domnul Antihrist”.</li>
+ <li>O zi trăită ajunge pentru o sută de ani de amintiri.</li>
+ <li>Tăietura de ziar = „Neînțelegerea”.</li>
+ <li>Tatăl la execuție: gândul la ghilotină.</li></ul></div>
+</section>
+
+<section class="ch" id="c7" data-ch="6">
+<div class="num">Capitolul 7</div>
+<h2>Procesul judecă un suflet, nu o faptă: înmormântarea devine dovada crimei.</h2>
+<p>La proces, martorii vorbesc mai ales despre înmormântare. Directorul azilului povestește calmul lui Meursault. Portarul spune că a băut <b>cafea cu lapte</b> și a fumat lângă sicriu. Pérez nu l-a văzut plângând. Firul nostru ajunge aici: un gest de oboseală devine probă.</p>
+<p>Procurorul leagă totul: Meursault și-a îngropat mama „cu o inimă de criminal”. Ziua cu Marie și filmul cu Fernandel devin semne ale unui suflet monstruos. Merge mai departe: îl socotește la fel de vinovat ca un paricid judecat a doua zi. Céleste, patronul restaurantului, încearcă să spună că a fost o nenorocire, dar nu găsește alte cuvinte. Întrebat de ce a tras, Meursault spune că din cauza soarelui, iar sala râde. Se simte spectatorul propriului proces.</p>
+<p>Verdictul: să i se taie capul într-o piață publică, „în numele poporului francez”. Camus va scrie în 1955 că Meursault e condamnat pentru că refuză să mintă, adică să spună mai mult decât simte. Și va rezuma romanul așa: în societatea noastră, cine nu plânge la înmormântarea mamei riscă să fie condamnat la moarte.</p>
+<div class="card">
+ <h3 style="margin-top:0">Experiment mental: ești Meursault la proces</h3>
+ <p id="tr-q" style="font-size:17px"></p>
+ <div class="row" id="tr-btns"><button type="button" data-a="0">Spun adevărul</button><button type="button" data-a="1">Spun ce vor să audă</button></div>
+ <div class="panel" id="tr-out" aria-live="polite">Alege.</div>
+ <div class="row"><button id="tr-next" type="button">Întrebarea următoare</button></div>
+</div>
+<div class="note retine" data-fact-ids="camus-strainul-f-0025 camus-strainul-f-0026 camus-strainul-f-0027 camus-strainul-f-0028 camus-strainul-f-0029 camus-strainul-f-0030 camus-strainul-f-0039"><b>Reține</b><ul>
+ <li>Martorii vorbesc despre înmormântare, nu despre crimă.</li>
+ <li>„O inimă de criminal”; comparația cu paricidul.</li>
+ <li>Céleste: „o nenorocire”.</li>
+ <li>Condamnat la decapitare în piață publică.</li>
+ <li>Camus (1955): nu plânge la înmormântare → riscă moartea.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>„Meursault e nevinovat.” A ucis un om. Romanul nu neagă crima; arată că tribunalul l-a judecat pentru altceva decât ea.</div>
+</section>
+
+<section class="ch" id="c8" data-ch="7">
+<div class="num">Capitolul 8</div>
+<h2>Abia în fața preotului, Meursault își spune convingerile și găsește pacea.</h2>
+<p>Meursault refuză de mai multe ori să-l primească pe capelanul închisorii. Când acesta intră totuși și insistă cu Dumnezeu și cu viața de apoi, Meursault izbucnește, îl apucă de guler și strigă tot ce n-a spus în carte: nimic nu are importanță, toți sunt condamnați la fel, iar certitudinile preotului nu valorează cât un fir de păr de femeie.</p>
+<p>După furie vine liniștea. Meursault se deschide către „tandra indiferență a lumii” și simte că a fost și e încă fericit. Lumea nu are un sens pentru el, dar nici nu-l mai apasă. Ultima lui dorință: mulți spectatori la execuție, care să-l întâmpine cu strigăte de ură. Așa s-ar simți mai puțin singur.</p>
+<div class="note retine" data-fact-ids="camus-strainul-f-0032 camus-strainul-f-0033 camus-strainul-f-0034 camus-strainul-f-0035"><b>Reține</b><ul>
+ <li>Refuză preotul; izbucnirea e singura lui declarație.</li>
+ <li>„Tandra indiferență a lumii”: împăcare, nu disperare.</li>
+ <li>Strigătele de ură ca ultimă dorință.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să citești finalul ca pe o capitulare. Meursault nu se resemnează; se împacă, lucid, cu o lume fără sens dat.</div>
+</section>
+
+<section class="ch" id="c9" data-ch="8">
+<div class="num">Capitolul 9</div>
+<h2>Absurdul nu e în om și nici în lume, ci în întâlnirea dintre ele.</h2>
+<p>La Camus, <b>absurdul</b> e ruptura dintre nevoia omului de sens și tăcerea lumii, care nu răspunde. Analogie: vorbești la un telefon care sună în gol. Nu e vina ta că suni și nici a telefonului că tace; absurdul e conversația imposibilă.</p>
+<p>Meursault nu e un filozof al absurdului. Îl trăiește fără să-l numească: nu adaugă vieții sensuri pe care nu le simte. Societatea, în schimb, cere sens peste tot: lacrimi la înmormântare, iubire declarată, ambiție, credință, căință. Când el refuză, devine „străin”. Eseul-pereche, „Mitul lui Sisif”, pune aceeași întrebare explicit: dacă lumea nu are un sens dat, cum mai trăim?</p>
+<div class="card">
+ <h3 style="margin-top:0">Hartă: trei răspunsuri la absurd</h3>
+ <div class="row" id="ab-btns"><button type="button" data-k="0" aria-pressed="true">Speranța</button><button type="button" data-k="1">Fuga</button><button type="button" data-k="2">Luciditatea</button></div>
+ <div class="panel" id="ab-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="camus-strainul-f-0036 camus-strainul-f-0038"><b>Reține</b><ul>
+ <li>Absurd = nevoia de sens + tăcerea lumii.</li>
+ <li>Meursault refuză să mintă și „nu joacă jocul” (Camus, 1955).</li></ul></div>
+</section>
+
+<section class="ch" id="c10" data-ch="9">
+<div class="num">Capitolul 10</div>
+<h2>Același roman, mai multe lecturi: martor al absurdului, om indiferent sau produs al coloniei.</h2>
+<p>Titlul L'Étranger are mai multe sensuri: străin de societate, de propriile emoții, de sensul pe care ceilalți i-l cer. În engleză a fost tradus și „The Stranger”, și „The Outsider”. Luchino Visconti l-a ecranizat în 1967, cu Marcello Mastroianni.</p>
+<p>Lecturile s-au schimbat în timp. După 1960, criticii au început să întrebe de ce victima nu are nume și de ce moartea ei pare să cântărească atât de puțin. În 2013, scriitorul algerian Kamel Daoud a publicat „Meursault, contra-anchetă”, povestită de fratele victimei, care îi dă în sfârșit un nume: Moussa.</p>
+<div class="card">
+ <h3 style="margin-top:0">Comutator: trei lecturi ale aceleiași scene</h3>
+ <div class="row" id="rd-btns"><button type="button" data-k="0" aria-pressed="true">Absurdă</button><button type="button" data-k="1">Psihologică</button><button type="button" data-k="2">Postcolonială</button></div>
+ <div class="panel" id="rd-out" aria-live="polite"></div>
+</div>
+<div class="note disputat"><b>Interpretare disputată</b>Nu există o lectură „corectă”. Camus a propus-o pe prima, dar textul le susține pe toate trei, iar dezbaterea postcolonială continuă.</div>
+<div class="note retine" data-fact-ids="camus-strainul-f-0043 camus-strainul-f-0044 camus-strainul-f-0045 camus-strainul-f-0046"><b>Reține</b><ul>
+ <li>The Stranger / The Outsider: sensurile titlului.</li>
+ <li>Daoud (2013): fratele victimei, numele Moussa.</li>
+ <li>Visconti, 1967, cu Mastroianni.</li>
+ <li>Trei lecturi: absurdă, psihologică, postcolonială.</li></ul></div>
+</section>
+
+<section class="ch" id="arg" data-ch="10">
+<div class="num">Aplicat</div>
+<h2>Argumentele procesului: ce susține acuzarea și unde se rupe.</h2>
+<p>Atinge fiecare piesă ca să vezi cum se sprijină pe celelalte.</p>
+<div class="argmap" id="am">
+ <button type="button" class="teza" data-k="0"><b>Teza acuzării:</b> Meursault e un monstru moral; crima e urmarea firească a sufletului lui.</button>
+ <button type="button" data-k="1"><b>Premisa 1:</b> la înmormântare n-a plâns, a băut cafea cu lapte, a fumat.</button>
+ <button type="button" data-k="2"><b>Premisa 2:</b> a doua zi: ștrand, Marie, Fernandel.</button>
+ <button type="button" data-k="3"><b>Premisa 3:</b> scrisoarea și mărturia pentru Raymond.</button>
+ <button type="button" class="ob" data-k="4"><b>Obiecție:</b> niciuna dintre premise nu e o crimă și nu dovedește intenția de a ucide.</button>
+ <button type="button" class="rep" data-k="5"><b>Replica procurorului:</b> „cine își ucide moral mama” e la fel de vinovat ca un paricid.</button>
+ <button type="button" class="ob" data-k="6"><b>Obiecția lui Camus (1955):</b> e condamnat pentru că refuză să mintă, nu pentru crimă.</button>
+</div>
+<div class="panel" id="am-out" aria-live="polite">Atinge o piesă.</div>
+</section>
+
+<section class="ch" id="recap" data-ch="11">
+<div class="num">Recapitulare</div>
+<h2>Partea I arată un om; Partea a II-a arată cum îl rescrie societatea.</h2>
+<div class="map">
+ <a href="#c1"><b>Camus și ciclul absurdului</b><span>Algeria, 1942, roman + eseu + piesă.</span></a>
+ <a href="#c2"><b>Stilul</b><span>Fraze-insule, fără cauze.</span></a>
+ <a href="#c3"><b>Înmormântarea</b><span>Cafeaua, țigara, somnul.</span></a>
+ <a href="#c4"><b>Ceilalți</b><span>Marie, Raymond, Salamano, șeful.</span></a>
+ <a href="#c5"><b>Plaja</b><span>Soarele și cele cinci focuri.</span></a>
+ <a href="#c6"><b>Celula</b><span>Crucifixul, amintirile, tăietura de ziar.</span></a>
+ <a href="#c7"><b>Procesul</b><span>Inima de criminal, verdictul.</span></a>
+ <a href="#c8"><b>Preotul</b><span>Izbucnirea și tandra indiferență.</span></a>
+ <a href="#c9"><b>Absurdul</b><span>Nevoia de sens și tăcerea lumii.</span></a>
+ <a href="#c10"><b>Lecturi</b><span>Absurdă, psihologică, postcolonială.</span></a>
+</div>
+<p class="links">cafeaua de la priveghi (cap. 3) → mărturia portarului (cap. 7) → „inima de criminal” → verdictul → împăcarea (cap. 8)</p>
+<button id="quiz" type="button">Exersează în Quiz</button>
+<h3>Surse</h3>
+<ol class="src">
+ <li>Albert Camus, <i>L'Étranger</i> (Gallimard, 1942); în română, „Străinul”.</li>
+ <li>Albert Camus, prefața la ediția americană a romanului (1955).</li>
+ <li>Jean-Paul Sartre, „Explication de L'Étranger” (1943), în <i>Situations I</i>.</li>
+ <li><a href="https://www.britannica.com/topic/The-Stranger-novel-by-Camus">Encyclopaedia Britannica – The Stranger</a></li>
+ <li><a href="https://www.nobelprize.org/prizes/literature/1957/camus/facts/">NobelPrize.org – Albert Camus, 1957</a></li>
+</ol>
+</section>
+
+</main>
+<script>
+{
+const motion = () => document.documentElement.getAttribute('data-motion') || 'full';
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const widthOf = svg => Math.max(200, svg.getBoundingClientRect().width || 320);
+const press = (sel, btn) => $$(sel).forEach(b => b.setAttribute('aria-pressed', b === btn));
+const bridge = window.MindScroll;
+
+/* ---------- animația principală ---------- */
+const hs = $('#hero-svg'), hl = $('#hero-leg'), hn = $('#hero-num');
+const HERO = [
+ ['cafea', 'cafea cu lapte', 'portarul o povestește', '<b>Priveghiul.</b> Meursault bea cafeaua oferită de portar. Obosit, nu se gândește la nimic. La proces, portarul o povestește juraților, iar sala se încruntă.'],
+ ['țigară', 'țigara', 'lipsă de respect', '<b>Lângă sicriu.</b> Fumează o țigară. Ezită o clipă, apoi nu vede de ce n-ar face-o. La proces devine semn de insensibilitate.'],
+ ['sicriu', 'n-a plâns', '„inimă de criminal”', '<b>Înmormântarea.</b> Nu plânge și nu vrea să-și vadă mama. Procurorul: și-a îngropat mama „cu o inimă de criminal”.'],
+ ['Marie', 'Marie, Fernandel', 'dovadă de cinism', '<b>A doua zi.</b> Ștrandul, Marie, o comedie cu Fernandel. La proces, procurorul înșiră totul ca pe o dovadă de cinism.'],
+ ['scrisoare', 'scrisoarea', 'complice moral', '<b>Raymond.</b> Scrie scrisoarea fără să se întrebe. La proces, procurorul îl prezintă drept complice moral.'],
+ ['soare', 'cele cinci focuri', 'decapitare', '<b>Plaja.</b> Abia acum crima. Dar verdictul cade pe tot ce era deasupra: omul care n-a plâns e condamnat la moarte.'],
+];
+let step = 0, playing = true, raf = 0, last = 0, ph = 0, heroVisible = true, stepTimer = 0, H = {};
+function drawHero() {
+ const W = widthOf(hs), n = HERO.length;
+ hs.innerHTML = '';
+ el('rect', { x: 0, y: 8, width: W, height: 112, rx: 10, class: 'lane' }, hs);
+ el('rect', { x: 0, y: 180, width: W, height: 112, rx: 10, class: 'lane' }, hs);
+ el('text', { x: 10, y: 28 }, hs).textContent = 'Partea I: ce face';
+ el('text', { x: W - 10, y: 200, 'text-anchor': 'end' }, hs).textContent = 'Partea a II-a: cum e citit';
+ // soarele, în colțul benzii de sus
+ H.sun = el('g', {}, hs);
+ el('circle', { cx: 0, cy: 0, r: 11, class: 'sun' }, H.sun);
+ for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; el('line', { x1: Math.cos(a) * 16, y1: Math.sin(a) * 16, x2: Math.cos(a) * 22, y2: Math.sin(a) * 22, class: 'ray' }, H.sun); }
+ H.sunX = W - 30; H.sun.setAttribute('transform', `translate(${H.sunX} 30)`);
+ H.haze = el('g', {}, hs);
+ for (let k = 0; k < 3; k++) { let d = ''; for (let x = 0; x <= W; x += 8) d += (x ? 'L' : 'M') + x + ' ' + (150 + k * 9 + 3 * Math.sin(x / 18 + k)); el('path', { d, class: 'haze', opacity: .5 - k * .12 }, H.haze); }
+ const cols = W < 460 ? 3 : 6, cw = W / cols;
+ H.top = []; H.bot = []; H.lk = [];
+ const links = el('g', {}, hs);
+ HERO.forEach((s, i) => {
+  const page = Math.floor(i / cols), c = i % cols, cx = cw * c + cw / 2;
+  const lk = el('line', { x1: cx, y1: 76 + page * 36, x2: cx, y2: 218 + page * 36, class: 'lk' }, links);
+  const g1 = el('g', {}, hs), g2 = el('g', {}, hs);
+  const bw = Math.min(cw - 10, 132);
+  const r1 = el('rect', { x: cx - bw / 2, y: 46 + page * 36, width: bw, height: 30, rx: 8, class: 'nb' }, g1);
+  const t1 = el('text', { x: cx, y: 66 + page * 36, 'text-anchor': 'middle' }, g1); t1.textContent = s[1];
+  const r2 = el('rect', { x: cx - bw / 2, y: 218 + page * 36, width: bw, height: 30, rx: 8, class: 'nb' }, g2);
+  const t2 = el('text', { x: cx, y: 238 + page * 36, 'text-anchor': 'middle' }, g2); t2.textContent = s[2];
+  H.top.push(r1); H.bot.push(r2); H.lk.push(lk);
+  [t1, t2].forEach(t => { const w = t.getComputedTextLength ? t.getComputedTextLength() : 0; if (w > bw - 8) t.setAttribute('textLength', bw - 10), t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); });
+ });
+ applyStep();
+}
+function applyStep() {
+ hn.textContent = 'Pasul ' + (step + 1) + ' din ' + HERO.length;
+ hl.innerHTML = HERO[step][3];
+ H.top.forEach((r, i) => r.setAttribute('class', 'nb' + (i === step ? ' hot' : '')));
+ H.bot.forEach((r, i) => r.setAttribute('class', 'nb' + (i <= step ? ' hot' : '')));
+ H.lk.forEach((l, i) => l.setAttribute('class', 'lk' + (i <= step ? ' hot' : '')));
+}
+function frame(ts) {
+ raf = 0;
+ if (!playing || !heroVisible || motion() !== 'full') return;
+ const dt = last ? Math.min(50, ts - last) : 16; last = ts; ph += dt / 1000;
+ H.sun.setAttribute('transform', `translate(${H.sunX} 30) rotate(${(ph * 12) % 360})`);
+ H.haze.setAttribute('transform', `translate(${Math.sin(ph * 1.3) * 6} 0)`);
+ raf = requestAnimationFrame(frame);
+}
+const startLoop = () => { if (!raf && playing && heroVisible && motion() === 'full') { last = 0; raf = requestAnimationFrame(frame); } };
+function scheduleAuto() {
+ clearTimeout(stepTimer);
+ if (playing && heroVisible && motion() !== 'off') stepTimer = setTimeout(() => { step = (step + 1) % HERO.length; applyStep(); scheduleAuto(); }, 5500);
+}
+$('#hero-play').addEventListener('click', () => { playing = !playing; $('#hero-play').textContent = playing ? 'Pauză' : 'Pornește'; if (playing) { startLoop(); scheduleAuto(); } else clearTimeout(stepTimer); });
+$('#hero-next').addEventListener('click', () => { step = (step + 1) % HERO.length; applyStep(); scheduleAuto(); });
+$('#hero-restart').addEventListener('click', () => { step = 0; applyStep(); scheduleAuto(); });
+if (motion() === 'off') { playing = false; $('#hero-play').textContent = 'Pornește'; }
+
+/* ---------- cap. 1: cronologie ---------- */
+const TL = [
+ [1913, 'Camus se naște în Algeria franceză. Tatăl îi moare în 1914, în război.'],
+ [1942, '„Străinul” și „Mitul lui Sisif” apar la Gallimard, în Franța ocupată.'],
+ [1943, 'Sartre publică „Explicația «Străinului»”.'],
+ [1952, 'Ruptura publică cu Sartre, după „Omul revoltat”.'],
+ [1955, 'Prefața pentru ediția americană: Meursault „refuză să mintă”.'],
+ [1957, 'Premiul Nobel pentru Literatură, la 44 de ani.'],
+ [1960, 'Moare într-un accident de mașină, în Franța.'],
+];
+const tlSvg = $('#tl-svg'); let tlSel = 1;
+function tlDraw() {
+ const W = widthOf(tlSvg), x = y => 12 + (y - 1910) / 52 * (W - 24);
+ tlSvg.innerHTML = '';
+ el('line', { x1: 12, y1: 40, x2: W - 12, y2: 40, class: 'axis' }, tlSvg);
+ [1910, 1935, 1960].forEach(y => { const t = el('text', { x: x(y), y: 76, 'text-anchor': 'middle' }, tlSvg); t.textContent = y; });
+ TL.forEach(([y], i) => el('circle', { cx: x(y), cy: 40, r: i === tlSel ? 9 : 6, class: 'tick' + (i === tlSel ? ' on' : '') }, tlSvg));
+}
+const tlBtns = $('#tl-btns');
+TL.forEach(([y], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = y; b.addEventListener('click', () => { tlSel = i; press('#tl-btns button', b); $('#tl-out').textContent = TL[i][1]; tlDraw(); }); tlBtns.appendChild(b); });
+
+/* ---------- cap. 2: stiluri ---------- */
+const ST = [
+ 'Autobuzul pleca la două. Era cald. Am mâncat la Céleste. Lumea părea să mă compătimească. <br><br><b>Ce lipsește:</b> „pentru că”, „simțeam”, „mă durea”. Faptele stau una lângă alta, fără explicație.',
+ 'Copleșit de durere, am luat autobuzul, deși căldura mă sufoca, pentru că simțeam că datoram mamei această ultimă călătorie, iar gândul că n-o mai văzusem de luni de zile mă rodea. <br><br><b>Ce s-a adăugat:</b> cauze, emoții, vinovăție. Exact ce așteaptă tribunalul și ce Meursault nu spune.',
+];
+$$('#st-btns button').forEach(b => b.addEventListener('click', () => { press('#st-btns button', b); $('#st-out').innerHTML = ST[+b.dataset.k]; }));
+
+/* ---------- cap. 3: stepper ---------- */
+const FU = [
+ ['Autobuzul', 'Pleacă din Alger spre Marengo. Căldura și oboseala îl moleșesc; doarme aproape tot drumul.'],
+ ['Directorul', 'Directorul azilului îi spune că mama era mai fericită acolo, cu prieteni de vârsta ei. Meursault simte că i se reproșează ceva.'],
+ ['Sicriul', 'Portarul vrea să deschidă sicriul. Meursault refuză să-și vadă mama. Portarul îl privește ciudat.'],
+ ['Cafeaua', '<b>Firul nostru.</b> Portarul îi oferă o cafea cu lapte. Meursault o bea, apoi fumează o țigară. Un gest banal, care va reveni.'],
+ ['Priveghiul', 'Prietenii mamei veghează în tăcere. Meursault ațipește. I se pare că bătrânii au venit să-l judece.'],
+ ['Convoiul', 'Pe căldura copleșitoare, Thomas Pérez șchiopătează în urma convoiului, scurtează pe câmp și leșină.'],
+ ['Întoarcerea', 'Bucuria lui Meursault când autobuzul intră în Alger: se gândește că va putea dormi douăsprezece ore.'],
+];
+let fu = 0;
+const fuS = $('#fu-states');
+FU.forEach(([n]) => { const s = document.createElement('span'); s.textContent = n; fuS.appendChild(s); });
+function fuShow() {
+ [...fuS.children].forEach((s, i) => s.className = i === fu ? 'cur' : i < fu ? 'was' : '');
+ $('#fu-out').innerHTML = FU[fu][1];
+ $('#fu-prev').disabled = fu === 0; $('#fu-next').disabled = fu === FU.length - 1;
+}
+$('#fu-prev').addEventListener('click', () => { if (fu > 0) { fu--; fuShow(); } });
+$('#fu-next').addEventListener('click', () => { if (fu < FU.length - 1) { fu++; fuShow(); } });
+
+/* ---------- cap. 4: personaje ---------- */
+const PE = [
+ ['Un „te iubesc” și o căsătorie din dragoste.', 'Spune că iubirea nu înseamnă nimic, probabil nu o iubește, dar acceptă căsătoria dacă ea vrea.'],
+ ['Un prieten care îl ajută și îl susține.', 'Scrie scrisoarea și depune mărturie, nu din prietenie: nu vede de ce ar refuza.'],
+ ['Ambiție, entuziasm pentru Paris.', 'O viață valorează cât alta, iar cea de acum îi place.'],
+ ['Compasiune pentru bătrânul care și-a pierdut câinele.', 'Îl ascultă, răspunde simplu, nu consolează. Nu joacă un sentiment pe care nu-l are.'],
+];
+$$('#pe-btns button').forEach(b => b.addEventListener('click', () => { press('#pe-btns button', b); const d = $$('#pe > div'); d[0].querySelector('p').textContent = PE[+b.dataset.k][0]; d[1].querySelector('p').textContent = PE[+b.dataset.k][1]; }));
+
+/* ---------- cap. 5: soarele ---------- */
+const SUN = [
+ ['Dimineața', 'Baie în mare cu Marie. Lumina e plăcută, Meursault e fericit.'],
+ ['Prânzul', 'Primul conflict pe plajă: Raymond e tăiat cu un cuțit. Căldura crește.'],
+ ['După-amiaza', 'Meursault se întoarce singur. Soarele îl apasă ca un zid; nu vrea să urce înapoi la cabană.'],
+ ['Izvorul', 'Arabul e acolo. Sudoarea îi intră în ochi, lama cuțitului scânteiază.'],
+ ['Focurile', 'Un foc. Apoi încă patru în corpul nemișcat: „bătăi în ușa nefericirii”. Sfârșitul Părții I.'],
+];
+const sunSvg = $('#sun-svg');
+function sunDraw() {
+ const k = +$('#sun-r').value, W = widthOf(sunSvg), r = 12 + k * 7, cx = W / 2;
+ $('#sun-v').textContent = SUN[k][0];
+ sunSvg.innerHTML = '';
+ el('rect', { x: 0, y: 84, width: W, height: 30, rx: 6, class: 'lane' }, sunSvg);
+ el('circle', { cx, cy: 46, r, class: 'sun', opacity: .5 + k * .12 }, sunSvg);
+ for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, l = 6 + k * 5; el('line', { x1: cx + Math.cos(a) * (r + 4), y1: 46 + Math.sin(a) * (r + 4), x2: cx + Math.cos(a) * (r + 4 + l), y2: 46 + Math.sin(a) * (r + 4 + l), class: 'ray' }, sunSvg); }
+ $('#sun-out').textContent = SUN[k][1];
+}
+$('#sun-r').addEventListener('input', sunDraw);
+
+/* ---------- cap. 7: proces ---------- */
+const TR = [
+ ['Judecătorul: „Ați plâns la înmormântarea mamei?”', 'Nu. Sala murmură. Sinceritatea lui devine prima probă.', 'Ai minți. Meursault refuză tocmai asta: să spună mai mult decât simte.'],
+ ['La proces se află că nu știa exact vârsta mamei. „Câți ani avea?”', 'Nu știe exact. Pentru jurați, un fiu care nu știe vârsta mamei e un fiu fără inimă.', 'O cifră inventată ar suna bine. Dar ar fi o minciună, iar romanul e despre refuzul ei.'],
+ ['Judecătorul de instrucție: „Regretați fapta?”', 'Spune că simte mai degrabă plictis decât regret. Judecătorul de instrucție îl numise deja „Antihrist”.', 'Căința jucată l-ar fi ajutat poate. Meursault nu o simte, deci nu o spune.'],
+ ['Președintele: „De ce ați tras?”', '„Din cauza soarelui.” Sala râde. Adevărul lui sună absurd într-o sală care vrea un motiv.', 'Ai inventa un motiv logic: legitimă apărare, frică. Tribunalul ar fi avut ce judeca.'],
+];
+let tr = 0;
+function trShow() { $('#tr-q').textContent = TR[tr][0]; $('#tr-out').textContent = 'Alege.'; $$('#tr-btns button').forEach(b => b.setAttribute('aria-pressed', 'false')); }
+$$('#tr-btns button').forEach(b => b.addEventListener('click', () => { press('#tr-btns button', b); $('#tr-out').textContent = TR[tr][1 + +b.dataset.a]; }));
+$('#tr-next').addEventListener('click', () => { tr = (tr + 1) % TR.length; trShow(); });
+
+/* ---------- cap. 9: absurd ---------- */
+const AB = [
+ '<b>Speranța</b>: un sens dat de dincolo, ca la preot. Pentru Camus, asta ocolește întrebarea. Meursault refuză tocmai consolarea aceasta.',
+ '<b>Fuga</b>: dacă lumea n-are sens, de ce să mai trăiești? Camus respinge și răspunsul acesta; „Mitul lui Sisif” începe exact cu el.',
+ '<b>Luciditatea</b>: trăiești știind că lumea tace, fără să minți și fără să renunți. E drumul lui Meursault în ultima pagină: „tandra indiferență a lumii”.',
+];
+$$('#ab-btns button').forEach(b => b.addEventListener('click', () => { press('#ab-btns button', b); $('#ab-out').innerHTML = AB[+b.dataset.k]; }));
+
+/* ---------- cap. 10: lecturi ---------- */
+const RD = [
+ '<b>Lectura absurdă</b> (a lui Camus): Meursault refuză să mintă despre ce simte. Societatea nu suportă un om care nu-i joacă jocul și îl condamnă pentru asta.',
+ '<b>Lectura psihologică</b>: Meursault e un om detașat, poate deprimat sau incapabil de empatie. Crima arată pericolul indiferenței, nu nevinovăția ei.',
+ '<b>Lectura postcolonială</b>: victima nu are nume, iar tribunalul colonial se ocupă de doliul unui francez, nu de moartea unui arab. Daoud îi redă numele: Moussa.',
+];
+$$('#rd-btns button').forEach(b => b.addEventListener('click', () => { press('#rd-btns button', b); $('#rd-out').innerHTML = RD[+b.dataset.k]; }));
+
+/* ---------- argumente ---------- */
+const AM = [
+ 'Teza nu e „a ucis”, ci „e un monstru”. Acuzarea judecă caracterul, iar crima devine doar ultima dovadă.',
+ 'Adevărat, dar nu ilegal. Cafeaua, țigara și lacrimile lipsă sunt fapte de comportament, nu de drept.',
+ 'Adevărat. Pentru jurați, plăcerile din ziua de după doliu completează portretul.',
+ 'E singura premisă legată de crimă: Raymond și conflictul cu fratele femeii. Dar nici ea nu dovedește intenția de a ucide.',
+ 'Obiecția apărării: comportamentul la înmormântare nu dovedește premeditarea. Avocatul întreabă dacă Meursault e acuzat că și-a îngropat mama sau că a ucis un om.',
+ 'Replica mută dezbaterea din drept în morală: cine nu și-a plâns mama e „ucigașul ei moral”. Sala acceptă saltul.',
+ 'Camus vede aici cheia: Meursault ar fi scăpat mai ușor dacă ar fi mințit. E condamnat pentru sinceritate.',
+];
+$$('#am button').forEach(b => b.addEventListener('click', () => { press('#am button', b); $('#am-out').textContent = AM[+b.dataset.k]; }));
+
+/* ---------- desen, capitole, punte ---------- */
+function drawAll() { drawHero(); tlDraw(); sunDraw(); }
+let lastW = 0;
+new ResizeObserver(() => { const w = document.body.clientWidth; if (w !== lastW) { lastW = w; drawAll(); } }).observe(document.body);
+drawAll(); fuShow(); trShow();
+$$('#st-btns button')[0].click(); $$('#pe-btns button')[0].click(); $$('#ab-btns button')[0].click(); $$('#rd-btns button')[0].click(); $$('#tl-btns button')[1].click();
+
+new IntersectionObserver(es => es.forEach(e => {
+ heroVisible = e.isIntersecting;
+ if (heroVisible) { startLoop(); scheduleAuto(); } else { clearTimeout(stepTimer); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+})).observe($('#hero'));
+
+const chs = $$('section.ch');
+if (bridge && bridge.chapter) {
+ const chObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) bridge.chapter(+e.target.dataset.ch, chs.length); }), { rootMargin: '0px 0px -60% 0px' });
+ chs.forEach(c => chObs.observe(c));
+}
+if (bridge && bridge.openQuiz) $('#quiz').addEventListener('click', () => bridge.openQuiz());
+else $('#quiz').hidden = true;
+}
+</script>
+</body>
+</html>
