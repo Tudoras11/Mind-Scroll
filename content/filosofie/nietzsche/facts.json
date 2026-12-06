@@ -1,0 +1,517 @@
+{
+  "facts": [
+    {
+      "id": "nietzsche-f-0001",
+      "text": "Friedrich Nietzsche s-a născut în 1844 la Röcken, în Prusia, fiu de pastor luteran. La 24 de ani era deja profesor de filologie clasică la Universitatea din Basel.",
+      "detail": "Numirea, din 1869, a venit înainte să-și fi terminat doctoratul: Leipzigul i l-a acordat pe baza lucrărilor publicate.",
+      "tags": [
+        "autor"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0002",
+      "text": "Bolnav aproape continuu, Nietzsche a părăsit catedra de la Basel în 1879. A trăit apoi ca un nomad, între Sils-Maria, Nisa, Genova și Torino, cu o pensie mică și cărți care aproape nu se vindeau.",
+      "detail": null,
+      "tags": [
+        "autor"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0003",
+      "text": "1888 e anul lui cel mai fertil: «Cazul Wagner», «Amurgul idolilor», «Antihristul», «Ecce homo» și «Nietzsche contra Wagner», toate în câteva luni.",
+      "detail": null,
+      "tags": [
+        "autor",
+        "context"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0004",
+      "text": "«Amurgul idolilor» a fost scris în ceva mai mult de o săptămână, la sfârșitul lui august și începutul lui septembrie 1888, la Sils-Maria, în Alpii elvețieni.",
+      "detail": "Prefața e datată la Torino, 30 septembrie 1888, ziua în care Nietzsche terminase «Antihristul», gândit atunci ca prima carte a unei «Răsturnări a tuturor valorilor».",
+      "tags": [
+        "context"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0005",
+      "text": "Titlul de lucru era «Lenevia unui psiholog». La sfârșitul lui septembrie 1888, Nietzsche l-a schimbat în «Götzen-Dämmerung», un joc de cuvinte cu «Götterdämmerung» («Amurgul zeilor»), opera lui Wagner.",
+      "detail": "Prietenul lui, Heinrich Köselitz (Peter Gast), găsise titlul inițial prea modest.",
+      "tags": [
+        "context"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0006",
+      "text": "Subtitlul e «sau cum se filosofează cu ciocanul». Ciocanul nu e doar pentru dărâmat: în prefață e și un diapazon, cu care bați ușor în idoli ca să auzi dacă sună a gol.",
+      "detail": null,
+      "tags": [
+        "idei",
+        "structura"
+      ],
+      "source": "Prefața",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0007",
+      "text": "Idolii din titlu nu sunt statui, ci «adevăruri eterne»: idealurile, conceptele și valorile morale venerate de filosofie și religie. Amurgul lor înseamnă sfârșitul încrederii oarbe în ele.",
+      "detail": null,
+      "tags": [
+        "idei"
+      ],
+      "source": "Prefața",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0008",
+      "text": "Pe 3 ianuarie 1889, Nietzsche se prăbușește psihic la Torino. «Amurgul idolilor» apare în librării la sfârșitul aceleiași luni. N-a mai scris nimic și a murit la Weimar, în 1900.",
+      "detail": "Povestea că s-ar fi aruncat la gâtul unui cal bătut pe stradă e celebră, dar sursele ei sunt târzii și nesigure.",
+      "tags": [
+        "autor",
+        "receptare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0009",
+      "text": "Cartea e scurtă și densă: o prefață, zece capitole și un final, «Ciocanul vorbește». Nietzsche o prezintă ca pe o recreere, dar și ca pe o mare declarație de război.",
+      "detail": null,
+      "tags": [
+        "structura"
+      ],
+      "source": "Prefața",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0010",
+      "text": "Primul capitol, «Maxime și săgeți», are 44 de aforisme scurte. Sunt înțepături rapide, nu argumente: pregătesc tonul restului cărții.",
+      "detail": null,
+      "tags": [
+        "structura"
+      ],
+      "source": "Maxime și săgeți",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0011",
+      "text": "„Ce nu mă ucide mă face mai puternic.”",
+      "detail": "Maxima 8, care începe cu «Din școala de război a vieții». E probabil cea mai citată frază a lui Nietzsche și e adesea scoasă din context, ca un slogan motivațional.",
+      "tags": [
+        "citat",
+        "maxime"
+      ],
+      "source": "Maxime și săgeți, 8",
+      "quote": true
+    },
+    {
+      "id": "nietzsche-f-0012",
+      "text": "O altă maximă spune, în esență, că cine are un «de ce» al vieții poate îndura aproape orice «cum». Viktor Frankl a făcut-o celebră în cartea despre lagărele naziste.",
+      "detail": null,
+      "tags": [
+        "maxime",
+        "receptare"
+      ],
+      "source": "Maxime și săgeți, 12",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0013",
+      "text": "Tot printre maxime: fără muzică, viața ar fi o greșeală. Pentru Nietzsche, muzica e semnul unei vieți care se afirmă, nu un decor.",
+      "detail": null,
+      "tags": [
+        "maxime"
+      ],
+      "source": "Maxime și săgeți, 33",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0014",
+      "text": "În «Problema lui Socrate», Nietzsche pornește de la o constatare: înțelepții tuturor timpurilor au judecat viața ca lipsită de valoare. Pentru el, acest acord nu dovedește nimic; e un simptom de oboseală.",
+      "detail": null,
+      "tags": [
+        "socrate"
+      ],
+      "source": "Problema lui Socrate",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0015",
+      "text": "Ultimele cuvinte ale lui Socrate, că datorează un cocoș lui Asclepios, zeul vindecării, sunt citite de Nietzsche ca o mărturisire: viața e o boală lungă, iar moartea e leacul.",
+      "detail": null,
+      "tags": [
+        "socrate"
+      ],
+      "source": "Problema lui Socrate",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0016",
+      "text": "Nietzsche insistă pe urâțenia lui Socrate și pe originea lui plebee. La greci, urâțenia era aproape o respingere; Socrate ar fi fost, în ochii lui, un decadent și un bufon care s-a făcut luat în serios.",
+      "detail": null,
+      "tags": [
+        "socrate"
+      ],
+      "source": "Problema lui Socrate",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0017",
+      "text": "Dialectica, arta de a-ți învinge adversarul prin argumente, e pentru Nietzsche arma celor care nu au alta. Ecuația lui Socrate, rațiune = virtute = fericire, i se pare cea mai bizară dintre toate.",
+      "detail": "Înainte de Socrate, spune el, a argumenta explicit era socotit lipsă de maniere în societatea bună.",
+      "tags": [
+        "socrate",
+        "idei"
+      ],
+      "source": "Problema lui Socrate",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0018",
+      "text": "Valoarea vieții nu poate fi evaluată: cine trăiește e parte în proces, iar cine e mort nu mai poate judeca. De aceea orice verdict asupra vieții spune ceva despre cel care îl dă, nu despre viață.",
+      "detail": null,
+      "tags": [
+        "socrate",
+        "idei"
+      ],
+      "source": "Problema lui Socrate",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0019",
+      "text": "Nietzsche numește «egiptenism» obiceiul filosofilor de a mumifica realitatea: ei urăsc devenirea, schimbarea și moartea și transformă totul în concepte nemișcate.",
+      "detail": null,
+      "tags": [
+        "ratiune"
+      ],
+      "source": "„Rațiunea” în filosofie",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0020",
+      "text": "Simțurile nu mint, spune Nietzsche. Minciuna apare abia când rațiunea le corectează mărturia, inventând unitate, substanță și durată acolo unde ele arată schimbare.",
+      "detail": "Îi dă dreptate lui Heraclit că «ființa» e o ficțiune goală, dar îl critică și pe el pentru că a desconsiderat simțurile.",
+      "tags": [
+        "ratiune"
+      ],
+      "source": "„Rațiunea” în filosofie",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0021",
+      "text": "Filosofii confundă primul cu ultimul: pun la început cele mai goale concepte, ca «ființa», «binele» sau «adevărul», și le declară cauză a lor înseși.",
+      "detail": null,
+      "tags": [
+        "ratiune"
+      ],
+      "source": "„Rațiunea” în filosofie",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0022",
+      "text": "Nietzsche suspectează limbajul: structura subiect–predicat ne face să credem în lucruri, în «eu» și în cauze. De aici ideea lui că nu scăpăm de Dumnezeu cât timp credem în gramatică.",
+      "detail": null,
+      "tags": [
+        "ratiune",
+        "idei"
+      ],
+      "source": "„Rațiunea” în filosofie",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0023",
+      "text": "Capitolul «Cum a devenit în cele din urmă „lumea adevărată” o fabulă» are o singură pagină și șase pași. E o istorie a metafizicii occidentale în miniatură.",
+      "detail": null,
+      "tags": [
+        "lumea-adevarata",
+        "structura"
+      ],
+      "source": "Cum a devenit „lumea adevărată” o fabulă",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0024",
+      "text": "Pasul 1, Platon: lumea adevărată poate fi atinsă de înțelept, de omul virtuos. El trăiește în ea; el este ea.",
+      "detail": null,
+      "tags": [
+        "lumea-adevarata"
+      ],
+      "source": "Cum a devenit „lumea adevărată” o fabulă",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0025",
+      "text": "Pasul 2, creștinismul: lumea adevărată e de neatins acum, dar e promisă păcătosului care se pocăiește. Ideea devine mai subtilă și mai greu de prins.",
+      "detail": null,
+      "tags": [
+        "lumea-adevarata"
+      ],
+      "source": "Cum a devenit „lumea adevărată” o fabulă",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0026",
+      "text": "Pasul 3, Kant: lumea adevărată e de neatins, de nedovedit și de nepromis, dar rămâne o consolare și o obligație. Nietzsche o numește «nordică, königsbergiană».",
+      "detail": null,
+      "tags": [
+        "lumea-adevarata"
+      ],
+      "source": "Cum a devenit „lumea adevărată” o fabulă",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0027",
+      "text": "Pasul 4, pozitivismul: dacă e necunoscută, lumea adevărată nu mai obligă la nimic. Nietzsche îl descrie ca pe un cântat de cocoș la ivirea zorilor.",
+      "detail": null,
+      "tags": [
+        "lumea-adevarata"
+      ],
+      "source": "Cum a devenit „lumea adevărată” o fabulă",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0028",
+      "text": "Pasul 5: o idee inutilă e o idee respinsă; deci s-o abolim. E zi limpede, Platon roșește de rușine, iar spiritele libere fac gălăgie.",
+      "detail": null,
+      "tags": [
+        "lumea-adevarata"
+      ],
+      "source": "Cum a devenit „lumea adevărată” o fabulă",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0029",
+      "text": "Pasul 6: odată cu lumea adevărată am abolit și lumea aparentă, pentru că una exista doar prin contrast cu cealaltă. E amiază, clipa umbrei celei mai scurte: «Incipit Zarathustra».",
+      "detail": null,
+      "tags": [
+        "lumea-adevarata"
+      ],
+      "source": "Cum a devenit „lumea adevărată” o fabulă",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0030",
+      "text": "În «Morala ca antinatură», Nietzsche spune că Biserica luptă cu pasiunile prin extirpare: le taie de la rădăcină, ca un dentist care, în loc să trateze, scoate dinții.",
+      "detail": "Metoda radicală, crede el, o aleg cei prea slabi ca să-și stăpânească dorințele.",
+      "tags": [
+        "morala"
+      ],
+      "source": "Morala ca antinatură",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0031",
+      "text": "Alternativa lui Nietzsche e «spiritualizarea» pasiunilor: senzualitatea spiritualizată devine iubire, iar dușmănia spiritualizată devine prețuirea unui dușman demn de tine.",
+      "detail": null,
+      "tags": [
+        "morala"
+      ],
+      "source": "Morala ca antinatură",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0032",
+      "text": "O morală sănătoasă e condusă de un instinct al vieții; morala antinaturală condamnă tocmai instinctele vieții. Pentru Nietzsche, viața se termină acolo unde începe «împărăția lui Dumnezeu».",
+      "detail": null,
+      "tags": [
+        "morala"
+      ],
+      "source": "Morala ca antinatură",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0033",
+      "text": "Prima mare eroare: confuzia dintre cauză și efect. Italianul Cornaro credea că trăiește mult datorită dietei sărace; Nietzsche spune că metabolismul lui lent era cauza și a dietei, și a vieții lungi.",
+      "detail": null,
+      "tags": [
+        "erori"
+      ],
+      "source": "Cele patru mari erori",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0034",
+      "text": "A doua eroare: cauzalitatea falsă. Credem că voința, conștiința și «eul» sunt cauze ale faptelor noastre, deși sunt mai degrabă povești pe care ni le spunem după.",
+      "detail": null,
+      "tags": [
+        "erori"
+      ],
+      "source": "Cele patru mari erori",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0035",
+      "text": "A treia eroare: cauzele imaginare. Necunoscutul ne neliniștește, așa că acceptăm orice explicație care sună familiar. Religia și morala explică stări fizice prin păcat, vină sau pedeapsă.",
+      "detail": null,
+      "tags": [
+        "erori"
+      ],
+      "source": "Cele patru mari erori",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0036",
+      "text": "A patra eroare: liberul arbitru. Nietzsche spune că teologii l-au inventat ca să-i poată face pe oameni responsabili, deci pedepsibili. Concluzia lui: nimeni nu e vinovat că există, iar devenirea e nevinovată.",
+      "detail": null,
+      "tags": [
+        "erori"
+      ],
+      "source": "Cele patru mari erori",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0037",
+      "text": "Nu există fapte morale, ci doar interpretări morale ale faptelor. De aceea judecățile morale nu spun adevărul despre lume, dar spun multe despre cei care le fac.",
+      "detail": null,
+      "tags": [
+        "morala"
+      ],
+      "source": "„Îmbunătățitorii” omenirii",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0038",
+      "text": "Nietzsche distinge «îmblânzirea» omului, pe care o atribuie creștinismului, de «creșterea» unei rase, pe care o vede în Legile lui Manu. Ambele, spune el, au folosit minciuna pioasă ca mijloc.",
+      "detail": "Lauda lui pentru sistemul castelor din Manu e una dintre pasajele cele mai discutate și mai criticate ale cărții.",
+      "tags": [
+        "morala"
+      ],
+      "source": "„Îmbunătățitorii” omenirii",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0039",
+      "text": "În «Ce le lipsește germanilor», Nietzsche spune că puterea îi prostește: noul Reich, berea și muzica lui Wagner au tocit spiritul german. Educația are trei sarcini: să înveți să vezi, să gândești, să vorbești și să scrii.",
+      "detail": "«A vedea» înseamnă aici a amâna judecata, a lăsa lucrurile să vină la tine înainte să reacționezi.",
+      "tags": [
+        "germanii"
+      ],
+      "source": "Ce le lipsește germanilor",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0040",
+      "text": "Cel mai lung capitol, «Incursiunile unui inactual», are 51 de secțiuni scurte. Începe cu o listă de «imposibili»: Seneca, Rousseau, Schiller, Dante, Kant, Victor Hugo, George Sand și alții.",
+      "detail": null,
+      "tags": [
+        "incursiuni",
+        "structura"
+      ],
+      "source": "Incursiunile unui inactual",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0041",
+      "text": "Despre George Eliot: englezii renunță la Dumnezeul creștin, dar se agață de morala creștină. Pentru Nietzsche, cine renunță la credință pierde și dreptul la morala ei.",
+      "detail": null,
+      "tags": [
+        "incursiuni"
+      ],
+      "source": "Incursiunile unui inactual",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0042",
+      "text": "Într-o secțiune numită «Anti-Darwin», Nietzsche susține că lupta pentru existență e o excepție și că, atunci când are loc, câștigă de obicei cei slabi: sunt mai mulți și mai vicleni.",
+      "detail": null,
+      "tags": [
+        "incursiuni"
+      ],
+      "source": "Incursiunile unui inactual, 14",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0043",
+      "text": "Condiția artei, spune Nietzsche, este beția (Rausch): o stare de forță sporită. Apolinicul și dionisiacul sunt două feluri de beție, a ochiului și a întregului corp.",
+      "detail": null,
+      "tags": [
+        "incursiuni",
+        "arta"
+      ],
+      "source": "Incursiunile unui inactual",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0044",
+      "text": "Arta nu e «artă pentru artă»: e marele stimulent al vieții. Iar frumusețea e o judecată omenească: nimic nu e frumos în afară de om, iar urâtul e simțit ca semn al decăderii.",
+      "detail": null,
+      "tags": [
+        "incursiuni",
+        "arta"
+      ],
+      "source": "Incursiunile unui inactual",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0045",
+      "text": "Libertatea, pentru Nietzsche, nu e o instituție, ci voința de a răspunde pentru tine. Instituțiile liberale încetează să fie liberale imediat ce au fost obținute; libertatea se măsoară prin rezistența învinsă.",
+      "detail": null,
+      "tags": [
+        "incursiuni"
+      ],
+      "source": "Incursiunile unui inactual, 38",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0046",
+      "text": "Goethe e eroul capitolului: un om care a voit totalitatea și a spus «da» întregului. Nietzsche numește această credință «dionisiacă».",
+      "detail": null,
+      "tags": [
+        "incursiuni"
+      ],
+      "source": "Incursiunile unui inactual, 49",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0047",
+      "text": "În «Ce le datorez anticilor», Nietzsche spune că stilul l-a învățat de la romani, din Salustiu și din odele lui Horațiu, un mozaic de cuvinte. Pe Tucidide îl vede ca leac împotriva lui Platon.",
+      "detail": null,
+      "tags": [
+        "anticii"
+      ],
+      "source": "Ce le datorez anticilor",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0048",
+      "text": "Misterele dionisiace afirmă viața întreagă, inclusiv durerea. Nietzsche se numește «ultimul discipol al lui Dionysos» și «învățătorul eternei reîntoarceri».",
+      "detail": "«Nașterea tragediei» (1872) e, spune el, prima sa răsturnare a tuturor valorilor.",
+      "tags": [
+        "anticii",
+        "idei"
+      ],
+      "source": "Ce le datorez anticilor",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0049",
+      "text": "Cartea se încheie cu «Ciocanul vorbește», un fragment din «Așa grăit-a Zarathustra»: cărbunele îl întreabă pe diamant de ce e atât de tare. Îndemnul final: «Deveniți tari!».",
+      "detail": null,
+      "tags": [
+        "structura"
+      ],
+      "source": "Ciocanul vorbește",
+      "quote": false
+    },
+    {
+      "id": "nietzsche-f-0050",
+      "text": "Sora lui, Elisabeth Förster-Nietzsche, i-a controlat arhiva și l-a apropiat de naționalism și antisemitism, pe care el le disprețuia. Walter Kaufmann a refăcut imaginea unui Nietzsche citit cu atenție, din 1950.",
+      "detail": null,
+      "tags": [
+        "receptare"
+      ],
+      "source": null,
+      "quote": false
+    }
+  ]
+}

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amurgul idolilor — cursul</title>
+<style>
+*{box-sizing:border-box}
+html{background:var(--background);color:var(--on-background);font:17px/1.6 var(--font-body,system-ui,sans-serif);-webkit-text-size-adjust:100%}
+html[data-motion="full"]{scroll-behavior:smooth}
+html[data-motion="off"] *{transition:none!important;animation:none!important}
+html[data-motion="reduced"] *{transition-duration:.15s!important}
+body{margin:0;padding:0 16px 24px;overflow-x:hidden}
+main{max-width:840px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display,system-ui,sans-serif);line-height:1.25}
+h1{font-size:30px;margin:24px 0 4px;color:var(--primary)}
+h2{font-size:22px;margin:0 0 12px;color:color-mix(in srgb,var(--primary) 55%,var(--on-background))}
+h3{font-size:18px;margin:20px 0 8px}
+p{margin:0 0 12px}
+.sub{font-size:15px;opacity:.85;margin:0 0 16px}
+a{color:color-mix(in srgb,var(--primary) 60%,var(--on-background))}
+.card{background:var(--surface);color:var(--on-surface);border:1px solid color-mix(in srgb,var(--primary) 30%,transparent);border-radius:12px;padding:16px;margin:16px 0}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.kpi{background:var(--surface);color:var(--on-surface);border-radius:12px;padding:12px;border:1px solid color-mix(in srgb,var(--primary) 30%,transparent)}
+.kpi b{display:block;font-size:26px;color:color-mix(in srgb,var(--primary) 70%,var(--on-surface));line-height:1.2}
+.kpi span{font-size:14px;line-height:1.35;display:block}
+button{font:inherit;font-size:15px;color:var(--on-surface);min-height:48px;min-width:48px;padding:0 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 55%,transparent);background:color-mix(in srgb,var(--primary) 6%,var(--surface));cursor:pointer;transition:background .2s,opacity .2s}
+button[aria-pressed="true"]{background:var(--accent);color:var(--on-surface);border-color:var(--primary);font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.toc a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:24px;background:var(--surface);color:var(--on-surface);text-decoration:none;font-size:15px;border:1px solid color-mix(in srgb,var(--primary) 35%,transparent)}
+section.ch{padding-top:28px;margin-top:12px;border-top:1px solid color-mix(in srgb,var(--on-background) 15%,transparent)}
+.num{font-family:var(--font-mono,monospace);font-size:14px;color:color-mix(in srgb,var(--primary) 60%,var(--on-background));letter-spacing:.05em}
+.note{border-radius:10px;padding:12px 14px;margin:16px 0;font-size:16px}
+.note b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:2px 0}
+.retine{background:color-mix(in srgb,var(--primary) 8%,var(--surface));border-left:4px solid var(--primary);color:var(--on-surface)}
+.gresit{background:color-mix(in srgb,var(--accent) 35%,var(--surface));border-left:4px solid var(--primary);color:var(--on-surface)}
+.disputat{background:color-mix(in srgb,var(--on-surface) 6%,var(--surface));border-left:4px solid color-mix(in srgb,var(--on-surface) 50%,transparent);color:var(--on-surface)}
+.legend{min-height:120px;font-size:16px;margin:8px 0}
+svg{display:block;width:100%;overflow:visible}
+#hero-svg{overflow:hidden;border-radius:8px}
+svg text{font-family:var(--font-body,system-ui,sans-serif);font-size:14px;fill:var(--on-surface)}
+.sky{fill:color-mix(in srgb,var(--accent) 35%,var(--surface))}
+.night{fill:var(--on-surface)}
+.sun{fill:var(--surface);stroke:var(--primary);stroke-width:3}
+.mtn{fill:color-mix(in srgb,var(--primary) 45%,var(--surface))}
+.mtn2{fill:color-mix(in srgb,var(--primary) 70%,var(--on-surface))}
+.snow{fill:var(--surface)}
+.shadow{fill:var(--on-surface);opacity:.25}
+.tw{fill:none;stroke:var(--surface);stroke-width:2}
+.twt{fill:var(--surface);font-size:14px}
+.axis{stroke:color-mix(in srgb,var(--on-surface) 30%,transparent);stroke-width:1.5}
+.dot{fill:var(--primary)}
+.dot.cur{fill:var(--accent);stroke:var(--on-surface);stroke-width:2}
+.panel{background:color-mix(in srgb,var(--accent) 22%,var(--surface));border-radius:10px;padding:12px;margin-top:10px;font-size:16px;min-height:96px}
+.states{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.states span{font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--on-surface) 25%,transparent)}
+.states span.cur{background:var(--accent);border-color:var(--primary);font-weight:600}
+.states span.was{border-color:var(--primary)}
+.ab{display:grid;gap:8px;margin-top:8px}
+.ab div{border-radius:10px;padding:10px 12px;background:color-mix(in srgb,var(--on-surface) 5%,transparent)}
+.ab div.win{background:color-mix(in srgb,var(--accent) 35%,transparent);outline:2px solid var(--primary)}
+.ab h4{margin:0 0 4px;font-size:15px}
+.ab p{margin:0;font-size:15px}
+.argmap{display:grid;gap:8px}
+.argmap button{text-align:left;padding:10px 12px;line-height:1.4}
+.argmap .teza{border-width:2px}
+.argmap .ob{margin-left:16px;border-style:dashed}
+.argmap .rep{margin-left:32px}
+.idols{display:grid;grid-template-columns:1fr;gap:8px}
+.idols button{text-align:left;padding:10px 12px;line-height:1.4}
+.map{display:grid;gap:8px}
+.map a{display:block;padding:12px;border-radius:10px;background:var(--surface);color:var(--on-surface);text-decoration:none;border:1px solid color-mix(in srgb,var(--primary) 35%,transparent)}
+.map a b{display:block}
+.map a span{font-size:15px}
+.links{font-size:15px;text-align:center;margin:12px 0}
+blockquote{margin:16px 0;padding:8px 16px;border-left:4px solid var(--primary);font-size:20px;font-style:italic}
+#quiz{width:100%;min-height:56px;font-size:18px;background:var(--primary);color:#fff;border-color:var(--primary);margin:16px 0;font-weight:600}
+ol.src li{margin:0;overflow-wrap:anywhere}
+ol.src a{display:block;min-height:48px;padding:12px 0}
+@media (min-width:600px){.kpis{grid-template-columns:repeat(4,1fr)}.map{grid-template-columns:1fr 1fr}.ab{grid-template-columns:1fr 1fr}.idols{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<h1>Amurgul idolilor</h1>
+<p class="sub">Friedrich Nietzsche, scris în 1888, apărut în 1889. Sau cum se filosofează cu ciocanul.</p>
+<p>O carte scrisă într-o săptămână, în munții de la Sils-Maria, de un filosof bolnav și aproape necitit, cu câteva luni înainte de prăbușire. Nietzsche o voia o recreere și, în același timp, o declarație de război. La final vei ști ce sunt „idolii”, de ce Socrate e pentru el un simptom, cum a devenit „lumea adevărată” o fabulă, care sunt cele patru mari erori și ce înseamnă să spui „da” vieții întregi.</p>
+<div class="kpis">
+ <div class="kpi"><b>1888</b><span>scris la Sils-Maria, în ceva peste o săptămână</span></div>
+ <div class="kpi"><b>10</b><span>capitole, plus prefață și „Ciocanul vorbește”</span></div>
+ <div class="kpi"><b>6</b><span>pași prin care „lumea adevărată” devine fabulă</span></div>
+ <div class="kpi"><b>4</b><span>mari erori ale gândirii</span></div>
+</div>
+</header>
+
+<div class="card" id="hero">
+ <div class="num" id="hero-num">Pasul 1 din 6</div>
+ <svg id="hero-svg" height="230" role="img" aria-label="Un peisaj alpin de la noapte la amiază; deasupra munților plutește o „lume adevărată” care se estompează pas cu pas, până dispare la amiază, când umbra e cea mai scurtă"></svg>
+ <div class="legend" id="hero-leg" aria-live="polite"></div>
+ <div class="row">
+  <button id="hero-play" type="button">Pauză</button>
+  <button id="hero-next" type="button">Pas următor</button>
+  <button id="hero-restart" type="button">De la capăt</button>
+ </div>
+</div>
+
+<nav class="toc" aria-label="Cuprins">
+ <a href="#c1">1. Autorul</a><a href="#c2">2. Ciocanul</a><a href="#c3">3. Săgețile</a><a href="#c4">4. Socrate</a><a href="#c5">5. Rațiunea</a><a href="#c6">6. Lumea adevărată</a><a href="#c7">7. Morala</a><a href="#c8">8. Erorile</a><a href="#c9">9. Îmbunătățitorii</a><a href="#c10">10. Incursiuni</a><a href="#arg">Argumente</a><a href="#recap">Recapitulare</a>
+</nav>
+
+<p>Firul cursului: <b>Ilinca</b>, 24 de ani, face o drumeție la Sils-Maria. Are cu ea patru convingeri pe care nu le-a pus niciodată la îndoială. La fiecare capitol, Nietzsche bate ușor cu ciocanul în una dintre ele.</p>
+
+<section class="ch" id="c1" data-ch="0">
+<div class="num">Capitolul 1</div>
+<h2>Cartea vine de la un profesor-minune care a ajuns un nomad bolnav.</h2>
+<p>Nietzsche s-a născut în 1844, fiu de pastor luteran. La 24 de ani era profesor de filologie clasică la Basel, adică specialist în textele grecilor și romanilor. Boala, cu migrene și probleme de vedere, l-a scos de la catedră în 1879. De atunci a trăit din pensie, mutându-se după climă: vara în Alpi, la Sils-Maria, iarna la Nisa, Genova sau Torino.</p>
+<p>În 1888, ultimul lui an lucid, scrie cinci cărți. „Amurgul idolilor” e una dintre ele: o sinteză rapidă a filosofiei lui, pentru cine vrea s-o cunoască repede.</p>
+<div class="card">
+ <h3 style="margin-top:0">Cronologie la scară: 1844–1900</h3>
+ <svg id="tl-svg" height="70" aria-hidden="true"></svg>
+ <div class="row" id="tl-btns"></div>
+ <div class="panel" id="tl-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="nietzsche-f-0001 nietzsche-f-0002 nietzsche-f-0003 nietzsche-f-0008"><b>Reține</b><ul>
+ <li>Profesor la Basel la 24 de ani; pleacă în 1879.</li>
+ <li>1888: cinci cărți în câteva luni.</li>
+ <li>3 ianuarie 1889: prăbușirea de la Torino; moare în 1900.</li></ul></div>
+</section>
+
+<section class="ch" id="c2" data-ch="1">
+<div class="num">Capitolul 2</div>
+<h2>Ciocanul nu dărâmă idolii: îi face să sune, ca să auzi că sunt goi.</h2>
+<p>Titlul de lucru era „Lenevia unui psiholog”. La sfârșitul lui septembrie 1888, Nietzsche îl schimbă în „Götzen-Dämmerung”, o parodie după „Götterdämmerung”, „Amurgul zeilor” al lui Wagner. <b>Idolii</b> sunt „adevărurile eterne”: concepte și valori venerate fără să fie verificate. Subtitlul promite filosofie „cu ciocanul”, dar prefața precizează: ciocanul e și un <b>diapazon</b>. Bați ușor într-un idol și asculți. Dacă sună a gol, ai aflat ceva.</p>
+<div class="card">
+ <h3 style="margin-top:0">Tester: bate în convingerile Ilincăi</h3>
+ <div class="idols" id="id-btns">
+  <button type="button" data-k="0">„Trăiesc sănătos pentru că țin o dietă strictă.”</button>
+  <button type="button" data-k="1">„Cine gândește rațional e și fericit.”</button>
+  <button type="button" data-k="2">„Adevărul e undeva dincolo de lumea asta.”</button>
+  <button type="button" data-k="3">„Când greșesc, e vina mea: am ales liber.”</button>
+ </div>
+ <div class="panel" id="id-out" aria-live="polite">Atinge o convingere.</div>
+</div>
+<div class="note retine" data-fact-ids="nietzsche-f-0004 nietzsche-f-0005 nietzsche-f-0006 nietzsche-f-0007 nietzsche-f-0009"><b>Reține</b><ul>
+ <li>Scrisă în ceva peste o săptămână, august–septembrie 1888.</li>
+ <li>„Lenevia unui psiholog” → „Götzen-Dämmerung”, după Wagner.</li>
+ <li>Ciocanul e și diapazon; idolii sunt adevărurile eterne.</li>
+ <li>Recreere și declarație de război.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să crezi că „idolii” sunt statui sau vedete. Nietzsche lovește în idei: rațiunea lui Socrate, lumea adevărată, liberul arbitru, morala.</div>
+</section>
+
+<section class="ch" id="c3" data-ch="2">
+<div class="num">Capitolul 3</div>
+<h2>Maximele sunt săgeți: nu demonstrează, ci ating.</h2>
+<p>Primul capitol, „Maxime și săgeți”, are 44 de aforisme. Un <b>aforism</b> e o propoziție scurtă care condensează o idee și te lasă să-i găsești singur argumentul. Cea mai faimoasă:</p>
+<blockquote>„Ce nu mă ucide mă face mai puternic.”</blockquote>
+<p>În text, ea vine „din școala de război a vieții”. Nu e o promisiune că suferința te întărește automat, ci o probă: un om puternic e cel care poate transforma lovitura în forță.</p>
+<div class="card">
+ <h3 style="margin-top:0">Trei săgeți, pe înțeles</h3>
+ <div class="row" id="mx-btns"><button type="button" data-k="0" aria-pressed="true">Maxima 8</button><button type="button" data-k="1">Maxima 12</button><button type="button" data-k="2">Maxima 33</button></div>
+ <div class="panel" id="mx-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="nietzsche-f-0010 nietzsche-f-0011 nietzsche-f-0012 nietzsche-f-0013"><b>Reține</b><ul>
+ <li>44 de maxime scurte.</li>
+ <li>Maxima 8: ce nu te ucide te întărește, din școala de război a vieții.</li>
+ <li>Un „de ce” face suportabil aproape orice „cum” (Frankl).</li>
+ <li>Fără muzică, viața ar fi o greșeală.</li></ul></div>
+</section>
+
+<section class="ch" id="c4" data-ch="3">
+<div class="num">Capitolul 4</div>
+<h2>Socrate nu e un argument împotriva vieții, ci un simptom.</h2>
+<p>Înțelepții tuturor timpurilor, spune Nietzsche, au judecat viața la fel: nu valorează nimic. Socrate, murind, îi datorează un cocoș lui Asclepios, zeul vindecării, de parcă moartea l-ar vindeca. Un filosof ar trage concluzia că poate au dreptate. Nietzsche întreabă altceva: ce fel de oameni ajung la această judecată? Răspunsul lui: oameni obosiți, în declin.</p>
+<p>Ilinca își spune că rațiunea o va face fericită. E exact ecuația lui Socrate: <b>rațiune = virtute = fericire</b>. Nietzsche o numește bizară și vede în <b>dialectică</b>, arta de a câștiga prin argumente, arma celui care nu are alta.</p>
+<div class="card">
+ <h3 style="margin-top:0">Harta argumentului</h3>
+ <div class="argmap" id="so">
+  <button type="button" class="teza" data-k="0"><b>Teza:</b> verdictele asupra vieții sunt simptome, nu adevăruri.</button>
+  <button type="button" data-k="1"><b>Premisa:</b> cine trăiește e parte în proces; cine e mort nu mai judecă.</button>
+  <button type="button" data-k="2"><b>Exemplul:</b> cocoșul datorat lui Asclepios.</button>
+  <button type="button" class="ob" data-k="3"><b>Obiecție:</b> dacă toți înțelepții sunt de acord, nu au dreptate?</button>
+  <button type="button" class="rep" data-k="4"><b>Replica:</b> acordul arată că aveau ceva în comun fiziologic, nu că au văzut adevărul.</button>
+ </div>
+ <div class="panel" id="so-out" aria-live="polite">Atinge o piesă.</div>
+</div>
+<div class="note retine" data-fact-ids="nietzsche-f-0014 nietzsche-f-0015 nietzsche-f-0016 nietzsche-f-0017 nietzsche-f-0018"><b>Reține</b><ul>
+ <li>Acordul înțelepților e un simptom de oboseală.</li>
+ <li>Cocoșul pentru Asclepios: viața ca boală.</li>
+ <li>Socrate: urât, plebeu, decadent, după Nietzsche.</li>
+ <li>Dialectica, arma celor fără altă armă; rațiune = virtute = fericire.</li>
+ <li>Valoarea vieții nu poate fi evaluată.</li></ul></div>
+<div class="note disputat"><b>Interpretare disputată</b>Portretul lui Socrate e polemic și deliberat nedrept. Mulți cititori observă că Nietzsche l-a admirat în alte cărți și că aici îl folosește ca tip, nu ca persoană istorică.</div>
+</section>
+
+<section class="ch" id="c5" data-ch="4">
+<div class="num">Capitolul 5</div>
+<h2>Filosofii mumifică lumea; simțurile, de fapt, nu mint.</h2>
+<p>Ilinca stă pe malul râului Inn. Simțurile îi arată apă care nu e niciodată aceeași. Rațiunea îi spune: „e același râu”. Pentru Nietzsche, aici e trucul. Filosofii, cu „<b>egiptenismul</b>” lor, mumifică devenirea în concepte fixe: ființă, substanță, unitate. Apoi declară simțurile mincinoase pentru că nu le confirmă.</p>
+<p>Mai mult, ei pun la început conceptele cele mai goale („ființa”, „binele”) și le fac cauza a toate. Iar limbajul îi ajută: fiecare propoziție are un subiect care „face” ceva, deci credem că în spatele oricărei fapte stă un făptaș. Nietzsche se teme că nu scăpăm de Dumnezeu cât timp credem în gramatică.</p>
+<div class="card">
+ <h3 style="margin-top:0">Comutator: același râu, două mărturii</h3>
+ <div class="row" id="rv-btns"><button type="button" data-k="0" aria-pressed="true">Ce arată simțurile</button><button type="button" data-k="1">Ce adaugă rațiunea</button><button type="button" data-k="2">Ce adaugă gramatica</button></div>
+ <div class="panel" id="rv-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="nietzsche-f-0019 nietzsche-f-0020 nietzsche-f-0021 nietzsche-f-0022"><b>Reține</b><ul>
+ <li>„Egiptenism”: ura față de devenire.</li>
+ <li>Simțurile nu mint; rațiunea falsifică mărturia lor.</li>
+ <li>Primul și ultimul confundate: conceptele goale puse la început.</li>
+ <li>Gramatica ne face să credem în făptași și în Dumnezeu.</li></ul></div>
+</section>
+
+<section class="ch" id="c6" data-ch="5">
+<div class="num">Capitolul 6</div>
+<h2>„Lumea adevărată” a slăbit în șase pași, până a dispărut cu tot cu opusul ei.</h2>
+<p>O pagină, șase pași: întreaga istorie a metafizicii, adică a ideii că dincolo de lumea pe care o vedem există o alta, mai reală. Animația de sus urmează aceiași pași, de la noapte la amiază. Ilinca crede că adevărul e „dincolo”. Pasul 6 îi arată ce pierde și ce câștigă dacă renunță la asta.</p>
+<div class="card">
+ <h3 style="margin-top:0">Stepper: istoria unei erori</h3>
+ <div class="states" id="tw-states"></div>
+ <div class="panel" id="tw-out" aria-live="polite"></div>
+ <div class="row"><button id="tw-prev" type="button">Înapoi</button><button id="tw-next" type="button">Înainte</button></div>
+</div>
+<div class="note retine" data-fact-ids="nietzsche-f-0023 nietzsche-f-0024 nietzsche-f-0025 nietzsche-f-0026 nietzsche-f-0027 nietzsche-f-0028 nietzsche-f-0029"><b>Reține</b><ul>
+ <li>Platon → creștinism → Kant → pozitivism → abolire → amiaza.</li>
+ <li>Kant: lumea „königsbergiană”, de neatins dar obligatorie.</li>
+ <li>La amiază dispare și lumea aparentă: „Incipit Zarathustra”.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să crezi că pasul 6 spune „totul e iluzie”. E invers: fără lumea adevărată, cuvântul „aparență” nu mai are sens. Rămâne lumea aceasta, singura.</div>
+</section>
+
+<section class="ch" id="c7" data-ch="6">
+<div class="num">Capitolul 7</div>
+<h2>Morala care taie pasiunile e un medic care scoate dinții.</h2>
+<p>Biserica, spune Nietzsche, luptă cu pasiunile prin <b>extirpare</b>: le declară păcat și cere să fie smulse. E metoda celor prea slabi ca să le stăpânească. Alternativa e <b>spiritualizarea</b>: pasiunea rămâne, dar e rafinată. Senzualitatea devine iubire. Dușmănia devine prețuirea unui adversar care te face mai bun.</p>
+<p>O morală sănătoasă ascultă de un instinct al vieții. Una antinaturală condamnă instinctele. De aici formula lui: viața se termină unde începe „împărăția lui Dumnezeu”.</p>
+<div class="card">
+ <h3 style="margin-top:0">Comparator: ce face Ilinca cu o pasiune?</h3>
+ <div class="row" id="mo-btns"><button type="button" data-k="0" aria-pressed="true">Senzualitate</button><button type="button" data-k="1">Dușmănie</button><button type="button" data-k="2">Ambiție</button></div>
+ <div class="ab" id="mo"><div><h4>Extirpare</h4><p></p></div><div><h4>Spiritualizare</h4><p></p></div></div>
+</div>
+<div class="note retine" data-fact-ids="nietzsche-f-0030 nietzsche-f-0031 nietzsche-f-0032"><b>Reține</b><ul>
+ <li>Extirparea pasiunilor: metoda celor slabi.</li>
+ <li>Spiritualizare: iubire, prețuirea dușmanului.</li>
+ <li>Morală naturală vs morală antinaturală.</li></ul></div>
+</section>
+
+<section class="ch" id="c8" data-ch="7">
+<div class="num">Capitolul 8</div>
+<h2>Patru erori ne fac să citim lumea pe dos.</h2>
+<p>Ilinca e sigură că dieta ei strictă o ține sănătoasă. Nietzsche îi povestește de Cornaro, un italian care a scris o carte celebră despre cum a trăit mult mâncând puțin. Eroarea: metabolismul lui lent îl făcea să mănânce puțin <i>și</i> să trăiască mult. Dieta era efect, nu cauză. Urmează alte trei erori, tot mai adânci.</p>
+<div class="card">
+ <h3 style="margin-top:0">Tester: ce eroare e aici?</h3>
+ <p id="er-q" style="font-size:16px"></p>
+ <div class="row" id="er-btns"><button type="button" data-k="0">Cauză-efect</button><button type="button" data-k="1">Cauzalitate falsă</button><button type="button" data-k="2">Cauze imaginare</button><button type="button" data-k="3">Liberul arbitru</button></div>
+ <div class="panel" id="er-out" aria-live="polite">Alege eroarea.</div>
+ <div class="row"><button id="er-next" type="button">Alt caz</button></div>
+</div>
+<div class="note retine" data-fact-ids="nietzsche-f-0033 nietzsche-f-0034 nietzsche-f-0035 nietzsche-f-0036"><b>Reține</b><ul>
+ <li>Cauză și efect inversate (Cornaro).</li>
+ <li>Voința și „eul” luate drept cauze.</li>
+ <li>Cauze imaginare: orice explicație e mai bună decât niciuna.</li>
+ <li>Liberul arbitru, inventat ca să existe vinovați; devenirea e nevinovată.</li></ul></div>
+</section>
+
+<section class="ch" id="c9" data-ch="8">
+<div class="num">Capitolul 9</div>
+<h2>Moralizatorii n-au îmbunătățit omul, l-au îmblânzit sau l-au crescut, mințind.</h2>
+<p>Nu există fapte morale, ci doar interpretări morale ale faptelor. De aceea morala e utilă ca simptom: arată cine o face și de ce. Nietzsche compară două „îmbunătățiri”. <b>Îmblânzirea</b>, a creștinismului, face fiara mai slabă, ca într-o menajerie. <b>Creșterea</b>, din Legile lui Manu, un vechi cod indian, organizează caste. Ambele, spune el, s-au sprijinit pe minciuna pioasă.</p>
+<p>Capitolul despre germani e mai polemic: puterea prostește, Reichul și berea tocesc spiritul. Ce le trebuie: o educație care învață să vezi, să gândești, să vorbești și să scrii.</p>
+<div class="card">
+ <h3 style="margin-top:0">Trei sarcini ale educației</h3>
+ <div class="row" id="ed-btns"><button type="button" data-k="0" aria-pressed="true">A vedea</button><button type="button" data-k="1">A gândi</button><button type="button" data-k="2">A vorbi și a scrie</button></div>
+ <div class="panel" id="ed-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="nietzsche-f-0037 nietzsche-f-0038 nietzsche-f-0039"><b>Reține</b><ul>
+ <li>Nu există fapte morale, doar interpretări.</li>
+ <li>Îmblânzire (creștinism) și creștere (Manu), ambele prin minciună pioasă.</li>
+ <li>A vedea, a gândi, a vorbi și a scrie.</li></ul></div>
+<div class="note disputat"><b>Interpretare disputată</b>Lauda pentru Legile lui Manu și pentru „creșterea” unor tipuri umane e unul dintre pasajele cele mai criticate. Unii o citesc ca provocare retorică împotriva creștinismului; alții, ca simpatie reală pentru o ierarhie dură.</div>
+</section>
+
+<section class="ch" id="c10" data-ch="9">
+<div class="num">Capitolul 10</div>
+<h2>Arta, libertatea și anticii: un „da” spus vieții întregi.</h2>
+<p>„Incursiunile unui inactual” sunt cel mai lung capitol: 51 de secțiuni despre scriitori, artă și politică. Lista de „imposibili” îi include pe Seneca, Rousseau, Schiller, Dante și Kant. Englezii, după George Eliot, renunță la Dumnezeu dar păstrează morala creștină. Darwin are o secțiune doar a lui: lupta pentru existență e o excepție, iar când are loc îi favorizează pe cei slabi, care sunt mai mulți.</p>
+<p>Condiția artei e <b>beția</b> (Rausch): o stare de forță sporită. Arta e marele stimulent al vieții. Libertatea e voința de a răspunde pentru tine. Iar Goethe e omul care a voit totul. Ultimul capitol se întoarce la antici: stilul vine de la romani, iar misterele lui Dionysos afirmă viața cu tot cu durerea ei. Cartea se încheie cu ciocanul, care cere: „Deveniți tari!”.</p>
+<div class="card">
+ <h3 style="margin-top:0">Comutator: ce iubește și ce respinge Nietzsche</h3>
+ <div class="row" id="lk-btns"><button type="button" data-k="0" aria-pressed="true">Arta</button><button type="button" data-k="1">Libertatea</button><button type="button" data-k="2">Darwin</button><button type="button" data-k="3">Anticii</button></div>
+ <div class="ab" id="lk"><div><h4>Respinge</h4><p></p></div><div class="win"><h4>Afirmă</h4><p></p></div></div>
+</div>
+<div class="note retine" data-fact-ids="nietzsche-f-0040 nietzsche-f-0041 nietzsche-f-0042 nietzsche-f-0043 nietzsche-f-0044 nietzsche-f-0045 nietzsche-f-0046 nietzsche-f-0047 nietzsche-f-0048 nietzsche-f-0049"><b>Reține</b><ul>
+ <li>Imposibilii; George Eliot; „Anti-Darwin”.</li>
+ <li>Beția, condiția artei; arta, stimulent al vieții.</li>
+ <li>Libertatea ca răspundere; Goethe și credința dionisiacă.</li>
+ <li>Romanii pentru stil, Tucidide contra lui Platon, Dionysos.</li>
+ <li>„Ciocanul vorbește”: deveniți tari.</li></ul></div>
+</section>
+
+<section class="ch" id="arg" data-ch="10">
+<div class="num">Aplicat</div>
+<h2>Argumentul împotriva liberului arbitru, piesă cu piesă.</h2>
+<p>Ilinca își spune, după o greșeală, că „a ales liber” și deci merită să sufere. Iată ce i-ar răspunde Nietzsche, cu obiecțiile serioase la vedere.</p>
+<div class="argmap" id="am">
+ <button type="button" class="teza" data-k="0"><b>Teza:</b> liberul arbitru e o ficțiune utilă celor care vor să judece și să pedepsească.</button>
+ <button type="button" data-k="1"><b>Premisa:</b> ca să existe vină, trebuie un autor liber al faptei.</button>
+ <button type="button" data-k="2"><b>Premisa:</b> „eul” care alege e el însuși o interpretare (eroarea a doua).</button>
+ <button type="button" class="ob" data-k="3"><b>Obiecție:</b> fără liber arbitru, nimeni nu mai răspunde de nimic.</button>
+ <button type="button" class="rep" data-k="4"><b>Replica:</b> Nietzsche nu vrea iresponsabilitate, ci „nevinovăția devenirii”: fără vină inventată și fără pedeapsă metafizică.</button>
+ <button type="button" class="ob" data-k="5"><b>Obiecție:</b> dar el însuși cere oamenilor să „devină tari”. Nu presupune asta alegere?</button>
+ <button type="button" class="rep" data-k="6"><b>Replica:</b> o tensiune recunoscută de mulți comentatori. Nietzsche vorbește de forță și de instincte puternice, nu de o voință liberă în sens teologic.</button>
+</div>
+<div class="panel" id="am-out" aria-live="polite">Atinge o piesă.</div>
+<div class="card">
+ <h3 style="margin-top:0">Cum a fost citit Nietzsche</h3>
+ <div class="row" id="rd-btns"><button type="button" data-k="0" aria-pressed="true">Arhiva surorii</button><button type="button" data-k="1">Kaufmann</button><button type="button" data-k="2">Azi</button></div>
+ <div class="panel" id="rd-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="nietzsche-f-0036 nietzsche-f-0050"><b>Reține</b><ul>
+ <li>Nimeni nu e vinovat că există.</li>
+ <li>Elisabeth Förster-Nietzsche și deformarea; Kaufmann, 1950.</li></ul></div>
+</section>
+
+<section class="ch" id="recap" data-ch="11">
+<div class="num">Recapitulare</div>
+<h2>Nietzsche nu întreabă „e adevărat?”, ci „ce fel de viață are nevoie de asta?”.</h2>
+<div class="map">
+ <a href="#c1"><b>Autorul</b><span>Basel, boala, anul 1888.</span></a>
+ <a href="#c2"><b>Ciocanul</b><span>Diapazon pentru idoli goi.</span></a>
+ <a href="#c3"><b>Săgețile</b><span>44 de maxime.</span></a>
+ <a href="#c4"><b>Socrate</b><span>Verdictul asupra vieții ca simptom.</span></a>
+ <a href="#c5"><b>Rațiunea</b><span>Egiptenism, simțuri, gramatică.</span></a>
+ <a href="#c6"><b>Lumea adevărată</b><span>Șase pași până la amiază.</span></a>
+ <a href="#c7"><b>Morala</b><span>Extirpare sau spiritualizare.</span></a>
+ <a href="#c8"><b>Erorile</b><span>Patru feluri de a citi pe dos.</span></a>
+ <a href="#c9"><b>Îmbunătățitorii</b><span>Îmblânzire, creștere, educație.</span></a>
+ <a href="#c10"><b>Incursiuni</b><span>Beție, Goethe, Dionysos.</span></a>
+</div>
+<p class="links">Dieta Ilincăi (cap. 8) → rațiunea fericită (cap. 4) → adevărul de dincolo (cap. 6) → vina aleasă liber (aplicat) → un „da” spus vieții (cap. 10)</p>
+<button id="quiz" type="button">Exersează în Quiz</button>
+<h3>Surse</h3>
+<ol class="src">
+ <li>Friedrich Nietzsche, <i>Götzen-Dämmerung, oder Wie man mit dem Hammer philosophirt</i> (1889); în română, „Amurgul idolilor”.</li>
+ <li>Walter Kaufmann, <i>Nietzsche: Philosopher, Psychologist, Antichrist</i> (1950).</li>
+ <li><a href="https://plato.stanford.edu/entries/nietzsche/">Stanford Encyclopedia of Philosophy – Friedrich Nietzsche</a></li>
+ <li><a href="https://www.britannica.com/biography/Friedrich-Nietzsche">Encyclopaedia Britannica – Friedrich Nietzsche</a></li>
+ <li><a href="https://www.nietzschesource.org/">Nietzsche Source – ediția digitală critică</a></li>
+</ol>
+</section>
+
+</main>
+<script>
+{
+const motion = () => document.documentElement.getAttribute('data-motion') || 'full';
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const widthOf = svg => Math.max(200, svg.getBoundingClientRect().width || 320);
+const press = (sel, btn) => $$(sel).forEach(b => b.setAttribute('aria-pressed', b === btn));
+const toggles = (sel, show) => $$(sel).forEach(b => b.addEventListener('click', () => { press(sel, b); show(+b.dataset.k); }));
+const bridge = window.MindScroll;
+
+/* ---------- animația principală: de la noapte la amiază ---------- */
+// [soare 0..1, noapte 0..1, lumea adevărată 0..1, legendă]
+const HERO = [
+ [0, .6, 1, '<b>1. Platon.</b> Noapte adâncă. Deasupra munților plutește „lumea adevărată”, limpede pentru înțelept. El trăiește în ea.'],
+ [0, .5, .8, '<b>2. Creștinismul.</b> Lumea adevărată se îndepărtează: nu mai e a înțeleptului, e promisă păcătosului care se pocăiește.'],
+ [.08, .42, .5, '<b>3. Kant.</b> Ceață: lumea adevărată e de neatins și de nedovedit, dar rămâne o consolare și o datorie.'],
+ [.3, .22, .28, '<b>4. Pozitivismul.</b> Zori cenușii, cântă cocoșul. Dacă e necunoscută, lumea adevărată nu mai obligă la nimic.'],
+ [.65, 0, .07, '<b>5. Spiritele libere.</b> Zi limpede. O idee inutilă se abolește. Platon roșește.'],
+ [1, 0, 0, '<b>6. Amiaza.</b> Umbra e cea mai scurtă. Odată cu lumea adevărată a dispărut și „aparența”: rămâne lumea, una singură. Incipit Zarathustra.'],
+];
+const hs = $('#hero-svg'), hl = $('#hero-leg'), hn = $('#hero-num');
+let step = 0, playing = true, raf = 0, last = 0, heroVisible = true, stepTimer = 0, H = {}, cur = HERO[0].slice(0, 3);
+function drawHero() {
+ const W = widthOf(hs), base = 200;
+ hs.innerHTML = ''; H.W = W; H.base = base;
+ el('rect', { x: 0, y: 0, width: W, height: 230, class: 'sky' }, hs);
+ H.sun = el('circle', { cx: 0, cy: 0, r: 18, class: 'sun' }, hs);
+ const pk = W * 0.42;
+ el('path', { d: `M0 ${base} L${W * 0.18} ${base - 60} L${W * 0.28} ${base - 35} L${pk} ${base - 110} L${W * 0.6} ${base - 40} L${W * 0.78} ${base - 80} L${W} ${base - 30} L${W} 230 L0 230 Z`, class: 'mtn' }, hs);
+ el('path', { d: `M${pk - 18} ${base - 92} L${pk} ${base - 110} L${pk + 16} ${base - 94} L${pk + 4} ${base - 98} Z`, class: 'snow' }, hs);
+ H.shadow = el('path', { d: `M0 0 L120 0 L0 -6 Z`, class: 'shadow' }, hs);
+ el('rect', { x: 0, y: base, width: W, height: 30, class: 'mtn2' }, hs);
+ H.night = el('rect', { x: 0, y: 0, width: W, height: 230, class: 'night' }, hs);
+ H.tw = el('g', {}, hs);
+ const tx = W * 0.72;
+ el('path', { d: `M${tx - 46} 62 L${tx + 46} 62 L${tx} 34 Z M${tx - 40} 62 v34 M${tx - 14} 62 v34 M${tx + 14} 62 v34 M${tx + 40} 62 v34 M${tx - 50} 98 h100`, class: 'tw' }, H.tw);
+ el('text', { x: tx, y: 120, 'text-anchor': 'middle', class: 'twt' }, H.tw).textContent = 'lumea adevărată';
+ H.label = el('text', { x: 12, y: base + 20, class: 'twt' }, hs);
+ H.pk = pk;
+ applyStep(true);
+}
+function render() {
+ const [s, n, t] = cur, W = H.W, base = H.base;
+ const sx = W * 0.08 + s * W * 0.34, sy = base + 10 - Math.sin(s * Math.PI / 2) * (base - 30);
+ H.sun.setAttribute('transform', `translate(${sx.toFixed(1)} ${sy.toFixed(1)})`);
+ H.night.setAttribute('opacity', n.toFixed(3));
+ H.tw.setAttribute('opacity', t.toFixed(3));
+ H.tw.setAttribute('transform', `translate(0 ${(-(1 - t) * 30).toFixed(1)})`);
+ // umbra vârfului se scurtează pe măsură ce soarele urcă
+ const len = Math.max(0.05, 1 - s) * W * 0.5;
+ H.shadow.setAttribute('transform', `translate(${H.pk} ${base}) scale(${(len / 120).toFixed(3)} 1)`);
+ H.shadow.setAttribute('opacity', (1 - n).toFixed(2));
+}
+function applyStep(snap) {
+ hn.textContent = 'Pasul ' + (step + 1) + ' din ' + HERO.length;
+ hl.innerHTML = HERO[step][3];
+ H.label.textContent = step === 5 ? 'lumea' : 'lumea aparentă';
+ if (snap || motion() !== 'full') cur = HERO[step].slice(0, 3);
+ render();
+}
+function frame(ts) {
+ raf = 0;
+ if (!heroVisible || motion() !== 'full') return;
+ const dt = last ? Math.min(50, ts - last) : 16; last = ts;
+ const k = Math.min(1, dt / 700);
+ let moving = false;
+ cur = cur.map((v, i) => { const d = HERO[step][i] - v; if (Math.abs(d) > .002) moving = true; return v + d * k; });
+ render();
+ if (moving) raf = requestAnimationFrame(frame); else last = 0;
+}
+const startLoop = () => { if (!raf && heroVisible && motion() === 'full') { last = 0; raf = requestAnimationFrame(frame); } };
+function scheduleAuto() {
+ clearTimeout(stepTimer);
+ if (playing && heroVisible && motion() !== 'off') stepTimer = setTimeout(() => { step = (step + 1) % HERO.length; if (step === 0) cur = HERO[0].slice(0, 3); applyStep(); startLoop(); scheduleAuto(); }, 5500);
+}
+function goStep(i) { step = i; if (i === 0) cur = HERO[0].slice(0, 3); applyStep(); startLoop(); if (playing) scheduleAuto(); }
+$('#hero-play').addEventListener('click', () => { playing = !playing; $('#hero-play').textContent = playing ? 'Pauză' : 'Pornește'; if (playing) { startLoop(); scheduleAuto(); } else clearTimeout(stepTimer); });
+$('#hero-next').addEventListener('click', () => { step = (step + 1) % HERO.length; if (step === 0) cur = HERO[0].slice(0, 3); applyStep(); startLoop(); if (playing) scheduleAuto(); });
+$('#hero-restart').addEventListener('click', () => { step = 0; applyStep(true); if (playing) scheduleAuto(); });
+if (motion() === 'off') { playing = false; $('#hero-play').textContent = 'Pornește'; }
+
+/* ---------- cap. 1: cronologie ---------- */
+const TL = [
+ [1844, 'Naștere', '<b>1844.</b> Se naște la Röcken, în Prusia, fiu de pastor luteran.'],
+ [1869, 'Basel', '<b>1869.</b> Profesor de filologie clasică la Basel, la 24 de ani.'],
+ [1872, 'Tragedia', '<b>1872.</b> „Nașterea tragediei”: apolinicul și dionisiacul. Mai târziu o va numi prima lui răsturnare a valorilor.'],
+ [1879, 'Retragerea', '<b>1879.</b> Bolnav, părăsește catedra. Începe viața de nomad între Alpi și Mediterana.'],
+ [1888, 'Amurgul', '<b>1888.</b> Cinci cărți într-un an. „Amurgul idolilor” e scris la Sils-Maria în ceva peste o săptămână.'],
+ [1889, 'Torino', '<b>3 ianuarie 1889.</b> Prăbușirea psihică la Torino. Cartea apare la sfârșitul lunii.'],
+ [1900, 'Weimar', '<b>1900.</b> Moare la Weimar, după unsprezece ani de boală, îngrijit de mama și apoi de sora lui.'],
+];
+let tl = 4;
+function tlDraw() {
+ const s = $('#tl-svg'), W = widthOf(s), x = y => 10 + (y - 1844) / 56 * (W - 20);
+ s.innerHTML = '';
+ el('line', { x1: 10, y1: 30, x2: W - 10, y2: 30, class: 'axis' }, s);
+ TL.forEach(([y], i) => el('circle', { cx: x(y), cy: 30, r: i === tl ? 9 : 6, class: 'dot' + (i === tl ? ' cur' : '') }, s));
+ el('text', { x: 10, y: 62 }, s).textContent = '1844';
+ el('text', { x: W - 10, y: 62, 'text-anchor': 'end' }, s).textContent = '1900';
+ $('#tl-out').innerHTML = TL[tl][2];
+ $$('#tl-btns button').forEach((b, i) => b.setAttribute('aria-pressed', i === tl));
+}
+TL.forEach(([y, n], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { tl = i; tlDraw(); }); $('#tl-btns').appendChild(b); });
+
+/* ---------- cap. 2: idolii Ilincăi ---------- */
+const ID = [
+ '<b>Sună a gol.</b> E eroarea lui Cornaro: poate că Ilinca ține dieta pentru că așa e făcut corpul ei, nu e sănătoasă din cauza dietei. Vezi capitolul 8.',
+ '<b>Sună a gol.</b> E ecuația lui Socrate: rațiune = virtute = fericire. Nietzsche o numește cea mai bizară ecuație. Vezi capitolul 4.',
+ '<b>Sună a gol.</b> E „lumea adevărată”, de la Platon la Kant. Vezi capitolul 6 și animația de sus.',
+ '<b>Sună a gol.</b> E liberul arbitru, inventat, spune Nietzsche, ca să existe vinovați. Vezi capitolul 8 și argumentul din „Aplicat”.',
+];
+$$('#id-btns button').forEach(b => b.addEventListener('click', () => { press('#id-btns button', b); $('#id-out').innerHTML = ID[+b.dataset.k]; }));
+
+/* ---------- cap. 3: maxime ---------- */
+const MX = [
+ '<b>Ce nu mă ucide mă face mai puternic.</b> Contextul e „școala de război a vieții”. Nu toate loviturile întăresc; dar cel puternic se recunoaște după ce face cu ele.',
+ '<b>Un „de ce” și un „cum”.</b> Cine are un motiv să trăiască îndură aproape orice fel de viață. Viktor Frankl a pus ideea în centrul cărții sale despre supraviețuirea în lagăre.',
+ '<b>Muzica.</b> Fără ea, viața ar fi o greșeală. Nu e un compliment pentru Wagner: Nietzsche îi preferă acum muzica luminoasă, „meridională”, a lui Bizet.',
+];
+toggles('#mx-btns button', k => $('#mx-out').innerHTML = MX[k]);
+
+/* ---------- cap. 4: Socrate ---------- */
+const SO = [
+ 'Nietzsche nu întreabă dacă viața are valoare, ci ce spune despre cineva faptul că o condamnă.',
+ 'Nimeni nu poate judeca viața din afara ei. Orice verdict e dat de o parte interesată.',
+ 'Asclepios era zeul vindecării. Un cocoș i se aducea ca mulțumire. Deci moartea ar fi vindecarea.',
+ 'E obiecția firească: unanimitatea pare o dovadă.',
+ 'Unanimitatea, spune Nietzsche, dovedește doar că acei înțelepți erau la fel: obosiți, „decadenți”. E un simptom fiziologic.',
+];
+$$('#so button').forEach(b => b.addEventListener('click', () => { press('#so button', b); $('#so-out').textContent = SO[+b.dataset.k]; }));
+
+/* ---------- cap. 5: râul ---------- */
+const RV = [
+ '<b>Simțurile:</b> apă care curge, lumină care se schimbă, zgomot, frig. Nimic nu rămâne la fel două clipe. Asta e devenirea.',
+ '<b>Rațiunea:</b> „E același râu, Inn, cu aceeași esență.” Adaugă unitate, substanță, durată. Apoi spune că simțurile mint, pentru că nu le văd.',
+ '<b>Gramatica:</b> „Râul curge.” Propoziția cere un subiect care face acțiunea, deci un lucru stabil în spatele curgerii. De aici, spune Nietzsche, credința în „eu”, în cauze și în Dumnezeu.',
+];
+toggles('#rv-btns button', k => $('#rv-out').innerHTML = RV[k]);
+
+/* ---------- cap. 6: stepper lumea adevărată ---------- */
+const TW = [
+ ['Platon', 'Lumea adevărată e accesibilă înțeleptului, omului virtuos. „Eu, Platon, sunt adevărul”, ar spune ideea despre sine. Cea mai veche formă, cea mai simplă.'],
+ ['Creștinism', 'De neatins acum, dar promisă celui care se pocăiește. Ideea devine mai subtilă, mai greu de prins: devine creștină.'],
+ ['Kant', 'De neatins, de nedovedit, de nepromis, dar gândită ca o consolare și o obligație. Palidă, nordică, „königsbergiană”.'],
+ ['Pozitivism', 'Neatinsă, deci necunoscută, deci fără obligații. Zori cenușii, primul căscat al rațiunii, cântecul cocoșului.'],
+ ['Abolirea', 'O idee care nu mai folosește la nimic e o idee respinsă. Zi limpede, mic dejun, revine buna dispoziție. Platon roșește.'],
+ ['Amiaza', 'Am abolit lumea adevărată. Ce rămâne? Poate lumea aparentă? Nu: odată cu cea adevărată am abolit-o și pe cea aparentă. Amiază, sfârșitul celei mai lungi erori: Incipit Zarathustra.'],
+];
+let tw = 0; const twS = $('#tw-states');
+TW.forEach(([n]) => { const s = document.createElement('span'); s.textContent = n; twS.appendChild(s); });
+function twShow() { [...twS.children].forEach((s, i) => s.className = i === tw ? 'cur' : i < tw ? 'was' : ''); $('#tw-out').textContent = TW[tw][1]; $('#tw-prev').disabled = tw === 0; $('#tw-next').disabled = tw === TW.length - 1; }
+$('#tw-prev').addEventListener('click', () => { if (tw > 0) { tw--; twShow(); goStep(tw); } });
+$('#tw-next').addEventListener('click', () => { if (tw < TW.length - 1) { tw++; twShow(); goStep(tw); } });
+
+/* ---------- cap. 7: extirpare vs spiritualizare ---------- */
+const MO = [
+ ['Ilinca își declară dorința păcat și încearcă s-o smulgă. Dorința revine, iar cu ea vina.', 'Dorința devine iubire: atenție, delicatețe, legătură cu altcineva. Forța rămâne, dar e rafinată.'],
+ ['Ilinca își urăște rivala și încearcă să n-o mai vadă deloc.', 'Ilinca o prețuiește ca adversar: rivala o obligă să fie mai bună. Fără dușmani demni, slăbești.'],
+ ['Ilinca își spune că ambiția e orgoliu și renunță la ea.', 'Ilinca o transformă în disciplină și creație: ambiția devine lucru bine făcut.'],
+];
+toggles('#mo-btns button', k => $$('#mo > div').forEach((d, i) => { d.querySelector('p').textContent = MO[k][i]; d.classList.toggle('win', i === 1); }));
+
+/* ---------- cap. 8: tester erori ---------- */
+const ER = [
+ ['„Ilinca e zveltă pentru că mănâncă puțin.” Dar poate mănâncă puțin pentru că are un apetit mic, care o ține și zveltă.', 0, 'Exact exemplul lui Cornaro: ce credem că e cauza e, de fapt, un alt efect al aceleiași cauze.'],
+ ['„Am decis să mă mișc, deci decizia mea mi-a mișcat brațul.”', 1, 'Voința e luată drept cauză. Nietzsche crede că e mai degrabă o poveste spusă după, nu motorul faptei.'],
+ ['„Mă simt rău azi; probabil e pedeapsa pentru ce am făcut ieri.”', 2, 'O stare fizică e explicată printr-o cauză morală imaginară. Orice explicație ne liniștește mai mult decât niciuna.'],
+ ['„A greșit pentru că a vrut. Merită pedeapsa.”', 3, 'Liberul arbitru: ca să existe vină, trebuie un autor liber. Nietzsche spune că așa a fost inventat.'],
+];
+let er = 0;
+function erShow() { $('#er-q').textContent = ER[er][0]; $('#er-out').textContent = 'Alege eroarea.'; $$('#er-btns button').forEach(b => b.setAttribute('aria-pressed', 'false')); }
+$$('#er-btns button').forEach(b => b.addEventListener('click', () => { press('#er-btns button', b); const ok = +b.dataset.k === ER[er][1]; $('#er-out').innerHTML = (ok ? '<b>Corect.</b> ' : '<b>Nu chiar.</b> ') + ER[er][2]; }));
+$('#er-next').addEventListener('click', () => { er = (er + 1) % ER.length; erShow(); });
+
+/* ---------- cap. 9: educația ---------- */
+const ED = [
+ '<b>A vedea.</b> Să-ți obișnuiești ochiul cu răbdarea: să amâni judecata, să nu reacționezi imediat la orice stimul. Prima lecție de spiritualitate, spune Nietzsche.',
+ '<b>A gândi.</b> Gândirea se învață ca dansul: e o tehnică, cu disciplină și ușurință. Universitățile germane, spune el, au uitat-o.',
+ '<b>A vorbi și a scrie.</b> Stilul e o formă de gândire. Nietzsche îl va lăuda la romani în ultimul capitol.',
+];
+toggles('#ed-btns button', k => $('#ed-out').innerHTML = ED[k]);
+
+/* ---------- cap. 10: afirmă și respinge ---------- */
+const LK = [
+ ['„Artă pentru artă”, artă fără scop.', 'Arta ca stimulent al vieții, născută din beție, din forță sporită.'],
+ ['Instituțiile liberale, care slăbesc voința odată obținute.', 'Libertatea ca voință de a răspunde pentru tine, măsurată prin rezistența învinsă.'],
+ ['Ideea că lupta pentru existență îi selectează pe cei puternici.', 'Constatarea lui, provocatoare: câștigă de obicei cei slabi, mai numeroși și mai prudenți.'],
+ ['Platon, „creștin înainte de vreme”.', 'Tucidide, Salustiu, Horațiu și misterele lui Dionysos, care spun „da” vieții cu tot cu durere.'],
+];
+toggles('#lk-btns button', k => $$('#lk > div').forEach((d, i) => d.querySelector('p').textContent = LK[k][i]));
+
+/* ---------- argumente și lecturi ---------- */
+const AM = [
+ 'Teza vine din „Cele patru mari erori”. Nietzsche o numește trucul teologilor.',
+ 'Fără un autor liber, „vina” nu mai are pe cine să cadă.',
+ 'Dacă „eul” e o interpretare, atunci și „eu am ales” e o poveste spusă după faptă.',
+ 'Obiecția e serioasă: justiția, promisiunile, încrederea par să ceară responsabilitate.',
+ 'Nietzsche vrea să elimine pedeapsa ca răzbunare metafizică, nu orice consecință. „Nimeni nu e vinovat că există.”',
+ 'Obiecția apare des la cititori: un îndemn presupune pe cineva care poate alege.',
+ 'Unii comentatori văd aici o contradicție; alții, un alt sens al libertății: forța unei naturi care se organizează singură.',
+];
+$$('#am button').forEach(b => b.addEventListener('click', () => { press('#am button', b); $('#am-out').textContent = AM[+b.dataset.k]; }));
+const RD = [
+ '<b>Arhiva surorii.</b> Elisabeth Förster-Nietzsche, căsătorită cu un antisemit notoriu, a controlat manuscrisele și le-a pus în slujba naționalismului. Nietzsche disprețuia antisemiții.',
+ '<b>Walter Kaufmann.</b> Cartea lui din 1950 și traducerile lui au refăcut imaginea unui Nietzsche psiholog și critic al culturii, citit atent, nu prin sloganuri.',
+ '<b>Azi.</b> Nietzsche e citit ca psiholog al moralei, critic al metafizicii și scriitor de stil. „Amurgul idolilor” e adesea recomandat ca prima carte de citit din el.',
+];
+toggles('#rd-btns button', k => $('#rd-out').innerHTML = RD[k]);
+
+/* ---------- desen, capitole, punte ---------- */
+function drawAll() { drawHero(); tlDraw(); }
+let lastW = 0;
+new ResizeObserver(() => { const w = document.body.clientWidth; if (w !== lastW) { lastW = w; drawAll(); } }).observe(document.body);
+drawAll(); twShow(); erShow();
+['#mx-btns', '#rv-btns', '#mo-btns', '#ed-btns', '#lk-btns', '#rd-btns'].forEach(s => $$(s + ' button')[0].click());
+
+new IntersectionObserver(es => es.forEach(e => {
+ heroVisible = e.isIntersecting;
+ if (heroVisible) { startLoop(); scheduleAuto(); } else { clearTimeout(stepTimer); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+})).observe($('#hero'));
+
+const chs = $$('section.ch');
+if (bridge && bridge.chapter) {
+ const chObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) bridge.chapter(+e.target.dataset.ch, chs.length); }), { rootMargin: '0px 0px -60% 0px' });
+ chs.forEach(c => chObs.observe(c));
+}
+if (bridge && bridge.openQuiz) $('#quiz').addEventListener('click', () => bridge.openQuiz());
+else $('#quiz').hidden = true;
+}
+</script>
+</body>
+</html>

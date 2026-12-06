@@ -1,0 +1,595 @@
+{
+  "questions": [
+    {
+      "id": "nietzsche-q-0001",
+      "type": "mcq",
+      "prompt": "Ce înseamnă „ciocanul” din subtitlu, potrivit prefeței?",
+      "options": [
+        "O unealtă de dărâmat statui",
+        "Și un diapazon, cu care testezi dacă idolii sună a gol",
+        "Ciocanul judecătorului",
+        "Simbolul muncii, ca la socialiști"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ciocanul lovește ușor, ca un diapazon: idolii goi se trădează prin sunet.",
+      "difficulty": 2,
+      "factIds": [
+        "nietzsche-f-0006"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0002",
+      "type": "mcq",
+      "prompt": "Ce sunt „idolii” din titlu?",
+      "options": [
+        "Statuile zeilor greci",
+        "Vedetele epocii",
+        "Adevărurile eterne, idealurile și valorile venerate",
+        "Prietenii lui Wagner"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Nietzsche lovește în concepte și valori, nu în obiecte de cult.",
+      "difficulty": 1,
+      "factIds": [
+        "nietzsche-f-0007"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0003",
+      "type": "mcq",
+      "prompt": "Cu ce titlu se joacă „Götzen-Dämmerung”?",
+      "options": [
+        "«Götterdämmerung» a lui Wagner",
+        "«Faust» a lui Goethe",
+        "«Critica rațiunii pure»",
+        "«Lumea ca voință și reprezentare»"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Amurgul zeilor devine amurgul idolilor: o împunsătură la adresa lui Wagner.",
+      "difficulty": 2,
+      "factIds": [
+        "nietzsche-f-0005"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0004",
+      "type": "mcq",
+      "prompt": "În cât timp a scris Nietzsche cartea?",
+      "options": [
+        "Ceva mai mult de o săptămână",
+        "Trei luni",
+        "Doi ani",
+        "Zece ani, în fragmente"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Sfârșit de august – început de septembrie 1888, la Sils-Maria.",
+      "difficulty": 2,
+      "factIds": [
+        "nietzsche-f-0004"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0005",
+      "type": "mcq",
+      "prompt": "Cum citește Nietzsche ultimele cuvinte ale lui Socrate, despre cocoșul datorat lui Asclepios?",
+      "options": [
+        "Ca pe o glumă fără importanță",
+        "Ca pe o mărturisire că viața e o boală, iar moartea leacul",
+        "Ca pe o dovadă de evlavie sinceră",
+        "Ca pe un cod politic"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Asclepios vindecă; a-i datora un cocoș la moarte înseamnă că moartea e vindecarea.",
+      "difficulty": 2,
+      "factIds": [
+        "nietzsche-f-0015"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0006",
+      "type": "mcq",
+      "prompt": "De ce nu dovedește nimic faptul că înțelepții au judecat viața ca fără valoare?",
+      "options": [
+        "Pentru că s-au contrazis",
+        "Pentru că acordul lor e un simptom al oboselii lor, nu o descoperire",
+        "Pentru că erau prea puțini",
+        "Pentru că nu știau logică"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Judecățile despre viață spun ceva despre cel care le dă.",
+      "difficulty": 3,
+      "factIds": [
+        "nietzsche-f-0014",
+        "nietzsche-f-0018"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0007",
+      "type": "mcq",
+      "prompt": "Ce e dialectica pentru Nietzsche?",
+      "options": [
+        "Cea mai înaltă formă de gândire",
+        "Arma celor care nu au altă armă",
+        "O metodă de calcul",
+        "O formă de rugăciune"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "El o vede ca pe răzbunarea plebeului abil asupra nobililor.",
+      "difficulty": 2,
+      "factIds": [
+        "nietzsche-f-0017"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0008",
+      "type": "mcq",
+      "prompt": "Ce înțelege Nietzsche prin „egiptenismul” filosofilor?",
+      "options": [
+        "Interesul lor pentru piramide",
+        "Obiceiul de a mumifica realitatea în concepte nemișcate",
+        "Respectul pentru tradiție",
+        "Gustul pentru simboluri"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Filosofii urăsc devenirea și o transformă în mumii conceptuale.",
+      "difficulty": 2,
+      "factIds": [
+        "nietzsche-f-0019"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0009",
+      "type": "mcq",
+      "prompt": "Ce spune Nietzsche despre simțuri?",
+      "options": [
+        "Ne mint mereu",
+        "Nu mint; minciuna apare când rațiunea le corectează mărturia",
+        "Sunt utile doar artiștilor",
+        "Trebuie ignorate de filosof"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Simțurile arată schimbare; rațiunea inventează substanță și durată.",
+      "difficulty": 2,
+      "factIds": [
+        "nietzsche-f-0020"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0010",
+      "type": "mcq",
+      "prompt": "Cine e asociat cu pasul 3 al „lumii adevărate”, în care ea rămâne de neatins, dar o consolare și o obligație?",
+      "options": [
+        "Platon",
+        "Creștinismul",
+        "Kant",
+        "Pozitivismul"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Nietzsche o numește lumea „königsbergiană”, după orașul lui Kant.",
+      "difficulty": 2,
+      "factIds": [
+        "nietzsche-f-0026"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0011",
+      "type": "mcq",
+      "prompt": "Ce se întâmplă la pasul 6 al „lumii adevărate”?",
+      "options": [
+        "Revine Platon",
+        "Odată cu lumea adevărată dispare și lumea aparentă",
+        "Lumea adevărată devine știință",
+        "Ne mutăm în lumea adevărată"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Aparența exista doar prin contrast; e amiaza, «Incipit Zarathustra».",
+      "difficulty": 3,
+      "factIds": [
+        "nietzsche-f-0029"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0012",
+      "type": "mcq",
+      "prompt": "Cum luptă Biserica cu pasiunile, după „Morala ca antinatură”?",
+      "options": [
+        "Prin spiritualizare",
+        "Prin extirpare: le taie de la rădăcină",
+        "Prin artă",
+        "Prin dialectică"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ca dentistul care scoate dinții în loc să-i trateze.",
+      "difficulty": 2,
+      "factIds": [
+        "nietzsche-f-0030"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0013",
+      "type": "mcq",
+      "prompt": "Ce devine dușmănia „spiritualizată”?",
+      "options": [
+        "Ura de clasă",
+        "Prețuirea unui dușman demn de tine",
+        "Iertarea creștină",
+        "Indiferența"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Spiritualizarea transformă pasiunea, nu o distruge.",
+      "difficulty": 2,
+      "factIds": [
+        "nietzsche-f-0031"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0014",
+      "type": "mcq",
+      "prompt": "Exemplul lui Cornaro ilustrează care eroare?",
+      "options": [
+        "Liberul arbitru",
+        "Confuzia dintre cauză și efect",
+        "Cauzele imaginare",
+        "Egiptenismul"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Metabolismul lent explică și dieta, și viața lungă.",
+      "difficulty": 2,
+      "factIds": [
+        "nietzsche-f-0033"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0015",
+      "type": "mcq",
+      "prompt": "De ce, după Nietzsche, au inventat teologii liberul arbitru?",
+      "options": [
+        "Ca să-i elibereze pe oameni",
+        "Ca să-i facă responsabili, deci pedepsibili",
+        "Ca să explice natura",
+        "Ca să combată știința"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Vina are nevoie de un autor liber; de aici „nevinovăția devenirii”.",
+      "difficulty": 3,
+      "factIds": [
+        "nietzsche-f-0036"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0016",
+      "type": "mcq",
+      "prompt": "Ce susține secțiunea „Anti-Darwin”?",
+      "options": [
+        "Că speciile nu evoluează",
+        "Că lupta pentru existență e o excepție și că, de obicei, câștigă cei slabi",
+        "Că Darwin a copiat de la Lamarck",
+        "Că omul e creat separat"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Nietzsche nu neagă evoluția, ci ideea că selecția îi favorizează pe cei puternici.",
+      "difficulty": 3,
+      "factIds": [
+        "nietzsche-f-0041"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0017",
+      "type": "mcq",
+      "prompt": "Care e, după Nietzsche, condiția artei?",
+      "options": [
+        "Imitația naturii",
+        "Beția (Rausch), o stare de forță sporită",
+        "Morala",
+        "Banii mecenatului"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Apolinicul și dionisiacul sunt două feluri de beție.",
+      "difficulty": 2,
+      "factIds": [
+        "nietzsche-f-0043"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0018",
+      "type": "mcq",
+      "prompt": "Pe cine laudă Nietzsche ca om care a spus „da” întregului?",
+      "options": [
+        "Rousseau",
+        "Schiller",
+        "Goethe",
+        "Kant"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Rousseau, Schiller și Kant sunt printre „imposibilii” lui.",
+      "difficulty": 2,
+      "factIds": [
+        "nietzsche-f-0040",
+        "nietzsche-f-0046"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0019",
+      "type": "mcq",
+      "prompt": "Ce reproșează Nietzsche englezilor, pornind de la George Eliot?",
+      "options": [
+        "Că sunt prea religioși",
+        "Că renunță la Dumnezeul creștin, dar păstrează morala creștină",
+        "Că disprețuiesc muzica",
+        "Că imită Germania"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Fără credință, morala creștină rămâne fără temelie.",
+      "difficulty": 3,
+      "factIds": [
+        "nietzsche-f-0041"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0020",
+      "type": "mcq",
+      "prompt": "De la cine spune Nietzsche că a învățat stilul?",
+      "options": [
+        "De la greci, mai ales de la Platon",
+        "De la romani: Salustiu și Horațiu",
+        "De la Goethe",
+        "De la Biblie"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Pe Platon îl socotește plictisitor; Tucidide e leacul împotriva lui.",
+      "difficulty": 2,
+      "factIds": [
+        "nietzsche-f-0047"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0021",
+      "type": "fill",
+      "prompt": "Ce cuvânt înlocuiește „zeii” din titlul operei lui Wagner, ca să rezulte titlul cărții?",
+      "answers": [
+        "idolii",
+        "idoli",
+        "idolilor"
+      ],
+      "hint": "Götzen",
+      "explanation": "Götterdämmerung → Götzen-Dämmerung: Amurgul idolilor.",
+      "factIds": [
+        "nietzsche-f-0005"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0022",
+      "type": "fill",
+      "prompt": "Completează: „Ce nu mă ucide mă face mai …”",
+      "answers": [
+        "puternic"
+      ],
+      "hint": "un singur cuvânt",
+      "explanation": "Maxima 8, din «Maxime și săgeți».",
+      "factIds": [
+        "nietzsche-f-0011"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0023",
+      "type": "fill",
+      "prompt": "Cu ce unealtă se „filosofează”, potrivit subtitlului?",
+      "answers": [
+        "ciocanul",
+        "ciocan",
+        "cu ciocanul"
+      ],
+      "hint": "și diapazon",
+      "explanation": "«Sau cum se filosofează cu ciocanul».",
+      "factIds": [
+        "nietzsche-f-0006"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0024",
+      "type": "fill",
+      "prompt": "În ce oraș s-a prăbușit Nietzsche, în ianuarie 1889?",
+      "answers": [
+        "Torino",
+        "Turin"
+      ],
+      "hint": "în Italia",
+      "explanation": "Pe 3 ianuarie 1889; cartea a apărut la sfârșitul aceleiași luni.",
+      "factIds": [
+        "nietzsche-f-0008"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0025",
+      "type": "fill",
+      "prompt": "Ce zeu e asociat de Nietzsche cu afirmarea vieții, inclusiv a durerii?",
+      "answers": [
+        "Dionysos",
+        "Dionisos",
+        "Dionis"
+      ],
+      "hint": "zeul vinului",
+      "explanation": "Nietzsche se numește ultimul lui discipol.",
+      "factIds": [
+        "nietzsche-f-0048"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0026",
+      "type": "fill",
+      "prompt": "Cum numește Nietzsche obiceiul filosofilor de a mumifica realitatea?",
+      "answers": [
+        "egiptenism",
+        "egiptenismul"
+      ],
+      "hint": "după o țară cu mumii",
+      "explanation": "Filosofii fac din devenire mumii conceptuale.",
+      "factIds": [
+        "nietzsche-f-0019"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0027",
+      "type": "fill",
+      "prompt": "Ce cuvânt german desemnează „beția” care e condiția artei?",
+      "answers": [
+        "Rausch"
+      ],
+      "hint": "un cuvânt scurt",
+      "explanation": "Stare de forță sporită, în «Incursiunile unui inactual».",
+      "factIds": [
+        "nietzsche-f-0043"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0028",
+      "type": "fill",
+      "prompt": "Ce oraș invocă Nietzsche ca să numească lumea adevărată a lui Kant?",
+      "answers": [
+        "Königsberg",
+        "Konigsberg",
+        "Koenigsberg"
+      ],
+      "hint": "oraș prusac",
+      "explanation": "Lumea „königsbergiană”, pasul 3.",
+      "factIds": [
+        "nietzsche-f-0026"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0029",
+      "type": "fill",
+      "prompt": "Câte mari erori numără Nietzsche în capitolul despre erori?",
+      "answers": [
+        "4",
+        "patru"
+      ],
+      "hint": "o cifră",
+      "explanation": "Cauză-efect, cauzalitate falsă, cauze imaginare, liberul arbitru.",
+      "factIds": [
+        "nietzsche-f-0033",
+        "nietzsche-f-0034",
+        "nietzsche-f-0035",
+        "nietzsche-f-0036"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0030",
+      "type": "order",
+      "prompt": "Pune în ordine pașii prin care „lumea adevărată” devine o fabulă:",
+      "items": [
+        "Platon: înțeleptul o atinge",
+        "Creștinismul: e promisă păcătosului care se pocăiește",
+        "Kant: de neatins, dar consolare și obligație",
+        "Pozitivismul: necunoscută, deci neobligatorie",
+        "Spiritele libere o abolesc ca inutilă",
+        "Amiaza: dispare și lumea aparentă"
+      ],
+      "explanation": "De la ideea cea mai solidă la dispariția opoziției însăși.",
+      "factIds": [
+        "nietzsche-f-0024",
+        "nietzsche-f-0025",
+        "nietzsche-f-0026",
+        "nietzsche-f-0027",
+        "nietzsche-f-0028",
+        "nietzsche-f-0029"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0031",
+      "type": "order",
+      "prompt": "Pune în ordine evenimentele:",
+      "items": [
+        "Nietzsche devine profesor la Basel",
+        "Părăsește catedra din motive de sănătate",
+        "Scrie «Amurgul idolilor» la Sils-Maria",
+        "Se prăbușește la Torino",
+        "Moare la Weimar"
+      ],
+      "explanation": "1869, 1879, 1888, ianuarie 1889, 1900.",
+      "factIds": [
+        "nietzsche-f-0001",
+        "nietzsche-f-0002",
+        "nietzsche-f-0004",
+        "nietzsche-f-0008"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0032",
+      "type": "order",
+      "prompt": "Pune în ordine începutul și sfârșitul cărții:",
+      "items": [
+        "Prefața",
+        "Maxime și săgeți",
+        "Problema lui Socrate",
+        "„Rațiunea” în filosofie",
+        "Ce le datorez anticilor",
+        "Ciocanul vorbește"
+      ],
+      "explanation": "Cartea se deschide cu maximele și se încheie cu fragmentul din Zarathustra.",
+      "factIds": [
+        "nietzsche-f-0009",
+        "nietzsche-f-0010",
+        "nietzsche-f-0049"
+      ]
+    },
+    {
+      "id": "nietzsche-q-0033",
+      "type": "order",
+      "prompt": "Pune în ordine cele patru mari erori, cum le numără Nietzsche:",
+      "items": [
+        "Confuzia dintre cauză și efect",
+        "Cauzalitatea falsă",
+        "Cauzele imaginare",
+        "Liberul arbitru"
+      ],
+      "explanation": "De la eroarea cea mai simplă la cea mai „teologică”.",
+      "factIds": [
+        "nietzsche-f-0033",
+        "nietzsche-f-0034",
+        "nietzsche-f-0035",
+        "nietzsche-f-0036"
+      ]
+    }
+  ]
+}

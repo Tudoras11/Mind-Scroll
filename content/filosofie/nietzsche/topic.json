@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "nietzsche",
+  "domainId": "filosofie",
+  "title": "Amurgul idolilor",
+  "subtitle": "Friedrich Nietzsche",
+  "emoji": "🔨",
+  "order": 4,
+  "theme": {
+    "palette": {
+      "primary": "#4A7FB5",
+      "accent": "#9CC3E6",
+      "background": "#EEF4F9",
+      "surface": "#FFFFFF",
+      "onBackground": "#14202C",
+      "onSurface": "#14202C"
+    },
+    "font": "display",
+    "background": {
+      "key": "mountain-air",
+      "speed": 0.8,
+      "density": 1.0
+    },
+    "particle": "sparks"
+  },
+  "attribution": [
+    "Friedrich Nietzsche, «Amurgul idolilor, sau cum se filosofează cu ciocanul» (Götzen-Dämmerung, scris în 1888, apărut în 1889)",
+    "Walter Kaufmann, «Nietzsche: Philosopher, Psychologist, Antichrist» (1950)"
+  ]
+}
