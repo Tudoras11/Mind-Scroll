@@ -118,21 +118,22 @@ class FeedComposer(private val config: FeedConfig, private val random: Random) {
 
     private fun pickQuestion(qs: List<Candidate>, now: Instant, session: FeedSession): Candidate {
         qs.firstOrNull { session.retryReady(it) }?.let { return it }
-        val due = qs.filter { it.state != null && !it.state.dueAt.isAfter(now) }.sortedBy { it.state!!.dueAt }
+        val due = qs.filter { it.state != null && !it.state.dueAt.isAfter(now) }.shuffled(random)
         return due.firstOrNull { q -> q.linkedFactIds.any { it in session.shownFacts } }
             ?: due.firstOrNull()
-            ?: qs.firstOrNull { it.state == null }
+            ?: qs.filter { it.state == null }.randomOrNull(random)
             ?: qs.minBy { it.state!!.dueAt }
     }
 
+    // Aleator, nu primul din listă: listele vin sortate pe topic, iar „primul” dădea mereu același început de feed și topicurile de la coadă nu apăreau.
     private fun pickFact(facts: List<Candidate>, now: Instant): Candidate {
         val due = facts.filter { it.state != null && !it.state.dueAt.isAfter(now) }
         val new = facts.filter { it.state == null }
         return when {
             due.isNotEmpty() && new.isNotEmpty() ->
-                if (random.nextDouble() < config.reviewShare) due.minBy { it.state!!.dueAt } else new.first()
-            due.isNotEmpty() -> due.minBy { it.state!!.dueAt }
-            new.isNotEmpty() -> new.first()
+                if (random.nextDouble() < config.reviewShare) due.random(random) else new.random(random)
+            due.isNotEmpty() -> due.random(random)
+            new.isNotEmpty() -> new.random(random)
             else -> facts.minBy { it.state!!.dueAt }
         }
     }

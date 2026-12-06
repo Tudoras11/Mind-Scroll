@@ -107,4 +107,11 @@ class FeedComposerTest {
         val quiz = run(6, candidates).first { it is FeedItem.Quiz }
         assertEquals("q-linked", (quiz as FeedItem.Quiz).itemId)
     }
+
+    @Test fun new_items_are_random_across_all_topics() {
+        val candidates = listOf("a", "b", "c").flatMap { t -> List(20) { fact("$t$it", t) } + List(5) { question("q$t$it", t) } }
+        val firsts = List(30) { seed -> FeedComposer(FeedConfig(), Random(seed)).next(now, candidates, FeedSession()) }
+        assertTrue(firsts.toSet().size > 10, "firsts: $firsts")
+        assertEquals(setOf("a", "b", "c"), firsts.map { it.topic }.toSet())
+    }
 }

@@ -97,8 +97,8 @@ class FeedViewModelTest {
     @Test fun prefetches_three_cards_ahead_with_topic_info() {
         val s = vm.state.await { it.items.size >= 4 }
         assertEquals(4, s.items.size)
-        assertEquals("A", s.items.first().topic!!.title)
-        assertEquals("A0", s.items.first().fact!!.text)
+        val first = s.items.first()
+        assertEquals(first.topic!!.title.first(), first.fact!!.text.first())
     }
 
     @Test fun onKnew_grades_KNEW_FACT() {
