@@ -1,0 +1,799 @@
+{
+  "facts": [
+    {
+      "id": "securitate-cibernetica-f-0001",
+      "text": "Securitatea se judecă după triada CIA: confidențialitate (doar cine trebuie vede datele), integritate (nimeni nu le schimbă pe ascuns) și disponibilitate (sistemul merge când e nevoie de el).",
+      "detail": "Fiecare atac din curs lovește cel puțin una dintre cele trei: phishing-ul confidențialitatea, CSRF-ul integritatea, DDoS-ul disponibilitatea.",
+      "tags": [
+        "concepte"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0002",
+      "text": "Vulnerabilitatea e slăbiciunea, exploit-ul e metoda care o folosește, iar amenințarea e cineva cu motiv și mijloace. Riscul apare când cele trei se întâlnesc.",
+      "detail": "O parolă implicită e o vulnerabilitate; scriptul care o încearcă e exploit-ul; botnet-ul care scanează internetul e amenințarea.",
+      "tags": [
+        "concepte"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0003",
+      "text": "Vulnerabilitățile publice primesc un identificator CVE, de forma CVE-2021-44228, și un scor CVSS de la 0 la 10, care estimează cât de gravă e fiecare.",
+      "detail": "CVE e întreținut de MITRE din 1999. Scorul CVSS ajută la prioritizare, dar nu știe cât de expus e sistemul tău concret.",
+      "tags": [
+        "concepte"
+      ],
+      "source": "MITRE CVE, FIRST CVSS",
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0004",
+      "text": "Modelul Cyber Kill Chain (Lockheed Martin, 2011) împarte un atac în 7 etape: recunoaștere, înarmare, livrare, exploatare, instalare, comandă și control, acțiuni asupra obiectivului.",
+      "detail": "Apărătorul câștigă dacă rupe lanțul în oricare punct. Cu cât mai devreme, cu atât mai ieftin.",
+      "tags": [
+        "concepte"
+      ],
+      "source": "Lockheed Martin, Cyber Kill Chain",
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0005",
+      "text": "Phishing-ul e un mesaj care se dă drept o sursă de încredere ca să te facă să dai o parolă, să deschizi un fișier sau să plătești. Atacă omul, nu calculatorul.",
+      "detail": "Canalul poate fi e-mail, SMS (smishing), telefon (vishing) sau un cod QR lipit peste cel real.",
+      "tags": [
+        "inginerie socială"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0006",
+      "text": "Spear phishing-ul e făcut pe măsură pentru o singură persoană, cu nume, colegi și detalii reale adunate dinainte, de pe LinkedIn sau de pe site-ul firmei.",
+      "detail": "Varianta Business Email Compromise imită un șef sau un furnizor și cere schimbarea contului bancar pentru o plată.",
+      "tags": [
+        "inginerie socială"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0007",
+      "text": "Mesajele de phishing apasă pe aceleași pârghii: urgență, autoritate, frică sau câștig. „Contul se închide în 24 de ore” e scris ca să acționezi înainte să gândești.",
+      "detail": null,
+      "tags": [
+        "inginerie socială"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0008",
+      "text": "Un cod prin SMS sau din aplicație poate fi cerut de o pagină falsă și retransmis pe loc site-ului real. Cheile FIDO2 și passkeys rezistă, pentru că semnătura e legată de domeniul adevărat.",
+      "detail": "Atacul se numește adversary-in-the-middle: pagina falsă stă între victimă și site-ul real și fură sesiunea deja autentificată.",
+      "tags": [
+        "inginerie socială",
+        "apărare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0009",
+      "text": "Un virus se atașează unui program sau document și se răspândește doar când cineva îl rulează. Un vierme (worm) se copiază singur prin rețea, fără niciun clic.",
+      "detail": null,
+      "tags": [
+        "malware"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0010",
+      "text": "Viermele Morris, lansat în noiembrie 1988, a infectat în jur de 6.000 de calculatoare, cam o zecime din internetul de atunci, după estimările vremii. Autorul a fost primul condamnat după legea americană a fraudei informatice.",
+      "detail": "Un bug în rata de reinfectare a făcut ca mașinile să fie infectate de mai multe ori, până la blocare.",
+      "tags": [
+        "malware",
+        "istorie"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0011",
+      "text": "Un troian (Trojan horse) arată ca un program util, dar are o funcție ascunsă. Nu se răspândește singur: victima îl instalează de bunăvoie.",
+      "detail": "Mulți troieni deschid o ușă din spate (backdoor) și „sună acasă” la serverul de comandă și control al atacatorului.",
+      "tags": [
+        "malware"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0012",
+      "text": "Windows ascunde implicit extensiile cunoscute, așa că „factura.pdf.exe” apare ca „factura.pdf”. Dubla extensie e unul dintre cele mai vechi moduri de a livra un troian.",
+      "detail": null,
+      "tags": [
+        "malware"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0013",
+      "text": "Ransomware-ul criptează fișierele victimei și cere bani pentru cheie. Grupările moderne fură întâi datele, apoi amenință că le publică: dubla extorcare.",
+      "detail": "Plata nu garantează nici cheia, nici ștergerea datelor furate.",
+      "tags": [
+        "malware"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0014",
+      "text": "WannaCry (mai 2017) s-a răspândit ca vierme prin SMBv1, cu exploit-ul EternalBlue. Microsoft publicase patch-ul MS17-010 cu aproape două luni înainte.",
+      "detail": "A lovit sute de mii de calculatoare, printre ele spitale din sistemul britanic NHS.",
+      "tags": [
+        "malware",
+        "istorie"
+      ],
+      "source": "Microsoft Security Bulletin MS17-010",
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0015",
+      "text": "Apărarea de bază e regula backup 3-2-1: trei copii, pe două tipuri de suport, una în afara locației. O copie trebuie să fie offline sau imutabilă, altfel e criptată și ea.",
+      "detail": "Un backup netestat e o speranță, nu un backup: restaurarea se exersează.",
+      "tags": [
+        "apărare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0016",
+      "text": "Brute force încearcă toate combinațiile; atacul de dicționar încearcă întâi parolele probabile. Fiecare caracter în plus înmulțește numărul de combinații cu mărimea alfabetului.",
+      "detail": null,
+      "tags": [
+        "parole"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0017",
+      "text": "Credential stuffing încearcă pe alte site-uri perechile e-mail–parolă scurse dintr-o breșă. Funcționează pentru că oamenii refolosesc aceeași parolă.",
+      "detail": null,
+      "tags": [
+        "parole"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0018",
+      "text": "Password spraying încearcă o singură parolă comună, ca „Primavara2024!”, pe sute de conturi. Rămâne sub pragul de blocare, care se numără per cont.",
+      "detail": null,
+      "tags": [
+        "parole"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0019",
+      "text": "Serverul nu ține parolele, ci hash-uri cu salt, făcute cu un algoritm lent: bcrypt, scrypt sau Argon2. Salt-ul unic face inutile tabelele precalculate (rainbow tables).",
+      "detail": "Un hash rapid, ca MD5 sau SHA-256 simplu, poate fi încercat de miliarde de ori pe secundă pe un GPU.",
+      "tags": [
+        "parole",
+        "apărare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0020",
+      "text": "NIST SP 800-63B recomandă parole lungi, verificate contra listelor de parole compromise, și renunțarea la schimbarea periodică forțată și la regulile de compoziție.",
+      "detail": "Regulile de compoziție produc „Parola1!”, iar schimbarea la 90 de zile produce „Parola2!”.",
+      "tags": [
+        "parole",
+        "apărare"
+      ],
+      "source": "NIST SP 800-63B",
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0021",
+      "text": "În Man-in-the-Middle, atacatorul stă pe drumul dintre două părți, citește și poate modifica traficul, iar fiecare parte crede că vorbește direct cu cealaltă.",
+      "detail": null,
+      "tags": [
+        "rețea"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0022",
+      "text": "ARP leagă o adresă IP de o adresă MAC și nu are autentificare: orice stație poate anunța „192.168.1.1 sunt eu”. Asta e ARP spoofing, numit și ARP poisoning.",
+      "detail": "Stațiile acceptă chiar și răspunsuri ARP pe care nu le-au cerut (gratuitous ARP).",
+      "tags": [
+        "rețea"
+      ],
+      "source": "RFC 826",
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0023",
+      "text": "Pe switch-urile Cisco, DHCP snooping învață perechile IP–MAC legitime, iar Dynamic ARP Inspection aruncă răspunsurile ARP care nu se potrivesc cu ele.",
+      "detail": null,
+      "tags": [
+        "rețea",
+        "apărare"
+      ],
+      "source": "Documentația Cisco IOS",
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0024",
+      "text": "TLS anulează majoritatea MitM-urilor: atacatorul vede doar trafic criptat și nu poate arăta un certificat valid pentru domeniu. HSTS împiedică retrogradarea la HTTP.",
+      "detail": "Fără HSTS, un atacator poate intercepta prima cerere http:// și o poate ține pe HTTP (SSL stripping).",
+      "tags": [
+        "rețea",
+        "apărare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0025",
+      "text": "Un evil twin e un punct de acces fals cu același nume (SSID) ca rețeaua reală. Telefoanele se conectează automat la rețelele pe care le cunosc după nume.",
+      "detail": null,
+      "tags": [
+        "wireless"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0026",
+      "text": "Cadrele de deautentificare Wi-Fi nu erau autentificate, așa că atacatorul poate deconecta clienții de la rețeaua reală. 802.11w (PMF), obligatoriu în WPA3, protejează aceste cadre.",
+      "detail": null,
+      "tags": [
+        "wireless"
+      ],
+      "source": "IEEE 802.11w",
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0027",
+      "text": "Într-o rețea WPA2-Personal, oricine știe parola poate ridica un punct de acces identic. WPA2/WPA3-Enterprise, cu certificatul serverului verificat, îl demască.",
+      "detail": null,
+      "tags": [
+        "wireless",
+        "apărare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0028",
+      "text": "DNS spoofing face ca un nume, de exemplu banca.example, să ducă la adresa IP a atacatorului. Victima tastează adresa corectă și tot ajunge pe pagina falsă.",
+      "detail": null,
+      "tags": [
+        "rețea"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0029",
+      "text": "Cache poisoning: atacatorul trimite unui resolver răspunsuri false și ghicește ID-ul de 16 biți al cererii. În 2008, Dan Kaminsky a arătat o metodă care făcea atacul practic.",
+      "detail": "Metoda cerea nume inexistente, mereu altele, așa că atacatorul putea încerca din nou imediat, fără să aștepte expirarea cache-ului.",
+      "tags": [
+        "rețea",
+        "istorie"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0030",
+      "text": "Remediul din 2008 a fost un port sursă aleator la fiecare cerere, care face ghicitul de zeci de mii de ori mai greu. DNSSEC rezolvă problema de fond: răspunsurile vin semnate.",
+      "detail": null,
+      "tags": [
+        "rețea",
+        "apărare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0031",
+      "text": "DoS epuizează o resursă (bandă, CPU, conexiuni) ca serviciul să nu mai răspundă celor legitimi. DDoS face același lucru din mii de surse deodată, de obicei o botnet.",
+      "detail": null,
+      "tags": [
+        "rețea"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0032",
+      "text": "SYN flood trimite multe SYN-uri și nu termină handshake-ul TCP. Serverul ține fiecare conexiune pe jumătate deschisă până se umple tabela. SYN cookies codifică starea în numărul de secvență.",
+      "detail": null,
+      "tags": [
+        "rețea"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0033",
+      "text": "Botnet-ul Mirai a infectat camere și routere IoT cu o listă de parole implicite. În octombrie 2016 a lovit furnizorul DNS Dyn și a făcut inaccesibile site-uri mari din SUA.",
+      "detail": null,
+      "tags": [
+        "rețea",
+        "istorie"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0034",
+      "text": "La amplificare, atacatorul trimite cereri mici cu IP-ul sursă al victimei unor servere UDP care răspund mult mai mult. Prin memcached, GitHub a primit 1,35 Tbps în februarie 2018.",
+      "detail": "CISA estimează factori de până la 54 pentru DNS, 556 pentru NTP și până la 51.000 pentru memcached.",
+      "tags": [
+        "rețea"
+      ],
+      "source": "CISA, alerta TA14-017A",
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0035",
+      "text": "BCP 38 cere rețelelor să filtreze pachetele cu IP sursă care nu le aparține. Fără sursă falsificată, atacurile prin reflexie nu mai funcționează.",
+      "detail": null,
+      "tags": [
+        "rețea",
+        "apărare"
+      ],
+      "source": "RFC 2827 (BCP 38)",
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0036",
+      "text": "SQL injection apare când aplicația lipește textul utilizatorului direct într-o comandă SQL. O ghilimea închide șirul, iar restul input-ului devine cod executat de baza de date.",
+      "detail": null,
+      "tags": [
+        "web"
+      ],
+      "source": "OWASP Top 10 (2021)",
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0037",
+      "text": "Clasicul ' OR '1'='1' -- face condiția WHERE mereu adevărată și transformă restul interogării în comentariu: login fără parolă.",
+      "detail": null,
+      "tags": [
+        "web"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0038",
+      "text": "Remediul e interogarea parametrizată (prepared statement): comanda și datele pleacă separat, iar baza de date nu tratează datele ca SQL. Escaparea manuală e fragilă.",
+      "detail": null,
+      "tags": [
+        "web",
+        "apărare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0039",
+      "text": "Injection, care cuprinde SQL injection și XSS, e categoria A03 în OWASP Top 10 din 2021. În ediția din 2017 era pe primul loc.",
+      "detail": null,
+      "tags": [
+        "web"
+      ],
+      "source": "OWASP Top 10 (2021)",
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0040",
+      "text": "Cross-Site Scripting (XSS) face un site să trimită în browserul victimei JavaScript scris de atacator. Scriptul rulează cu drepturile site-ului: citește pagina, trimite cereri, fură date.",
+      "detail": null,
+      "tags": [
+        "web"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0041",
+      "text": "Stored XSS stă în baza de date, de exemplu într-un comentariu, și lovește pe oricine îl vede. Reflected XSS vine dintr-un link cu parametru. DOM-based XSS apare doar în JavaScript-ul paginii.",
+      "detail": null,
+      "tags": [
+        "web"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0042",
+      "text": "Viermele Samy (2005) a folosit un XSS stocat pe MySpace și i-a adus autorului peste un milion de „prieteni” în mai puțin de o zi.",
+      "detail": "Fiecare profil vizitat copia scriptul pe profilul vizitatorului: un vierme care trăia numai în browser.",
+      "tags": [
+        "web",
+        "istorie"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0043",
+      "text": "Apărarea: codifici ieșirea după context (HTML, atribut, JavaScript), folosești textContent în loc de innerHTML și adaugi un Content-Security-Policy care blochează scripturile inline.",
+      "detail": null,
+      "tags": [
+        "web",
+        "apărare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0044",
+      "text": "CSRF face browserul victimei să trimită o cerere către un site unde ea e deja autentificată. Browserul atașează singur cookie-ul, iar serverul crede că cererea e voită.",
+      "detail": null,
+      "tags": [
+        "web"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0045",
+      "text": "Apărarea clasică e un token CSRF imprevizibil în fiecare formular, pe care un site străin nu-l poate citi. Cookie-urile SameSite nu sunt trimise în cererile pornite de pe alt site.",
+      "detail": null,
+      "tags": [
+        "web",
+        "apărare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0046",
+      "text": "Din 2020, Chrome tratează cookie-urile fără atribut SameSite ca SameSite=Lax: nu mai sunt trimise la cereri POST venite de pe alt site.",
+      "detail": "Lax permite încă navigarea obișnuită prin link (GET), deci o acțiune cu efect nu trebuie făcută niciodată prin GET.",
+      "tags": [
+        "web",
+        "apărare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0047",
+      "text": "Command injection apare când aplicația construiește o comandă de shell din input. Caractere ca ; | && sau $( ) îi permit atacatorului să-și adauge propriile comenzi.",
+      "detail": null,
+      "tags": [
+        "web"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0048",
+      "text": "Remediul: nu treci prin shell. Apelezi programul direct, cu argumentele într-o listă separată, și accepți doar valori dintr-o listă permisă (allowlist).",
+      "detail": null,
+      "tags": [
+        "web",
+        "apărare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0049",
+      "text": "Shellshock (2014) era un bug în Bash: o variabilă de mediu care conținea o funcție urmată de comenzi executa acele comenzi. Serverele web care puneau antete HTTP în variabile de mediu erau expuse.",
+      "detail": null,
+      "tags": [
+        "web",
+        "istorie"
+      ],
+      "source": "CVE-2014-6271",
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0050",
+      "text": "Un buffer overflow scrie mai multe date decât încap într-o zonă de memorie și suprascrie ce urmează. Pe stivă, poate înlocui adresa de întoarcere a funcției.",
+      "detail": null,
+      "tags": [
+        "memorie"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0051",
+      "text": "Când funcția se termină, procesorul sare la adresa suprascrisă, adică unde a ales atacatorul. Articolul „Smashing the Stack for Fun and Profit” (1996) a popularizat tehnica.",
+      "detail": null,
+      "tags": [
+        "memorie",
+        "istorie"
+      ],
+      "source": "Aleph One, Phrack 49",
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0052",
+      "text": "Apărările se adună: stack canary (o santinelă verificată la ieșire), DEP/NX (stiva nu se execută), ASLR (adrese aleatoare). Limbajele memory-safe, ca Rust, elimină clasa de bug.",
+      "detail": null,
+      "tags": [
+        "memorie",
+        "apărare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0053",
+      "text": "Heartbleed (2014) era opusul: o citire peste margine în OpenSSL. Serverul trimitea înapoi până la 64 KB din memoria lui, cu chei private și parole cu tot.",
+      "detail": null,
+      "tags": [
+        "memorie",
+        "istorie"
+      ],
+      "source": "CVE-2014-0160",
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0054",
+      "text": "Broken Access Control e pe locul 1 în OWASP Top 10 din 2021: utilizatorul poate face ce n-ar trebui, de la a citi datele altuia până la funcții de administrator.",
+      "detail": null,
+      "tags": [
+        "web"
+      ],
+      "source": "OWASP Top 10 (2021)",
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0055",
+      "text": "IDOR (Insecure Direct Object Reference): schimbi /facturi/1044 în /facturi/1043 și primești factura altcuiva, pentru că serverul verifică doar că ești logat, nu și că obiectul e al tău.",
+      "detail": null,
+      "tags": [
+        "web"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0056",
+      "text": "Autorizarea se verifică pe server, la fiecare cerere, cu „deny by default”. Un buton ascuns în interfață nu protejează nimic.",
+      "detail": null,
+      "tags": [
+        "web",
+        "apărare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0057",
+      "text": "După login, serverul te recunoaște după un ID de sesiune, de obicei într-un cookie. Cine fură ID-ul devine tu, fără parolă și fără MFA.",
+      "detail": null,
+      "tags": [
+        "web"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0058",
+      "text": "Firesheep (2010) era o extensie de Firefox care prelua cu un clic sesiunile Facebook sau Twitter de pe un Wi-Fi deschis. A grăbit trecerea marilor site-uri la HTTPS peste tot.",
+      "detail": null,
+      "tags": [
+        "web",
+        "istorie"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0059",
+      "text": "Cookie-ul de sesiune se marchează HttpOnly (JavaScript nu-l citește), Secure (doar prin HTTPS) și SameSite. ID-ul se regenerează la login, contra session fixation.",
+      "detail": "Session fixation: atacatorul îți impune un ID cunoscut de el înainte de login; dacă ID-ul nu se schimbă, după login îl folosește.",
+      "tags": [
+        "web",
+        "apărare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0060",
+      "text": "SSRF (Server-Side Request Forgery) păcălește serverul să facă o cerere spre o adresă aleasă de atacator, de regulă una internă, la care atacatorul nu ajunge direct.",
+      "detail": "Are o categorie proprie, A10, în OWASP Top 10 din 2021.",
+      "tags": [
+        "web",
+        "cloud"
+      ],
+      "source": "OWASP Top 10 (2021)",
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0061",
+      "text": "În cloud, ținta clasică e serviciul de metadate de la 169.254.169.254, care poate da credențiale temporare. Breșa Capital One din 2019 a pornit de la un SSRF.",
+      "detail": null,
+      "tags": [
+        "cloud",
+        "istorie"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0062",
+      "text": "AWS IMDSv2 cere întâi un token obținut cu PUT, pe care un SSRF obișnuit, prin GET, nu-l poate obține. În rest: allowlist de destinații și blocarea adreselor interne.",
+      "detail": null,
+      "tags": [
+        "cloud",
+        "apărare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0063",
+      "text": "Configurarea greșită lasă deschis un sistem sigur în principiu: parole implicite, porturi de administrare expuse, listarea directoarelor, mesaje de eroare detaliate.",
+      "detail": "E categoria A05 în OWASP Top 10 din 2021.",
+      "tags": [
+        "configurare"
+      ],
+      "source": "OWASP Top 10 (2021)",
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0064",
+      "text": "Spațiile de stocare cloud lăsate publice au expus de multe ori milioane de înregistrări. Nu e nevoie de exploit: datele sunt pur și simplu accesibile.",
+      "detail": null,
+      "tags": [
+        "configurare",
+        "cloud"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0065",
+      "text": "Remediul e întărirea (hardening): dezactivezi ce nu folosești, schimbi valorile implicite și aplici aceeași configurare verificată, automat, pe toate mediile.",
+      "detail": null,
+      "tags": [
+        "configurare",
+        "apărare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0066",
+      "text": "Log4Shell (CVE-2021-44228, decembrie 2021): biblioteca Java Log4j interpreta în mesajele scrise în log expresii ca ${jndi:ldap://…} și încărca cod de la distanță. Scor CVSS: 10.",
+      "detail": "Era de ajuns ca un câmp controlat de atacator, de exemplu User-Agent, să ajungă în log.",
+      "tags": [
+        "componente",
+        "istorie"
+      ],
+      "source": "CVE-2021-44228",
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0067",
+      "text": "În atacul SolarWinds, descoperit în decembrie 2020, atacatorii au strecurat cod în actualizarea semnată a produsului Orion, descărcată apoi de circa 18.000 de clienți.",
+      "detail": null,
+      "tags": [
+        "componente",
+        "istorie"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0068",
+      "text": "Equifax (2017) a pierdut datele a circa 147 de milioane de oameni printr-o vulnerabilitate Apache Struts pentru care patch-ul exista de aproximativ două luni.",
+      "detail": null,
+      "tags": [
+        "componente",
+        "istorie"
+      ],
+      "source": "CVE-2017-5638",
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0069",
+      "text": "Apărarea: inventarul dependențelor (SBOM), actualizări rapide, verificarea semnăturilor și versiuni fixate. Nu poți repara o bibliotecă despre care nu știi că o ai.",
+      "detail": null,
+      "tags": [
+        "componente",
+        "apărare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0070",
+      "text": "Un zero-day e o vulnerabilitate necunoscută producătorului: el a avut „zero zile” ca s-o repare. Nu există patch, iar semnăturile antivirus nu o recunosc.",
+      "detail": null,
+      "tags": [
+        "concepte"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0071",
+      "text": "Stuxnet, descoperit în 2010, a folosit patru vulnerabilități zero-day din Windows ca să ajungă la centrifugele de îmbogățire a uraniului din Iran.",
+      "detail": null,
+      "tags": [
+        "istorie"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0072",
+      "text": "Multe atacuri reușite nu folosesc zero-day-uri, ci vulnerabilități cunoscute și nepatch-uite (n-day). Fereastra dintre publicarea patch-ului și instalarea lui e cea mai periculoasă.",
+      "detail": "Odată publicat, patch-ul arată exact ce s-a reparat, iar exploit-urile apar uneori în câteva zile.",
+      "tags": [
+        "concepte"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0073",
+      "text": "Contra zero-day-urilor ajută apărarea în adâncime: segmentare, privilegii minime, detecție după comportament. Exploit-ul reușește, dar atacatorul nu ajunge departe.",
+      "detail": null,
+      "tags": [
+        "apărare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0074",
+      "text": "Escaladarea de privilegii transformă un cont obișnuit în administrator sau root: prin bug-uri în kernel, servicii care rulează ca SYSTEM, un sudo prea larg sau fișiere SUID.",
+      "detail": null,
+      "tags": [
+        "sistem"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0075",
+      "text": "Pass-the-hash: pe Windows, cu NTLM, hash-ul parolei ajunge pentru autentificare. Unelte ca Mimikatz îl extrag din memorie, iar atacatorul trece de la o mașină la alta (mișcare laterală).",
+      "detail": null,
+      "tags": [
+        "sistem"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0076",
+      "text": "Principiul privilegiului minim: fiecare cont are doar drepturile de care are nevoie. Un admin de domeniu care se loghează pe stații obișnuite lasă acolo exact hash-ul care deschide toată rețeaua.",
+      "detail": null,
+      "tags": [
+        "sistem",
+        "apărare"
+      ],
+      "source": null,
+      "quote": false
+    }
+  ]
+}

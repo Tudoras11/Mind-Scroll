@@ -1,0 +1,1238 @@
+{
+  "questions": [
+    {
+      "id": "securitate-cibernetica-q-0001",
+      "type": "mcq",
+      "prompt": "Ce parte a triadei CIA lovește în primul rând un atac DDoS?",
+      "options": [
+        "Confidențialitatea",
+        "Integritatea",
+        "Disponibilitatea",
+        "Autentificarea"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "DDoS nu fură și nu modifică date; face serviciul indisponibil.",
+      "factIds": [
+        "securitate-cibernetica-f-0001",
+        "securitate-cibernetica-f-0031"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "securitate-cibernetica-q-0002",
+      "type": "mcq",
+      "prompt": "O parolă implicită neschimbată pe un router este…",
+      "options": [
+        "o vulnerabilitate",
+        "un exploit",
+        "o amenințare",
+        "un incident"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "E slăbiciunea. Scriptul care o încearcă e exploit-ul, iar cine îl rulează e amenințarea.",
+      "factIds": [
+        "securitate-cibernetica-f-0002"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0003",
+      "type": "fill",
+      "prompt": "Cum se numește identificatorul public al unei vulnerabilități, de forma …-2021-44228?",
+      "answers": [
+        "CVE"
+      ],
+      "explanation": "Common Vulnerabilities and Exposures, întreținut de MITRE.",
+      "factIds": [
+        "securitate-cibernetica-f-0003"
+      ]
+    },
+    {
+      "id": "securitate-cibernetica-q-0004",
+      "type": "order",
+      "prompt": "Pune în ordine primele șase etape din Cyber Kill Chain:",
+      "items": [
+        "Recunoaștere",
+        "Înarmare",
+        "Livrare",
+        "Exploatare",
+        "Instalare",
+        "Comandă și control"
+      ],
+      "explanation": "A șaptea etapă, acțiunile asupra obiectivului, vine după ce atacatorul controlează sistemul.",
+      "factIds": [
+        "securitate-cibernetica-f-0004"
+      ]
+    },
+    {
+      "id": "securitate-cibernetica-q-0005",
+      "type": "mcq",
+      "prompt": "Ce deosebește spear phishing-ul de phishing-ul obișnuit?",
+      "options": [
+        "E trimis prin SMS",
+        "E făcut pe măsură pentru o persoană, cu detalii reale",
+        "Are mereu un atașament",
+        "Vine doar de la adrese interne"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Atacatorul face întâi recunoaștere și folosește nume și contexte reale.",
+      "factIds": [
+        "securitate-cibernetica-f-0006"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0006",
+      "type": "mcq",
+      "prompt": "De ce o cheie FIDO2 rezistă unei pagini false care retransmite totul în timp real, iar un cod SMS nu?",
+      "options": [
+        "Cheia are baterie criptată",
+        "Semnătura e legată de domeniul real și nu e valabilă pe domeniul fals",
+        "Codul SMS expiră prea târziu",
+        "Cheia nu folosește internetul"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Browserul îi dă cheii domeniul vizitat; pe domeniul fals, semnătura nu e acceptată de site-ul real.",
+      "factIds": [
+        "securitate-cibernetica-f-0008"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "securitate-cibernetica-q-0007",
+      "type": "mcq",
+      "prompt": "„Contul se închide în 24 de ore, confirmă acum” folosește în principal pârghia…",
+      "options": [
+        "urgenței",
+        "curiozității",
+        "reciprocității",
+        "dovezii sociale"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Termenul scurt te împinge să acționezi înainte să verifici.",
+      "factIds": [
+        "securitate-cibernetica-f-0007"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "securitate-cibernetica-q-0008",
+      "type": "mcq",
+      "prompt": "Care e diferența esențială dintre un vierme și un virus?",
+      "options": [
+        "Viermele se răspândește singur prin rețea, fără acțiunea omului",
+        "Viermele criptează fișiere",
+        "Virusul nu poate șterge date",
+        "Viermele există doar pe Linux"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Virusul are nevoie ca cineva să ruleze gazda; viermele caută singur ținte noi.",
+      "factIds": [
+        "securitate-cibernetica-f-0009"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0009",
+      "type": "fill",
+      "prompt": "Ce tip de malware se deghizează într-un program util pe care victima îl instalează singură?",
+      "answers": [
+        "troian",
+        "troianul",
+        "trojan",
+        "Trojan horse",
+        "cal troian"
+      ],
+      "explanation": "Ca la Troia: victima trage singură calul înăuntru.",
+      "factIds": [
+        "securitate-cibernetica-f-0011"
+      ]
+    },
+    {
+      "id": "securitate-cibernetica-q-0010",
+      "type": "fill",
+      "prompt": "În ce an a fost lansat viermele Morris?",
+      "answers": [
+        "1988"
+      ],
+      "explanation": "Noiembrie 1988, pe internetul de atunci, de câteva zeci de mii de mașini.",
+      "factIds": [
+        "securitate-cibernetica-f-0010"
+      ]
+    },
+    {
+      "id": "securitate-cibernetica-q-0011",
+      "type": "mcq",
+      "prompt": "Ce vede un utilizator Windows, cu setările implicite, când primește „factura.pdf.exe”?",
+      "options": [
+        "factura.pdf.exe",
+        "factura.pdf",
+        "factura.exe",
+        "factura"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Extensia cunoscută .exe e ascunsă, deci rămâne vizibil doar „.pdf”.",
+      "factIds": [
+        "securitate-cibernetica-f-0012"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "securitate-cibernetica-q-0012",
+      "type": "mcq",
+      "prompt": "Ce înseamnă dubla extorcare la ransomware?",
+      "options": [
+        "Răscumpărarea se cere în două monede",
+        "Datele sunt furate înainte de criptare, iar atacatorii amenință că le publică",
+        "Fișierele sunt criptate de două ori",
+        "Sunt atacate două firme deodată"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Chiar dacă ai backup, rămâne amenințarea publicării.",
+      "factIds": [
+        "securitate-cibernetica-f-0013"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0013",
+      "type": "fill",
+      "prompt": "Ce protocol Windows a exploatat WannaCry, prin EternalBlue?",
+      "answers": [
+        "SMB",
+        "SMBv1",
+        "SMB v1",
+        "SMB1"
+      ],
+      "explanation": "Partajarea de fișiere SMBv1; patch-ul era MS17-010.",
+      "factIds": [
+        "securitate-cibernetica-f-0014"
+      ]
+    },
+    {
+      "id": "securitate-cibernetica-q-0014",
+      "type": "mcq",
+      "prompt": "De ce un backup pe un disc conectat permanent nu te apără de ransomware?",
+      "options": [
+        "E prea lent",
+        "Ransomware-ul îl vede și îl criptează și pe el",
+        "Nu păstrează fișiere mari",
+        "Backup-ul șterge originalele"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "De aceea regula 3-2-1 cere o copie offline sau imutabilă.",
+      "factIds": [
+        "securitate-cibernetica-f-0015"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0015",
+      "type": "order",
+      "prompt": "Pune în ordine un atac ransomware modern:",
+      "items": [
+        "Acces inițial, de exemplu prin phishing",
+        "Escaladare și mișcare laterală",
+        "Exfiltrarea datelor",
+        "Criptarea fișierelor",
+        "Nota de răscumpărare"
+      ],
+      "explanation": "Datele sunt furate înainte de criptare: după criptare, atacatorul ar fi deja descoperit.",
+      "factIds": [
+        "securitate-cibernetica-f-0013"
+      ]
+    },
+    {
+      "id": "securitate-cibernetica-q-0016",
+      "type": "mcq",
+      "prompt": "Ce e credential stuffing?",
+      "options": [
+        "Încercarea tuturor combinațiilor",
+        "Folosirea perechilor e-mail–parolă scurse de pe alt site",
+        "O parolă comună încercată pe multe conturi",
+        "Furtul cookie-ului de sesiune"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Merge pentru că parolele se refolosesc de la un site la altul.",
+      "factIds": [
+        "securitate-cibernetica-f-0017"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0017",
+      "type": "mcq",
+      "prompt": "Atacatorul încearcă „Primavara2024!” pe 500 de conturi, câte o dată pe fiecare. Cum se numește atacul?",
+      "options": [
+        "Brute force",
+        "Password spraying",
+        "Credential stuffing",
+        "Rainbow table"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "O parolă, multe conturi: nu atinge pragul de blocare al niciunui cont.",
+      "factIds": [
+        "securitate-cibernetica-f-0018"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0018",
+      "type": "fill",
+      "prompt": "Cum se numește valoarea aleatoare, unică pentru fiecare utilizator, adăugată parolei înainte de hash?",
+      "answers": [
+        "salt",
+        "salt-ul",
+        "sare"
+      ],
+      "explanation": "Salt-ul face ca două parole identice să aibă hash-uri diferite.",
+      "factIds": [
+        "securitate-cibernetica-f-0019"
+      ]
+    },
+    {
+      "id": "securitate-cibernetica-q-0019",
+      "type": "mcq",
+      "prompt": "Ce NU recomandă NIST SP 800-63B?",
+      "options": [
+        "Verificarea contra listelor de parole compromise",
+        "Schimbarea forțată a parolei la fiecare 90 de zile",
+        "Parole lungi",
+        "Acceptarea a cel puțin 64 de caractere"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Schimbarea periodică forțată duce la parole previzibile; se schimbă doar la semne de compromitere.",
+      "factIds": [
+        "securitate-cibernetica-f-0020"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "securitate-cibernetica-q-0020",
+      "type": "mcq",
+      "prompt": "De ce se folosește bcrypt sau Argon2, nu SHA-256 simplu, pentru parole?",
+      "options": [
+        "Dau hash-uri mai scurte",
+        "Sunt intenționat lente, deci fiecare încercare costă mult",
+        "Pot fi decriptate de admin",
+        "Nu au nevoie de salt"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Lentoarea nu deranjează un login, dar înmulțește costul unui atac offline cu milioane.",
+      "factIds": [
+        "securitate-cibernetica-f-0019",
+        "securitate-cibernetica-f-0016"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0021",
+      "type": "mcq",
+      "prompt": "De ce funcționează ARP spoofing?",
+      "options": [
+        "ARP e criptat slab",
+        "ARP nu are autentificare: orice stație poate anunța orice asociere IP–MAC",
+        "Switch-urile copiază tot traficul",
+        "Routerul acceptă o singură stație"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Stațiile cred orice răspuns ARP, chiar și unul necerut.",
+      "factIds": [
+        "securitate-cibernetica-f-0022"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0022",
+      "type": "order",
+      "prompt": "Pune în ordine un ARP spoofing între Ioana și router:",
+      "items": [
+        "Mallory îi spune PC-ului că IP-ul routerului e la MAC-ul lui",
+        "Mallory îi spune routerului că IP-ul Ioanei e la MAC-ul lui",
+        "PC-ul Ioanei trimite traficul la Mallory",
+        "Mallory citește traficul și îl trimite mai departe la router"
+      ],
+      "explanation": "Otrăvește ambele tabele ARP, apoi stă la mijloc și retrimite, ca nimeni să nu observe.",
+      "factIds": [
+        "securitate-cibernetica-f-0022",
+        "securitate-cibernetica-f-0021"
+      ]
+    },
+    {
+      "id": "securitate-cibernetica-q-0023",
+      "type": "fill",
+      "prompt": "Ce funcție de pe switch-urile Cisco aruncă răspunsurile ARP care nu se potrivesc cu tabela DHCP snooping?",
+      "answers": [
+        "Dynamic ARP Inspection",
+        "DAI"
+      ],
+      "explanation": "DAI compară fiecare răspuns ARP cu perechile IP–MAC învățate prin DHCP snooping.",
+      "factIds": [
+        "securitate-cibernetica-f-0023"
+      ]
+    },
+    {
+      "id": "securitate-cibernetica-q-0024",
+      "type": "mcq",
+      "prompt": "Ce împiedică HSTS?",
+      "options": [
+        "Retrogradarea conexiunii la HTTP",
+        "Atacurile DDoS",
+        "Ghicirea parolelor",
+        "XSS-ul stocat"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Browserul ține minte că domeniul merge doar pe HTTPS și nu mai încearcă HTTP.",
+      "factIds": [
+        "securitate-cibernetica-f-0024"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0025",
+      "type": "mcq",
+      "prompt": "Ce cadre Wi-Fi trimite atacatorul ca să-și deconecteze victimele de la rețeaua reală?",
+      "options": [
+        "Beacon",
+        "Deautentificare",
+        "Probe request",
+        "ACK"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Fără 802.11w, cadrele de deautentificare pot fi falsificate de oricine.",
+      "factIds": [
+        "securitate-cibernetica-f-0026"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0026",
+      "type": "fill",
+      "prompt": "Ce standard, obligatoriu în WPA3, protejează cadrele de management Wi-Fi?",
+      "answers": [
+        "802.11w",
+        "PMF"
+      ],
+      "explanation": "Protected Management Frames: cadrele de deautentificare devin verificabile.",
+      "factIds": [
+        "securitate-cibernetica-f-0026"
+      ]
+    },
+    {
+      "id": "securitate-cibernetica-q-0027",
+      "type": "mcq",
+      "prompt": "Într-o rețea WPA2-Personal, cine poate ridica un evil twin perfect credibil?",
+      "options": [
+        "Doar producătorul routerului",
+        "Oricine știe parola rețelei",
+        "Nimeni, WPA2 nu permite",
+        "Doar cine are acces fizic la router"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Cu PSK, clientul nu are cum să deosebească două puncte de acces care știu aceeași parolă.",
+      "factIds": [
+        "securitate-cibernetica-f-0027",
+        "securitate-cibernetica-f-0025"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "securitate-cibernetica-q-0028",
+      "type": "mcq",
+      "prompt": "La DNS cache poisoning, ce trebuia să ghicească atacatorul înainte de remediile din 2008?",
+      "options": [
+        "Parola resolver-ului",
+        "ID-ul de 16 biți al cererii",
+        "Adresa MAC a resolver-ului",
+        "Cheia DNSSEC"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Cu portul sursă fix, rămâneau doar 65.536 de ID-uri posibile.",
+      "factIds": [
+        "securitate-cibernetica-f-0029"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0029",
+      "type": "mcq",
+      "prompt": "Ce aduce DNSSEC?",
+      "options": [
+        "Criptează cererile DNS",
+        "Semnează răspunsurile, ca să poată fi verificate",
+        "Ascunde numele căutate",
+        "Accelerează rezolvarea"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "DNSSEC garantează autenticitatea, nu confidențialitatea.",
+      "factIds": [
+        "securitate-cibernetica-f-0030"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0030",
+      "type": "fill",
+      "prompt": "Cine a arătat în 2008 un atac practic de otrăvire a cache-ului DNS?",
+      "answers": [
+        "Kaminsky",
+        "Dan Kaminsky"
+      ],
+      "explanation": "Dan Kaminsky a coordonat atunci un patch simultan la toți marii producători.",
+      "factIds": [
+        "securitate-cibernetica-f-0029"
+      ]
+    },
+    {
+      "id": "securitate-cibernetica-q-0031",
+      "type": "order",
+      "prompt": "Pune în ordine handshake-ul TCP pe care SYN flood îl lasă neterminat:",
+      "items": [
+        "SYN",
+        "SYN-ACK",
+        "ACK"
+      ],
+      "explanation": "Atacatorul nu trimite niciodată ACK-ul final, iar serverul așteaptă.",
+      "factIds": [
+        "securitate-cibernetica-f-0032"
+      ]
+    },
+    {
+      "id": "securitate-cibernetica-q-0032",
+      "type": "mcq",
+      "prompt": "Ce face SYN cookies?",
+      "options": [
+        "Blochează IP-urile care trimit SYN",
+        "Codifică starea conexiunii în numărul de secvență, fără memorie pe server",
+        "Cere un CAPTCHA",
+        "Mărește tabela de conexiuni"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Serverul își amintește conexiunea abia când primește ACK-ul corect.",
+      "factIds": [
+        "securitate-cibernetica-f-0032"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "securitate-cibernetica-q-0033",
+      "type": "mcq",
+      "prompt": "De ce amplificarea folosește protocoale UDP, ca DNS, NTP sau memcached?",
+      "options": [
+        "UDP e mai rapid",
+        "UDP nu are handshake, deci IP-ul sursă falsificat nu e verificat",
+        "TCP e criptat",
+        "UDP folosește porturi mici"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Serverul răspunde direct la IP-ul scris în pachet, adică la victimă.",
+      "factIds": [
+        "securitate-cibernetica-f-0034"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0034",
+      "type": "fill",
+      "prompt": "Ce botnet IoT a lovit furnizorul DNS Dyn în 2016?",
+      "answers": [
+        "Mirai"
+      ],
+      "explanation": "Mirai intra pe camere și routere cu parole implicite.",
+      "factIds": [
+        "securitate-cibernetica-f-0033"
+      ]
+    },
+    {
+      "id": "securitate-cibernetica-q-0035",
+      "type": "mcq",
+      "prompt": "Ce cere BCP 38?",
+      "options": [
+        "Filtrarea pachetelor cu IP sursă care nu aparține rețelei",
+        "Criptarea DNS",
+        "Blocarea UDP",
+        "Limitarea traficului la 1 Gbps"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Fără IP-uri sursă falsificate, reflexia nu mai poate ținti victima.",
+      "factIds": [
+        "securitate-cibernetica-f-0035"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0036",
+      "type": "mcq",
+      "prompt": "Ce face input-ul ' OR '1'='1' -- în câmpul de utilizator al unei interogări construite prin concatenare?",
+      "options": [
+        "Dă o eroare și atât",
+        "Face condiția mereu adevărată și comentează restul, inclusiv verificarea parolei",
+        "Șterge tabela",
+        "Criptează parola"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ghilimeaua închide șirul, OR adaugă o condiție adevărată, iar -- anulează restul.",
+      "factIds": [
+        "securitate-cibernetica-f-0037",
+        "securitate-cibernetica-f-0036"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0037",
+      "type": "mcq",
+      "prompt": "Care e remediul corect pentru SQL injection?",
+      "options": [
+        "Escaparea manuală a ghilimelelor",
+        "Interogări parametrizate (prepared statements)",
+        "Ascunderea mesajelor de eroare",
+        "Un firewall de aplicații web"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Doar separarea comenzii de date elimină cauza; restul sunt plase de siguranță.",
+      "factIds": [
+        "securitate-cibernetica-f-0038"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0038",
+      "type": "fill",
+      "prompt": "Pe ce loc era Injection în OWASP Top 10 din 2017?",
+      "answers": [
+        "1",
+        "primul",
+        "locul 1",
+        "1."
+      ],
+      "explanation": "Era primul; în 2021 a coborât pe locul 3 (A03).",
+      "factIds": [
+        "securitate-cibernetica-f-0039"
+      ]
+    },
+    {
+      "id": "securitate-cibernetica-q-0039",
+      "type": "mcq",
+      "prompt": "Un comentariu cu script, salvat în baza de date și arătat tuturor vizitatorilor, e…",
+      "options": [
+        "Reflected XSS",
+        "Stored XSS",
+        "DOM-based XSS",
+        "CSRF"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Stă pe server și lovește pe oricine deschide pagina.",
+      "factIds": [
+        "securitate-cibernetica-f-0041"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0040",
+      "type": "mcq",
+      "prompt": "Ce proprietate DOM afișează textul fără să-l interpreteze ca HTML?",
+      "options": [
+        "innerHTML",
+        "textContent",
+        "outerHTML",
+        "insertAdjacentHTML"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "textContent pune textul ca text: <script> apare pe ecran, nu rulează.",
+      "factIds": [
+        "securitate-cibernetica-f-0043"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0041",
+      "type": "fill",
+      "prompt": "Ce antet HTTP poate bloca scripturile inline? (prescurtat CSP)",
+      "answers": [
+        "Content-Security-Policy",
+        "CSP",
+        "Content Security Policy"
+      ],
+      "explanation": "Content-Security-Policy spune browserului ce surse de script are voie să ruleze.",
+      "factIds": [
+        "securitate-cibernetica-f-0043"
+      ]
+    },
+    {
+      "id": "securitate-cibernetica-q-0042",
+      "type": "mcq",
+      "prompt": "Ce a făcut viermele Samy pe MySpace?",
+      "options": [
+        "A criptat profilurile",
+        "S-a copiat prin XSS stocat din profil în profil",
+        "A ghicit parole",
+        "A atacat serverele cu DDoS"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Trăia numai în browser: fiecare vizitator infecta propriul profil.",
+      "factIds": [
+        "securitate-cibernetica-f-0042"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0043",
+      "type": "mcq",
+      "prompt": "De ce funcționează CSRF?",
+      "options": [
+        "Atacatorul fură parola",
+        "Browserul atașează singur cookie-ul site-ului la o cerere pornită din altă pagină",
+        "Serverul nu are HTTPS",
+        "Victima rulează un troian"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Atacatorul nu vede răspunsul, dar nici n-are nevoie: acțiunea s-a executat.",
+      "factIds": [
+        "securitate-cibernetica-f-0044"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0044",
+      "type": "mcq",
+      "prompt": "Ce face SameSite=Lax cu un formular POST trimis de pe alt site?",
+      "options": [
+        "Trimite cookie-ul",
+        "Nu trimite cookie-ul",
+        "Blochează pagina",
+        "Șterge cookie-ul"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Lax trimite cookie-ul doar la navigarea de nivel superior cu GET.",
+      "factIds": [
+        "securitate-cibernetica-f-0046",
+        "securitate-cibernetica-f-0045"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0045",
+      "type": "mcq",
+      "prompt": "Aplicația rulează „ping -c 1 ” + host. Ce input execută o comandă în plus?",
+      "options": [
+        "192.0.2.7",
+        "example.org",
+        "192.0.2.7; cat /etc/passwd",
+        "::1"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "; încheie comanda ping și începe una nouă, rulată cu drepturile aplicației.",
+      "factIds": [
+        "securitate-cibernetica-f-0047"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "securitate-cibernetica-q-0046",
+      "type": "fill",
+      "prompt": "Cum s-a numit vulnerabilitatea din Bash descoperită în 2014?",
+      "answers": [
+        "Shellshock"
+      ],
+      "explanation": "CVE-2014-6271 și cele înrudite.",
+      "factIds": [
+        "securitate-cibernetica-f-0049"
+      ]
+    },
+    {
+      "id": "securitate-cibernetica-q-0047",
+      "type": "mcq",
+      "prompt": "Care e remediul de bază pentru command injection?",
+      "options": [
+        "Filtrezi caracterul ;",
+        "Apelezi programul direct, fără shell, cu argumentele într-o listă",
+        "Rulezi aplicația ca root",
+        "Ascunzi erorile"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Fără shell, ; și | sunt simple caractere într-un argument.",
+      "factIds": [
+        "securitate-cibernetica-f-0048"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0048",
+      "type": "order",
+      "prompt": "Pune în ordine un buffer overflow clasic pe stivă:",
+      "items": [
+        "Programul copiază input-ul fără să verifice lungimea",
+        "Datele trec de marginea buffer-ului",
+        "Adresa de întoarcere e suprascrisă",
+        "Funcția se termină și sare la adresa aleasă de atacator"
+      ],
+      "explanation": "Saltul are loc abia la întoarcerea din funcție.",
+      "factIds": [
+        "securitate-cibernetica-f-0050",
+        "securitate-cibernetica-f-0051"
+      ]
+    },
+    {
+      "id": "securitate-cibernetica-q-0049",
+      "type": "mcq",
+      "prompt": "Ce face un stack canary?",
+      "options": [
+        "Face stiva neexecutabilă",
+        "Pune o santinelă verificată înainte de întoarcere; dacă s-a schimbat, programul se oprește",
+        "Mută adresele aleator",
+        "Criptează stiva"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Un overflow care ajunge la adresa de întoarcere trece mai întâi peste canary.",
+      "factIds": [
+        "securitate-cibernetica-f-0052"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0050",
+      "type": "fill",
+      "prompt": "Cum s-a numit vulnerabilitatea OpenSSL din 2014, o citire peste margine?",
+      "answers": [
+        "Heartbleed"
+      ],
+      "explanation": "Serverul trimitea până la 64 KB din memorie.",
+      "factIds": [
+        "securitate-cibernetica-f-0053"
+      ]
+    },
+    {
+      "id": "securitate-cibernetica-q-0051",
+      "type": "mcq",
+      "prompt": "Ce face ASLR?",
+      "options": [
+        "Așază aleator stiva, heap-ul și bibliotecile, ca atacatorul să nu știe unde să sară",
+        "Verifică lungimea input-ului",
+        "Interzice executarea stivei",
+        "Criptează adresele de întoarcere"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Address Space Layout Randomization: adresele diferă la fiecare pornire.",
+      "factIds": [
+        "securitate-cibernetica-f-0052"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0052",
+      "type": "mcq",
+      "prompt": "Ești logat și schimbi /facturi/1044 în /facturi/1043. Primești factura altui client. Ce lipsește pe server?",
+      "options": [
+        "Autentificarea",
+        "Verificarea că obiectul îți aparține (autorizarea)",
+        "HTTPS",
+        "Limitarea numărului de cereri"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Autentificarea spune cine ești; autorizarea, ce ai voie să vezi.",
+      "factIds": [
+        "securitate-cibernetica-f-0055"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0053",
+      "type": "fill",
+      "prompt": "Ce categorie e pe locul 1 în OWASP Top 10 din 2021?",
+      "answers": [
+        "Broken Access Control",
+        "broken access control",
+        "controlul accesului"
+      ],
+      "explanation": "A01: Broken Access Control.",
+      "factIds": [
+        "securitate-cibernetica-f-0054"
+      ]
+    },
+    {
+      "id": "securitate-cibernetica-q-0054",
+      "type": "mcq",
+      "prompt": "Butonul „Șterge utilizator” e ascuns pentru cei care nu sunt admin. E suficient?",
+      "options": [
+        "Da, nu-l pot apăsa",
+        "Nu, cererea poate fi trimisă direct; serverul trebuie să verifice rolul",
+        "Da, dacă pagina folosește HTTPS",
+        "Da, dacă butonul e și dezactivat"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Autorizarea se face pe server, la fiecare cerere.",
+      "factIds": [
+        "securitate-cibernetica-f-0056"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0055",
+      "type": "mcq",
+      "prompt": "Ce atribut de cookie împiedică JavaScript-ul, inclusiv un XSS, să citească ID-ul de sesiune?",
+      "options": [
+        "Secure",
+        "HttpOnly",
+        "SameSite",
+        "Path"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "HttpOnly ascunde cookie-ul de document.cookie.",
+      "factIds": [
+        "securitate-cibernetica-f-0059"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0056",
+      "type": "mcq",
+      "prompt": "De ce se regenerează ID-ul de sesiune la login?",
+      "options": [
+        "Ca să fie mai scurt",
+        "Contra session fixation: un ID impus dinainte de atacator devine inutil",
+        "Ca să meargă pe mobil",
+        "Pentru performanță"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "ID-ul de dinainte de login nu trebuie să rămână valabil după.",
+      "factIds": [
+        "securitate-cibernetica-f-0059"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0057",
+      "type": "fill",
+      "prompt": "Ce extensie Firefox din 2010 prelua sesiuni de pe Wi-Fi deschis?",
+      "answers": [
+        "Firesheep"
+      ],
+      "explanation": "A arătat oricui cât de ușor se fură un cookie trimis pe HTTP.",
+      "factIds": [
+        "securitate-cibernetica-f-0058"
+      ]
+    },
+    {
+      "id": "securitate-cibernetica-q-0058",
+      "type": "fill",
+      "prompt": "La ce adresă IP stă serviciul de metadate în AWS?",
+      "answers": [
+        "169.254.169.254"
+      ],
+      "explanation": "O adresă link-local, accesibilă doar din interiorul mașinii.",
+      "factIds": [
+        "securitate-cibernetica-f-0061"
+      ]
+    },
+    {
+      "id": "securitate-cibernetica-q-0059",
+      "type": "mcq",
+      "prompt": "De ce IMDSv2 oprește un SSRF obișnuit?",
+      "options": [
+        "Cere întâi un token obținut cu PUT, trimis apoi într-un antet",
+        "Are parolă",
+        "Merge doar prin HTTPS",
+        "Răspunde doar pe IPv6"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Un SSRF tipic poate doar să facă un GET la un URL, fără metode sau antete alese.",
+      "factIds": [
+        "securitate-cibernetica-f-0062"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "securitate-cibernetica-q-0060",
+      "type": "order",
+      "prompt": "Pune în ordine atacul SSRF asupra magazinului:",
+      "items": [
+        "Mallory trimite url=http://169.254.169.254/… funcției de previzualizare",
+        "Serverul cere adresa internă",
+        "Serviciul de metadate întoarce credențiale temporare",
+        "Mallory folosește credențialele pe stocarea din cloud"
+      ],
+      "explanation": "Serverul e păcălit să ceară în numele atacatorului.",
+      "factIds": [
+        "securitate-cibernetica-f-0060",
+        "securitate-cibernetica-f-0061"
+      ]
+    },
+    {
+      "id": "securitate-cibernetica-q-0061",
+      "type": "mcq",
+      "prompt": "Care dintre acestea e o configurare greșită, nu un bug de cod?",
+      "options": [
+        "Un buffer overflow în parser",
+        "Consola de administrare expusă pe internet cu admin/admin",
+        "O condiție de cursă în kernel",
+        "Un SQL injection"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Software-ul e în regulă; felul în care a fost lăsat nu e.",
+      "factIds": [
+        "securitate-cibernetica-f-0063"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0062",
+      "type": "mcq",
+      "prompt": "Ce înseamnă hardening?",
+      "options": [
+        "Reducerea suprafeței de atac: dezactivezi ce nu folosești, schimbi valorile implicite",
+        "Un firewall mai scump",
+        "Criptarea discului",
+        "Un test de penetrare"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Fiecare serviciu oprit e o ușă în minus.",
+      "factIds": [
+        "securitate-cibernetica-f-0065"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0063",
+      "type": "mcq",
+      "prompt": "Ce exploit e necesar ca să citești un spațiu de stocare cloud lăsat public?",
+      "options": [
+        "Un zero-day",
+        "Niciunul: datele sunt accesibile direct",
+        "Un SQL injection",
+        "Un buffer overflow"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "E o configurare greșită: accesul e permis explicit.",
+      "factIds": [
+        "securitate-cibernetica-f-0064"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "securitate-cibernetica-q-0064",
+      "type": "fill",
+      "prompt": "Cum a fost numită vulnerabilitatea CVE-2021-44228 din Log4j?",
+      "answers": [
+        "Log4Shell"
+      ],
+      "explanation": "Scor CVSS 10: execuție de cod de la distanță printr-un simplu mesaj de log.",
+      "factIds": [
+        "securitate-cibernetica-f-0066"
+      ]
+    },
+    {
+      "id": "securitate-cibernetica-q-0065",
+      "type": "mcq",
+      "prompt": "Ce a făcut atacul SolarWinds atât de greu de detectat?",
+      "options": [
+        "Codul rău a venit într-o actualizare semnată, chiar de la furnizor",
+        "A folosit un zero-day în Windows",
+        "A criptat totul",
+        "A venit prin e-mail"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Clienții au instalat singuri, în bună-credință, actualizarea compromisă.",
+      "factIds": [
+        "securitate-cibernetica-f-0067"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0066",
+      "type": "fill",
+      "prompt": "Cum se numește inventarul componentelor software ale unui produs? (4 litere)",
+      "answers": [
+        "SBOM"
+      ],
+      "explanation": "Software Bill of Materials.",
+      "factIds": [
+        "securitate-cibernetica-f-0069"
+      ]
+    },
+    {
+      "id": "securitate-cibernetica-q-0067",
+      "type": "mcq",
+      "prompt": "De ce se numește „zero-day”?",
+      "options": [
+        "Atacul durează o zi",
+        "Producătorul a avut zero zile ca s-o repare",
+        "E descoperită în prima zi a lunii",
+        "Exploit-ul se șterge după o zi"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Atacul începe înainte ca producătorul să știe de problemă.",
+      "factIds": [
+        "securitate-cibernetica-f-0070"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "securitate-cibernetica-q-0068",
+      "type": "fill",
+      "prompt": "Ce armă cibernetică, descoperită în 2010, a folosit patru zero-day-uri Windows contra centrifugelor iraniene?",
+      "answers": [
+        "Stuxnet"
+      ],
+      "explanation": "A țintit controlerele industriale Siemens.",
+      "factIds": [
+        "securitate-cibernetica-f-0071"
+      ]
+    },
+    {
+      "id": "securitate-cibernetica-q-0069",
+      "type": "mcq",
+      "prompt": "Equifax a fost spart în 2017 prin Apache Struts. De ce e un exemplu de n-day, nu de zero-day?",
+      "options": [
+        "Patch-ul exista de circa două luni",
+        "Atacatorii erau angajați",
+        "Nu exista CVE",
+        "Struts nu e open source"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Vulnerabilitatea era publică și reparată; lipsea doar actualizarea.",
+      "factIds": [
+        "securitate-cibernetica-f-0068",
+        "securitate-cibernetica-f-0072"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0070",
+      "type": "mcq",
+      "prompt": "Ce e pass-the-hash?",
+      "options": [
+        "Spargerea hash-ului cu un GPU",
+        "Folosirea directă a hash-ului NTLM pentru autentificare, fără parola în clar",
+        "Trimiterea hash-ului prin e-mail",
+        "Un hash fără salt"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Hash-ul NTLM e echivalent cu parola: nu mai trebuie spart.",
+      "factIds": [
+        "securitate-cibernetica-f-0075"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "securitate-cibernetica-q-0071",
+      "type": "mcq",
+      "prompt": "Ce principiu ar fi oprit cel mai devreme drumul de pe stația Ioanei spre controlerul de domeniu?",
+      "options": [
+        "Privilegiul minim: adminii nu se loghează cu contul de domeniu pe stații obișnuite",
+        "Parole mai lungi pentru clienți",
+        "HTTPS",
+        "Backup 3-2-1"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Fără hash de admin pe stația compromisă, mișcarea laterală se oprește acolo.",
+      "factIds": [
+        "securitate-cibernetica-f-0076"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "securitate-cibernetica-q-0072",
+      "type": "fill",
+      "prompt": "Ce unealtă extrage parole și hash-uri din memoria Windows și e folosită la pass-the-hash?",
+      "answers": [
+        "Mimikatz"
+      ],
+      "explanation": "Scrisă de Benjamin Delpy; folosită de atacatori și de pentesteri.",
+      "factIds": [
+        "securitate-cibernetica-f-0075"
+      ]
+    }
+  ]
+}

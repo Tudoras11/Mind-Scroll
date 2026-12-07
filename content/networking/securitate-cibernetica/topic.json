@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "securitate-cibernetica",
+  "domainId": "networking",
+  "title": "Vulnerabilități și atacuri",
+  "subtitle": "Securitate cibernetică",
+  "emoji": "🛡️",
+  "order": 3,
+  "theme": {
+    "palette": {
+      "primary": "#FC8181",
+      "accent": "#F6E05E",
+      "background": "#0F1115",
+      "surface": "#171A21",
+      "onBackground": "#E6E8EE",
+      "onSurface": "#E6E8EE"
+    },
+    "font": "mono",
+    "background": {
+      "key": "terminal-packets",
+      "speed": 1.2,
+      "density": 1.0
+    },
+    "particle": "bits"
+  },
+  "attribution": [
+    "OWASP Top 10 (2021)",
+    "MITRE ATT&CK",
+    "NIST SP 800-63B – Digital Identity Guidelines",
+    "CISA – UDP-Based Amplification Attacks (TA14-017A)",
+    "Lockheed Martin – Cyber Kill Chain"
+  ]
+}
