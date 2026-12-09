@@ -30,6 +30,12 @@
       "name": "Știință",
       "emoji": "🔬",
       "order": 5
+    },
+    {
+      "id": "tehnologie",
+      "name": "Tehnologie & AI",
+      "emoji": "🤖",
+      "order": 6
     }
   ]
 }

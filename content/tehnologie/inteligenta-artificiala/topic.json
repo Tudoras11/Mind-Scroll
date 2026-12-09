@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "inteligenta-artificiala",
+  "domainId": "tehnologie",
+  "title": "Inteligența artificială",
+  "subtitle": "LLM-uri, de la token la agent",
+  "emoji": "🧠",
+  "order": 1,
+  "theme": {
+    "palette": {
+      "primary": "#B79CFF",
+      "accent": "#5EEAD4",
+      "background": "#0D0B1A",
+      "surface": "#17132B",
+      "onBackground": "#ECE9F6",
+      "onSurface": "#ECE9F6"
+    },
+    "font": "sans",
+    "background": {
+      "key": "starfield",
+      "speed": 0.8,
+      "density": 1.0
+    },
+    "particle": "sparks"
+  },
+  "attribution": [
+    "Vaswani și alții, „Attention Is All You Need” (2017)",
+    "Ouyang și alții, „Training language models to follow instructions with human feedback” (2022)",
+    "Lewis și alții, „Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks” (2020)",
+    "Kwon și alții, „Efficient Memory Management for LLM Serving with PagedAttention” (2023)"
+  ]
+}
