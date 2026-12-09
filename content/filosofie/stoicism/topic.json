@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "stoicism",
+  "domainId": "filosofie",
+  "title": "Stoicismul",
+  "subtitle": "Zenon, Seneca, Epictet, Marcus Aurelius",
+  "emoji": "🏛️",
+  "order": 6,
+  "theme": {
+    "palette": {
+      "primary": "#7A3B22",
+      "accent": "#B08A4A",
+      "background": "#F2ECE1",
+      "surface": "#FAF7F1",
+      "onBackground": "#26221D",
+      "onSurface": "#26221D"
+    },
+    "font": "serif-renaissance",
+    "background": {
+      "key": "parchment",
+      "speed": 0.7,
+      "density": 1.0
+    },
+    "particle": "dust"
+  },
+  "attribution": [
+    "Epictet, «Manualul» și «Diatribele», notate de Arrian (sec. II)",
+    "Seneca, «Scrisori către Lucilius» și «Despre mânie» (sec. I)",
+    "Marcus Aurelius, «Către sine» (c. 170–180)",
+    "Diogenes Laertios, «Viețile filosofilor», cartea a VII-a (sec. III)"
+  ]
+}

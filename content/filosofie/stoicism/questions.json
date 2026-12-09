@@ -1,0 +1,852 @@
+{
+  "questions": [
+    {
+      "id": "stoicism-q-0001",
+      "type": "mcq",
+      "prompt": "De unde vine numele „stoicism”?",
+      "options": [
+        "De la porticul pictat din agora Atenei, unde preda Zenon",
+        "De la cuvântul grecesc pentru răbdare",
+        "De la insula Stoa, unde s-a născut Zenon",
+        "De la numele primului elev al lui Zenon"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Stoa Poikile era un loc public; filosofia se făcea acolo în văzul tuturor.",
+      "difficulty": 1,
+      "factIds": [
+        "stoicism-f-0002"
+      ]
+    },
+    {
+      "id": "stoicism-q-0002",
+      "type": "fill",
+      "prompt": "Cine a întemeiat școala stoică, pe la 300 î.Hr.? (numele)",
+      "answers": [
+        "Zenon",
+        "Zenon din Citium",
+        "Zeno",
+        "Zenon din Kition"
+      ],
+      "hint": "venea din Cipru",
+      "explanation": "Negustor naufragiat, devenit filosof la Atena.",
+      "factIds": [
+        "stoicism-f-0001",
+        "stoicism-f-0003"
+      ]
+    },
+    {
+      "id": "stoicism-q-0003",
+      "type": "mcq",
+      "prompt": "Pe ce filosof i l-a arătat librarul lui Zenon, după anecdotă?",
+      "options": [
+        "Pe cinicul Crates",
+        "Pe Platon",
+        "Pe Aristotel",
+        "Pe Epicur"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "De la cinici, stoicii au moștenit ideea că virtutea ajunge pentru fericire.",
+      "difficulty": 2,
+      "factIds": [
+        "stoicism-f-0003",
+        "stoicism-f-0004"
+      ]
+    },
+    {
+      "id": "stoicism-q-0004",
+      "type": "mcq",
+      "prompt": "De ce stoicismul cunoscut azi e mai ales cel roman?",
+      "options": [
+        "Pentru că de la stoicii greci au rămas doar fragmente",
+        "Pentru că grecii nu scriau filosofie",
+        "Pentru că romanii au interzis textele grecești",
+        "Pentru că stoicismul a apărut la Roma"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Zenon și Chrysippos ne sunt cunoscuți din citate la Cicero, Plutarh sau Diogenes Laertios.",
+      "difficulty": 2,
+      "factIds": [
+        "stoicism-f-0005"
+      ]
+    },
+    {
+      "id": "stoicism-q-0005",
+      "type": "order",
+      "prompt": "Pune în ordine cronologică:",
+      "items": [
+        "Zenon începe să predea la Stoa",
+        "Ambasada filosofilor la Roma",
+        "Moartea lui Cato la Utica",
+        "Moartea lui Seneca",
+        "Marcus Aurelius devine împărat"
+      ],
+      "explanation": "Pe la 300 î.Hr., 155 î.Hr., 46 î.Hr., 65 d.Hr., 161 d.Hr.",
+      "factIds": [
+        "stoicism-f-0001",
+        "stoicism-f-0009",
+        "stoicism-f-0011",
+        "stoicism-f-0045",
+        "stoicism-f-0053"
+      ]
+    },
+    {
+      "id": "stoicism-q-0006",
+      "type": "mcq",
+      "prompt": "Cine a dat doctrinei stoice forma ei sistematică?",
+      "options": [
+        "Chrysippos",
+        "Cleanthes",
+        "Panaitios",
+        "Epictet"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Peste 700 de lucrări, după Diogenes Laertios, toate pierdute.",
+      "difficulty": 2,
+      "factIds": [
+        "stoicism-f-0008"
+      ]
+    },
+    {
+      "id": "stoicism-q-0007",
+      "type": "fill",
+      "prompt": "Ce operă a lui Cleanthes s-a păstrat întreagă? „Imnul către …” (un nume)",
+      "answers": [
+        "Zeus"
+      ],
+      "explanation": "O rugăciune către rațiunea care conduce lumea.",
+      "factIds": [
+        "stoicism-f-0007"
+      ]
+    },
+    {
+      "id": "stoicism-q-0008",
+      "type": "mcq",
+      "prompt": "Ce a schimbat Panaitios în doctrină, pentru publicul roman?",
+      "options": [
+        "A pus accentul pe omul care progresează, nu pe înțeleptul perfect",
+        "A renunțat la ideea de virtute",
+        "A introdus plăcerea ca scop al vieții",
+        "A mutat școala la Alexandria"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cicero l-a folosit în „Despre îndatoriri”.",
+      "difficulty": 3,
+      "factIds": [
+        "stoicism-f-0010"
+      ]
+    },
+    {
+      "id": "stoicism-q-0009",
+      "type": "mcq",
+      "prompt": "În livada filosofiei stoice, ce e etica?",
+      "options": [
+        "Rodul",
+        "Gardul",
+        "Pământul cu pomii",
+        "Grădinarul"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Logica protejează, fizica susține, etica e ce culegi.",
+      "difficulty": 2,
+      "factIds": [
+        "stoicism-f-0012"
+      ]
+    },
+    {
+      "id": "stoicism-q-0010",
+      "type": "mcq",
+      "prompt": "Ce e logosul, pentru stoici?",
+      "options": [
+        "Rațiunea divină care străbate și ordonează lumea",
+        "Un zeu care stă în afara lumii",
+        "Arta de a vorbi frumos",
+        "Numele școlii lor"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Zeul, natura, destinul și providența sunt nume pentru același principiu.",
+      "difficulty": 2,
+      "factIds": [
+        "stoicism-f-0013"
+      ]
+    },
+    {
+      "id": "stoicism-q-0011",
+      "type": "fill",
+      "prompt": "Cum se numește amestecul de foc și aer care ține laolaltă materia, în fizica stoică? (un cuvânt)",
+      "answers": [
+        "pneuma"
+      ],
+      "explanation": "Fizica stoică e materialistă: până și sufletul e un corp.",
+      "factIds": [
+        "stoicism-f-0014"
+      ]
+    },
+    {
+      "id": "stoicism-q-0012",
+      "type": "mcq",
+      "prompt": "Ce ilustrează cilindrul lui Chrysippos?",
+      "options": [
+        "Faptele ne provoacă, dar răspunsul ține de caracterul nostru",
+        "Lumea se rotește în jurul Pământului",
+        "Totul e întâmplare",
+        "Virtutea se câștigă prin repetiție"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "O formă timpurie de compatibilism între destin și răspundere.",
+      "difficulty": 3,
+      "factIds": [
+        "stoicism-f-0016"
+      ]
+    },
+    {
+      "id": "stoicism-q-0013",
+      "type": "mcq",
+      "prompt": "Ce e ekpyrosis?",
+      "options": [
+        "Conflagrația periodică după care lumea renaște identică",
+        "Starea de liniște a înțeleptului",
+        "Exercițiul de seară al lui Seneca",
+        "Exilul filosofilor din Roma"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ciclul se repetă la nesfârșit; Panaitios s-a îndoit de el.",
+      "difficulty": 2,
+      "factIds": [
+        "stoicism-f-0015"
+      ]
+    },
+    {
+      "id": "stoicism-q-0014",
+      "type": "mcq",
+      "prompt": "Ce face câinele legat de căruță, în imaginea stoică a destinului?",
+      "options": [
+        "Merge oricum; înțeleptul alege să meargă de bunăvoie",
+        "Rupe lanțul și scapă",
+        "Oprește căruța dacă trage destul",
+        "Se culcă și e lăsat în urmă"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Destinul se împlinește oricum; libertatea stă în felul în care îl primești.",
+      "difficulty": 2,
+      "factIds": [
+        "stoicism-f-0017"
+      ]
+    },
+    {
+      "id": "stoicism-q-0015",
+      "type": "mcq",
+      "prompt": "Care e, pentru stoici, singurul bun?",
+      "options": [
+        "Virtutea",
+        "Plăcerea",
+        "Sănătatea",
+        "Prietenia"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Restul pot fi folosite și bine, și rău, deci nu sunt bune în sine.",
+      "difficulty": 1,
+      "factIds": [
+        "stoicism-f-0019"
+      ]
+    },
+    {
+      "id": "stoicism-q-0016",
+      "type": "mcq",
+      "prompt": "Care NU e una dintre cele patru virtuți stoice?",
+      "options": [
+        "Credința",
+        "Curajul",
+        "Dreptatea",
+        "Cumpătarea"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cele patru sunt înțelepciunea, curajul, dreptatea și cumpătarea; lista vine de la Platon.",
+      "difficulty": 1,
+      "factIds": [
+        "stoicism-f-0020"
+      ]
+    },
+    {
+      "id": "stoicism-q-0017",
+      "type": "mcq",
+      "prompt": "Cum socotesc stoicii sănătatea?",
+      "options": [
+        "Un indiferent preferat",
+        "Un bun, ca virtutea",
+        "Un rău, pentru că leagă de trup",
+        "Ceva interzis înțeleptului"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "E firesc s-o alegi, dar fericirea nu depinde de ea.",
+      "difficulty": 2,
+      "factIds": [
+        "stoicism-f-0021"
+      ]
+    },
+    {
+      "id": "stoicism-q-0018",
+      "type": "fill",
+      "prompt": "Cum se numesc lucrurile care nu sunt nici virtute, nici viciu, ca averea sau boala? (un cuvânt)",
+      "answers": [
+        "indiferente",
+        "indiferentele",
+        "indiferent"
+      ],
+      "explanation": "Unele sunt preferate, altele respinse.",
+      "factIds": [
+        "stoicism-f-0021"
+      ]
+    },
+    {
+      "id": "stoicism-q-0019",
+      "type": "mcq",
+      "prompt": "Ce vrea să arate arcașul lui Cicero?",
+      "options": [
+        "Binele stă în felul în care tragi, nu în locul unde ajunge săgeata",
+        "Cine nu nimerește ținta e vinovat",
+        "Trebuie să tragi doar când nu bate vântul",
+        "Ținta e singurul lucru care contează"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Rezultatul ține și de vânt; efortul bine făcut ține de tine.",
+      "difficulty": 2,
+      "factIds": [
+        "stoicism-f-0022"
+      ]
+    },
+    {
+      "id": "stoicism-q-0020",
+      "type": "mcq",
+      "prompt": "Ce spune paradoxul celui înecat la un cot sub apă?",
+      "options": [
+        "Toate greșelile sunt la fel de grave: virtutea nu are grade",
+        "Cine greșește puțin se poate salva singur",
+        "Înțeleptul nu se poate îneca",
+        "Trebuie să te apropii treptat de virtute"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ori ai virtutea, ori n-o ai; criticii au ironizat ideea.",
+      "difficulty": 3,
+      "factIds": [
+        "stoicism-f-0024"
+      ]
+    },
+    {
+      "id": "stoicism-q-0021",
+      "type": "mcq",
+      "prompt": "Care dintre acestea depinde de tine, după Epictet?",
+      "options": [
+        "Judecata ta despre ce s-a întâmplat",
+        "Reputația ta",
+        "Sănătatea ta",
+        "Funcția pe care o ai"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Judecățile, impulsurile, dorințele și aversiunile sunt ale noastre; restul nu.",
+      "difficulty": 1,
+      "factIds": [
+        "stoicism-f-0026"
+      ]
+    },
+    {
+      "id": "stoicism-q-0022",
+      "type": "fill",
+      "prompt": "Completează: „Nu lucrurile îi tulbură pe oameni, ci … lor despre lucruri.” (un cuvânt)",
+      "answers": [
+        "părerile",
+        "parerile",
+        "judecățile",
+        "opiniile"
+      ],
+      "explanation": "Exemplul lui Epictet: moartea nu l-a speriat pe Socrate.",
+      "factIds": [
+        "stoicism-f-0027"
+      ]
+    },
+    {
+      "id": "stoicism-q-0023",
+      "type": "mcq",
+      "prompt": "Ce e libertatea, pentru Epictet?",
+      "options": [
+        "Să nu vrei ce nu depinde de tine",
+        "Să obții tot ce vrei",
+        "Să nu ai niciun stăpân",
+        "Să trăiești departe de oameni"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Fost sclav, el știa că statutul nu decide libertatea interioară.",
+      "difficulty": 2,
+      "factIds": [
+        "stoicism-f-0030"
+      ]
+    },
+    {
+      "id": "stoicism-q-0024",
+      "type": "mcq",
+      "prompt": "Ce spune Epictet despre cana spartă?",
+      "options": [
+        "Amintește-ți ce fel de lucru iubești, ca să nu te tulburi când se strică",
+        "Cumpără cănile cele mai rezistente",
+        "Nu te atașa de nimic și de nimeni",
+        "Cana spartă e un semn rău"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Exercițiul nu cere să iubești mai puțin, ci să nu uiți că lucrurile și oamenii sunt trecători.",
+      "difficulty": 2,
+      "factIds": [
+        "stoicism-f-0029"
+      ]
+    },
+    {
+      "id": "stoicism-q-0025",
+      "type": "mcq",
+      "prompt": "Ce sunt pasiunile, ca frica și mânia, pentru stoici?",
+      "options": [
+        "Judecăți greșite despre ce e bine și rău",
+        "Forțe ale trupului pe care nu le poți controla",
+        "Semne trimise de zei",
+        "Emoții sănătoase, de cultivat"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Fiind judecăți, pot fi corectate: terapia stoică seamănă cu medicina.",
+      "difficulty": 2,
+      "factIds": [
+        "stoicism-f-0031"
+      ]
+    },
+    {
+      "id": "stoicism-q-0026",
+      "type": "order",
+      "prompt": "Pune în ordine pașii prin care o impresie devine pasiune:",
+      "items": [
+        "Apare impresia „m-a jignit”",
+        "Îi dai asentimentul",
+        "Mânia pune stăpânire pe tine"
+      ],
+      "explanation": "Doar pasul al doilea depinde de tine: acolo poți opri totul.",
+      "factIds": [
+        "stoicism-f-0032"
+      ]
+    },
+    {
+      "id": "stoicism-q-0027",
+      "type": "mcq",
+      "prompt": "Ce pasiune privește un rău viitor?",
+      "options": [
+        "Frica",
+        "Suferința",
+        "Pofta",
+        "Plăcerea"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Suferința: rău prezent; pofta: bine viitor; plăcerea: bine prezent.",
+      "difficulty": 2,
+      "factIds": [
+        "stoicism-f-0033"
+      ]
+    },
+    {
+      "id": "stoicism-q-0028",
+      "type": "mcq",
+      "prompt": "Care e adevărul despre „emoțiile bune” (eupatheiai)?",
+      "options": [
+        "Înțeleptul are bucurie, prudență și voință rațională, dar nicio pereche bună a suferinței",
+        "Înțeleptul nu simte nimic",
+        "Toate pasiunile au o pereche bună",
+        "Sunt emoțiile pe care le au doar zeii"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Înțeleptul nu are un rău prezent, deci nici suferință.",
+      "difficulty": 3,
+      "factIds": [
+        "stoicism-f-0034"
+      ]
+    },
+    {
+      "id": "stoicism-q-0029",
+      "type": "mcq",
+      "prompt": "De ce tresărirea la un tunet nu e o pasiune, după Seneca?",
+      "options": [
+        "Pentru că vine fără acordul tău",
+        "Pentru că tunetul e un semn divin",
+        "Pentru că durează prea puțin ca să conteze",
+        "Pentru că doar înțelepții tresar"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "„Primele mișcări” le are și înțeleptul; pasiunea începe odată cu asentimentul.",
+      "difficulty": 2,
+      "factIds": [
+        "stoicism-f-0035"
+      ]
+    },
+    {
+      "id": "stoicism-q-0030",
+      "type": "mcq",
+      "prompt": "Care e leacul principal al mâniei, după Seneca?",
+      "options": [
+        "Amânarea",
+        "Exercițiul fizic",
+        "Pedeapsa rapidă",
+        "Vinul"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Lași primul impuls să slăbească; mânia e o nebunie scurtă.",
+      "difficulty": 2,
+      "factIds": [
+        "stoicism-f-0036"
+      ]
+    },
+    {
+      "id": "stoicism-q-0031",
+      "type": "fill",
+      "prompt": "Cum se numește exercițiul de a-ți imagina dinainte nenorociri posibile? „Premeditatio …” (un cuvânt latinesc)",
+      "answers": [
+        "malorum"
+      ],
+      "explanation": "Ce ai anticipat lovește mai slab.",
+      "factIds": [
+        "stoicism-f-0037"
+      ]
+    },
+    {
+      "id": "stoicism-q-0032",
+      "type": "mcq",
+      "prompt": "De la cine spune Seneca că a luat obiceiul examenului de seară?",
+      "options": [
+        "De la filosoful Sextius",
+        "De la Socrate",
+        "De la Nero",
+        "De la Chrysippos"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Pitagoreicii aveau și ei un obicei asemănător.",
+      "difficulty": 3,
+      "factIds": [
+        "stoicism-f-0039"
+      ]
+    },
+    {
+      "id": "stoicism-q-0033",
+      "type": "mcq",
+      "prompt": "Unde a fost exilat Seneca de Claudius?",
+      "options": [
+        "În Corsica",
+        "În Sicilia",
+        "La Tomis",
+        "În Egipt"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Opt ani, din 41 până în 49, când l-a rechemat Agrippina.",
+      "difficulty": 2,
+      "factIds": [
+        "stoicism-f-0043"
+      ]
+    },
+    {
+      "id": "stoicism-q-0034",
+      "type": "fill",
+      "prompt": "Al cui preceptor a devenit Seneca după exil? (numele)",
+      "answers": [
+        "Nero",
+        "Neron"
+      ],
+      "explanation": "Primii ani ai lui Nero au trecut drept buni; apoi Seneca s-a retras.",
+      "factIds": [
+        "stoicism-f-0043",
+        "stoicism-f-0044"
+      ]
+    },
+    {
+      "id": "stoicism-q-0035",
+      "type": "mcq",
+      "prompt": "De ce a murit Seneca?",
+      "options": [
+        "Nero i-a ordonat să se sinucidă, după conspirația lui Piso",
+        "A murit în exil, în Corsica",
+        "A căzut în luptă",
+        "A murit de bătrânețe, la Corduba"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Tacit descrie o moarte lentă, după modelul lui Socrate.",
+      "difficulty": 1,
+      "factIds": [
+        "stoicism-f-0045"
+      ]
+    },
+    {
+      "id": "stoicism-q-0036",
+      "type": "mcq",
+      "prompt": "Ce susține Seneca în „Despre scurtimea vieții”?",
+      "options": [
+        "Viața nu e scurtă; o facem scurtă risipind-o",
+        "Viața e prea scurtă pentru filosofie",
+        "Trebuie să trăiești cât mai multe plăceri",
+        "Doar înțeleptul trăiește mult"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ocupațiile, ambițiile și plăcerile ne fură timpul.",
+      "difficulty": 1,
+      "factIds": [
+        "stoicism-f-0047"
+      ]
+    },
+    {
+      "id": "stoicism-q-0037",
+      "type": "mcq",
+      "prompt": "Cum a fost Epictet în tinerețe?",
+      "options": [
+        "Sclav",
+        "Senator",
+        "Soldat",
+        "Negustor"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Stăpânul lui, Epafrodit, era un libert de la curtea lui Nero.",
+      "difficulty": 1,
+      "factIds": [
+        "stoicism-f-0049"
+      ]
+    },
+    {
+      "id": "stoicism-q-0038",
+      "type": "mcq",
+      "prompt": "Cine a notat lecțiile lui Epictet?",
+      "options": [
+        "Elevul lui, Arrian",
+        "Marcus Aurelius",
+        "Seneca",
+        "Epictet însuși"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Epictet n-a scris nimic; avem „Diatribele” și „Manualul” prin Arrian.",
+      "difficulty": 2,
+      "factIds": [
+        "stoicism-f-0050",
+        "stoicism-f-0051"
+      ]
+    },
+    {
+      "id": "stoicism-q-0039",
+      "type": "fill",
+      "prompt": "În ce oraș și-a deschis Epictet școala după expulzarea din Roma? (numele)",
+      "answers": [
+        "Nicopolis",
+        "Nikopolis",
+        "Nicopole"
+      ],
+      "explanation": "În vestul Greciei, pe la 89–92.",
+      "factIds": [
+        "stoicism-f-0050"
+      ]
+    },
+    {
+      "id": "stoicism-q-0040",
+      "type": "mcq",
+      "prompt": "Ce susținea Musonius Rufus despre femei?",
+      "options": [
+        "Trebuie să studieze filosofia la fel ca bărbații",
+        "Nu pot fi virtuoase",
+        "Trebuie să rămână departe de școli",
+        "Pot studia doar retorica"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Aceeași rațiune, aceleași virtuți: o poziție rară la Roma.",
+      "difficulty": 2,
+      "factIds": [
+        "stoicism-f-0052"
+      ]
+    },
+    {
+      "id": "stoicism-q-0041",
+      "type": "mcq",
+      "prompt": "În ce limbă și-a scris Marcus Aurelius notițele „Către sine”?",
+      "options": [
+        "În greacă",
+        "În latină",
+        "În aramaică",
+        "În egipteană"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Greaca era limba filosofiei; notițele nu erau pentru public.",
+      "difficulty": 2,
+      "factIds": [
+        "stoicism-f-0054"
+      ]
+    },
+    {
+      "id": "stoicism-q-0042",
+      "type": "mcq",
+      "prompt": "Ce conține prima carte a Meditațiilor?",
+      "options": [
+        "O listă de mulțumiri către cei de la care a învățat",
+        "Planul războaielor de la Dunăre",
+        "O scrisoare către Senat",
+        "Un tratat de fizică"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "De la bunic, mamă, profesori, Antoninus Pius.",
+      "difficulty": 2,
+      "factIds": [
+        "stoicism-f-0056"
+      ]
+    },
+    {
+      "id": "stoicism-q-0043",
+      "type": "mcq",
+      "prompt": "Ce își spune Marcus Aurelius despre oamenii răuvoitori pe care îi va întâlni?",
+      "options": [
+        "Că sunt rudele lui prin rațiune și greșesc din neștiință",
+        "Că trebuie pedepsiți exemplar",
+        "Că trebuie evitați",
+        "Că sunt trimiși de zei ca să-l încerce"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Mânia n-are loc: greșeala lor vine din neștiință.",
+      "difficulty": 2,
+      "factIds": [
+        "stoicism-f-0055"
+      ]
+    },
+    {
+      "id": "stoicism-q-0044",
+      "type": "mcq",
+      "prompt": "Ce cer cercurile lui Hierocles?",
+      "options": [
+        "Să tragi cercurile spre centru, apropiindu-i pe străini",
+        "Să-ți iubești doar familia",
+        "Să rupi legăturile cu ceilalți",
+        "Să trăiești doar pentru cetate"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ideea de cetățean al lumii, dusă la practică.",
+      "difficulty": 2,
+      "factIds": [
+        "stoicism-f-0057",
+        "stoicism-f-0058"
+      ]
+    },
+    {
+      "id": "stoicism-q-0045",
+      "type": "mcq",
+      "prompt": "Ce formă de terapie modernă îl numește pe Epictet printre precursori?",
+      "options": [
+        "Terapia cognitiv-comportamentală",
+        "Psihanaliza",
+        "Terapia prin muzică",
+        "Hipnoza"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ellis și Beck: emoțiile depind de interpretare.",
+      "difficulty": 1,
+      "factIds": [
+        "stoicism-f-0061"
+      ]
+    },
+    {
+      "id": "stoicism-q-0046",
+      "type": "order",
+      "prompt": "Pune în ordine cronologică receptarea stoicismului:",
+      "items": [
+        "Corespondența falsă Seneca–Pavel",
+        "„Despre constanță” a lui Lipsius",
+        "Prima „Stoic Week”"
+      ],
+      "explanation": "Antichitatea târzie, 1584, 2012.",
+      "factIds": [
+        "stoicism-f-0059",
+        "stoicism-f-0060",
+        "stoicism-f-0063"
+      ]
+    },
+    {
+      "id": "stoicism-q-0047",
+      "type": "mcq",
+      "prompt": "Ce lasă deoparte sensul de azi al cuvântului „stoic”?",
+      "options": [
+        "Logica, fizica și teologia școlii, plus emoțiile bune ale înțeleptului",
+        "Ideea de răbdare",
+        "Ideea de a suporta durerea",
+        "Nimic, e un rezumat fidel"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Stoicii nu erau doar profesori de răbdare.",
+      "difficulty": 2,
+      "factIds": [
+        "stoicism-f-0064",
+        "stoicism-f-0034"
+      ]
+    }
+  ]
+}

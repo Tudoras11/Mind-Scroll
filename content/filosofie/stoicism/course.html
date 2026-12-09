@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stoicismul — cursul</title>
+<style>
+*{box-sizing:border-box}
+html{background:var(--background);color:var(--on-background);font:17px/1.6 var(--font-body,Georgia,serif);-webkit-text-size-adjust:100%}
+html[data-motion="full"]{scroll-behavior:smooth}
+html[data-motion="off"] *{transition:none!important;animation:none!important}
+html[data-motion="reduced"] *{transition-duration:.15s!important}
+body{margin:0;padding:0 16px 24px;overflow-x:hidden}
+main{max-width:840px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display,Georgia,serif);line-height:1.25}
+h1{font-size:30px;margin:24px 0 4px;color:var(--primary)}
+h2{font-size:22px;margin:0 0 12px;color:var(--primary)}
+h3{font-size:18px;margin:20px 0 8px}
+p{margin:0 0 12px}
+.sub{font-size:15px;opacity:.85;margin:0 0 16px}
+a{color:var(--primary)}
+.card{background:var(--surface);color:var(--on-surface);border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:12px;padding:16px;margin:16px 0;box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--accent) 10%,transparent)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.kpi{background:var(--surface);color:var(--on-surface);border-radius:12px;padding:12px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}
+.kpi b{display:block;font-size:26px;color:var(--primary);line-height:1.2}
+.kpi span{font-size:14px;line-height:1.35;display:block}
+button{font:inherit;font-size:15px;color:var(--on-surface);min-height:48px;min-width:48px;padding:0 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 55%,transparent);background:color-mix(in srgb,var(--primary) 6%,var(--surface));cursor:pointer;transition:background .2s,opacity .2s}
+button[aria-pressed="true"]{background:var(--primary);color:var(--surface);border-color:var(--primary)}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.toc a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:24px;background:var(--surface);color:var(--on-surface);text-decoration:none;font-size:15px;border:1px solid color-mix(in srgb,var(--accent) 50%,transparent)}
+section.ch{padding-top:28px;margin-top:12px;border-top:1px solid color-mix(in srgb,var(--on-background) 15%,transparent)}
+.num{font-family:var(--font-mono,monospace);font-size:14px;color:var(--primary);letter-spacing:.05em}
+.note{border-radius:10px;padding:12px 14px;margin:16px 0;font-size:16px}
+.note b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:2px 0}
+.retine{background:color-mix(in srgb,var(--primary) 7%,var(--surface));border-left:4px solid var(--primary);color:var(--on-surface)}
+.retine b{color:var(--primary)}
+.gresit{background:color-mix(in srgb,var(--accent) 22%,var(--surface));border-left:4px solid var(--accent);color:var(--on-surface)}
+.disputat{background:color-mix(in srgb,var(--on-surface) 6%,var(--surface));border-left:4px solid color-mix(in srgb,var(--on-surface) 50%,transparent);color:var(--on-surface)}
+.legend{min-height:130px;font-size:16px;margin:8px 0}
+svg{display:block;width:100%;overflow:visible}
+#hero-svg{overflow:hidden}
+svg text{font-family:var(--font-body,Georgia,serif);font-size:14px;fill:var(--on-surface)}
+.water{fill:color-mix(in srgb,var(--primary) 22%,var(--surface))}
+.wave{stroke:var(--primary);stroke-width:2;fill:none;opacity:.6}
+.land{fill:color-mix(in srgb,var(--accent) 25%,var(--surface));stroke:color-mix(in srgb,var(--accent) 70%,transparent)}
+.dike{fill:var(--primary)}
+.house{fill:var(--surface);stroke:var(--on-surface);stroke-width:1.5}
+.roof{fill:var(--primary)}
+.axis{stroke:color-mix(in srgb,var(--on-surface) 30%,transparent);stroke-width:1.5}
+.cA{stroke:var(--primary);stroke-width:3;fill:none}
+.cB{stroke:var(--accent);stroke-width:3;fill:none;stroke-dasharray:7 5}
+.dim{opacity:.12;transition:opacity .4s}
+.on{opacity:1;transition:opacity .4s}
+.panel{background:color-mix(in srgb,var(--accent) 16%,var(--surface));border-radius:10px;padding:12px;margin-top:10px;font-size:16px;min-height:96px}
+.panel b{color:var(--primary)}
+.states{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.states span{font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--on-surface) 25%,transparent)}
+.states span.cur{background:var(--primary);color:var(--surface);border-color:var(--primary)}
+.states span.was{border-color:var(--primary);color:var(--primary)}
+.ab{display:grid;gap:8px;margin-top:8px}
+.ab div{border-radius:10px;padding:10px 12px;background:color-mix(in srgb,var(--on-surface) 5%,transparent)}
+.ab div.win{background:color-mix(in srgb,var(--accent) 26%,transparent);outline:2px solid var(--primary)}
+.ab h4{margin:0 0 4px;font-size:15px;color:var(--primary)}
+.ab p{margin:0;font-size:15px}
+.meters{display:grid;gap:6px;margin:10px 0}
+.meter{display:grid;grid-template-columns:70px 1fr 36px;gap:8px;align-items:center;font-size:15px}
+.meter i{display:block;height:14px;border-radius:7px;background:color-mix(in srgb,var(--on-surface) 10%,transparent);overflow:hidden}
+.meter i b{display:block;height:100%;background:var(--primary);transform-origin:left;transition:transform .4s}
+.meter.hate i b{background:var(--accent)}
+.argmap{display:grid;gap:8px}
+.argmap button{text-align:left;padding:10px 12px;line-height:1.4}
+.argmap .teza{border-width:2px}
+.argmap .ob{margin-left:16px;border-style:dashed}
+.argmap .rep{margin-left:32px}
+input[type=range]{width:100%;min-height:48px;accent-color:var(--primary)}
+label{display:block;font-size:15px;margin:10px 0 2px}
+.map{display:grid;gap:8px}
+.map a{display:block;padding:12px;border-radius:10px;background:var(--surface);color:var(--on-surface);text-decoration:none;border:1px solid color-mix(in srgb,var(--accent) 50%,transparent)}
+.map a b{color:var(--primary);display:block}
+.map a span{font-size:15px}
+.links{font-size:15px;text-align:center;color:var(--primary);margin:12px 0}
+blockquote{margin:16px 0;padding:8px 16px;border-left:4px solid var(--accent);font-size:20px;font-style:italic}
+#quiz{width:100%;min-height:56px;font-size:18px;background:var(--primary);color:var(--surface);border-color:var(--primary);margin:16px 0}
+ol.src li{margin:0;overflow-wrap:anywhere}
+ol.src a{display:block;min-height:48px;padding:12px 0}
+@media (min-width:600px){.kpis{grid-template-columns:repeat(4,1fr)}.map{grid-template-columns:1fr 1fr}.ab{grid-template-columns:1fr 1fr 1fr}}
+.ring{fill:none;stroke:color-mix(in srgb,var(--on-surface) 30%,transparent);stroke-width:1.5;stroke-dasharray:4 5}
+.core{fill:color-mix(in srgb,var(--primary) 12%,var(--surface));stroke:var(--primary);stroke-width:2}
+.glow{fill:none;stroke:var(--accent);stroke-width:6;opacity:.5}
+.it text{font-size:13px}
+.it.in text{fill:var(--primary);font-weight:bold}
+.star{fill:var(--accent)}
+.zone{font-size:12px;fill:color-mix(in srgb,var(--on-surface) 70%,transparent)}
+.sort{display:grid;gap:8px;margin:10px 0}
+.sort div{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;font-size:15px}
+.sort button{font-size:14px;padding:0 10px}
+.circ{fill:none;stroke:var(--primary);stroke-width:2;transition:opacity .3s}
+.circ.out{stroke:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<h1>Stoicismul</h1>
+<p class="sub">De la Zenon (c. 300 î.Hr.) la Marcus Aurelius (180 d.Hr.). Fericirea depinde de ce faci cu ce ți se întâmplă, nu de ce ți se întâmplă.</p>
+<p>Un negustor naufragiat începe să predea într-un portic din Atena. Cinci secole mai târziu, școala lui are printre elevi un fost sclav și un împărat. Stoicii au construit un sistem întreg, cu logică, fizică și etică, dar au rămas în memorie prin câteva idei practice: ce depinde de tine și ce nu, emoțiile ca judecăți, exercițiile de dimineață și de seară. La final vei ști de ce virtutea e, pentru ei, singurul bun, ce e un „indiferent preferat”, cum se naște o pasiune și cum o oprești, cine au fost Seneca, Epictet și Marcus Aurelius și de ce „stoic” înseamnă azi altceva decât însemna atunci.</p>
+<div class="kpis">
+ <div class="kpi"><b>~300 î.Hr.</b><span>Zenon începe să predea la Stoa</span></div>
+ <div class="kpi"><b>4</b><span>virtuți: înțelepciune, curaj, dreptate, cumpătare</span></div>
+ <div class="kpi"><b>124</b><span>scrisori ale lui Seneca către Lucilius</span></div>
+ <div class="kpi"><b>12</b><span>cărți „Către sine”, scrise de un împărat</span></div>
+</div>
+</header>
+
+<div class="card" id="hero">
+ <div class="num" id="hero-num">Pasul 1 din 6</div>
+ <svg id="hero-svg" height="250" role="img" aria-label="Lucrurile unei zile sunt împărțite în două cercuri: în centru, ce depinde de tine; pe margine, ce nu depinde; apoi scena se vede de sus"></svg>
+ <div class="legend" id="hero-leg" aria-live="polite"></div>
+ <div class="row">
+  <button id="hero-play" type="button">Pauză</button>
+  <button id="hero-next" type="button">Pas următor</button>
+  <button id="hero-restart" type="button">De la capăt</button>
+ </div>
+</div>
+
+<nav class="toc" aria-label="Cuprins">
+ <a href="#c1">1. Porticul</a><a href="#c2">2. Cinci secole</a><a href="#c3">3. Sistemul</a><a href="#c4">4. Virtutea</a><a href="#c5">5. Controlul</a><a href="#c6">6. Emoțiile</a><a href="#c7">7. Exercițiile</a><a href="#c8">8. Trei romani</a><a href="#c9">9. Cetățeanul lumii</a><a href="#arg">Argumente</a><a href="#recap">Recapitulare</a>
+</nav>
+
+<p>Firul cursului: <b>Ioana</b>, o arhitectă din București, are o săptămână grea: o prezentare importantă, un șef dificil, un tren care întârzie. La fiecare capitol, un stoic îi spune cum ar privi el lucrurile.</p>
+
+<section class="ch" id="c1" data-ch="0">
+<div class="num">Capitolul 1</div>
+<h2>Școala s-a născut dintr-un naufragiu și s-a ținut în aer liber.</h2>
+<p>Zenon venea din Citium, în Cipru. După anecdota păstrată de Diogenes Laertios, a ajuns la Atena ca negustor naufragiat, a citit despre Socrate într-o librărie și a întrebat unde găsește asemenea oameni. Librarul i l-a arătat pe Crates, un cinic. Zenon a învățat de la el că virtutea e de ajuns pentru fericire, apoi a plecat pe drumul lui.</p>
+<p>Pe la 300 î.Hr. a început să predea în <b>Stoa Poikile</b>, porticul pictat din agora. Nu era o grădină închisă, ca la Epicur, nici un gimnaziu, ca la Platon: era un loc public, unde oricine putea asculta. De acolo vine numele de „stoici”. Aproape tot ce au scris primii stoici s-a pierdut; îi cunoaștem din citatele altora.</p>
+<div class="note retine" data-fact-ids="stoicism-f-0001 stoicism-f-0002 stoicism-f-0003 stoicism-f-0004 stoicism-f-0005"><b>Reține</b><ul>
+ <li>Zenon din Citium, pe la 300 î.Hr., la Atena.</li>
+ <li>Stoa Poikile: porticul pictat, loc public.</li>
+ <li>Socrate → cinicii → stoicii.</li>
+ <li>De la grecii stoici au rămas doar fragmente.</li></ul></div>
+</section>
+
+<section class="ch" id="c2" data-ch="1">
+<div class="num">Capitolul 2</div>
+<h2>În cinci secole, școala s-a mutat de la Atena la Roma și din sala de curs în viața practică.</h2>
+<p>Istoricii împart școala în trei. <b>Stoa veche</b> construiește sistemul: Zenon, Cleanthes, Chrysippos. <b>Stoa medie</b> îl adaptează pentru aristocrația romană: Panaitios și Poseidonios. <b>Stoa romană</b> îl transformă într-o artă de a trăi: Seneca, Musonius Rufus, Epictet, Marcus Aurelius. Între ei stă Cato cel Tânăr, care n-a scris nimic, dar a devenit modelul stoicului în fapte.</p>
+<div class="card">
+ <h3 style="margin-top:0">Stepper: cronologia școlii</h3>
+ <div class="states" id="tl-states"></div>
+ <div class="panel" id="tl-out" aria-live="polite"></div>
+ <div class="row"><button id="tl-prev" type="button">Înapoi</button><button id="tl-next" type="button">Înainte</button></div>
+</div>
+<div class="note retine" data-fact-ids="stoicism-f-0006 stoicism-f-0007 stoicism-f-0008 stoicism-f-0009 stoicism-f-0010 stoicism-f-0011"><b>Reține</b><ul>
+ <li>Stoa veche, medie și romană.</li>
+ <li>Cleanthes: pugilist, cărător de apă, „Imnul către Zeus”.</li>
+ <li>Chrysippos: sistemul; peste 700 de lucrări, pierdute.</li>
+ <li>155 î.Hr.: filosofii ajung la Roma.</li>
+ <li>Cato la Utica, 46 î.Hr.</li></ul></div>
+</section>
+
+<section class="ch" id="c3" data-ch="2">
+<div class="num">Capitolul 3</div>
+<h2>Etica stoică stă pe o fizică: lumea e rațională, iar tu ești o parte din ea.</h2>
+<p>Filosofia avea trei părți, legate ca o livadă: logica e gardul, fizica e pământul cu pomii, etica e rodul. Azi citim mai ales rodul, dar stoicii n-ar fi despărțit niciodată părțile. Credeau că lumea e un organism viu, străbătut de <b>logos</b>, o rațiune divină care e chiar natura. Totul e corp, totul e legat, totul se petrece după destin.</p>
+<p>Atunci unde mai e libertatea? Chrysippos răspunde cu un <b>cilindru</b>: cine îl împinge îl pornește, dar felul în care se rostogolește ține de forma lui. Când trenul Ioanei întârzie, împingerea vine din afară; nervozitatea sau calmul vin din ea.</p>
+<div class="card">
+ <h3 style="margin-top:0">Comutator: cele trei părți</h3>
+ <div class="row" id="sy-btns"><button type="button" data-k="0" aria-pressed="true">Logica</button><button type="button" data-k="1">Fizica</button><button type="button" data-k="2">Etica</button><button type="button" data-k="3">Cum se leagă</button></div>
+ <div class="panel" id="sy-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="stoicism-f-0012 stoicism-f-0013 stoicism-f-0014 stoicism-f-0015 stoicism-f-0016 stoicism-f-0017"><b>Reține</b><ul>
+ <li>Logică, fizică, etică: gardul, pomii, rodul.</li>
+ <li>Logos = Zeus = natură = destin.</li>
+ <li>Doar corpurile există; pneuma ține totul laolaltă.</li>
+ <li>Ekpyrosis: lumea arde și renaște, la nesfârșit.</li>
+ <li>Cilindrul și câinele legat de căruță: destin și răspundere.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să crezi că stoicii erau fataliști pasivi. Pentru ei, destinul include și acțiunile tale: tocmai efortul tău e una dintre cauze.</div>
+</section>
+
+<section class="ch" id="c4" data-ch="3">
+<div class="num">Capitolul 4</div>
+<h2>Singurul bun e virtutea; tot restul e „indiferent”, chiar dacă unele lucruri merită alese.</h2>
+<p>Scopul vieții e să trăiești în acord cu natura, adică după rațiune. De aici teza care i-a scandalizat pe ceilalți filosofi: <b>virtutea e singurul bun</b> și ajunge pentru fericire. Sănătatea, banii, faima pot fi folosite și bine, și rău, deci nu sunt bune în sine. Sunt <b>indiferente</b>. Unele sunt totuși <b>preferate</b>: e firesc să alegi sănătatea în locul bolii. Doar că fericirea nu depinde de ce obții.</p>
+<p>Cicero dă imaginea arcașului: el face totul ca să țintească bine, dar vântul nu-l ascultă. Binele lui e trasul bine, nu nimeritul. Ioana poate pregăti perfect prezentarea; dacă e aprobată ține și de alții.</p>
+<div class="card">
+ <h3 style="margin-top:0">Tester: ce e fiecare lucru, pentru un stoic?</h3>
+ <div class="row" id="vi-btns"><button type="button" data-k="0">Sănătatea</button><button type="button" data-k="1">Dreptatea</button><button type="button" data-k="2">O avere mare</button><button type="button" data-k="3">Lașitatea</button><button type="button" data-k="4">Durerea</button><button type="button" data-k="5">Promovarea Ioanei</button></div>
+ <div class="panel" id="vi-out" aria-live="polite">Alege un lucru.</div>
+</div>
+<div class="note retine" data-fact-ids="stoicism-f-0018 stoicism-f-0019 stoicism-f-0020 stoicism-f-0021 stoicism-f-0022 stoicism-f-0023 stoicism-f-0024 stoicism-f-0025"><b>Reține</b><ul>
+ <li>A trăi în acord cu natura = după rațiune.</li>
+ <li>Virtutea e singurul bun și ajunge pentru fericire.</li>
+ <li>Patru virtuți, inseparabile.</li>
+ <li>Indiferente preferate și respinse.</li>
+ <li>Arcașul; înțeleptul, aproape imposibil; virtutea nu are grade.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să crezi că stoicul disprețuiește banii sau sănătatea. Le poate căuta liniștit; doar că nu-și pune fericirea în ele.</div>
+</section>
+
+<section class="ch" id="c5" data-ch="4">
+<div class="num">Capitolul 5</div>
+<h2>Epictet împarte totul în două: ce depinde de tine și ce nu.</h2>
+<p>„Manualul” începe cu o împărțire. Depind de tine judecățile, dorințele, aversiunile, impulsurile de a face ceva. Nu depind trupul, averea, reputația, funcțiile, ce fac și ce cred ceilalți. Necazul vine când vrei lucruri din a doua grupă ca și cum ar fi din prima.</p>
+<blockquote>„Nu lucrurile îi tulbură pe oameni, ci părerile lor despre lucruri.”</blockquote>
+<p>Pentru Epictet, fost sclav, asta e libertatea: să nu vrei ce nu depinde de tine. Animația de la început arată exercițiul. Încearcă-l acum pe lista Ioanei de luni.</p>
+<div class="card">
+ <h3 style="margin-top:0">Sortează lista Ioanei</h3>
+ <div class="sort" id="so"></div>
+ <div class="panel" id="so-out" aria-live="polite">Alege pentru fiecare rând.</div>
+</div>
+<div class="note retine" data-fact-ids="stoicism-f-0026 stoicism-f-0027 stoicism-f-0028 stoicism-f-0029 stoicism-f-0030"><b>Reține</b><ul>
+ <li>Depind de noi: judecăți, impulsuri, dorințe, aversiuni.</li>
+ <li>Părerile, nu lucrurile, ne tulbură.</li>
+ <li>Impresia e doar o aparență: verific-o.</li>
+ <li>Cana spartă: amintește-ți ce iubești.</li>
+ <li>Libertatea: să nu vrei ce nu depinde de tine.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să înțelegi „nu depinde de mine” ca „nu mă interesează”. Ioana tot se pregătește pentru prezentare; doar că nu-și leagă liniștea de decizia comisiei.</div>
+</section>
+
+<section class="ch" id="c6" data-ch="5">
+<div class="num">Capitolul 6</div>
+<h2>O emoție e o judecată la care ai consimțit; între impresie și acord ai un spațiu.</h2>
+<p>Pentru stoici, frica, mânia sau pofta sunt <b>judecăți greșite</b>: crezi că ți s-a întâmplat un rău adevărat, când e doar un indiferent. Procesul are doi pași. Apare o <b>impresie</b> („m-a umilit”), care nu depinde de tine. Apoi îi dai sau nu <b>asentimentul</b>. Abia acordul o face pasiune.</p>
+<p>Există patru pasiuni de bază: suferința, frica, pofta și plăcerea excesivă. Înțeleptul nu e de piatră: are bucurie, prudență și voință rațională. Și tresare, roșește, se sperie o clipă, ca oricine. Seneca le numește „primele mișcări”: nu sunt încă pasiuni. Cea mai periculoasă dintre pasiuni e mânia, o nebunie scurtă, iar leacul ei e amânarea.</p>
+<div class="card">
+ <h3 style="margin-top:0">Simulator: colegul o întrerupe pe Ioana în ședință</h3>
+ <p style="font-size:15px">Impresia apare singură: „m-a umilit în fața tuturor”. Ce face Ioana?</p>
+ <div class="row" id="em-btns">
+  <button type="button" data-k="0">Îi dă dreptate impresiei</button><button type="button" data-k="1">Amână și o examinează</button><button type="button" data-k="2">Se întreabă: depinde de mine?</button><button type="button" data-k="3">Ripostează pe loc</button>
+ </div>
+ <div class="meters" id="em-m"></div>
+ <div class="panel" id="em-out" aria-live="polite">Primul val vine oricum: Ioana roșește. E o „primă mișcare”, încă nu o pasiune.</div>
+ <div class="row"><button id="em-reset" type="button">De la capăt</button></div>
+</div>
+<div class="note retine" data-fact-ids="stoicism-f-0031 stoicism-f-0032 stoicism-f-0033 stoicism-f-0034 stoicism-f-0035 stoicism-f-0036"><b>Reține</b><ul>
+ <li>Pasiunile sunt judecăți greșite, deci vindecabile.</li>
+ <li>Impresie → asentiment → pasiune.</li>
+ <li>Suferință, frică, poftă, plăcere excesivă.</li>
+ <li>Emoțiile bune: bucurie, prudență, voință rațională.</li>
+ <li>Primele mișcări nu sunt pasiuni; mânia se tratează prin amânare.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>„Stoic” nu înseamnă fără emoții. Stoicul nu-și suprimă sentimentele: încearcă să nu ajungă la cele care pornesc din judecăți false.</div>
+</section>
+
+<section class="ch" id="c7" data-ch="6">
+<div class="num">Capitolul 7</div>
+<h2>Stoicismul se exersează, ca un sport: dimineața, ziua și seara.</h2>
+<p>Stoicii romani nu se mulțumeau cu teoria. Aveau exerciții precise, pe care le repetau zilnic. Unele pregătesc ziua, altele o recitesc, altele schimbă perspectiva. Urmează-le pe parcursul unei zile a Ioanei.</p>
+<div class="card">
+ <h3 style="margin-top:0">Stepper: o zi stoică</h3>
+ <div class="states" id="dy-states"></div>
+ <div class="panel" id="dy-out" aria-live="polite"></div>
+ <div class="row"><button id="dy-prev" type="button">Înapoi</button><button id="dy-next" type="button">Înainte</button></div>
+</div>
+<div class="note retine" data-fact-ids="stoicism-f-0037 stoicism-f-0038 stoicism-f-0039 stoicism-f-0040 stoicism-f-0041"><b>Reține</b><ul>
+ <li>Premeditatio malorum: răul anticipat lovește mai slab.</li>
+ <li>Câteva zile cu puțin: „de asta mă temeam?”.</li>
+ <li>Examenul de seară, învățat de la Sextius.</li>
+ <li>Privirea de sus; memento mori.</li></ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să crezi că premeditatio malorum înseamnă să te îngrijorezi. Exercițiul e calm și limitat în timp; îngrijorarea e o pasiune, adică exact ce vrea să prevină.</div>
+</section>
+
+<section class="ch" id="c8" data-ch="7">
+<div class="num">Capitolul 8</div>
+<h2>Un senator bogat, un fost sclav și un împărat au spus aproape același lucru.</h2>
+<p>Din toată școala, doar trei romani ne-au lăsat opere întregi, și n-ar putea fi mai diferiți. <b>Seneca</b> a fost preceptorul și consilierul lui Nero, unul dintre cei mai bogați oameni ai Romei. <b>Epictet</b> a fost sclav și n-a scris nimic. <b>Marcus Aurelius</b> a condus imperiul și și-a scris gândurile doar pentru sine. Toți trei învață aceeași lecție: binele și răul stau în judecățile tale.</p>
+<div class="card">
+ <h3 style="margin-top:0">Comparator: cei trei</h3>
+ <div class="row" id="ro-btns"><button type="button" data-k="0" aria-pressed="true">Seneca</button><button type="button" data-k="1">Epictet</button><button type="button" data-k="2">Marcus Aurelius</button></div>
+ <div class="panel" id="ro-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="stoicism-f-0042 stoicism-f-0043 stoicism-f-0044 stoicism-f-0045 stoicism-f-0046 stoicism-f-0047 stoicism-f-0048"><b>Reține: Seneca</b><ul>
+ <li>Corduba; exil în Corsica (41–49); preceptorul lui Nero.</li>
+ <li>124 de scrisori către Lucilius; „Despre scurtimea vieții”.</li>
+ <li>Sinuciderea ordonată de Nero, în 65.</li></ul></div>
+<div class="note retine" data-fact-ids="stoicism-f-0049 stoicism-f-0050 stoicism-f-0051 stoicism-f-0052"><b>Reține: Epictet</b><ul>
+ <li>Sclav, elev al lui Musonius Rufus, eliberat.</li>
+ <li>Expulzat de Domițian; școală la Nicopolis.</li>
+ <li>Arrian: „Diatribele” și „Manualul”.</li></ul></div>
+<div class="note retine" data-fact-ids="stoicism-f-0053 stoicism-f-0054 stoicism-f-0055 stoicism-f-0056"><b>Reține: Marcus Aurelius</b><ul>
+ <li>Împărat 161–180; îl citea pe Epictet.</li>
+ <li>„Către sine”: 12 cărți în greacă, nu pentru public.</li>
+ <li>Prima carte: mulțumiri.</li></ul></div>
+<div class="note disputat"><b>Interpretare disputată</b>Cât de stoic a trăit Seneca e o întrebare veche. Unii văd în el un ipocrit care predica sărăcia din vile; alții, un om care a încercat să limiteze răul unui tiran și a admis deschis că nu e înțelept.</div>
+</section>
+
+<section class="ch" id="c9" data-ch="8">
+<div class="num">Capitolul 9</div>
+<h2>Toți oamenii împart aceeași rațiune, deci aparțin aceleiași cetăți.</h2>
+<p>Dacă logosul străbate lumea și fiecare om are o parte din el, atunci străinul e și el o rudă. Stoicii se numeau <b>cetățeni ai lumii</b>. Hierocles a dat ideii o formă practică: cercuri concentrice, de la tine la familie, rude, concetățeni și omenire. Sarcina e să tragi cercurile spre centru. Marcus Aurelius aplică ideea în fiecare dimineață: oamenii dificili pe care îi va întâlni îi sunt rude.</p>
+<div class="card">
+ <h3 style="margin-top:0">Cercurile lui Hierocles</h3>
+ <label for="hc-r">Cât trage Ioana cercurile spre centru: <b id="hc-v"></b></label>
+ <input id="hc-r" type="range" min="0" max="4" step="1" value="0">
+ <svg id="hc-svg" height="220" aria-hidden="true"></svg>
+ <div class="panel" id="hc-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="stoicism-f-0057 stoicism-f-0058"><b>Reține</b><ul>
+ <li>Kosmopolitai: o singură comunitate a rațiunii.</li>
+ <li>Hierocles: cercurile trase spre centru.</li></ul></div>
+</section>
+
+<section class="ch" id="arg" data-ch="9">
+<div class="num">Aplicat</div>
+<h2>Ajunge virtutea pentru fericire? Argumentul, obiecțiile și viața de după antichitate.</h2>
+<div class="argmap" id="am">
+ <button type="button" class="teza" data-k="0"><b>Teza:</b> virtutea e singurul bun și ajunge pentru fericire.</button>
+ <button type="button" data-k="1"><b>Premisa:</b> un bun adevărat nu poate fi folosit rău.</button>
+ <button type="button" data-k="2"><b>Premisa:</b> sănătatea, banii și faima pot fi folosite rău.</button>
+ <button type="button" class="ob" data-k="3"><b>Obiecția lui Aristotel:</b> un om virtuos torturat nu e fericit.</button>
+ <button type="button" class="rep" data-k="4"><b>Replica:</b> tortura e un rău doar dacă judeci așa; virtutea lui rămâne întreagă.</button>
+ <button type="button" class="ob" data-k="5"><b>Obiecția:</b> atunci stoicul e rece și nu-i pasă de nimeni.</button>
+ <button type="button" class="rep" data-k="6"><b>Replica:</b> dreptatea cere să ajuți; doar că nu-ți legi liniștea de rezultat.</button>
+</div>
+<div class="panel" id="am-out" aria-live="polite">Atinge o piesă.</div>
+<div class="card">
+ <h3 style="margin-top:0">Cum a trăit stoicismul după antichitate</h3>
+ <div class="row" id="rd-btns"><button type="button" data-k="0" aria-pressed="true">Creștinii</button><button type="button" data-k="1">Neostoicismul</button><button type="button" data-k="2">Terapia</button><button type="button" data-k="3">Moda de azi</button></div>
+ <div class="panel" id="rd-out" aria-live="polite"></div>
+</div>
+<div class="note disputat"><b>Interpretare disputată</b>Se poate lua etica stoică fără fizica ei? Stoicismul modern spune da: dihotomia controlului funcționează și fără logos. Mulți istorici răspund că, fără încrederea într-o lume rațională, acceptarea destinului își schimbă sensul.</div>
+<div class="note retine" data-fact-ids="stoicism-f-0059 stoicism-f-0060 stoicism-f-0061 stoicism-f-0062 stoicism-f-0063 stoicism-f-0064"><b>Reține</b><ul>
+ <li>Creștinii: logos, conștiință; falsa corespondență Seneca–Pavel.</li>
+ <li>Lipsius, „Despre constanță” (1584): neostoicismul.</li>
+ <li>Ellis și Beck: terapia cognitiv-comportamentală.</li>
+ <li>Stockdale, Stoic Week (2012).</li>
+ <li>„Stoic” de azi e doar o parte din doctrină.</li></ul></div>
+</section>
+
+<section class="ch" id="recap" data-ch="10">
+<div class="num">Recapitulare</div>
+<h2>Nu poți alege ce ți se întâmplă, dar poți alege ce crezi despre asta.</h2>
+<div class="map">
+ <a href="#c1"><b>Porticul</b><span>Zenon, Stoa Poikile, cinicii.</span></a>
+ <a href="#c2"><b>Cinci secole</b><span>Stoa veche, medie, romană.</span></a>
+ <a href="#c3"><b>Sistemul</b><span>Logos, destin, cilindrul.</span></a>
+ <a href="#c4"><b>Virtutea</b><span>Singurul bun; indiferente preferate.</span></a>
+ <a href="#c5"><b>Controlul</b><span>Ce depinde de tine și ce nu.</span></a>
+ <a href="#c6"><b>Emoțiile</b><span>Impresie, asentiment, pasiune.</span></a>
+ <a href="#c7"><b>Exercițiile</b><span>Dimineața, seara, de sus.</span></a>
+ <a href="#c8"><b>Trei romani</b><span>Seneca, Epictet, Marcus Aurelius.</span></a>
+ <a href="#c9"><b>Cetățeanul lumii</b><span>Cercurile lui Hierocles.</span></a>
+</div>
+<p class="links">Ioana: trenul întârzie (cap. 3) → prezentarea, nu aprobarea (cap. 4–5) → întreruperea în ședință (cap. 6) → examenul de seară (cap. 7)</p>
+<button id="quiz" type="button">Exersează în Quiz</button>
+<h3>Surse</h3>
+<ol class="src">
+ <li>Epictet, „Manualul” și „Diatribele”, notate de Arrian.</li>
+ <li>Seneca, „Scrisori către Lucilius”, „Despre mânie”, „Despre scurtimea vieții”.</li>
+ <li>Marcus Aurelius, „Către sine”.</li>
+ <li><a href="https://plato.stanford.edu/entries/stoicism/">Stanford Encyclopedia of Philosophy – Stoicism</a></li>
+ <li><a href="https://plato.stanford.edu/entries/epictetus/">Stanford Encyclopedia of Philosophy – Epictetus</a></li>
+ <li><a href="https://www.britannica.com/topic/Stoicism">Encyclopaedia Britannica – Stoicism</a></li>
+</ol>
+</section>
+
+</main>
+<script>
+{
+const motion = () => document.documentElement.getAttribute('data-motion') || 'full';
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const widthOf = svg => Math.max(200, svg.getBoundingClientRect().width || 320);
+const press = (sel, btn) => $$(sel).forEach(b => b.setAttribute('aria-pressed', b === btn));
+const toggles = (sel, show) => $$(sel).forEach(b => b.addEventListener('click', () => { press(sel, b); show(+b.dataset.k); }));
+const bridge = window.MindScroll;
+
+/* ---------- animația principală: cele două cercuri ---------- */
+// [sortat, opacitate exterior, inel accentuat, scară, legendă]
+const HERO = [
+ [false, 1, false, 1, '<b>Luni dimineață.</b> Peste Ioana vin toate deodată: trenul, șeful, prezentarea, părerea colegilor. În capul ei, totul are aceeași greutate.'],
+ [true, 1, false, 1, '<b>Împarte.</b> În centru, ce depinde de ea: judecata, alegerea, efortul, răspunsul. Pe margine, restul. E prima frază din „Manualul” lui Epictet.'],
+ [true, .3, false, 1, '<b>Ce nu depinde de tine.</b> Vremea, trenul, șeful, boala, reputația, moartea. Nu le ignori, dar nu-ți legi liniștea de ele: sunt „indiferente”.'],
+ [true, .3, true, 1, '<b>Ce depinde de tine.</b> Aici e toată energia Ioanei. Ca arcașul lui Cicero: țintește cât poate de bine, iar vântul nu mai e grija ei.'],
+ [true, .6, false, .45, '<b>Privirea de sus.</b> Marcus Aurelius se vedea de foarte departe, printre stele. De aici, grijile unei zile încap într-un punct.'],
+ [true, 1, false, 1, '<b>Înapoi pe pământ.</b> Lumea nu s-a schimbat. S-a schimbat locul unde Ioana își pune efortul: în judecăți, nu în lucruri.'],
+];
+const ITEMS = [['judecata', 1], ['vremea', 0], ['alegerea', 1], ['trenul', 0], ['șeful', 0], ['efortul', 1], ['boala', 0], ['reputația', 0], ['răspunsul', 1], ['moartea', 0]];
+const hs = $('#hero-svg'), hl = $('#hero-leg'), hn = $('#hero-num');
+let step = 0, playing = true, raf = 0, last = 0, heroVisible = true, stepTimer = 0, H = {};
+function drawHero() {
+ const W = widthOf(hs), cx = W / 2, cy = 120;
+ hs.innerHTML = '';
+ H.cx = cx; H.cy = cy;
+ H.stars = el('g', {}, hs);
+ for (let i = 0; i < 26; i++) el('circle', { cx: (i * 97.3) % W, cy: (i * 53.7) % 240 + 5, r: i % 3 ? 1.2 : 2, class: 'star' }, H.stars);
+ H.scene = el('g', {}, hs);
+ H.outerRing = el('circle', { cx, cy, r: 104, class: 'ring' }, H.scene);
+ H.glow = el('circle', { cx, cy, r: 58, class: 'glow' }, H.scene);
+ H.core = el('circle', { cx, cy, r: 54, class: 'core' }, H.scene);
+ H.zoneOut = el('text', { x: cx, y: 244, 'text-anchor': 'middle', class: 'zone' }, H.scene); H.zoneOut.textContent = 'în centru: depinde de tine · pe margine: nu';
+ const rx = Math.min(W / 2 - 40, 112);
+ let ii = 0, oi = 0;
+ H.items = ITEMS.map(([t, inside], k) => {
+  const g = el('g', { class: 'it' + (inside ? ' in' : '') }, H.scene);
+  el('text', { x: 0, y: 4, 'text-anchor': 'middle' }, g).textContent = t;
+  const scatter = [16 + ((k * 0.37 + 0.11) % 1) * (W - 32), 24 + ((k * 0.61 + 0.27) % 1) * 200];
+  let sorted;
+  if (inside) { sorted = [cx, cy - 33 + ii * 22]; ii++; }
+  else { const a = -Math.PI / 2 + (oi + 0.5) * Math.PI * 2 / 6; sorted = [cx + Math.cos(a) * rx, cy + Math.sin(a) * 98]; oi++; }
+  return { g, inside, scatter, sorted, x: scatter[0], y: scatter[1] };
+ });
+ H.scale = HERO[step][3];
+ applyStep(true);
+}
+function render() {
+ const s = HERO[step];
+ H.items.forEach(it => { it.g.setAttribute('transform', `translate(${it.x.toFixed(1)} ${it.y.toFixed(1)})`); it.g.setAttribute('opacity', it.inside ? 1 : s[1]); });
+ H.scene.setAttribute('transform', `translate(${H.cx} ${H.cy}) scale(${H.scale.toFixed(3)}) translate(${-H.cx} ${-H.cy})`);
+}
+function target(it) { return HERO[step][0] ? it.sorted : it.scatter; }
+function applyStep(snap) {
+ const s = HERO[step];
+ hn.textContent = 'Pasul ' + (step + 1) + ' din ' + HERO.length;
+ hl.innerHTML = s[4];
+ [H.outerRing, H.core, H.zoneOut].forEach(e => e.setAttribute('class', e.getAttribute('class').replace(/ ?(dim|on)$/, '') + (s[0] ? ' on' : ' dim')));
+ H.glow.setAttribute('class', 'glow ' + (s[2] ? 'on' : 'dim'));
+ H.stars.setAttribute('opacity', s[3] < 1 ? 1 : 0);
+ if (snap || motion() !== 'full') { H.items.forEach(it => { [it.x, it.y] = target(it); }); H.scale = s[3]; }
+ render();
+}
+function frame(ts) {
+ raf = 0;
+ if (!playing || !heroVisible || motion() !== 'full') return;
+ const dt = last ? Math.min(50, ts - last) : 16; last = ts;
+ const k = Math.min(1, dt / 350);
+ H.items.forEach(it => { const [tx, ty] = target(it); it.x += (tx - it.x) * k; it.y += (ty - it.y) * k; });
+ H.scale += (HERO[step][3] - H.scale) * k;
+ render();
+ raf = requestAnimationFrame(frame);
+}
+const startLoop = () => { if (!raf && playing && heroVisible && motion() === 'full') { last = 0; raf = requestAnimationFrame(frame); } };
+function scheduleAuto() {
+ clearTimeout(stepTimer);
+ if (playing && heroVisible && motion() !== 'off') stepTimer = setTimeout(() => { step = (step + 1) % HERO.length; applyStep(); startLoop(); scheduleAuto(); }, 5500);
+}
+$('#hero-play').addEventListener('click', () => { playing = !playing; $('#hero-play').textContent = playing ? 'Pauză' : 'Pornește'; if (playing) { startLoop(); scheduleAuto(); } else clearTimeout(stepTimer); });
+$('#hero-next').addEventListener('click', () => { step = (step + 1) % HERO.length; applyStep(!playing); startLoop(); scheduleAuto(); });
+$('#hero-restart').addEventListener('click', () => { step = 0; applyStep(true); scheduleAuto(); });
+if (motion() === 'off') { playing = false; $('#hero-play').textContent = 'Pornește'; }
+
+/* ---------- steppere ---------- */
+function stepper(id, data) {
+ let i = 0; const box = $('#' + id + '-states');
+ data.forEach(([n]) => { const s = document.createElement('span'); s.textContent = n; box.appendChild(s); });
+ const show = () => { [...box.children].forEach((s, j) => s.className = j === i ? 'cur' : j < i ? 'was' : ''); $('#' + id + '-out').innerHTML = data[i][1]; $('#' + id + '-prev').disabled = i === 0; $('#' + id + '-next').disabled = i === data.length - 1; };
+ $('#' + id + '-prev').addEventListener('click', () => { if (i > 0) { i--; show(); } });
+ $('#' + id + '-next').addEventListener('click', () => { if (i < data.length - 1) { i++; show(); } });
+ show();
+}
+stepper('tl', [
+ ['~300 î.Hr.', '<b>Zenon</b> începe să predea în porticul pictat. Scrie, între altele, o „Republică” despre o cetate a înțelepților.'],
+ ['sec. III î.Hr.', '<b>Cleanthes</b> conduce școala după Zenon și scrie „Imnul către Zeus”. <b>Chrysippos</b> îi urmează și construiește sistemul: logică, fizică, etică.'],
+ ['155 î.Hr.', '<b>Ambasada filosofilor</b> la Roma: stoicul Diogene din Babilon, alături de Carneade și Critolaos. Tinerii romani sunt fascinați; Cato cel Bătrân, îngrijorat.'],
+ ['sec. II–I î.Hr.', '<b>Panaitios</b>, prieten cu Scipio Aemilianus, adaptează doctrina pentru romani. <b>Poseidonios</b> predă la Rodos; Cicero și Pompei îl ascultă.'],
+ ['46 î.Hr.', '<b>Cato cel Tânăr</b> se sinucide la Utica, ca să nu primească iertarea lui Cezar. Devine modelul stoicului în fapte.'],
+ ['sec. I d.Hr.', '<b>Seneca</b>, consilierul lui Nero, scrie scrisorile către Lucilius. <b>Musonius Rufus</b> predă la Roma; printre elevi, un sclav pe nume Epictet.'],
+ ['~89–135', '<b>Epictet</b>, alungat din Roma de Domițian, deschide școala de la Nicopolis. Elevul lui, Arrian, îi notează lecțiile.'],
+ ['161–180', '<b>Marcus Aurelius</b>, împărat, își scrie seara, în taberele de la Dunăre, notițele „Către sine”. După el, școala se stinge treptat.'],
+]);
+stepper('dy', [
+ ['Dimineața', '<b>Pregătirea.</b> Ca Marcus Aurelius, Ioana își spune că azi va întâlni oameni grăbiți și nepoliticoși și că nu se va mânia. Apoi face premeditatio malorum: dacă prezentarea e respinsă? Va mai avea alte proiecte. Lovitura anticipată doare mai puțin.'],
+ ['În tren', '<b>Impresiile.</b> Trenul stă în câmp. Impresia „mi se strică ziua” vine singură. Ioana o verifică: depinde de mine? Nu. Își folosește timpul să recitească slide-urile.'],
+ ['Ședința', '<b>Acțiunea.</b> Ioana prezintă cât poate de bine. Ce decide comisia ține de comisie. Arcașul a tras.'],
+ ['Seara', '<b>Examenul.</b> Ca Seneca, înainte de culcare: ce am făcut bine azi? Unde m-am grăbit? Ce fac mâine altfel? Fără autoflagelare: un judecător blând, dar atent.'],
+ ['O dată pe lună', '<b>Exercițiul sărăciei.</b> Un weekend cu mâncare simplă, fără cumpărături, fără ecrane. Seneca: apoi întreabă-te dacă de asta te temeai.'],
+ ['Oricând', '<b>Privirea de sus și memento mori.</b> Văzută de sus, ziua de luni e un punct. Și pentru că timpul e limitat, Ioana nu-l mai amână pe ce contează.'],
+]);
+
+/* ---------- comutatoare ---------- */
+const SY = [
+ '<b>Logica</b> e gardul: te apără de impresii false și de argumente greșite. Stoicii au dezvoltat o logică a propozițiilor („dacă…, atunci…”), diferită de a lui Aristotel, și o teorie a cunoașterii: unele impresii sunt atât de clare, încât merită acordul.',
+ '<b>Fizica</b> e pământul cu pomii: lumea e un corp viu, ordonat de logos, ținut laolaltă de pneuma. Totul are o cauză, iar ciclul lumii se încheie cu o conflagrație și reîncepe.',
+ '<b>Etica</b> e rodul: cum să trăiești în acord cu natura. Pentru că lumea e rațională, iar tu ești o parte din ea, a trăi bine înseamnă a trăi după rațiune.',
+ '<b>Legătura.</b> Fără fizică, „acceptă ce nu depinde de tine” ar fi doar resemnare. Cu fizica, e acord cu o lume care are un sens. Fără logică, n-ai ști care impresii să le accepți.',
+];
+toggles('#sy-btns button', k => $('#sy-out').innerHTML = SY[k]);
+
+const VI = [
+ '<b>Indiferent preferat.</b> E firesc s-o alegi și s-o îngrijești. Dar un om sănătos poate fi nedrept, deci sănătatea nu e un bun în sine.',
+ '<b>Bun.</b> Una dintre cele patru virtuți. Nu poate fi folosită rău și nimeni nu ți-o poate lua.',
+ '<b>Indiferent preferat.</b> Seneca avea una. Poate fi folosită generos sau lacom; ce contează e cine o folosește.',
+ '<b>Rău.</b> E viciul opus curajului, iar pentru stoici singurele rele adevărate sunt viciile.',
+ '<b>Indiferent respins.</b> E firesc s-o eviți, dar nu te face mai rău. Pentru stoic, răul ar fi să te porți nedrept ca să scapi de ea.',
+ '<b>Indiferent preferat.</b> Ioana o poate dori și urmări. Dacă nu vine, nimic din valoarea ei nu s-a pierdut: prezentarea bine făcută e partea ei.',
+];
+$$('#vi-btns button').forEach(b => b.addEventListener('click', () => { press('#vi-btns button', b); $('#vi-out').innerHTML = VI[+b.dataset.k]; }));
+
+const RO = [
+ '<b>Seneca</b> (c. 4 î.Hr. – 65 d.Hr.). Senator, dramaturg, preceptorul lui Nero, foarte bogat. <b>Opere:</b> scrisorile către Lucilius, „Despre mânie”, „Despre scurtimea vieții”, tragedii. <b>Tonul:</b> un prieten mai în vârstă care îți scrie, cu exemple din viața de zi cu zi. <b>Contradicția:</b> moralistul de la curtea unui tiran.',
+ '<b>Epictet</b> (c. 50 – c. 135). Fost sclav, profesor la Nicopolis. <b>Opere:</b> niciuna scrisă de el; „Diatribele” și „Manualul”, notate de Arrian. <b>Tonul:</b> un profesor aspru și ironic, care își ceartă elevii ca să-i trezească. <b>Ideea centrală:</b> ce depinde de noi și ce nu.',
+ '<b>Marcus Aurelius</b> (121–180). Împărat din 161, mereu în război la Dunăre. <b>Opere:</b> „Către sine”, 12 cărți de notițe în greacă. <b>Tonul:</b> un om care își vorbește sieși, se dojenește și se încurajează. <b>Paradoxul:</b> cel mai puternic om din lume se antrenează să nu se lase dus de putere.',
+];
+toggles('#ro-btns button', k => $('#ro-out').innerHTML = RO[k]);
+
+/* ---------- cap. 5: sortare ---------- */
+const SO = [
+ ['Trenul întârzie', 0, 'Nu depinde de ea. Poate pleca mai devreme data viitoare, dar întârzierea de azi e un fapt.'],
+ ['Ce îi răspunde șefului', 1, 'Depinde de ea: răspunsul e o acțiune, pornită dintr-o judecată.'],
+ ['Ce crede colega despre ea', 0, 'Nu depinde de ea. Reputația e în capul altora.'],
+ ['Cât se pregătește pentru prezentare', 1, 'Depinde de ea: e efortul arcașului.'],
+ ['Dacă prezentarea e aprobată', 0, 'Nu depinde de ea, sau nu doar de ea. Contează și comisia, bugetul, ziua. E vântul.'],
+ ['Cum interpretează critica primită', 1, 'Depinde de ea: aici e toată libertatea stoică. Critica e o impresie; acordul e al ei.'],
+];
+const soAns = [];
+const so = $('#so');
+SO.forEach(([t], i) => {
+ const d = document.createElement('div');
+ d.innerHTML = `<span>${t}</span><button type="button" data-i="${i}" data-v="1">Depinde</button><button type="button" data-i="${i}" data-v="0">Nu depinde</button>`;
+ so.appendChild(d);
+});
+$$('#so button').forEach(b => b.addEventListener('click', () => {
+ const i = +b.dataset.i, v = +b.dataset.v;
+ $$(`#so button[data-i="${i}"]`).forEach(x => x.setAttribute('aria-pressed', x === b));
+ soAns[i] = v;
+ const ok = v === SO[i][1];
+ const done = SO.filter((_, j) => soAns[j] !== undefined).length, good = SO.filter((s, j) => soAns[j] === s[1]).length;
+ $('#so-out').innerHTML = `<b>${ok ? 'Corect.' : 'Nu chiar.'}</b> ${SO[i][2]}` + (done === SO.length ? ` <br><b>${good} din ${SO.length}.</b> Ce rămâne în centru e mic, dar e tot al Ioanei.` : '');
+}));
+
+/* ---------- cap. 6: simulator emoție ---------- */
+const EM = [
+ [4, -3, 'Ioana acceptă impresia: „m-a umilit, e un rău”. Acum e o pasiune: mânia crește și ea începe să plănuiască o replică. Seneca: mânia pedepsește mai mult decât trebuie.'],
+ [-2, 2, 'Ioana nu răspunde pe loc. Lasă primul val să treacă. Seneca: cel mai bun leac al mâniei e timpul.'],
+ [-2, 3, 'Ce a făcut colegul nu depinde de ea. Ce crede ea despre asta, da. Poate a fost doar grăbit. Poate are dreptate pe fond. Impresia era doar o aparență.'],
+ [3, -2, 'Replica a ieșit înainte de orice examinare. Ședința devine o ceartă, iar Ioana regretă seara, la examenul ei.'],
+];
+let em = { mânie: 2, liniște: 5 };
+const emM = $('#em-m');
+function emDraw() {
+ emM.innerHTML = Object.entries(em).map(([k, v]) => `<div class="meter${k === 'mânie' ? ' hate' : ''}"><span>${k}</span><i><b style="transform:scaleX(${v / 10})"></b></i><span>${v}</span></div>`).join('');
+}
+$$('#em-btns button').forEach(b => b.addEventListener('click', () => {
+ const [a, l, t] = EM[+b.dataset.k];
+ em.mânie = Math.max(0, Math.min(10, em.mânie + a)); em.liniște = Math.max(0, Math.min(10, em.liniște + l));
+ let v = t;
+ if (em.mânie >= 7) v += ' <b>Pasiunea a preluat controlul.</b>';
+ else if (em.mânie === 0 && em.liniște >= 8) v += ' <b>Epictet ar fi mulțumit:</b> impresia a fost examinată, nu urmată.';
+ $('#em-out').innerHTML = v; emDraw();
+}));
+$('#em-reset').addEventListener('click', () => { em = { mânie: 2, liniște: 5 }; $('#em-out').textContent = 'Primul val vine oricum: Ioana roșește. E o „primă mișcare”, încă nu o pasiune.'; emDraw(); });
+
+/* ---------- cap. 9: cercurile lui Hierocles ---------- */
+const HC = ['Ioana', 'familia', 'prietenii și rudele', 'concetățenii', 'omenirea'];
+const HCT = [
+ 'Cercurile sunt departe unele de altele: străinii par să nu aibă nicio legătură cu Ioana.',
+ 'Ioana îi tratează pe prieteni ca pe frați. Hierocles recomandă chiar asta: să-i numești pe veri „frați” și pe unchi „părinți”.',
+ 'Colegul care a întrerupt-o și vecinul gălăgios se apropie: sunt oameni cu aceeași rațiune, care greșesc din neștiință.',
+ 'Un necunoscut dintr-o altă țară nu mai e „al nimănui”. Stoicii s-ar numi cetățeni ai lumii.',
+ 'Cercurile aproape se ating. Nu înseamnă că Ioana își iubește familia mai puțin, ci că nu mai lasă pe nimeni în afara grijii ei.',
+];
+const hcSvg = $('#hc-svg');
+function hcDraw() {
+ const k = +$('#hc-r').value, W = widthOf(hcSvg), cx = W / 2, cy = 110;
+ $('#hc-v').textContent = k + ' din 4';
+ hcSvg.innerHTML = '';
+ const maxR = Math.min(W / 2 - 6, 104);
+ for (let i = 4; i >= 0; i--) {
+  const base = 14 + i / 4 * (maxR - 14), r = i === 0 ? 14 : base - k / 4 * (base - (14 + i * 16));
+  el('circle', { cx, cy, r: r.toFixed(1), class: 'circ' + (i > 2 ? ' out' : '') }, hcSvg);
+  if (i > 0) el('text', { x: cx, y: (cy - r + 14).toFixed(1), 'text-anchor': 'middle', 'font-size': 11 }, hcSvg).textContent = HC[i];
+ }
+ el('text', { x: cx, y: cy + 4, 'text-anchor': 'middle', 'font-size': 11 }, hcSvg).textContent = 'tu';
+ $('#hc-out').textContent = HCT[k];
+}
+$('#hc-r').addEventListener('input', hcDraw);
+
+/* ---------- argumente și receptare ---------- */
+const AM = [
+ 'Teza care îi desparte pe stoici de toate celelalte școli. Fericirea nu e un amestec de bunuri, ci starea unui suflet care judecă și acționează bine.',
+ 'Un bun adevărat îl face bun pe cine îl are. Dreptatea nu poate fi folosită nedrept.',
+ 'Bogatul poate fi zgârcit, sănătosul crud, celebrul vanitos. Deci aceste lucruri nu sunt bune în sine, ci doar „preferate”.',
+ 'Obiecția lui Aristotel și a peripateticienilor: fericirea cere și bunuri exterioare. Priam, după căderea Troiei, nu poate fi numit fericit.',
+ 'Stoicii nu neagă durerea, dar neagă că ea atinge binele. Epictet spune că i se pot pune lanțuri la picior, dar voința lui n-o poate învinge nici Zeus.',
+ 'Obiecția apare și azi: cine nu-și leagă fericirea de ceilalți pare să nu-i pese de ei.',
+ 'Dreptatea e o virtute, deci stoicul e obligat să acționeze pentru ceilalți: Marcus Aurelius a domnit, Seneca a guvernat, Cato a luptat. Liniștea vine din faptă, nu din rezultat.',
+];
+$$('#am button').forEach(b => b.addEventListener('click', () => { press('#am button', b); $('#am-out').textContent = AM[+b.dataset.k]; }));
+const RD = [
+ '<b>Creștinii.</b> Logosul, conștiința și egalitatea oamenilor trec în teologia creștină. O corespondență falsă între Seneca și apostolul Pavel e crezută autentică secole la rând, iar „Manualul” lui Epictet e adaptat pentru călugări.',
+ '<b>Neostoicismul.</b> Justus Lipsius publică în 1584 „Despre constanță”, în plin război religios. Curentul influențează gândirea politică și militară a secolului al XVII-lea; Montaigne și Descartes citesc stoicii.',
+ '<b>Terapia.</b> Albert Ellis și Aaron Beck îl numesc pe Epictet printre precursorii terapiei cognitiv-comportamentale: emoția depinde de interpretare. James Stockdale supraviețuiește peste șapte ani de captivitate cu Epictet în minte.',
+ '<b>Moda de azi.</b> Din 2012, Stoic Week strânge anual mii de participanți. Cărțile de popularizare fac din stoicism un instrument de productivitate, uneori fără fizica, teologia și dreptatea care îi dădeau sens.',
+];
+toggles('#rd-btns button', k => $('#rd-out').innerHTML = RD[k]);
+
+/* ---------- desen, capitole, punte ---------- */
+function drawAll() { drawHero(); hcDraw(); }
+let lastW = 0;
+new ResizeObserver(() => { const w = document.body.clientWidth; if (w !== lastW) { lastW = w; drawAll(); } }).observe(document.body);
+drawAll(); emDraw();
+['#sy-btns', '#ro-btns', '#rd-btns'].forEach(s => $$(s + ' button')[0].click());
+
+new IntersectionObserver(es => es.forEach(e => {
+ heroVisible = e.isIntersecting;
+ if (heroVisible) { startLoop(); scheduleAuto(); } else { clearTimeout(stepTimer); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+})).observe($('#hero'));
+
+const chs = $$('section.ch');
+if (bridge && bridge.chapter) {
+ const chObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) bridge.chapter(+e.target.dataset.ch, chs.length); }), { rootMargin: '0px 0px -60% 0px' });
+ chs.forEach(c => chObs.observe(c));
+}
+if (bridge && bridge.openQuiz) $('#quiz').addEventListener('click', () => bridge.openQuiz());
+else $('#quiz').hidden = true;
+}
+</script>
+</body>
+</html>
