@@ -3,7 +3,7 @@
     {
       "id": "bgp-f-0001",
       "text": "BGP e protocolul care ține internetul legat: schimbă rute între sisteme autonome (AS), adică rețele administrate de o singură organizație, cu politică de rutare proprie.",
-      "detail": null,
+      "detail": "În tabela globală de azi apar peste 70.000 de AS-uri. Fiecare are un număr unic, alocat de registrele regionale, ca RIPE NCC în Europa.",
       "tags": [
         "concepte"
       ],
@@ -13,7 +13,7 @@
     {
       "id": "bgp-f-0002",
       "text": "BGP rulează peste TCP, pe portul 179. Livrarea sigură și în ordine a mesajelor vine de la TCP, așa că BGP nu are retransmisie proprie.",
-      "detail": null,
+      "detail": "Dacă ambele routere deschid conexiunea în același timp, sesiunea cu BGP Identifier-ul mai mare supraviețuiește. Cealaltă e închisă.",
       "tags": [
         "transport"
       ],
@@ -23,7 +23,7 @@
     {
       "id": "bgp-f-0003",
       "text": "Versiunea folosită azi e BGP-4, descrisă în RFC 4271 (2006). Prima specificație BGP, RFC 1105, a apărut în 1989.",
-      "detail": null,
+      "detail": "Au existat BGP-1 (1989), BGP-2 (1990), BGP-3 (1991) și BGP-4 (RFC 1771, 1995). RFC 4271 a actualizat specificația BGP-4.",
       "tags": [
         "istorie"
       ],
@@ -44,7 +44,7 @@
     {
       "id": "bgp-f-0005",
       "text": "Bucle între AS-uri se evită simplu: un router respinge orice rută în al cărei AS_PATH își găsește propriul număr de AS.",
-      "detail": null,
+      "detail": "Pe Cisco, „allowas-in” dezactivează verificarea. E folosit când același AS e împărțit în mai multe site-uri conectate printr-un furnizor.",
       "tags": [
         "bucle"
       ],
@@ -54,7 +54,7 @@
     {
       "id": "bgp-f-0006",
       "text": "eBGP e sesiunea dintre routere din AS-uri diferite. iBGP e sesiunea dintre routere din același AS. Protocolul e același, regulile diferă.",
-      "detail": null,
+      "detail": "Diferențe practice: TTL-ul pachetelor, distanța administrativă, tratarea next-hop-ului și regula de a nu retrimite rute iBGP altor vecini iBGP.",
       "tags": [
         "concepte"
       ],
@@ -74,7 +74,7 @@
     {
       "id": "bgp-f-0008",
       "text": "Un full mesh iBGP cu n routere cere n(n−1)/2 sesiuni. La 100 de routere asta înseamnă 4950 de sesiuni de întreținut.",
-      "detail": null,
+      "detail": "De aici vin cele două soluții clasice: route reflectors (RFC 4456) și confederațiile (RFC 5065).",
       "tags": [
         "ibgp",
         "scalare"
@@ -96,7 +96,7 @@
     {
       "id": "bgp-f-0010",
       "text": "Confederațiile împart un AS în sub-AS-uri care vorbesc între ele un fel de eBGP, dar din exterior totul arată ca un singur AS.",
-      "detail": null,
+      "detail": "Sub-AS-urile apar în atributul AS_CONFED_SEQUENCE, care e șters la ieșirea din confederație. Se folosesc des numere de AS private.",
       "tags": [
         "ibgp",
         "scalare"
@@ -107,7 +107,7 @@
     {
       "id": "bgp-f-0011",
       "text": "BGP-4 are patru tipuri de mesaje de bază: OPEN, UPDATE, KEEPALIVE și NOTIFICATION. ROUTE-REFRESH a fost adăugat ulterior, prin RFC 2918.",
-      "detail": null,
+      "detail": "Un mesaj BGP are maxim 4096 de octeți. RFC 8654 permite, opțional, mesaje de până la 65.535 de octeți.",
       "tags": [
         "mesaje"
       ],
@@ -117,7 +117,7 @@
     {
       "id": "bgp-f-0012",
       "text": "Automatul de stări al unei sesiuni: Idle, Connect, Active, OpenSent, OpenConfirm, Established. Rute se schimbă doar în Established.",
-      "detail": null,
+      "detail": "Starea Active pare bună, dar înseamnă că routerul încă încearcă să deschidă conexiunea TCP. O sesiune blocată acolo are de obicei o problemă.",
       "tags": [
         "fsm"
       ],
@@ -148,7 +148,7 @@
     {
       "id": "bgp-f-0015",
       "text": "Un mesaj NOTIFICATION semnalează o eroare și închide imediat sesiunea. Toate rutele învățate pe ea sunt retrase.",
-      "detail": null,
+      "detail": "Motive tipice: hold timer expirat, parametri OPEN incompatibili sau un UPDATE malformat. După aceea, sesiunea reîncepe din Idle.",
       "tags": [
         "mesaje"
       ],
@@ -158,7 +158,7 @@
     {
       "id": "bgp-f-0016",
       "text": "Un UPDATE poate retrage rute (withdrawn routes) și poate anunța prefixe noi (NLRI) care împart același set de atribute de cale.",
-      "detail": null,
+      "detail": "Un UPDATE fără prefixe și fără retrageri e markerul End-of-RIB: îi spune vecinului că tabela inițială a fost trimisă complet.",
       "tags": [
         "mesaje"
       ],
@@ -168,7 +168,7 @@
     {
       "id": "bgp-f-0017",
       "text": "Atributele BGP au patru categorii: well-known mandatory (ORIGIN, AS_PATH, NEXT_HOP), well-known discretionary (LOCAL_PREF), optional transitive (COMMUNITY) și optional non-transitive (MED).",
-      "detail": null,
+      "detail": "Un atribut opțional tranzitiv necunoscut e trimis mai departe cu bitul Partial setat. Așa se pot introduce atribute noi fără a strica routerele vechi.",
       "tags": [
         "atribute"
       ],
@@ -178,7 +178,7 @@
     {
       "id": "bgp-f-0018",
       "text": "Weight e o invenție Cisco: e local pe router și nu se anunță nimănui. Valoarea mai mare câștigă; implicit e 0, iar rutele originate local primesc 32768.",
-      "detail": null,
+      "detail": "Weight se setează de obicei per vecin sau prin route-map. E primul criteriu din alegerea căii pe Cisco.",
       "tags": [
         "atribute",
         "selecție"
@@ -189,7 +189,7 @@
     {
       "id": "bgp-f-0019",
       "text": "LOCAL_PREF circulă doar în interiorul AS-ului și decide pe unde iese traficul din AS. Implicit e 100; valoarea mai mare câștigă.",
-      "detail": null,
+      "detail": "Se setează de obicei la intrare, pe sesiunile eBGP, cu un route-map. Toate routerele din AS iau apoi aceeași decizie.",
       "tags": [
         "atribute",
         "selecție"
@@ -200,7 +200,7 @@
     {
       "id": "bgp-f-0020",
       "text": "MED e o sugestie către un AS vecin despre pe unde să intre în AS-ul tău. Valoarea mai mică câștigă și, implicit, se compară doar între rute venite din același AS vecin.",
-      "detail": null,
+      "detail": "Numele complet e MULTI_EXIT_DISC. Pe Cisco, o rută fără MED e tratată ca având 0, adică cea mai bună, dacă nu configurezi altfel.",
       "tags": [
         "atribute",
         "selecție"
@@ -211,7 +211,7 @@
     {
       "id": "bgp-f-0021",
       "text": "ORIGIN arată cum a apărut ruta în BGP: IGP (i) e preferat lui EGP (e), care e preferat lui Incomplete (?). Incomplete apare tipic la redistribuire.",
-      "detail": null,
+      "detail": "„EGP” se referă la vechiul protocol Exterior Gateway Protocol, înlocuit chiar de BGP. Valoarea aproape că nu se mai întâlnește.",
       "tags": [
         "atribute"
       ],
@@ -221,7 +221,7 @@
     {
       "id": "bgp-f-0022",
       "text": "AS_PATH prepending înseamnă să-ți repeți numărul de AS în anunț. Calea pare mai lungă, deci vecinii o preferă mai rar: e un mod de a muta traficul de intrare pe altă legătură.",
-      "detail": null,
+      "detail": "Multe rețele ignoră prepend-urile prea lungi. Anunțurile mai specifice sau communities ale furnizorului mută traficul mai eficient.",
       "tags": [
         "inginerie de trafic"
       ],
@@ -242,7 +242,7 @@
     {
       "id": "bgp-f-0024",
       "text": "BGP nu folosește o rută al cărei NEXT_HOP nu poate fi atins prin tabela de rutare. Ruta rămâne în tabela BGP, dar nu devine cea mai bună cale.",
-      "detail": null,
+      "detail": "De aceea, pe routerele de margine se folosește „next-hop-self” spre vecinii iBGP. Altfel, next hop-ul extern ar putea fi necunoscut în interior.",
       "tags": [
         "selecție"
       ],
@@ -262,7 +262,7 @@
     {
       "id": "bgp-f-0026",
       "text": "Dacă primele criterii sunt la egalitate, Cisco preferă eBGP față de iBGP, apoi metrica IGP mai mică spre next hop, apoi cea mai veche rută eBGP, apoi router ID-ul mai mic.",
-      "detail": null,
+      "detail": "Preferința pentru cea mai veche rută eBGP reduce schimbările inutile. Ordinea completă are peste zece pași.",
       "tags": [
         "selecție"
       ],
@@ -272,7 +272,7 @@
     {
       "id": "bgp-f-0027",
       "text": "Pentru fiecare prefix, BGP alege o singură cale cea mai bună și doar pe ea o anunță mai departe, dacă nu ai configurat multipath.",
-      "detail": null,
+      "detail": "Pe Cisco, „maximum-paths” permite împărțirea traficului între mai multe căi egale. Doar una rămâne totuși „best” pentru anunțuri.",
       "tags": [
         "selecție"
       ],
@@ -282,7 +282,7 @@
     {
       "id": "bgp-f-0028",
       "text": "Pe Cisco, distanța administrativă e 20 pentru rutele eBGP și 200 pentru cele iBGP. O rută OSPF (110) bate deci o rută iBGP spre același prefix.",
-      "detail": null,
+      "detail": "Comanda „network ... backdoor” scade distanța unei rute eBGP la 200. Așa, un drum intern IGP poate fi preferat.",
       "tags": [
         "selecție"
       ],
@@ -292,7 +292,7 @@
     {
       "id": "bgp-f-0029",
       "text": "Implicit, pachetele eBGP pleacă cu TTL 1, deci vecinii trebuie să fie direct conectați. Între loopback-uri ai nevoie de ebgp-multihop.",
-      "detail": null,
+      "detail": "O alternativă e GTSM (RFC 5082): pachetele pleacă cu TTL 255, iar receptorul le acceptă doar dacă au ajuns cu TTL mare.",
       "tags": [
         "ebgp",
         "configurare"
@@ -303,7 +303,7 @@
     {
       "id": "bgp-f-0030",
       "text": "Sesiunile iBGP se fac de obicei între loopback-uri (update-source loopback0): dacă o interfață fizică pică, sesiunea supraviețuiește pe altă cale.",
-      "detail": null,
+      "detail": "Loopback-ul trebuie să fie anunțat în IGP. Altfel, sesiunea nu se poate stabili, deși configurația BGP e corectă.",
       "tags": [
         "ibgp",
         "configurare"
@@ -314,7 +314,7 @@
     {
       "id": "bgp-f-0031",
       "text": "BGP nu își descoperă singur vecinii, ca OSPF. Fiecare vecin se configurează manual, cu adresa și numărul lui de AS.",
-      "detail": null,
+      "detail": "Există și vecini dinamici, de exemplu „bgp listen range” pe Cisco, care acceptă sesiuni dintr-un interval de adrese. Se folosesc în data center.",
       "tags": [
         "configurare"
       ],
@@ -324,7 +324,7 @@
     {
       "id": "bgp-f-0032",
       "text": "Communities (RFC 1997) sunt etichete pe 32 de biți, scrise AS:valoare, folosite ca vecinii să aplice politici. NO_EXPORT și NO_ADVERTISE sunt valori standard.",
-      "detail": null,
+      "detail": "NO_EXPORT are valoarea 65535:65281, iar NO_ADVERTISE 65535:65282. Furnizorii publică liste de communities pe care le acceptă de la clienți.",
       "tags": [
         "atribute",
         "politici"
@@ -335,7 +335,7 @@
     {
       "id": "bgp-f-0033",
       "text": "Large communities (RFC 8092) au 96 de biți, pentru că un ASN pe 4 octeți nu încape în formatul clasic AS:valoare pe 32 de biți.",
-      "detail": null,
+      "detail": "Formatul e ASN:valoare1:valoare2, cu câte 32 de biți fiecare. A fost standardizat în 2017.",
       "tags": [
         "atribute",
         "politici"
@@ -346,7 +346,7 @@
     {
       "id": "bgp-f-0034",
       "text": "Numerele de AS au crescut de la 2 la 4 octeți (RFC 6793). Pentru vecinii vechi, un ASN mare apare ca AS_TRANS, adică 23456.",
-      "detail": null,
+      "detail": "Calea reală e păstrată în atributul AS4_PATH, care trece prin routerele vechi fără să fie înțeles de ele.",
       "tags": [
         "asn"
       ],
@@ -356,7 +356,7 @@
     {
       "id": "bgp-f-0035",
       "text": "ASN-urile private sunt 64512–65534 pe 16 biți și 4200000000–4294967294 pe 32 de biți. Nu trebuie să ajungă pe internetul public.",
-      "detail": null,
+      "detail": "Pe Cisco, „remove-private-as” le scoate din AS_PATH la ieșirea spre internet. E folosit de clienții multihomed cu ASN privat.",
       "tags": [
         "asn"
       ],
@@ -366,7 +366,7 @@
     {
       "id": "bgp-f-0036",
       "text": "MP-BGP (RFC 4760) adaugă address families, așa că același protocol transportă IPv6, VPNv4 pentru MPLS L3VPN sau EVPN.",
-      "detail": null,
+      "detail": "Fiecare familie e identificată printr-o pereche AFI/SAFI. Rutele circulă în atributele MP_REACH_NLRI și MP_UNREACH_NLRI.",
       "tags": [
         "mp-bgp"
       ],
@@ -376,7 +376,7 @@
     {
       "id": "bgp-f-0037",
       "text": "Route flap dampening penalizează prefixele care apar și dispar des și le suprimă temporar, ca instabilitatea să nu se propage în tot internetul.",
-      "detail": null,
+      "detail": "Pe Cisco, fiecare flap aduce 1000 de puncte de penalizare, iar suprimarea începe la 2000. Penalizarea se înjumătățește la fiecare 15 minute.",
       "tags": [
         "stabilitate"
       ],
@@ -396,7 +396,7 @@
     {
       "id": "bgp-f-0039",
       "text": "RPKI semnează criptografic ce AS are voie să origineze un prefix. Cu Route Origin Validation, o rută iese Valid, Invalid sau NotFound.",
-      "detail": null,
+      "detail": "Autorizările se numesc ROA-uri și sunt publicate prin registrele regionale. Procedura e descrisă în RFC 6811.",
       "tags": [
         "securitate"
       ],
@@ -406,7 +406,7 @@
     {
       "id": "bgp-f-0040",
       "text": "În octombrie 2021, Facebook a dispărut de pe internet circa șase ore: după o greșeală de configurare în backbone, serverele DNS și-au retras automat anunțurile BGP.",
-      "detail": null,
+      "detail": "Inginerii au avut nevoie de acces fizic în data center-e, pentru că și uneltele interne depindeau de aceeași rețea. Au căzut și WhatsApp și Instagram.",
       "tags": [
         "incidente"
       ],
@@ -416,7 +416,7 @@
     {
       "id": "bgp-f-0041",
       "text": "Pe 12 august 2014, tabela globală IPv4 a trecut de 512.000 de rute și multe routere mai vechi, cu memoria hardware împărțită implicit, au început să piardă rute („512K Day”).",
-      "detail": null,
+      "detail": "Problema a lovit platforme Cisco precum Catalyst 6500 și 7600, unde memoria TCAM era împărțită implicit pentru 512.000 de rute IPv4.",
       "tags": [
         "incidente",
         "scalare"
@@ -427,7 +427,7 @@
     {
       "id": "bgp-f-0042",
       "text": "În practică, rutele de la clienți primesc LOCAL_PREF mai mare decât cele de la peeri, iar acestea mai mare decât cele de la furnizorii de tranzit: întâi rutele care aduc bani.",
-      "detail": null,
+      "detail": "Regula e cunoscută ca modelul Gao–Rexford. Ea ajută și la evitarea buclelor de politică între AS-uri.",
       "tags": [
         "politici"
       ],
@@ -437,7 +437,7 @@
     {
       "id": "bgp-f-0043",
       "text": "Route refresh și soft reconfiguration îți permit să aplici o politică nouă fără să resetezi sesiunea și fără să pierzi rutele.",
-      "detail": null,
+      "detail": "Soft reconfiguration păstrează o copie a rutelor primite, ceea ce costă memorie. Route refresh îi cere vecinului să le retrimită.",
       "tags": [
         "configurare"
       ],
@@ -457,7 +457,7 @@
     {
       "id": "bgp-f-0045",
       "text": "Un KEEPALIVE e doar antetul: 19 octeți, fără date. Rostul lui e să spună „sunt încă aici” ca hold timer-ul vecinului să nu expire.",
-      "detail": null,
+      "detail": "Antetul are 16 octeți de marker, 2 de lungime și 1 de tip. Pe Cisco, keepalive-urile pleacă implicit la 60 de secunde.",
       "tags": [
         "mesaje",
         "timere"
@@ -468,7 +468,7 @@
     {
       "id": "bgp-f-0046",
       "text": "OPEN conține versiunea (4), numărul de AS al expeditorului, hold time-ul propus, BGP Identifier-ul și parametri opționali, adică capabilitățile.",
-      "detail": null,
+      "detail": "Capabilitățile sunt definite în RFC 5492. Prin ele se negociază, de exemplu, MP-BGP, route refresh sau ASN-urile pe 4 octeți.",
       "tags": [
         "mesaje"
       ],
@@ -489,7 +489,7 @@
     {
       "id": "bgp-f-0048",
       "text": "Un hold time de 0 înseamnă fără keepalive-uri și fără detectarea căderii vecinului. Altfel, hold time-ul trebuie să fie de cel puțin 3 secunde.",
-      "detail": null,
+      "detail": "Hold time-ul folosit e minimul celor două valori propuse. Keepalive-urile se trimit de obicei la o treime din el.",
       "tags": [
         "timere"
       ],
@@ -509,7 +509,7 @@
     {
       "id": "bgp-f-0050",
       "text": "NOTIFICATION poartă un cod de eroare: 1 antet, 2 OPEN, 3 UPDATE, 4 hold timer expirat, 5 eroare de automat (FSM), 6 Cease. Cease se folosește la oprire administrativă sau la depășirea limitei de prefixe.",
-      "detail": null,
+      "detail": "Fiecare cod are subcoduri. De exemplu, Cease cu subcodul 1 înseamnă depășirea numărului maxim de prefixe, iar subcodul 2, oprire administrativă.",
       "tags": [
         "mesaje",
         "depanare"
@@ -530,7 +530,7 @@
     {
       "id": "bgp-f-0052",
       "text": "Un router adaugă propriul AS la începutul AS_PATH doar când trimite ruta unui vecin eBGP. În iBGP, AS_PATH trece neschimbat.",
-      "detail": null,
+      "detail": "Tocmai pentru că AS_PATH nu se schimbă în iBGP, regula de bază e că rutele iBGP nu se trimit altor vecini iBGP.",
       "tags": [
         "atribute",
         "ebgp"
@@ -541,7 +541,7 @@
     {
       "id": "bgp-f-0053",
       "text": "LOCAL_PREF nu se trimite niciodată vecinilor eBGP. Fiecare AS își pune propriile preferințe când ruta intră la el.",
-      "detail": null,
+      "detail": "Excepție: în interiorul unei confederații, LOCAL_PREF trece între sub-AS-uri, pentru că confederația e un singur AS din exterior.",
       "tags": [
         "atribute",
         "politici"
@@ -552,7 +552,7 @@
     {
       "id": "bgp-f-0054",
       "text": "Pe Cisco, MED se compară implicit doar între rute din același AS vecin. bgp always-compare-med îl compară între toate, iar bgp deterministic-med grupează rutele pe AS înainte de comparație.",
-      "detail": null,
+      "detail": "Fără „deterministic-med”, rezultatul poate depinde de ordinea în care au sosit rutele. Se recomandă activarea lui.",
       "tags": [
         "selecție",
         "atribute"
@@ -563,7 +563,7 @@
     {
       "id": "bgp-f-0055",
       "text": "Vechea regulă a sincronizării cerea ca o rută iBGP să existe și în IGP înainte să fie folosită. Pe Cisco IOS e oprită implicit de la versiunea 12.2(8)T.",
-      "detail": null,
+      "detail": "Regula se dezactiva cu „no synchronization”. Avea sens când routerele din interior nu rulau toate BGP.",
       "tags": [
         "ibgp",
         "istorie"
@@ -595,7 +595,7 @@
     {
       "id": "bgp-f-0058",
       "text": "Community-ul BLACKHOLE (65535:666, RFC 7999) îi cere furnizorului să arunce traficul spre un prefix atacat, ca un atac DDoS să nu sufoce legătura.",
-      "detail": null,
+      "detail": "Tehnica se numește RTBH, Remotely Triggered Black Hole. Prefixul anunțat e de obicei /32, adresa victimei.",
       "tags": [
         "politici",
         "securitate"
@@ -606,7 +606,7 @@
     {
       "id": "bgp-f-0059",
       "text": "GRACEFUL_SHUTDOWN (65535:0, RFC 8326) se pune pe rute înainte de mentenanță: vecinii le scad preferința și mută traficul înainte ca sesiunea să cadă.",
-      "detail": null,
+      "detail": "Vecinii care respectă community-ul setează LOCAL_PREF la 0 pe aceste rute. Traficul se mută înainte ca sesiunea să cadă.",
       "tags": [
         "politici",
         "stabilitate"
@@ -617,7 +617,7 @@
     {
       "id": "bgp-f-0060",
       "text": "Cu valorile Cisco, hold time-ul de 180 s poate lăsa o legătură moartă 3 minute în tabelă. BFD (RFC 5880) detectează căderea în sub o secundă și închide sesiunea BGP imediat.",
-      "detail": null,
+      "detail": "Implicit, Cisco folosește keepalive la 60 s și hold la 180 s. BFD trimite pachete la zeci de milisecunde.",
       "tags": [
         "timere",
         "stabilitate"
@@ -628,7 +628,7 @@
     {
       "id": "bgp-f-0061",
       "text": "Graceful Restart (RFC 4724) lasă vecinii să păstreze rutele unui router al cărui proces BGP repornește, cât timp traficul încă trece prin el.",
-      "detail": null,
+      "detail": "Pe Cisco, timpul implicit de repornire e de 120 de secunde. Traficul trece mai departe datorită separării dintre control plane și forwarding.",
       "tags": [
         "stabilitate"
       ],
@@ -638,7 +638,7 @@
     {
       "id": "bgp-f-0062",
       "text": "Add-Path (RFC 7911) permite anunțarea mai multor căi pentru același prefix pe o sesiune. Ajută la convergență rapidă și la route reflectors care altfel ascund căile de rezervă.",
-      "detail": null,
+      "detail": "Fiecare cale primește un identificator de 4 octeți, Path ID. Fără el, o cale nouă ar înlocui-o pe cea veche.",
       "tags": [
         "scalare",
         "ibgp"
@@ -649,7 +649,7 @@
     {
       "id": "bgp-f-0063",
       "text": "RFC 8212 cere ca, fără politică explicită, o sesiune eBGP să nu accepte și să nu anunțe nicio rută. E o plasă de siguranță contra scurgerilor din neatenție.",
-      "detail": null,
+      "detail": "Cisco IOS XR aplică regula implicit: o sesiune eBGP fără route-policy nu schimbă rute. IOS clasic, nu.",
       "tags": [
         "securitate",
         "configurare"
@@ -660,7 +660,7 @@
     {
       "id": "bgp-f-0064",
       "text": "maximum-prefix închide sesiunea (NOTIFICATION Cease) când vecinul trimite mai multe prefixe decât limita. Te apără de un vecin care, din greșeală, îți varsă toată tabela.",
-      "detail": null,
+      "detail": "Opțiunea „warning-only” doar avertizează, iar „restart” ridică sesiunea automat după un interval.",
       "tags": [
         "securitate",
         "configurare"
@@ -681,7 +681,7 @@
     {
       "id": "bgp-f-0066",
       "text": "Pentru documentație există ASN-uri rezervate, 64496–64511 și 65536–65551 (RFC 5398), și prefixe IPv4 ca 192.0.2.0/24, 198.51.100.0/24 și 203.0.113.0/24 (RFC 5737).",
-      "detail": null,
+      "detail": "Pentru IPv6, prefixul de documentație e 2001:db8::/32 (RFC 3849). Folosirea lor evită conflictele cu adrese reale.",
       "tags": [
         "asn"
       ],
@@ -702,7 +702,7 @@
     {
       "id": "bgp-f-0068",
       "text": "Pe 24 iunie 2019, un „optimizator BGP” al unui ISP mic a creat prefixe mai specifice, scurse prin Verizon fără filtrare. Cloudflare și mulți alții au pierdut trafic aproape două ore.",
-      "detail": null,
+      "detail": "ISP-ul era DQE Communications, iar clientul care a scurs rutele, Allegheny Technologies. Verizon nu filtra rutele primite de la client.",
       "tags": [
         "incidente",
         "politici"
@@ -713,7 +713,7 @@
     {
       "id": "bgp-f-0069",
       "text": "Primul design BGP a fost schițat în ianuarie 1989, pe câteva șervețele, la o întâlnire IETF din Austin, de Kirk Lougheed și Yakov Rekhter. Din schiță a ieșit RFC 1105.",
-      "detail": null,
+      "detail": "De aici porecla de „protocolul celor trei șervețele”. Lougheed lucra la Cisco, iar Rekhter la IBM.",
       "tags": [
         "istorie"
       ],
@@ -723,7 +723,7 @@
     {
       "id": "bgp-f-0070",
       "text": "Filtrarea obișnuită pe internet respinge prefixe mai lungi de /24 la IPv4 și de /48 la IPv6. Un prefix mai mic decât atât nu se propagă global.",
-      "detail": null,
+      "detail": "În interiorul unui furnizor circulă și prefixe mai lungi, de exemplu /32 pentru RTBH. Ele nu trec însă pe internetul public.",
       "tags": [
         "politici",
         "agregare"
@@ -734,7 +734,7 @@
     {
       "id": "bgp-f-0071",
       "text": "RFC 7606 schimbă reacția la un atribut stricat: în loc să închidă sesiunea, routerul tratează ruta ca retrasă (treat-as-withdraw). Un UPDATE greșit nu mai dărâmă mii de rute.",
-      "detail": null,
+      "detail": "RFC-ul a apărut în 2015, după incidente în care un atribut ciudat a dărâmat sesiuni mari pe internet.",
       "tags": [
         "mesaje",
         "stabilitate"
@@ -745,7 +745,7 @@
     {
       "id": "bgp-f-0072",
       "text": "BGPsec (RFC 8205) semnează tot AS_PATH-ul, nu doar originea, ca RPKI. E standardizat, dar aproape nefolosit, pentru că cere semnături la fiecare hop.",
-      "detail": null,
+      "detail": "A fost standardizat în 2017. Cu RPKI și ASPA, soluțiile mai simple, se acoperă o mare parte din riscuri.",
       "tags": [
         "securitate"
       ],
@@ -755,7 +755,7 @@
     {
       "id": "bgp-f-0073",
       "text": "La un IXP, un route server (RFC 7947) ia rutele de la toți membrii și le redistribuie, fără să-și pună AS-ul în AS_PATH. Fiecare membru are o sesiune, nu zeci.",
-      "detail": null,
+      "detail": "Software-ul cel mai folosit pentru route servere e BIRD. Route server-ul nu e în calea traficului, doar în cea a rutelor.",
       "tags": [
         "scalare",
         "politici"

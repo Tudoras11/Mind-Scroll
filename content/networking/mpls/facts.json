@@ -13,7 +13,7 @@
     {
       "id": "mpls-f-0002",
       "text": "MPLS a pornit din „Tag Switching”, propus de Cisco în 1996, și din alte idei ale vremii (Ipsilon IP Switching). IETF l-a standardizat ca arhitectură în RFC 3031, în 2001.",
-      "detail": null,
+      "detail": "Protocolul de distribuție al Cisco se numea TDP, Tag Distribution Protocol, și a fost înlocuit de LDP. Pe echipamente vechi mai apare comanda „tag-switching”.",
       "tags": [
         "istorie"
       ],
@@ -23,7 +23,7 @@
     {
       "id": "mpls-f-0003",
       "text": "„Multiprotocol” înseamnă că MPLS poate transporta orice: IPv4, IPv6, cadre Ethernet, chiar circuite vechi. Eticheta nu depinde de ce se află sub ea.",
-      "detail": null,
+      "detail": "Pe asta se bazează AToM (Any Transport over MPLS) la Cisco: Ethernet, Frame Relay, ATM sau PPP, toate peste aceeași rețea de etichete.",
       "tags": [
         "concepte"
       ],
@@ -33,7 +33,7 @@
     {
       "id": "mpls-f-0004",
       "text": "Header-ul MPLS are 32 de biți: Label (20), TC (3), S – bottom of stack (1) și TTL (8). Se inserează între header-ul de nivel 2 și cel IP, de aceea i se spune „nivelul 2,5”.",
-      "detail": null,
+      "detail": "I se spune și „shim header”, adică un strat subțire inserat între două straturi existente. Fiecare etichetă din stivă adaugă 4 octeți.",
       "tags": [
         "header"
       ],
@@ -43,7 +43,7 @@
     {
       "id": "mpls-f-0005",
       "text": "Câmpul Label are 20 de biți, deci valori de la 0 la 1.048.575. Valorile 0–15 sunt rezervate pentru utilizări speciale.",
-      "detail": null,
+      "detail": "Dintre cele rezervate: 0 e IPv4 explicit null, 1 e router alert, 2 e IPv6 explicit null, 3 e implicit null. Restul sunt folosite rar.",
       "tags": [
         "header"
       ],
@@ -53,7 +53,7 @@
     {
       "id": "mpls-f-0006",
       "text": "Câmpul TC (Traffic Class) de 3 biți se numea inițial EXP („experimental”). RFC 5462 l-a redenumit, pentru că practic era folosit pentru QoS: 8 clase posibile.",
-      "detail": null,
+      "detail": "DSCP-ul din IP are 6 biți, adică 64 de valori. La intrarea în MPLS, ele trebuie mapate pe doar 8 clase.",
       "tags": [
         "header"
       ],
@@ -63,7 +63,7 @@
     {
       "id": "mpls-f-0007",
       "text": "Bitul S (bottom of stack) e 1 doar la ultima etichetă din stivă. Așa știe routerul că sub ea urmează payload-ul, nu altă etichetă.",
-      "detail": null,
+      "detail": "Un pachet L3VPN obișnuit are două etichete. Cu Segment Routing sau cu FRR, stivele pot avea și mai multe.",
       "tags": [
         "header"
       ],
@@ -73,7 +73,7 @@
     {
       "id": "mpls-f-0008",
       "text": "Pe Ethernet, un cadru cu etichete MPLS are EtherType 0x8847 (unicast) sau 0x8848 (multicast), nu 0x0800 ca IPv4.",
-      "detail": null,
+      "detail": "Un switch sau un firewall care nu cunoaște aceste EtherType-uri nu va vedea header-ul IP. De aceea, unele filtre nu funcționează pe trafic etichetat.",
       "tags": [
         "header"
       ],
@@ -93,7 +93,7 @@
     {
       "id": "mpls-f-0010",
       "text": "LSR (Label Switching Router) e orice router care comută după etichete. La marginea rețelei stă LER-ul (Label Edge Router), care pune sau scoate etichetele.",
-      "detail": null,
+      "detail": "Același router poate fi LER pentru unele LSP-uri și simplu LSR pentru altele. Rolul ține de drum, nu de echipament.",
       "tags": [
         "roluri"
       ],
@@ -103,7 +103,7 @@
     {
       "id": "mpls-f-0011",
       "text": "În limbajul furnizorilor: CE e routerul clientului, PE e routerul de margine al furnizorului, iar P e routerul din miez. Routerele P văd doar etichete, nu rutele clienților.",
-      "detail": null,
+      "detail": "Terminologia vine din RFC 4364. CE-ul nu are nevoie să știe ceva despre MPLS: vorbește IP simplu cu PE-ul.",
       "tags": [
         "roluri"
       ],
@@ -113,7 +113,7 @@
     {
       "id": "mpls-f-0012",
       "text": "Trei operații pe etichete: push (adaugi o etichetă), swap (înlocuiești eticheta de sus) și pop (o scoți). Ingress LER face push, routerele P fac swap, egress face pop.",
-      "detail": null,
+      "detail": "Operațiile se pot combina: la Fast Reroute, de exemplu, routerul face swap și apoi push pentru tunelul de rezervă.",
       "tags": [
         "operatii"
       ],
@@ -123,7 +123,7 @@
     {
       "id": "mpls-f-0013",
       "text": "Drumul unidirecțional pe care îl parcurge un pachet etichetat se numește LSP (Label Switched Path). Traficul de întoarcere folosește alt LSP.",
-      "detail": null,
+      "detail": "Dacă metricile IGP sunt asimetrice, drumul dus și cel întors pot trece prin routere diferite.",
       "tags": [
         "concepte"
       ],
@@ -133,7 +133,7 @@
     {
       "id": "mpls-f-0014",
       "text": "FEC (Forwarding Equivalence Class) e un grup de pachete tratate la fel: același drum, același tratament. De obicei, un FEC e un prefix IP, cum ar fi loopback-ul /32 al unui PE.",
-      "detail": null,
+      "detail": "Clasificarea pe FEC se face o singură dată, la intrare. Routerele din miez nu se mai uită la header-ul IP.",
       "tags": [
         "concepte"
       ],
@@ -143,7 +143,7 @@
     {
       "id": "mpls-f-0015",
       "text": "Etichetele au sens doar local: fiecare router își alege propriile etichete și le anunță vecinilor. Aceeași valoare poate însemna lucruri diferite pe routere diferite.",
-      "detail": null,
+      "detail": "Pe Cisco, spațiul de etichete e implicit per platformă: aceeași etichetă locală e anunțată pe toate interfețele.",
       "tags": [
         "concepte"
       ],
@@ -153,7 +153,7 @@
     {
       "id": "mpls-f-0016",
       "text": "LIB (Label Information Base) ține toate etichetele primite de la vecini. LFIB (Label Forwarding Information Base) ține doar ce se folosește efectiv la comutare, ales pe baza drumului din tabela IGP.",
-      "detail": null,
+      "detail": "Cu „liberal label retention”, implicit pe Cisco, LIB-ul păstrează și etichete care nu se folosesc. Asta grăbește convergența după o cădere.",
       "tags": [
         "tabele"
       ],
@@ -163,7 +163,7 @@
     {
       "id": "mpls-f-0017",
       "text": "PHP (Penultimate Hop Popping): penultimul router scoate eticheta, iar ultimul primește pachetul IP curat. Așa, egress-ul nu face două căutări (eticheta, apoi IP).",
-      "detail": null,
+      "detail": "Dezavantajul: odată cu eticheta se pierd și biții TC pe ultimul hop. Dacă e nevoie de ei, se folosește explicit null.",
       "tags": [
         "php"
       ],
@@ -173,7 +173,7 @@
     {
       "id": "mpls-f-0018",
       "text": "Eticheta 3 (implicit null) cere PHP. Ea nu apare niciodată într-un pachet: egress-ul o anunță doar ca semnal „scoate eticheta înainte să ajungă la mine”.",
-      "detail": null,
+      "detail": "În tabelele Cisco, intrarea apare ca „Pop Label” sau „imp-null”. E cel mai des întâlnit comportament din rețele.",
       "tags": [
         "php"
       ],
@@ -183,7 +183,7 @@
     {
       "id": "mpls-f-0019",
       "text": "Eticheta 0 (IPv4 explicit null) apare efectiv în pachet până la egress. Se folosește când egress-ul vrea să vadă biții TC pentru QoS; pentru IPv6 echivalentul e eticheta 2.",
-      "detail": null,
+      "detail": "Configurarea pe Cisco e cu „mpls ldp explicit-null”. Costul e o căutare în plus la egress.",
       "tags": [
         "php"
       ],
@@ -193,7 +193,7 @@
     {
       "id": "mpls-f-0020",
       "text": "LDP (Label Distribution Protocol, RFC 5036) leagă automat etichete de prefixele din tabela de rutare și le anunță vecinilor. Nu calculează drumuri: urmează IGP-ul.",
-      "detail": null,
+      "detail": "LDP rulează pe Cisco în modul „downstream unsolicited”: fiecare router își anunță etichetele fără să aștepte să fie întrebat.",
       "tags": [
         "ldp"
       ],
@@ -203,7 +203,7 @@
     {
       "id": "mpls-f-0021",
       "text": "LDP descoperă vecinii cu mesaje Hello pe UDP 646, trimise la 224.0.0.2 (toate routerele din segment). Sesiunea propriu-zisă rulează pe TCP 646.",
-      "detail": null,
+      "detail": "Pe Cisco, intervalul Hello implicit e de 5 secunde, iar holdtime-ul de 15. Dacă Hello-urile nu ajung, adiacența cade.",
       "tags": [
         "ldp"
       ],
@@ -213,7 +213,7 @@
     {
       "id": "mpls-f-0022",
       "text": "LDP Router ID e de obicei adresa unui loopback. Dacă vecinul nu are rută spre adresa de transport, sesiunea TCP nu se ridică, deși Hello-urile se văd.",
-      "detail": null,
+      "detail": "LDP ID-ul se scrie ca router-id urmat de „:0”, de exemplu 10.0.0.1:0. Zero indică spațiul de etichete per platformă.",
       "tags": [
         "ldp"
       ],
@@ -233,7 +233,7 @@
     {
       "id": "mpls-f-0024",
       "text": "Sesiunile LDP țintite (targeted) se fac între routere care nu sunt vecine directe, cu Hello unicast. Sunt folosite la pseudowire-uri și la LDP session protection.",
-      "detail": null,
+      "detail": "Cu session protection, sesiunea rămâne sus pe un drum ocolitor când legătura directă cade. Etichetele nu mai trebuie reînvățate la revenire.",
       "tags": [
         "ldp"
       ],
@@ -243,7 +243,7 @@
     {
       "id": "mpls-f-0025",
       "text": "LDP–IGP synchronization ține legătura în afara drumului IGP până când LDP e gata pe ea. Altfel, IGP-ul ar trimite trafic pe o legătură fără etichete și ar rupe VPN-urile.",
-      "detail": null,
+      "detail": "Pe Cisco se activează cu „mpls ldp sync” sub procesul OSPF sau IS-IS. Legătura e anunțată cu metrică maximă până la sincronizare.",
       "tags": [
         "ldp"
       ],
@@ -253,7 +253,7 @@
     {
       "id": "mpls-f-0026",
       "text": "LDP leagă o etichetă doar pentru un prefix care există exact așa în tabela de rutare. Dacă loopback-urile PE sunt sumarizate, LSP-ul /32 dispare și VPN-urile cad.",
-      "detail": null,
+      "detail": "Extensia din RFC 5283 permite LDP să folosească prefixe sumarizate, dar nu e implementată peste tot. Regula practică: nu sumariza loopback-urile PE.",
       "tags": [
         "ldp"
       ],
@@ -263,7 +263,7 @@
     {
       "id": "mpls-f-0027",
       "text": "La intrare, TTL-ul IP e copiat în eticheta MPLS și scade la fiecare hop. Cu „no mpls ip propagate-ttl” pe Cisco, miezul nu mai apare în traceroute: rețeaua pare un singur hop.",
-      "detail": null,
+      "detail": "TTL-ul protejează împotriva buclelor: un pachet blocat în buclă moare când TTL-ul ajunge la zero, și în MPLS.",
       "tags": [
         "ttl"
       ],
@@ -273,7 +273,7 @@
     {
       "id": "mpls-f-0028",
       "text": "MPLS L3VPN (RFC 4364) leagă site-urile unui client printr-un furnizor. Fiecare client are pe PE propriul VRF, deci adrese private identice nu se ciocnesc.",
-      "detail": null,
+      "detail": "Arhitectura e cunoscută și ca „BGP/MPLS IP VPN”. Versiunea inițială, RFC 2547, a apărut în 1999.",
       "tags": [
         "l3vpn"
       ],
@@ -283,7 +283,7 @@
     {
       "id": "mpls-f-0029",
       "text": "RD (Route Distinguisher) are 64 de biți și se pune în fața prefixului IPv4: împreună fac o adresă VPNv4 de 96 de biți. Rolul lui e doar să facă prefixele unice.",
-      "detail": null,
+      "detail": "Se scrie de obicei ca ASN:număr, de exemplu 65000:10. Importul și exportul rutelor în VRF-uri sunt controlate separat, de Route Target.",
       "tags": [
         "l3vpn"
       ],
@@ -303,7 +303,7 @@
     {
       "id": "mpls-f-0031",
       "text": "PE-urile schimbă rutele VPNv4 prin MP-BGP (RFC 4760), de obicei prin route reflectors. Rutele clienților nu ajung niciodată pe routerele P.",
-      "detail": null,
+      "detail": "Pe Cisco se activează „address-family vpnv4” între PE-uri, cu „send-community extended”, pentru ca Route Target-urile să ajungă.",
       "tags": [
         "l3vpn"
       ],
@@ -313,7 +313,7 @@
     {
       "id": "mpls-f-0032",
       "text": "Un pachet L3VPN are două etichete: cea de sus (transport, din LDP, RSVP-TE sau SR) îl duce la PE-ul de ieșire; cea de jos (VPN, din MP-BGP) spune acelui PE în ce VRF să-l pună.",
-      "detail": null,
+      "detail": "Fără eticheta de jos, PE-ul de ieșire n-ar ști cărui client îi aparține pachetul, pentru că adresele se pot suprapune.",
       "tags": [
         "l3vpn"
       ],
@@ -323,7 +323,7 @@
     {
       "id": "mpls-f-0033",
       "text": "„BGP-free core”: routerele P rulează doar IGP și LDP. Nu au nevoie de tabela internetului și nici de rutele clienților, pentru că se uită doar la eticheta de transport.",
-      "detail": null,
+      "detail": "Avantajul e și de cost: routerele P pot fi mai simple și cu mai puțină memorie. Toată inteligența e la margine.",
       "tags": [
         "l3vpn"
       ],
@@ -343,7 +343,7 @@
     {
       "id": "mpls-f-0035",
       "text": "6PE și 6VPE transportă IPv6 peste un miez MPLS doar IPv4: PE-urile vorbesc IPv6 cu clienții, iar routerele P nu trebuie să știe nimic de IPv6.",
-      "detail": null,
+      "detail": "6PE e descris în RFC 4798, iar 6VPE în RFC 4659. Next-hop-ul IPv6 e o adresă IPv4 mapată, de forma ::ffff:10.0.0.1.",
       "tags": [
         "l3vpn"
       ],
@@ -353,7 +353,7 @@
     {
       "id": "mpls-f-0036",
       "text": "MPLS TE (Traffic Engineering) trimite traficul pe drumuri alese explicit, nu doar pe cel mai scurt drum IGP. Tunelele se semnalizează cu RSVP-TE (RFC 3209).",
-      "detail": null,
+      "detail": "Pe Cisco, un tunel TE e o interfață „Tunnel” unidirecțională. Traficul de întoarcere are nevoie de alt tunel.",
       "tags": [
         "te"
       ],
@@ -363,7 +363,7 @@
     {
       "id": "mpls-f-0037",
       "text": "Pentru TE, IGP-ul (OSPF-TE sau IS-IS-TE) anunță și lățimea de bandă disponibilă pe legături. Ingress-ul calculează drumul cu CSPF: cel mai scurt drum care respectă constrângerile.",
-      "detail": null,
+      "detail": "Constrângerile pot fi lățime de bandă, metrică TE sau afinități, adică legături permise sau interzise prin culori administrative.",
       "tags": [
         "te"
       ],
@@ -373,7 +373,7 @@
     {
       "id": "mpls-f-0038",
       "text": "Fast Reroute (RFC 4090) pregătește din timp un tunel de rezervă în jurul unei legături sau al unui nod. La cădere, traficul trece pe el în circa 50 ms, înainte ca IGP-ul să reconveargă.",
-      "detail": null,
+      "detail": "Există două metode: facility backup, cu tuneluri de ocolire comune, și one-to-one, cu câte un ocol pentru fiecare LSP.",
       "tags": [
         "te"
       ],
@@ -383,7 +383,7 @@
     {
       "id": "mpls-f-0039",
       "text": "Segment Routing MPLS scoate LDP și RSVP din ecuație: etichetele (SID-urile) sunt anunțate direct de IGP. Ingress-ul pune în pachet lista de segmente de parcurs.",
-      "detail": null,
+      "detail": "Pe Cisco, intervalul implicit al etichetelor SR, SRGB, este 16000–23999. Arhitectura e descrisă în RFC 8402.",
       "tags": [
         "sr"
       ],
@@ -403,7 +403,7 @@
     {
       "id": "mpls-f-0041",
       "text": "VPWS (pseudowire) duce un singur circuit de nivel 2 între două PE-uri, ca un fir virtual. Varianta clasică e semnalizată cu LDP țintit (RFC 4447, „Martini”).",
-      "detail": null,
+      "detail": "Numele de „Martini” vine de la Luca Martini, autorul principal al draftului. Opțional, un „control word” protejează ordinea cadrelor.",
       "tags": [
         "l2vpn"
       ],
@@ -413,7 +413,7 @@
     {
       "id": "mpls-f-0042",
       "text": "VPLS face din rețeaua MPLS un switch Ethernet virtual multipunct. Se semnalizează fie cu BGP (RFC 4761), fie cu LDP (RFC 4762).",
-      "detail": null,
+      "detail": "PE-urile formează o rețea completă de pseudowire-uri, cu split horizon ca să evite buclele. Succesorul modern e EVPN (RFC 7432).",
       "tags": [
         "l2vpn"
       ],
@@ -423,7 +423,7 @@
     {
       "id": "mpls-f-0043",
       "text": "Modelele QoS pentru biții TC: uniform (marcajul din miez se copiază în IP la ieșire), pipe și short pipe (marcajul clientului rămâne neatins prin miez).",
-      "detail": null,
+      "detail": "Modelele sunt definite în RFC 3270. Alegerea depinde de cât încredere are furnizorul în marcajele clientului.",
       "tags": [
         "qos"
       ],
@@ -433,7 +433,7 @@
     {
       "id": "mpls-f-0044",
       "text": "Pe Cisco IOS, MPLS cu LDP pornește cu „mpls ip” pe interfețe. „show mpls ldp neighbor” arată sesiunile, iar „show mpls forwarding-table” arată LFIB-ul.",
-      "detail": null,
+      "detail": "Alternativ, „mpls ldp autoconfig” sub OSPF pornește LDP pe toate interfețele din proces. „show mpls ldp bindings” arată LIB-ul.",
       "tags": [
         "cli"
       ],

@@ -3,7 +3,7 @@
     {
       "id": "imperiul-bizantin-f-0001",
       "text": "Bizantinii nu și-au spus niciodată „bizantini”. Se numeau romani (rhomaioi), iar statul lor era Imperiul Roman. Termenul „bizantin” s-a răspândit după 1557, de la umanistul german Hieronymus Wolf.",
-      "detail": null,
+      "detail": "Wolf a editat istorici bizantini sub titlul de „Corpus historiae byzantinae”. Vecinii le spuneau „romani”, iar otomanii „rum”, nume păstrat de greci multă vreme.",
       "tags": [
         "identitate"
       ],
@@ -13,7 +13,7 @@
     {
       "id": "imperiul-bizantin-f-0002",
       "text": "Pe 11 mai 330, Constantin cel Mare a inaugurat noua capitală pe locul vechii colonii grecești Byzantion. Orașul a primit numele lui, Constantinopol, și a fost gândit ca o „Nouă Romă”.",
-      "detail": null,
+      "detail": "Constantin a adus la Constantinopol statui și relicve din tot imperiul. Orașul avea, ca Roma, un senat și distribuiri gratuite de grâne.",
       "tags": [
         "inceputuri"
       ],
@@ -23,7 +23,7 @@
     {
       "id": "imperiul-bizantin-f-0003",
       "text": "Constantinopolul stă pe o peninsulă între Europa și Asia: Bosforul îl leagă de Marea Neagră, iar Cornul de Aur e un port natural adăpostit. Controla drumurile comerțului dintre continente.",
-      "detail": null,
+      "detail": "Strâmtorile erau ușor de controlat, iar zidurile pe uscat erau scurte. Poziția explică o mare parte din durata imperiului.",
       "tags": [
         "geografie"
       ],
@@ -44,7 +44,7 @@
     {
       "id": "imperiul-bizantin-f-0005",
       "text": "În 395, la moartea lui Teodosie I, imperiul a fost împărțit definitiv între fiii lui: Arcadius a primit Răsăritul, Honorius Apusul. Cele două jumătăți n-au mai fost reunite sub un singur împărat.",
-      "detail": null,
+      "detail": "Teodosie e ultimul împărat care a condus ambele jumătăți. El a făcut și creștinismul niceean religie de stat, în 380.",
       "tags": [
         "inceputuri"
       ],
@@ -54,7 +54,7 @@
     {
       "id": "imperiul-bizantin-f-0006",
       "text": "În 476, ultimul împărat din Apus, Romulus Augustulus, a fost înlăturat de Odoacru. Jumătatea răsăriteană a continuat aproape o mie de ani: imperiul a durat, în total, de la 330 la 1453.",
-      "detail": null,
+      "detail": "Odoacru a trimis însemnele imperiale la Constantinopol. Pentru contemporani, 476 nu a părut sfârșitul unei lumi.",
       "tags": [
         "inceputuri"
       ],
@@ -64,7 +64,7 @@
     {
       "id": "imperiul-bizantin-f-0007",
       "text": "Iustinian a domnit între 527 și 565, alături de împărăteasa Teodora, o fostă actriță. Ambiția lui era să refacă Imperiul Roman în întregime.",
-      "detail": null,
+      "detail": "Iustinian era nepotul unui țăran din Balcani ajuns împărat, Iustin I. A schimbat chiar legea ca să se poată căsători cu Teodora.",
       "tags": [
         "iustinian"
       ],
@@ -84,7 +84,7 @@
     {
       "id": "imperiul-bizantin-f-0009",
       "text": "Corpus Juris Civilis (529–534) a adunat și ordonat dreptul roman. Redescoperit la Bologna în secolul al XI-lea, a devenit baza dreptului civil european, inclusiv a celui românesc.",
-      "detail": null,
+      "detail": "Codul cuprindea patru părți: Codex, Digesta, Institutiones și Novellae. Novelele, legile noi, au fost scrise mai ales în greacă.",
       "tags": [
         "iustinian",
         "drept"
@@ -106,7 +106,7 @@
     {
       "id": "imperiul-bizantin-f-0011",
       "text": "Generalul Belisarie a recucerit Africa de nord de la vandali (533–534) și Italia de la ostrogoți, într-un război lung (535–554). Victoriile au epuizat însă tezaurul și armata.",
-      "detail": null,
+      "detail": "Belisarie a intrat în Roma în 536. Războiul gotic a devastat Italia mai mult decât invaziile din secolul anterior.",
       "tags": [
         "iustinian"
       ],
@@ -116,7 +116,7 @@
     {
       "id": "imperiul-bizantin-f-0012",
       "text": "Ciuma lui Iustinian, din 541, e prima pandemie de ciumă bubonică cunoscută. ADN-ul extras din schelete a confirmat bacteria: Yersinia pestis, aceeași ca la Moartea Neagră.",
-      "detail": null,
+      "detail": "Procopius scrie că în Constantinopol mureau mii de oameni pe zi. Valuri ale ciumei au revenit timp de două secole.",
       "tags": [
         "iustinian"
       ],
@@ -126,7 +126,7 @@
     {
       "id": "imperiul-bizantin-f-0013",
       "text": "Procopius din Cezareea a scris istoriile oficiale ale războaielor lui Iustinian, dar și «Istoria secretă», un pamflet plin de calomnii despre Iustinian și Teodora, publicat abia după moartea lor.",
-      "detail": null,
+      "detail": "Istoricii încă discută cât de mult din «Istoria secretă» e adevărat. Textul a fost descoperit în Biblioteca Vaticanului în secolul al XVII-lea.",
       "tags": [
         "surse"
       ],
@@ -146,7 +146,7 @@
     {
       "id": "imperiul-bizantin-f-0015",
       "text": "Sub Heraclius, greaca a înlocuit latina ca limbă oficială, iar împăratul a început să fie numit basileus. Imperiul rămânea roman ca identitate, dar devenea grec ca limbă.",
-      "detail": null,
+      "detail": "Heraclius a domnit între 610 și 641. L-a învins pe regele persan Chosroes al II-lea, dar a pierdut apoi Siria și Egiptul în fața arabilor.",
       "tags": [
         "identitate",
         "supravietuire"
@@ -157,7 +157,7 @@
     {
       "id": "imperiul-bizantin-f-0016",
       "text": "Focul grecesc era un lichid incendiar aruncat prin sifoane, care ardea chiar și pe apă. E atribuit lui Kallinikos, un refugiat din Siria, prin anii 670. Rețeta s-a pierdut.",
-      "detail": null,
+      "detail": "Rețeta era secret de stat, cunoscut doar de câteva familii. Mulți presupun că avea la bază petrol brut.",
       "tags": [
         "aparare"
       ],
@@ -167,7 +167,7 @@
     {
       "id": "imperiul-bizantin-f-0017",
       "text": "Constantinopolul a respins două asedii arabe, în 674–678 și în 717–718, al doilea sub Leon al III-lea. Mulți istorici văd aici un moment în care s-a decis soarta sud-estului Europei.",
-      "detail": null,
+      "detail": "Al doilea asediu a fost învins de focul grecesc, de iarnă și de aliații bulgari. Lanțul care închidea Cornul de Aur a ajutat și el.",
       "tags": [
         "aparare",
         "supravietuire"
@@ -178,7 +178,7 @@
     {
       "id": "imperiul-bizantin-f-0018",
       "text": "Themele erau provincii conduse de un general, unde soldații primeau pământ în schimbul serviciului militar. Originea și data apariției lor sunt dezbătute, dar au ținut imperiul în viață secole.",
-      "detail": null,
+      "detail": "Fiecare themă avea un strateg, care conducea și armata, și administrația. Sistemul a slăbit când pământurile soldaților au fost cumpărate de marii proprietari.",
       "tags": [
         "supravietuire"
       ],
@@ -188,7 +188,7 @@
     {
       "id": "imperiul-bizantin-f-0019",
       "text": "Solidul de aur, introdus de Constantin, avea în jur de 4,5 grame și și-a păstrat valoarea aproape 700 de ani. A fost numit „dolarul Evului Mediu”, până la devalorizarea din secolul al XI-lea.",
-      "detail": null,
+      "detail": "Solidul a fost acceptat de la Anglia la India. Monede bizantine au fost găsite inclusiv în China.",
       "tags": [
         "economie"
       ],
@@ -198,7 +198,7 @@
     {
       "id": "imperiul-bizantin-f-0020",
       "text": "Iconoclasmul a interzis cultul icoanelor în două valuri: cam 730–787 și 814–843. În 843, împărăteasa Teodora a restabilit icoanele: „Triumful Ortodoxiei”, sărbătorit și azi în prima duminică din Postul Mare.",
-      "detail": null,
+      "detail": "Teodora e aici soția lui Teofil, nu împărăteasa lui Iustinian. Ea a guvernat ca regentă a fiului ei, Mihail al III-lea.",
       "tags": [
         "iconoclasm"
       ],
@@ -208,7 +208,7 @@
     {
       "id": "imperiul-bizantin-f-0021",
       "text": "Cauzele iconoclasmului sunt disputate: influența islamului, înfrângerile citite ca pedeapsă divină pentru idolatrie sau conflictul dintre împărat și mănăstiri. Sursele sunt scrise aproape doar de învingători.",
-      "detail": null,
+      "detail": "Scrierile iconoclaștilor au fost în mare parte distruse. Ce știm despre argumentele lor vine mai ales din combaterea lor.",
       "tags": [
         "iconoclasm"
       ],
@@ -218,7 +218,7 @@
     {
       "id": "imperiul-bizantin-f-0022",
       "text": "În 863, frații Chiril și Metodiu au fost trimiși în Moravia Mare. Pentru slavi, Chiril a creat alfabetul glagolitic; ucenicii lor, ajunși în Bulgaria, au dezvoltat alfabetul chirilic, numit după el.",
-      "detail": null,
+      "detail": "Misiunea a venit la cererea principelui Rastislav. Chiril se numea de fapt Constantin; numele monahal l-a luat chiar înainte de moarte, în 869.",
       "tags": [
         "slavi"
       ],
@@ -228,7 +228,7 @@
     {
       "id": "imperiul-bizantin-f-0023",
       "text": "Hanul bulgar Boris s-a creștinat de la Constantinopol în anii 860. Slavona bisericească, venită pe această cale, a fost limba bisericii și a cancelariei în Țările Române timp de secole.",
-      "detail": null,
+      "detail": "La botez, Boris a primit numele Mihail, după împăratul Mihail al III-lea, nașul lui. Limba slavonă a fost folosită în biserica românească până în secolul al XVII-lea.",
       "tags": [
         "slavi",
         "romania"
@@ -249,7 +249,7 @@
     {
       "id": "imperiul-bizantin-f-0025",
       "text": "Dinastia macedoneană (867–1056) marchează apogeul medieval al Bizanțului: recuceriri în est, o renaștere a culturii clasice și un stat bogat.",
-      "detail": null,
+      "detail": "Vasile al II-lea, numit „Bulgaroctonul”, a cucerit Bulgaria în 1018. La moartea lui, imperiul era cel mai întins din ultimele patru secole.",
       "tags": [
         "apogeu"
       ],
@@ -269,7 +269,7 @@
     {
       "id": "imperiul-bizantin-f-0027",
       "text": "Constantin al VII-lea Porfirogenetul, „născut în purpură”, a scris pentru fiul lui un manual de politică externă, cunoscut ca «De administrando imperio», o sursă prețioasă despre popoarele vecine.",
-      "detail": null,
+      "detail": "Titlul nu e original: e dat de editorii moderni. Constantin a scris și despre ceremoniile curții, o altă sursă de neprețuit.",
       "tags": [
         "surse",
         "apogeu"
@@ -280,7 +280,7 @@
     {
       "id": "imperiul-bizantin-f-0028",
       "text": "În 1054, cardinalul Humbert și patriarhul Mihail Cerularie s-au excomunicat reciproc. Disputele: autoritatea papei, Filioque și pâinea dospită. Ruptura s-a adâncit abia treptat, iar excomunicările au fost ridicate în 1965.",
-      "detail": null,
+      "detail": "Bula a fost depusă pe altarul Sfintei Sofia pe 16 iulie 1054. Ridicarea excomunicărilor a fost semnată de papa Paul al VI-lea și patriarhul Atenagora.",
       "tags": [
         "schisma"
       ],
@@ -300,7 +300,7 @@
     {
       "id": "imperiul-bizantin-f-0030",
       "text": "În 1071, la Manzikert, împăratul Romanos al IV-lea Diogenes a fost învins și capturat de sultanul selgiucid Alp Arslan. Anatolia, rezervorul de soldați și grâne, s-a deschis turcilor.",
-      "detail": null,
+      "detail": "Alp Arslan l-a tratat pe Romanos cu respect și l-a eliberat. Acasă însă împăratul a fost detronat și orbit de rivalii lui.",
       "tags": [
         "declin"
       ],
@@ -310,7 +310,7 @@
     {
       "id": "imperiul-bizantin-f-0031",
       "text": "Alexios I Comnenul (1081–1118) a cerut Occidentului mercenari împotriva turcilor. Papa Urban al II-lea a răspuns în 1095 chemând la Prima Cruciadă, mult mai mare decât ceruse Alexios.",
-      "detail": null,
+      "detail": "Alexios spera la câteva mii de cavaleri. A venit o armată de zeci de mii, greu de controlat, care a ridicat probleme noi.",
       "tags": [
         "declin",
         "cruciade"
@@ -321,7 +321,7 @@
     {
       "id": "imperiul-bizantin-f-0032",
       "text": "Ana Comnena, fiica lui Alexios, a scris «Alexiada», istoria domniei tatălui ei. E una dintre primele opere istorice scrise de o femeie.",
-      "detail": null,
+      "detail": "Ana a scris lucrarea după ce a fost îndepărtată de la curte, în urma unui complot eșuat împotriva fratelui ei.",
       "tags": [
         "surse"
       ],
@@ -331,7 +331,7 @@
     {
       "id": "imperiul-bizantin-f-0033",
       "text": "În 1082, Alexios a dat Veneției privilegii comerciale largi în schimbul ajutorului naval. Negustorii italieni au ajuns să domine comerțul imperiului, iar tensiunile cu ei au crescut.",
-      "detail": null,
+      "detail": "Veneția a primit cartiere în Constantinopol și scutire de taxe. În 1182, o revoltă a dus la masacrul latinilor din oraș.",
       "tags": [
         "economie",
         "declin"
@@ -342,7 +342,7 @@
     {
       "id": "imperiul-bizantin-f-0034",
       "text": "În aprilie 1204, a Patra Cruciadă, deturnată de la drumul spre Egipt, a cucerit și jefuit Constantinopolul. Dogele Enrico Dandolo a dus la Veneția, între altele, caii de bronz de la San Marco.",
-      "detail": null,
+      "detail": "Cruciații nu-și puteau plăti datoria către Veneția pentru transport. Caii de la San Marco de azi sunt copii; originalele sunt în muzeu.",
       "tags": [
         "cruciade"
       ],
@@ -352,7 +352,7 @@
     {
       "id": "imperiul-bizantin-f-0035",
       "text": "După 1204, cruciații au întemeiat Imperiul Latin. Bizantinii au supraviețuit în trei state: Niceea, Epir și Trapezunt. De la Niceea, Mihail al VIII-lea Paleologul a recucerit capitala în 1261.",
-      "detail": null,
+      "detail": "Imperiul de Trapezunt a supraviețuit chiar și recuceririi din 1261, ca stat separat, până în 1461.",
       "tags": [
         "cruciade",
         "declin"
@@ -363,7 +363,7 @@
     {
       "id": "imperiul-bizantin-f-0036",
       "text": "Sub Paleologi, imperiul s-a redus la capitală și câteva teritorii. Războaie civile, ciuma din 1347 și otomanii, trecuți în Europa la Gallipoli în 1354, l-au strâns din toate părțile.",
-      "detail": null,
+      "detail": "Ciuma a ajuns în Europa chiar prin porturile Mării Negre și prin Constantinopol. Pierderile demografice au fost uriașe.",
       "tags": [
         "declin"
       ],
@@ -373,7 +373,7 @@
     {
       "id": "imperiul-bizantin-f-0037",
       "text": "La Conciliul de la Florența (1439), împăratul a acceptat unirea cu Roma, sperând în ajutor militar. Populația și mare parte din cler au respins-o; ajutorul n-a venit decât în număr mic.",
-      "detail": null,
+      "detail": "Un proverb atribuit marelui duce Loukas Notaras spunea că mai bine turbanul turcesc decât mitra latină.",
       "tags": [
         "schisma",
         "declin"
@@ -384,7 +384,7 @@
     {
       "id": "imperiul-bizantin-f-0038",
       "text": "Asediul din 1453 a durat de la începutul lui aprilie până pe 29 mai. Mehmed al II-lea a folosit tunuri uriașe și a tras corăbii pe uscat în Cornul de Aur, ocolind lanțul. Constantin al XI-lea a murit luptând.",
-      "detail": null,
+      "detail": "Turnătorul de tunuri, Urban, era maghiar sau valah și își oferise întâi serviciile bizantinilor. Moartea lui Constantin nu a fost confirmată niciodată sigur.",
       "tags": [
         "sfarsit"
       ],
@@ -394,7 +394,7 @@
     {
       "id": "imperiul-bizantin-f-0039",
       "text": "Ultimele fragmente au căzut curând: Mistra, în Peloponez, în 1460 și Trapezuntul, la Marea Neagră, în 1461.",
-      "detail": null,
+      "detail": "Mistra, cu bisericile ei pictate, e azi patrimoniu UNESCO. Acolo a predat filozoful Gemistos Plethon.",
       "tags": [
         "sfarsit"
       ],
@@ -404,7 +404,7 @@
     {
       "id": "imperiul-bizantin-f-0040",
       "text": "Învățați bizantini au dus greaca și manuscrisele clasice în Italia. Manuel Chrysoloras a predat greaca la Florența din 1397, iar cardinalul Bessarion și-a lăsat biblioteca Veneției. Renașterea le datorează mult.",
-      "detail": null,
+      "detail": "Biblioteca lui Bessarion a stat la baza Bibliotecii Marciana din Veneția. El a sprijinit și Conciliul de la Florența.",
       "tags": [
         "mostenire"
       ],
@@ -414,7 +414,7 @@
     {
       "id": "imperiul-bizantin-f-0041",
       "text": "Ivan al III-lea al Moscovei s-a căsătorit în 1472 cu Sofia Paleolog, nepoata ultimului împărat. La începutul secolului al XVI-lea, călugărul Filotei a formulat ideea Moscovei ca „a treia Romă”.",
-      "detail": null,
+      "detail": "Ivan a adoptat vulturul bicefal ca stemă. Formula lui Filotei era: „două Rome au căzut, a treia stă, iar a patra nu va fi”.",
       "tags": [
         "mostenire"
       ],
@@ -424,7 +424,7 @@
     {
       "id": "imperiul-bizantin-f-0042",
       "text": "Nicolae Iorga a numit „Bizanț după Bizanț” (1935) continuarea tradițiilor bizantine după 1453. Domnii români au fost printre marii protectori ai mănăstirilor de la Muntele Athos și ai patriarhiilor răsăritene.",
-      "detail": null,
+      "detail": "Domnii munteni și moldoveni au finanțat mănăstiri ca Zografu, Cutlumuș sau Dionisiu. Neagoe Basarab e cel mai cunoscut dintre ei.",
       "tags": [
         "mostenire",
         "romania"
@@ -435,7 +435,7 @@
     {
       "id": "imperiul-bizantin-f-0043",
       "text": "Mozaicurile de la San Vitale din Ravenna, terminate în jurul anului 547, îi arată pe Iustinian și Teodora cu suitele lor. Sunt printre cele mai cunoscute portrete ale Evului Mediu timpuriu.",
-      "detail": null,
+      "detail": "Ravenna era atunci sediul guvernatorului bizantin al Italiei. Bazilica a fost începută sub ostrogoți.",
       "tags": [
         "arta"
       ],
@@ -445,7 +445,7 @@
     {
       "id": "imperiul-bizantin-f-0044",
       "text": "Sfânta Sofia a devenit moschee în 1453, muzeu în 1934 și din nou moschee în 2020. Mozaicurile creștine au fost acoperite, nu distruse, și multe au fost redescoperite în secolul XX.",
-      "detail": null,
+      "detail": "Biserica a fost construită de Iustinian între 532 și 537, după revolta Nika. Cupola a rămas aproape un mileniu cea mai mare din lume.",
       "tags": [
         "arta",
         "mostenire"
@@ -456,7 +456,7 @@
     {
       "id": "imperiul-bizantin-f-0045",
       "text": "Împărăteasa Irina a domnit singură între 797 și 802. Unii în Occident au considerat tronul vacant, una dintre justificările încoronării lui Carol cel Mare ca împărat la Roma, în anul 800.",
-      "detail": null,
+      "detail": "Irina e și cea care a convocat Sinodul de la Niceea din 787, care a restabilit prima dată icoanele.",
       "tags": [
         "putere"
       ],
@@ -466,7 +466,7 @@
     {
       "id": "imperiul-bizantin-f-0046",
       "text": "Eunucii puteau ajunge în funcții foarte înalte, inclusiv generali și miniștri. Pentru că nu puteau deveni împărați, erau socotiți mai puțin periculoși pentru tron.",
-      "detail": null,
+      "detail": "Narses, un eunuc, a fost generalul care a terminat războiul din Italia. Funcțiile de la curte erau adesea rezervate eunucilor.",
       "tags": [
         "putere"
       ],
@@ -476,7 +476,7 @@
     {
       "id": "imperiul-bizantin-f-0047",
       "text": "Hipodromul, lângă palat, era centrul vieții publice: curse de care, ceremonii și uneori revolte. Facțiunile Verzilor și Albaștrilor erau ceva între galerii sportive și grupări politice.",
-      "detail": null,
+      "detail": "În 532, revolta Nika a pornit din Hipodrom și aproape l-a detronat pe Iustinian. Teodora l-a convins să nu fugă, iar zeci de mii de oameni au fost uciși.",
       "tags": [
         "putere"
       ],

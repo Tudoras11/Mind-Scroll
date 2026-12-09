@@ -3,7 +3,7 @@
     {
       "id": "camus-strainul-f-0001",
       "text": "Albert Camus s-a născut în 1913 în Algeria franceză, într-o familie săracă. Tatăl i-a murit în Primul Război Mondial, iar mama, aproape surdă și analfabetă, l-a crescut în cartierul Belcourt din Alger.",
-      "detail": null,
+      "detail": "Tatăl, Lucien, a fost rănit mortal în bătălia de pe Marna, în 1914. Camus avea mai puțin de un an.",
       "tags": [
         "autor"
       ],
@@ -13,7 +13,7 @@
     {
       "id": "camus-strainul-f-0002",
       "text": "„Străinul” (L'Étranger) a apărut în 1942 la Gallimard, în Franța ocupată. A fost primul roman publicat al lui Camus, care avea 28 de ani.",
-      "detail": null,
+      "detail": "Prima frază, „Azi a murit mama. Sau poate ieri, nu știu.”, e una dintre cele mai cunoscute începuturi de roman din secolul XX.",
       "tags": [
         "context"
       ],
@@ -23,7 +23,7 @@
     {
       "id": "camus-strainul-f-0003",
       "text": "Romanul face parte din ce numea Camus „ciclul absurdului”, alături de eseul „Mitul lui Sisif” (1942) și de piesa „Caligula”: aceeași idee, în trei forme: roman, eseu, teatru.",
-      "detail": null,
+      "detail": "Camus le numea „cele trei absurde”. Ideea ciclurilor l-a urmărit toată viața: absurdul, apoi revolta, apoi iubirea.",
       "tags": [
         "context",
         "absurd"
@@ -34,7 +34,7 @@
     {
       "id": "camus-strainul-f-0004",
       "text": "Camus a primit Premiul Nobel pentru Literatură în 1957, la 44 de ani. A murit în 1960, într-un accident de mașină în Franța.",
-      "detail": null,
+      "detail": "A fost unul dintre cei mai tineri laureați ai premiului. A murit pe 4 ianuarie 1960, lângă Villeblevin, într-o mașină condusă de editorul Michel Gallimard.",
       "tags": [
         "autor"
       ],
@@ -55,7 +55,7 @@
     {
       "id": "camus-strainul-f-0006",
       "text": "Naratorul, Meursault, e un funcționar obișnuit din Alger. Povestește la persoana întâi, simplu, fără să-și explice sentimentele și fără să judece.",
-      "detail": null,
+      "detail": "Numele lui a fost citit uneori ca „meurt” și „sault” sau „soleil”, adică moarte și soare. Camus n-a confirmat lectura.",
       "tags": [
         "personaje"
       ],
@@ -65,7 +65,7 @@
     {
       "id": "camus-strainul-f-0007",
       "text": "Romanul are două părți, despărțite de crimă. Partea I: viața lui Meursault în câteva săptămâni de vară. Partea a II-a: închisoarea, procesul și așteptarea execuției.",
-      "detail": null,
+      "detail": "Partea I e scrisă ca un jurnal, aproape zi de zi. Partea a II-a cuprinde aproape un an, comprimat în amintiri.",
       "tags": [
         "structura"
       ],
@@ -75,7 +75,7 @@
     {
       "id": "camus-strainul-f-0008",
       "text": "Mama lui Meursault murise la azilul de bătrâni din Marengo, la vreo 80 km de Alger. Meursault o trimisese acolo pentru că nu avea bani s-o îngrijească și nu mai aveau ce să-și spună.",
-      "detail": null,
+      "detail": "Marengo e azi orașul Hadjout, la vest de Alger. Meursault spune că mama plângea la început la azil, din obișnuință.",
       "tags": [
         "intriga"
       ],
@@ -85,7 +85,7 @@
     {
       "id": "camus-strainul-f-0009",
       "text": "La priveghi, Meursault refuză să-și vadă mama în sicriu, bea o cafea cu lapte oferită de portar, fumează și ațipește. Gesturi mărunte, care vor conta enorm mai târziu.",
-      "detail": null,
+      "detail": "Fiecare detaliu de la priveghi devine la proces un argument al acuzării. Lectorul le vede întâi ca simple fapte.",
       "tags": [
         "intriga",
         "proces"
@@ -96,7 +96,7 @@
     {
       "id": "camus-strainul-f-0010",
       "text": "Thomas Pérez, prietenul mamei de la azil, merge în urma convoiului funerar pe căldura copleșitoare și leșină. El e singurul care pare să simtă doliul așa cum ar fi „trebuit”.",
-      "detail": null,
+      "detail": "Pérez e și singurul care a avut cu mama o legătură de iubire. La azil îl porecleau „logodnicul” ei.",
       "tags": [
         "personaje"
       ],
@@ -106,7 +106,7 @@
     {
       "id": "camus-strainul-f-0011",
       "text": "A doua zi după înmormântare, Meursault merge la ștrand, o reîntâlnește pe Marie Cardona, fostă dactilografă la biroul lui, vede cu ea o comedie cu Fernandel, iar ea rămâne la el peste noapte.",
-      "detail": null,
+      "detail": "Marie află de doliu abia la film. Gestul ei de a se trage puțin înapoi e primul semn al felului în care îl va judeca lumea.",
       "tags": [
         "intriga",
         "personaje"
@@ -117,7 +117,7 @@
     {
       "id": "camus-strainul-f-0012",
       "text": "Marie îl întreabă dacă o iubește. Meursault spune că asta nu înseamnă nimic, dar că probabil nu. Când ea vrea să se căsătorească, îi spune că îi e indiferent, dar că acceptă dacă ea vrea.",
-      "detail": null,
+      "detail": "Răspunsul nu e cinism. Meursault refuză să folosească un cuvânt pe care nu-l simte, chiar dacă asta îl costă.",
       "tags": [
         "personaje",
         "indiferenta"
@@ -128,7 +128,7 @@
     {
       "id": "camus-strainul-f-0013",
       "text": "Vecinul Salamano, un bătrân, își bate și își înjură câinele bolnav de râie. Când câinele se pierde, Salamano e devastat. Relația lor arată cum obișnuința poate ține loc de iubire.",
-      "detail": null,
+      "detail": "Câinele și stăpânul trăiesc împreună de opt ani și ajunseseră să semene, spune Meursault. Salamano plânge noaptea, după ce câinele se pierde.",
       "tags": [
         "personaje"
       ],
@@ -138,7 +138,7 @@
     {
       "id": "camus-strainul-f-0014",
       "text": "Raymond Sintès, vecin cu reputație de proxenet, își bătuse amanta, o femeie arabă. Meursault acceptă să-i scrie o scrisoare care s-o atragă înapoi, ca Raymond s-o pedepsească.",
-      "detail": null,
+      "detail": "Scrisoarea e primul act prin care Meursault intră, fără să judece, în conflictul care va duce la crimă.",
       "tags": [
         "personaje",
         "intriga"
@@ -149,7 +149,7 @@
     {
       "id": "camus-strainul-f-0015",
       "text": "Când Raymond o bate pe femeie și vine poliția, Meursault acceptă să depună mărturie în favoarea lui. Nu din prietenie: pur și simplu nu vede de ce ar refuza.",
-      "detail": null,
+      "detail": "Mărturia lui Meursault ajunge și ea la proces. Procurorul o folosește ca dovadă că e complicele unui proxenet.",
       "tags": [
         "intriga"
       ],
@@ -159,7 +159,7 @@
     {
       "id": "camus-strainul-f-0016",
       "text": "Șeful îi propune un post la Paris. Meursault răspunde că, în fond, o viață valorează cât alta și că îi place și cea de acum. Lipsa ambiției îl dezamăgește pe șef.",
-      "detail": null,
+      "detail": "Meursault spune că avea ambiție ca student, dar a înțeles repede că aceste lucruri nu contează cu adevărat.",
       "tags": [
         "indiferenta"
       ],
@@ -169,7 +169,7 @@
     {
       "id": "camus-strainul-f-0017",
       "text": "Într-o duminică, Meursault, Marie și Raymond merg la cabana lui Masson, pe o plajă de lângă Alger. Doi arabi, printre care fratele femeii bătute, îi urmăresc. Raymond e tăiat cu un cuțit într-o încăierare.",
-      "detail": null,
+      "detail": "Masson și soția lui le oferă prânzul. Meursault se gândește pentru o clipă că ar putea să se căsătorească, în sfârșit, cu Marie.",
       "tags": [
         "intriga",
         "plaja"
@@ -180,7 +180,7 @@
     {
       "id": "camus-strainul-f-0018",
       "text": "Mai târziu, Meursault se întoarce singur pe plajă, cu revolverul lui Raymond în buzunar. Lângă un izvor, îl găsește pe arab. Soarele îl orbește, iar lama cuțitului scânteiază în lumină.",
-      "detail": null,
+      "detail": "Camus descrie scena ca pe o agresiune a luminii: cerul pare că se deschide și plouă cu foc. Gestul de a apăsa trăgaciul vine aproape fără voie.",
       "tags": [
         "intriga",
         "plaja"
@@ -191,7 +191,7 @@
     {
       "id": "camus-strainul-f-0019",
       "text": "Meursault trage o dată, apoi încă de patru ori în corpul nemișcat. Compară cele patru focuri cu patru bătăi scurte în ușa nefericirii. Așa se termină Partea I.",
-      "detail": null,
+      "detail": "Cele patru focuri în plus sunt cele care contează la proces. Ele par să arate intenție, nu panică.",
       "tags": [
         "intriga",
         "plaja"
@@ -202,7 +202,7 @@
     {
       "id": "camus-strainul-f-0020",
       "text": "Arabul ucis nu are nume în roman. Nici femeia, nici ceilalți arabi. Absența numelor a devenit unul dintre punctele centrale ale lecturilor postcoloniale.",
-      "detail": null,
+      "detail": "Femeia bătută de Raymond e numită doar „maura”. Camus a fost criticat pentru asta de autori ca Conor Cruise O'Brien și Edward Said.",
       "tags": [
         "receptare",
         "colonial"
@@ -213,7 +213,7 @@
     {
       "id": "camus-strainul-f-0021",
       "text": "Soarele e aproape un personaj: căldura de la înmormântare și lumina de pe plajă apasă pe Meursault în momentele decisive. La proces, el spune că a tras „din cauza soarelui”, iar sala râde.",
-      "detail": null,
+      "detail": "Râsul sălii e momentul în care adevărul lui sincer devine ridicol. Meursault spune că-și dă seama, dar nu găsește alt răspuns.",
       "tags": [
         "simboluri",
         "plaja"
@@ -224,7 +224,7 @@
     {
       "id": "camus-strainul-f-0022",
       "text": "Judecătorul de instrucție îi flutură lui Meursault un crucifix și îl întreabă dacă crede în Dumnezeu. Când Meursault spune că nu, judecătorul e îngrozit și îl poreclește „domnul Antihrist”.",
-      "detail": null,
+      "detail": "Judecătorul nu înțelege cum ar putea un om să nu creadă. Dacă Meursault ar avea dreptate, viața lui proprie și-ar pierde sensul.",
       "tags": [
         "proces",
         "religie"
@@ -235,7 +235,7 @@
     {
       "id": "camus-strainul-f-0023",
       "text": "În închisoare, Meursault învață să-și omoare timpul: își amintește în detaliu obiectele din camera lui și doarme mult. Concluzia lui: un om care ar fi trăit o singură zi ar putea rezista o sută de ani în închisoare.",
-      "detail": null,
+      "detail": "Cel mai greu îi e la început, când încă gândește ca un om liber: la mare, la Marie, la țigări. Apoi se obișnuiește.",
       "tags": [
         "inchisoare"
       ],
@@ -245,7 +245,7 @@
     {
       "id": "camus-strainul-f-0024",
       "text": "În celulă găsește o tăietură de ziar: un bărbat care se întoarce bogat acasă după ani e omorât din greșeală de mama și sora lui, care nu-l recunosc. E subiectul piesei lui Camus „Neînțelegerea”.",
-      "detail": null,
+      "detail": "Meursault citește povestea de mii de ori. Concluzia lui e că omul merita, puțin, ce a pățit, pentru că nu trebuie niciodată să te joci.",
       "tags": [
         "inchisoare",
         "context"
@@ -256,7 +256,7 @@
     {
       "id": "camus-strainul-f-0025",
       "text": "La proces, crima trece pe planul al doilea. Martorii vorbesc mai ales despre înmormântare: portarul despre cafea și țigară, directorul azilului despre calmul lui Meursault, Pérez despre faptul că nu l-a văzut plângând.",
-      "detail": null,
+      "detail": "Martorii nu mint, dar fiecare fapt e pus într-o poveste pe care Meursault nu o recunoaște.",
       "tags": [
         "proces"
       ],
@@ -266,7 +266,7 @@
     {
       "id": "camus-strainul-f-0026",
       "text": "Procurorul leagă înmormântarea de crimă: Meursault ar fi îngropat-o pe mamă „cu o inimă de criminal”. Ziua cu Marie și filmul cu Fernandel devin dovezi ale unui suflet monstruos.",
-      "detail": null,
+      "detail": "Pentru procuror, crima e firească într-un om fără suflet. El sare de la indiferență la premeditare.",
       "tags": [
         "proces"
       ],
@@ -276,7 +276,7 @@
     {
       "id": "camus-strainul-f-0027",
       "text": "Procurorul merge până acolo încât îl socotește pe Meursault la fel de vinovat ca un paricid care urma să fie judecat a doua zi: cine își ucide moral mama se separă singur de societate.",
-      "detail": null,
+      "detail": "Paralela arată logica procesului: crima reală contează mai puțin decât nerespectarea ritualurilor.",
       "tags": [
         "proces"
       ],
@@ -286,7 +286,7 @@
     {
       "id": "camus-strainul-f-0028",
       "text": "Céleste, patronul restaurantului unde mânca Meursault, încearcă să-l apere spunând că a fost o nenorocire, ghinion. Nu găsește alte cuvinte, iar mărturia lui sinceră nu cântărește.",
-      "detail": null,
+      "detail": "Céleste e un om simplu, care îl apreciază pe Meursault pentru că vorbește puțin. Mărturia lui e cea mai cinstită și cea mai ignorată.",
       "tags": [
         "proces",
         "personaje"
@@ -297,7 +297,7 @@
     {
       "id": "camus-strainul-f-0029",
       "text": "În timpul procesului, Meursault are senzația că se discută despre el fără el. Avocatul vorbește în locul lui, iar el se simte spectatorul propriului caz.",
-      "detail": null,
+      "detail": "La un moment dat, avocatul vorbește despre el la persoana întâi. Meursault simte că e scos din propriul proces.",
       "tags": [
         "proces"
       ],
@@ -307,7 +307,7 @@
     {
       "id": "camus-strainul-f-0030",
       "text": "Meursault e condamnat să i se taie capul într-o piață publică, „în numele poporului francez”. Pedeapsa e pentru crimă, dar romanul sugerează că a fost condamnat pentru cine este.",
-      "detail": null,
+      "detail": "Formula oficială aparține Algeriei coloniale, unde justiția se făcea în numele Franței. Ironia e că victima, arabul, aproape nu apare.",
       "tags": [
         "proces"
       ],
@@ -317,7 +317,7 @@
     {
       "id": "camus-strainul-f-0031",
       "text": "În celulă, Meursault își amintește că tatăl lui, pe care nu l-a cunoscut, fusese la o execuție și vomitase după aceea. Gândul la ghilotină și la recurs îi ocupă nopțile.",
-      "detail": null,
+      "detail": "E unul dintre puținele momente în care Meursault se gândește la tatăl lui. Abia acum îl înțelege.",
       "tags": [
         "inchisoare"
       ],
@@ -327,7 +327,7 @@
     {
       "id": "camus-strainul-f-0032",
       "text": "Meursault refuză de mai multe ori să-l primească pe preot (capelanul închisorii). Când acesta intră totuși și insistă să-i vorbească despre Dumnezeu, Meursault izbucnește și îl apucă de guler.",
-      "detail": null,
+      "detail": "Preotul îl numește „fiul meu”, iar Meursault îi răspunde că nu e tatăl lui. Gestul violent e unic în roman.",
       "tags": [
         "religie",
         "final"
@@ -338,7 +338,7 @@
     {
       "id": "camus-strainul-f-0033",
       "text": "În furia lui, Meursault strigă că nimic nu are importanță, că toți sunt condamnați la fel și că certitudinile preotului nu valorează cât un fir de păr de femeie. E singurul moment în care își spune convingerile.",
-      "detail": null,
+      "detail": "Monologul e și cel mai lung pasaj de discurs direct al lui Meursault. Până aici vorbise doar despre fapte.",
       "tags": [
         "final",
         "absurd"
@@ -349,7 +349,7 @@
     {
       "id": "camus-strainul-f-0034",
       "text": "După izbucnire vine liniștea. Meursault se deschide către „tandra indiferență a lumii” și simte că a fost și e încă fericit. Indiferența lumii nu-l mai apasă, ci îl împacă.",
-      "detail": null,
+      "detail": "Pentru prima dată se gândește cu înțelegere la mama lui, care și-a luat un „logodnic” la azil. Aproape de moarte, se simțise liberă.",
       "tags": [
         "final",
         "absurd"
@@ -360,7 +360,7 @@
     {
       "id": "camus-strainul-f-0035",
       "text": "Ultima dorință a lui Meursault: ca la execuție să fie mulți spectatori care să-l întâmpine cu strigăte de ură. Ar fi felul lui de a se simți mai puțin singur.",
-      "detail": null,
+      "detail": "Finalul e ambiguu și a fost citit ca împăcare, ca sfidare sau ca formă de comuniune inversată cu mulțimea.",
       "tags": [
         "final"
       ],
@@ -370,7 +370,7 @@
     {
       "id": "camus-strainul-f-0036",
       "text": "Absurdul, la Camus, e ruptura dintre nevoia omului de sens și tăcerea lumii. Meursault nu e un filozof al absurdului: el trăiește absurdul fără să-l numească, până în ultimul capitol.",
-      "detail": null,
+      "detail": "Ideea e dezvoltată explicit în „Mitul lui Sisif”. În roman, Camus arată absurdul fără să-l denumească.",
       "tags": [
         "absurd"
       ],
@@ -380,7 +380,7 @@
     {
       "id": "camus-strainul-f-0037",
       "text": "Meursault nu e insensibil la tot: e atent la senzații, la căldură, la mare, la trupul lui Marie, la mirosul serii. Ce refuză sunt sentimentele declarate pe care nu le simte.",
-      "detail": null,
+      "detail": "Proza e plină de detalii senzoriale. Cititorul află mai multe despre lumina Algerului decât despre gândurile lui Meursault.",
       "tags": [
         "personaje",
         "indiferenta"
@@ -391,7 +391,7 @@
     {
       "id": "camus-strainul-f-0038",
       "text": "Într-o prefață din 1955 pentru o ediție americană, Camus spune că Meursault refuză să mintă, adică să spună mai mult decât e adevărat sau să arate mai mult decât simte. De aceea „nu joacă jocul” societății.",
-      "detail": null,
+      "detail": "Camus a numit-o „singurul Hristos pe care-l merităm”, o formulă paradoxală, nu religioasă, spusă despre Meursault.",
       "tags": [
         "interpretare"
       ],
@@ -401,7 +401,7 @@
     {
       "id": "camus-strainul-f-0039",
       "text": "Tot în prefața din 1955, Camus rezumă romanul cu o idee provocatoare: în societatea noastră, cine nu plânge la înmormântarea mamei riscă să fie condamnat la moarte.",
-      "detail": null,
+      "detail": "Camus o numea el însuși o formulă paradoxală. Fraza e adesea citată ca rezumat al romanului.",
       "tags": [
         "interpretare",
         "proces"
@@ -412,7 +412,7 @@
     {
       "id": "camus-strainul-f-0040",
       "text": "Stilul romanului: fraze scurte, la timpul trecut compus, legate rar prin „pentru că” sau „deci”. Fiecare propoziție stă singură, ca și cum între evenimente n-ar exista o logică ascunsă.",
-      "detail": null,
+      "detail": "Timpul folosit, passé composé, e cel al vorbirii, nu al literaturii. Efectul e o voce neutră, aproape de proces-verbal.",
       "tags": [
         "stil"
       ],
@@ -422,7 +422,7 @@
     {
       "id": "camus-strainul-f-0041",
       "text": "Jean-Paul Sartre a scris în 1943 „Explicația «Străinului»”, un eseu celebru despre roman. A observat frazele izolate, ca niște insule, și a apropiat stilul de cel al lui Hemingway.",
-      "detail": null,
+      "detail": "Eseul a apărut în revista „Cahiers du Sud” în februarie 1943. Sartre a văzut în roman o carte despre absurd, scrisă de un clasic.",
       "tags": [
         "receptare",
         "stil"
@@ -433,7 +433,7 @@
     {
       "id": "camus-strainul-f-0042",
       "text": "Camus a respins eticheta de existențialist, deși era des pus alături de Sartre. Cei doi s-au certat public în 1952, după apariția eseului lui Camus „Omul revoltat”.",
-      "detail": null,
+      "detail": "Polemica a avut loc în revista lui Sartre, „Les Temps modernes”. Miza a fost atitudinea față de violența revoluționară și față de URSS.",
       "tags": [
         "context",
         "receptare"
@@ -444,7 +444,7 @@
     {
       "id": "camus-strainul-f-0043",
       "text": "Titlul francez L'Étranger are mai multe sensuri: străinul de societate, străinul de propriile emoții, străinul de sensul pe care ceilalți i-l cer. În engleză a fost tradus și „The Stranger”, și „The Outsider”.",
-      "detail": null,
+      "detail": "Prima traducere engleză, a lui Stuart Gilbert (1946), s-a numit „The Outsider” în Marea Britanie și „The Stranger” în SUA.",
       "tags": [
         "receptare"
       ],
@@ -454,7 +454,7 @@
     {
       "id": "camus-strainul-f-0044",
       "text": "În 2013, scriitorul algerian Kamel Daoud a publicat „Meursault, contra-anchetă”: povestea spusă de fratele arabului ucis, care îi dă în sfârșit un nume, Moussa.",
-      "detail": null,
+      "detail": "Cartea a primit Premiul Goncourt pentru debut în 2015. Daoud preia structura romanului și o întoarce împotriva lui.",
       "tags": [
         "receptare",
         "colonial"
@@ -465,7 +465,7 @@
     {
       "id": "camus-strainul-f-0045",
       "text": "Romanul a fost ecranizat de Luchino Visconti în 1967, cu Marcello Mastroianni în rolul lui Meursault.",
-      "detail": null,
+      "detail": "Anna Karina a jucat rolul lui Marie. Visconti a fost fidel textului, iar filmul e mai puțin cunoscut decât romanul.",
       "tags": [
         "receptare"
       ],
@@ -475,7 +475,7 @@
     {
       "id": "camus-strainul-f-0046",
       "text": "Lecturile romanului diferă: unii văd în Meursault un martor sincer al absurdului, alții un om pur și simplu indiferent, alții un produs al Algeriei coloniale, unde moartea unui arab cântărea puțin.",
-      "detail": null,
+      "detail": "Camus însuși susținea lectura morală. Critici ca Edward Said au pus accentul pe contextul colonial, ignorat de prima recepție.",
       "tags": [
         "interpretare",
         "colonial"

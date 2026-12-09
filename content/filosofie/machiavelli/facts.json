@@ -3,7 +3,7 @@
     {
       "id": "machiavelli-f-0001",
       "text": "Niccolò Machiavelli s-a născut în 1469 la Florența. Între 1498 și 1512 a fost secretar al Cancelariei a Doua a republicii florentine: diplomat, organizator și om de încredere al guvernului.",
-      "detail": null,
+      "detail": "Cancelaria a Doua se ocupa de afacerile interne și de război. Postul l-a obținut la 29 de ani, după căderea lui Savonarola.",
       "tags": [
         "autor"
       ],
@@ -13,7 +13,7 @@
     {
       "id": "machiavelli-f-0002",
       "text": "Ca diplomat, Machiavelli i-a văzut de aproape pe regele Franței Ludovic al XII-lea, pe împăratul Maximilian, pe papa Iulius al II-lea și pe Cesare Borgia. Cartea vine din această experiență directă.",
-      "detail": null,
+      "detail": "Rapoartele trimise din misiuni, numite „legazioni”, s-au păstrat. În ele apar deja multe dintre observațiile reluate în „Principele”.",
       "tags": [
         "autor"
       ],
@@ -23,7 +23,7 @@
     {
       "id": "machiavelli-f-0003",
       "text": "Machiavelli a organizat o miliție florentină, convins că un stat trebuie să aibă propria armată. În 1512 miliția a fost înfrântă la Prato, iar Medici au revenit la putere în Florența.",
-      "detail": null,
+      "detail": "Ideea venea din istoria Romei: cetățenii-soldați luptă pentru ceva al lor. La Prato, miliția a fugit din fața veteranilor spanioli.",
       "tags": [
         "autor",
         "arme"
@@ -34,7 +34,7 @@
     {
       "id": "machiavelli-f-0004",
       "text": "În 1513, bănuit de complot împotriva familiei Medici, Machiavelli a fost închis și torturat. A fost eliberat printr-o amnistie, când Giovanni de' Medici a devenit papa Leon al X-lea.",
-      "detail": null,
+      "detail": "A primit mai multe trageri cu frânghia, strappado, fără să mărturisească nimic. Numele lui apăruse pe o listă a conspiratorilor.",
       "tags": [
         "autor"
       ],
@@ -44,7 +44,7 @@
     {
       "id": "machiavelli-f-0005",
       "text": "Retras la moșia lui de lângă San Casciano, Machiavelli a scris „Principele” în 1513. Într-o scrisoare către prietenul Francesco Vettori descrie cum seara își pune haine de curte și „stă de vorbă” cu anticii, citindu-i.",
-      "detail": null,
+      "detail": "Ziua o petrecea la han, jucând cărți cu localnicii. Seara intra în bibliotecă, unde spunea că uită de sărăcie și de frica morții.",
       "tags": [
         "context"
       ],
@@ -54,7 +54,7 @@
     {
       "id": "machiavelli-f-0006",
       "text": "Titlul inițial era în latină, „De Principatibus” („Despre principate”). Cartea are 26 de capitole scurte și a circulat întâi în manuscris.",
-      "detail": null,
+      "detail": "Titlul „Il Principe” s-a impus odată cu tipărirea. Capitolele au titluri latinești, după obiceiul tratatelor umaniste.",
       "tags": [
         "context",
         "structura"
@@ -65,7 +65,7 @@
     {
       "id": "machiavelli-f-0007",
       "text": "„Principele” e dedicat lui Lorenzo de' Medici, duce de Urbino. Machiavelli spera ca darul să-i aducă o funcție nouă. Nu i-a adus.",
-      "detail": null,
+      "detail": "Inițial voia să-l dedice lui Giuliano de' Medici, care a murit în 1516. Se spune că Lorenzo a primit cartea cu indiferență.",
       "tags": [
         "context"
       ],
@@ -75,7 +75,7 @@
     {
       "id": "machiavelli-f-0008",
       "text": "Cartea a fost tipărită abia în 1532, la cinci ani după moartea lui Machiavelli (1527). În 1559 a fost pusă pe Indexul cărților interzise de Biserica Catolică.",
-      "detail": null,
+      "detail": "Prima ediție a apărut la Roma, cu acordul papei Clement al VII-lea, adică Giulio de' Medici. Interdicția a venit abia după un sfert de secol.",
       "tags": [
         "context",
         "receptare"
@@ -86,7 +86,7 @@
     {
       "id": "machiavelli-f-0009",
       "text": "Structura: capitolele 1–11 despre tipurile de principate și cum se cuceresc; 12–14 despre armate; 15–23 despre calitățile și purtarea principelui; 24–26 despre Italia și norocul ei.",
-      "detail": null,
+      "detail": "Partea despre arme e scurtă, dar centrală: pentru Machiavelli, fără armată proprie celelalte sfaturi nu mai contează.",
       "tags": [
         "structura"
       ],
@@ -96,7 +96,7 @@
     {
       "id": "machiavelli-f-0010",
       "text": "Prima distincție: principatele ereditare și cele noi. Cele ereditare se păstrează ușor, pentru că oamenii sunt obișnuiți cu familia domnitoare. Greutățile adevărate vin cu principatele noi.",
-      "detail": null,
+      "detail": "Un principe ereditar trebuie doar să nu încalce obiceiurile strămoșilor. Chiar dacă pierde statul, îl recâștigă la prima greșeală a uzurpatorului.",
       "tags": [
         "principate"
       ],
@@ -106,7 +106,7 @@
     {
       "id": "machiavelli-f-0011",
       "text": "Ca să păstreze un teritoriu cucerit cu altă limbă și alte obiceiuri, Machiavelli recomandă ca principele să se mute acolo sau să trimită colonii, mai ieftine decât garnizoanele.",
-      "detail": null,
+      "detail": "Exemplul pozitiv sunt romanii, care trimiteau colonii și slăbeau vecinii puternici. Exemplul negativ e Ludovic al XII-lea în Italia.",
       "tags": [
         "principate"
       ],
@@ -116,7 +116,7 @@
     {
       "id": "machiavelli-f-0012",
       "text": "Despre cetățile obișnuite să trăiască libere, după propriile legi, Machiavelli spune că amintirea libertății nu le lasă niciodată în pace. Cine le cucerește trebuie să le distrugă sau să locuiască acolo.",
-      "detail": null,
+      "detail": "Pisa e exemplul invocat: după un secol de stăpânire florentină se revolta la prima ocazie. Spartanii și romanii au ales fie distrugerea, fie libertatea controlată.",
       "tags": [
         "principate"
       ],
@@ -126,7 +126,7 @@
     {
       "id": "machiavelli-f-0013",
       "text": "Virtù și fortuna sunt conceptele-cheie. Virtù nu înseamnă virtute morală, ci energie, pricepere, curaj de a acționa. Fortuna e norocul, împrejurările pe care nu le controlezi.",
-      "detail": null,
+      "detail": "Machiavelli nu definește nicăieri virtù. Sensul reiese din exemple: un om cu virtù vede ocazia și are tăria să o folosească.",
       "tags": [
         "concepte"
       ],
@@ -136,7 +136,7 @@
     {
       "id": "machiavelli-f-0014",
       "text": "Marii întemeietori, Moise, Cirus, Romulus și Tezeu, au primit de la noroc doar ocazia. Restul a fost virtù. Cine urcă prin propriile puteri cucerește greu, dar păstrează ușor.",
-      "detail": null,
+      "detail": "Fără virtù, ocazia s-ar fi irosit; fără ocazie, virtù n-ar fi avut unde să se arate. Greutatea vine din ordinea nouă, care are mulți dușmani.",
       "tags": [
         "principate",
         "concepte"
@@ -147,7 +147,7 @@
     {
       "id": "machiavelli-f-0015",
       "text": "Profeții înarmați au învins, iar cei neînarmați au pierit. Exemplul lui Machiavelli e Savonarola, călugărul care a condus Florența și a căzut când oamenii au încetat să-l mai creadă.",
-      "detail": null,
+      "detail": "Savonarola a fost spânzurat și ars în Piața Signoriei în 1498. Machiavelli, tânăr, îi ascultase predicile.",
       "tags": [
         "principate"
       ],
@@ -157,7 +157,7 @@
     {
       "id": "machiavelli-f-0016",
       "text": "Cesare Borgia, fiul papei Alexandru al VI-lea, e eroul capitolului 7: a primit statul prin norocul tatălui, dar a pus, cu pricepere, temelii solide. Machiavelli îl dă drept model de principe nou.",
-      "detail": null,
+      "detail": "Borgia a fost numit duce de Valentinois de regele Franței, de aceea italienii îi spuneau „il Valentino”.",
       "tags": [
         "borgia"
       ],
@@ -167,7 +167,7 @@
     {
       "id": "machiavelli-f-0017",
       "text": "În Romagna, Borgia l-a numit guvernator pe dur Remirro de Orco, care a impus ordinea. Apoi, ca ura să nu cadă pe el, l-a executat și i-a expus trupul tăiat în două în piața din Cesena.",
-      "detail": null,
+      "detail": "Execuția a avut loc în decembrie 1502. Machiavelli spune că spectacolul i-a lăsat pe oameni „mulțumiți și uimiți” în același timp.",
       "tags": [
         "borgia",
         "cruzime"
@@ -178,7 +178,7 @@
     {
       "id": "machiavelli-f-0018",
       "text": "La Senigallia (1502), Borgia i-a atras pe căpitanii care conspiraseră împotriva lui și i-a ucis. Machiavelli era trimisul Florenței pe lângă Borgia în acea perioadă.",
-      "detail": null,
+      "detail": "Episodul e descris și într-un text separat al lui Machiavelli. Printre victime au fost Vitellozzo Vitelli și Oliverotto da Fermo.",
       "tags": [
         "borgia"
       ],
@@ -188,7 +188,7 @@
     {
       "id": "machiavelli-f-0019",
       "text": "Borgia a căzut după moartea tatălui său (1503), când era el însuși grav bolnav. Machiavelli îi reproșează o singură greșeală gravă: a lăsat să fie ales papă Iulius al II-lea, un dușman.",
-      "detail": null,
+      "detail": "Iulius al II-lea, adică Giuliano della Rovere, era vechi dușman al familiei Borgia. Cine crede că binefacerile noi șterg rănile vechi se înșală, scrie Machiavelli.",
       "tags": [
         "borgia"
       ],
@@ -198,7 +198,7 @@
     {
       "id": "machiavelli-f-0020",
       "text": "Capitolul 8 vorbește despre cei care ajung la putere prin crimă, ca Agatocle din Siracuza. Machiavelli spune că un asemenea om poate câștiga puterea, dar nu și gloria.",
-      "detail": null,
+      "detail": "Agatocle a ucis senatorii și pe cei mai bogați cetățeni într-o singură zi. Machiavelli îi recunoaște curajul, dar nu-l numește excelent.",
       "tags": [
         "cruzime"
       ],
@@ -208,7 +208,7 @@
     {
       "id": "machiavelli-f-0021",
       "text": "Cruzimea „bine folosită” se face o singură dată, toată deodată, din necesitate, apoi încetează. Cea „rău folosită” crește cu timpul. Binefacerile, invers, se dau puțin câte puțin, ca să fie gustate.",
-      "detail": null,
+      "detail": "Ideea e să nu fii silit să tot repeți cruzimea. Cine o prelungește trăiește mereu cu cuțitul în mână și nu se poate bizui pe supuși.",
       "tags": [
         "cruzime"
       ],
@@ -218,7 +218,7 @@
     {
       "id": "machiavelli-f-0022",
       "text": "Principatul civil: cine ajunge principe cu sprijinul poporului e mai sigur decât cine urcă prin cei mari. Poporul vrea doar să nu fie asuprit; cei mari vor să asuprească.",
-      "detail": null,
+      "detail": "Cei mari se cred egalii principelui și sunt greu de condus. Un popor ostil nu poate fi eliminat; câțiva nobili ostili, da.",
       "tags": [
         "principate",
         "popor"
@@ -229,7 +229,7 @@
     {
       "id": "machiavelli-f-0023",
       "text": "Temeliile oricărui stat sunt legile bune și armele bune. Iar fără arme bune nu pot exista legi bune, spune Machiavelli, așa că vorbește doar despre arme.",
-      "detail": null,
+      "detail": "„Arme bune” înseamnă armată proprie. Formula arată ordinea priorităților: legea vine după forța care o poate impune.",
       "tags": [
         "arme"
       ],
@@ -239,7 +239,7 @@
     {
       "id": "machiavelli-f-0024",
       "text": "Mercenarii sunt inutili și periculoși: au doar soldă, nu loialitate, sunt curajoși în pace și lași în război. Machiavelli dă vina pe ei pentru ruina Italiei.",
-      "detail": null,
+      "detail": "Italia fusese cucerită de regele Carol al VIII-lea în 1494 „cu creta”, adică doar însemnând casele unde urmau să stea soldații.",
       "tags": [
         "arme"
       ],
@@ -249,7 +249,7 @@
     {
       "id": "machiavelli-f-0025",
       "text": "Trupele auxiliare, împrumutate de la un aliat puternic, sunt și mai rele: dacă pierzi, ești înfrânt; dacă învingi, ești prizonierul lor. Doar armele proprii sunt sigure.",
-      "detail": null,
+      "detail": "Exemplul e împăratul bizantin care a chemat 10.000 de turci în Grecia și n-a mai reușit să-i scoată.",
       "tags": [
         "arme"
       ],
@@ -259,7 +259,7 @@
     {
       "id": "machiavelli-f-0026",
       "text": "Principele trebuie să aibă un singur țel și o singură artă: războiul. Chiar și în timp de pace se pregătește, prin exerciții și prin studiul istoriei.",
-      "detail": null,
+      "detail": "Francesco Sforza a devenit duce de Milano pentru că era înarmat. Urmașii lui, fugind de greutățile armelor, au pierdut ducatul.",
       "tags": [
         "arme"
       ],
@@ -269,7 +269,7 @@
     {
       "id": "machiavelli-f-0027",
       "text": "Capitolul 15 e ruptura cu tradiția: Machiavelli vrea să scrie despre „adevărul efectiv” al lucrurilor, nu despre republici imaginate. Cine face ce ar trebui, nu ce se face, se pierde.",
-      "detail": null,
+      "detail": "Ținta sunt oglinzile principilor, genul medieval care descria conducătorul ideal. Machiavelli pornește de la oameni așa cum sunt.",
       "tags": [
         "realism"
       ],
@@ -279,7 +279,7 @@
     {
       "id": "machiavelli-f-0028",
       "text": "De aceea, spune Machiavelli, un principe trebuie să învețe să poată să nu fie bun și să folosească asta sau nu, după necesitate. Morala e un instrument, nu o regulă absolută.",
-      "detail": null,
+      "detail": "Nu e un îndemn la rău de dragul răului. Unele vicii salvează statul, iar unele virtuți îl distrug, spune capitolul 15.",
       "tags": [
         "realism"
       ],
@@ -289,7 +289,7 @@
     {
       "id": "machiavelli-f-0029",
       "text": "Generozitate sau zgârcenie? Generozitatea făcută ca să se vadă te ruinează și te obligă să-ți împovărezi supușii. Mai bine reputația de zgârcit, care nu aduce ura.",
-      "detail": null,
+      "detail": "Zgârcenia e numită „un viciu care îl ajută să domnească”. Generos poți fi cu banii altora, ai prăzii, nu cu ai supușilor.",
       "tags": [
         "calitati"
       ],
@@ -299,7 +299,7 @@
     {
       "id": "machiavelli-f-0030",
       "text": "E mai bine să fii iubit sau temut? Ideal ar fi amândouă, dar dacă trebuie ales, Machiavelli alege frica: iubirea e o legătură pe care oamenii o rup când le convine, frica nu.",
-      "detail": null,
+      "detail": "Oamenii sunt „nerecunoscători, schimbători, prefăcuți”, scrie el. Ți se oferă cât timp le faci bine, dar se întorc când vine nevoia.",
       "tags": [
         "calitati",
         "frica"
@@ -310,7 +310,7 @@
     {
       "id": "machiavelli-f-0031",
       "text": "„Este mult mai sigur să fii temut decât iubit.”",
-      "detail": null,
+      "detail": "Fraza e din capitolul 17. Machiavelli o leagă imediat de condiția ca frica să nu se transforme în ură.",
       "tags": [
         "calitati",
         "frica"
@@ -321,7 +321,7 @@
     {
       "id": "machiavelli-f-0032",
       "text": "Frica nu trebuie să devină ură. Principele evită ura dacă nu se atinge de averile și de femeile supușilor. Oamenii uită mai repede moartea tatălui decât pierderea moștenirii.",
-      "detail": null,
+      "detail": "Când e nevoie să verse sânge, principele trebuie să aibă o justificare și o cauză vădită. Averile sunt pretextul care nu se termină niciodată.",
       "tags": [
         "calitati",
         "frica"
@@ -332,7 +332,7 @@
     {
       "id": "machiavelli-f-0033",
       "text": "Exemplul lui Machiavelli: Hanibal a ținut unită o armată imensă, din multe neamuri, prin cruzimea lui „inumană”. Scipio, prea îngăduitor, a avut parte de o răscoală a soldaților în Spania.",
-      "detail": null,
+      "detail": "Despre Scipio, Fabius Maximus a spus în senat că e cel care a stricat armata romană. Îngăduința lui a fost iertată doar pentru că avea senatul deasupra.",
       "tags": [
         "calitati",
         "frica"
@@ -343,7 +343,7 @@
     {
       "id": "machiavelli-f-0034",
       "text": "Vulpea și leul: există două feluri de a lupta, prin legi (al oamenilor) și prin forță (al fiarelor). Principele trebuie să fie vulpe ca să vadă capcanele și leu ca să sperie lupii.",
-      "detail": null,
+      "detail": "Imaginea vine de la Cicero, care condamna și forța, și frauda. Machiavelli o preia și o întoarce în favoarea lor.",
       "tags": [
         "vulpea-leul"
       ],
@@ -353,7 +353,7 @@
     {
       "id": "machiavelli-f-0035",
       "text": "Machiavelli spune că un principe prudent nu trebuie să-și țină cuvântul când asta îl dezavantajează, iar motivele care l-au făcut să promită au dispărut. Ar fi o regulă proastă dacă oamenii ar fi buni; dar nu sunt.",
-      "detail": null,
+      "detail": "Exemplul dat e papa Alexandru al VI-lea, care n-a făcut altceva decât să înșele oameni și a găsit mereu pe cine să înșele.",
       "tags": [
         "vulpea-leul"
       ],
@@ -363,7 +363,7 @@
     {
       "id": "machiavelli-f-0036",
       "text": "Principelui nu-i trebuie toate virtuțile, dar îi trebuie să pară că le are: milos, de cuvânt, uman, cinstit, religios. Oamenii judecă după ochi și după rezultat; puțini văd ce ești de fapt.",
-      "detail": null,
+      "detail": "Dintre toate, cel mai important e să pară religios. Machiavelli are în minte un principe al vremii, nenumit, care predica pacea și credința și le ignora.",
       "tags": [
         "vulpea-leul",
         "aparente"
@@ -374,7 +374,7 @@
     {
       "id": "machiavelli-f-0037",
       "text": "Fraza „scopul scuză mijloacele” nu apare în „Principele”. Machiavelli spune doar că, la principi, lumea se uită la rezultat: dacă păstrezi statul, mijloacele vor fi socotite onorabile.",
-      "detail": null,
+      "detail": "Ideea vine dintr-un pasaj din capitolul 18 despre judecata mulțimii. Formula populară e o simplificare a comentatorilor de mai târziu.",
       "tags": [
         "aparente",
         "receptare"
@@ -385,7 +385,7 @@
     {
       "id": "machiavelli-f-0038",
       "text": "Cea mai bună fortăreață, scrie Machiavelli, e să nu fii urât de popor. Zidurile nu te apără dacă poporul te urăște.",
-      "detail": null,
+      "detail": "Capitolul 20 discută dacă fortărețele folosesc. Contesa de Forlì s-a salvat în cetate, dar a pierdut-o când poporul s-a aliat cu francezii.",
       "tags": [
         "popor"
       ],
@@ -395,7 +395,7 @@
     {
       "id": "machiavelli-f-0039",
       "text": "Ferdinand de Aragon e exemplul de principe care își câștigă reputația prin fapte mari. Machiavelli sfătuiește și să nu rămâi neutru: neutrul e prada învingătorului și disprețuit de învins.",
-      "detail": null,
+      "detail": "Ferdinand a cucerit Granada și a atacat Africa și Italia sub pretext religios. Ținea supușii mereu ocupați cu fapte noi.",
       "tags": [
         "calitati"
       ],
@@ -405,7 +405,7 @@
     {
       "id": "machiavelli-f-0040",
       "text": "Despre consilieri: primul semn al inteligenței unui principe sunt oamenii cu care se înconjoară. Lingușitorii se evită lăsând doar câțiva înțelepți să spună adevărul, și doar când sunt întrebați.",
-      "detail": null,
+      "detail": "Un principe care nu e înțelept el însuși nu poate fi sfătuit bine. Consilierul care se gândește mai mult la sine decât la stat nu e bun.",
       "tags": [
         "calitati"
       ],
@@ -415,7 +415,7 @@
     {
       "id": "machiavelli-f-0041",
       "text": "Fortuna controlează cam jumătate din faptele noastre; cealaltă jumătate ne-o lasă nouă. Machiavelli o compară cu un râu care inundă: nu-l poți opri, dar poți construi diguri din timp.",
-      "detail": null,
+      "detail": "Capitolul 25 răspunde celor care credeau că lumea e condusă de noroc și de Dumnezeu. Italia, fără diguri, a fost lovită din plin.",
       "tags": [
         "fortuna"
       ],
@@ -425,7 +425,7 @@
     {
       "id": "machiavelli-f-0042",
       "text": "Tot în capitolul 25: timpurile se schimbă, iar cine nu-și schimbă purtarea odată cu ele cade. Machiavelli conchide că e mai bine să fii impetuos decât prudent, și o descrie pe Fortuna ca pe o femeie care îi preferă pe cei îndrăzneți.",
-      "detail": null,
+      "detail": "Imaginea Fortunei ca femeie e un loc comun al Renașterii. Exemplul de impetuozitate reușită e Iulius al II-lea.",
       "tags": [
         "fortuna"
       ],
@@ -435,7 +435,7 @@
     {
       "id": "machiavelli-f-0043",
       "text": "Ultimul capitol e un apel pasionat: o familie Medici să elibereze Italia de „barbari”, armatele străine. Se încheie cu versuri de Petrarca.",
-      "detail": null,
+      "detail": "Versurile sunt din canțonul „Italia mia”: virtutea se va ridica împotriva furiei, iar vechea valoare italiană nu e moartă.",
       "tags": [
         "italia"
       ],
@@ -445,7 +445,7 @@
     {
       "id": "machiavelli-f-0044",
       "text": "În „Discursuri asupra primei decade a lui Titus Livius”, scrise în aceiași ani, Machiavelli preferă republica. De aici dezbaterea: e „Principele” un manual sincer sau o lucrare de circumstanță?",
-      "detail": null,
+      "detail": "„Discursurile” laudă amestecul de putere din Roma republicană și conflictul dintre plebe și senat, ca sursă de libertate.",
       "tags": [
         "receptare"
       ],
@@ -455,7 +455,7 @@
     {
       "id": "machiavelli-f-0045",
       "text": "Rousseau a citit „Principele” ca pe o carte a republicanilor, care arată poporului cum gândesc tiranii. Frederic cel Mare a scris în tinerețe un „Anti-Machiavel” (1740), publicat cu ajutorul lui Voltaire.",
-      "detail": null,
+      "detail": "Lectura lui Rousseau apare în „Contractul social”. Ironia e că Frederic, ajuns rege, a dus o politică foarte machiavelică.",
       "tags": [
         "receptare"
       ],
@@ -465,7 +465,7 @@
     {
       "id": "machiavelli-f-0046",
       "text": "Isaiah Berlin a susținut că originalitatea lui Machiavelli e că opune două morale incompatibile: cea creștină, a sufletului, și cea politică, a statului, fără să spună că una e falsă.",
-      "detail": null,
+      "detail": "Eseul lui Berlin, „Originalitatea lui Machiavelli”, a apărut în 1972. Pentru Berlin, aici începe pluralismul valorilor.",
       "tags": [
         "receptare",
         "realism"
@@ -476,7 +476,7 @@
     {
       "id": "machiavelli-f-0047",
       "text": "Numele lui a devenit adjectiv: „machiavelic” înseamnă viclean și lipsit de scrupule. Mulți cercetători consideră că eticheta simplifică un gânditor mai complex decât reputația lui.",
-      "detail": null,
+      "detail": "Leo Strauss l-a numit „învățător al răului”. Alții, ca Garrett Mattingly, au văzut în carte o satiră.",
       "tags": [
         "receptare"
       ],
@@ -486,7 +486,7 @@
     {
       "id": "machiavelli-f-0048",
       "text": "Machiavelli a mai scris comedia „Mandragora”, tratatul „Arta războiului” (1521) și „Istoriile florentine”, comandate de cardinalul Giulio de' Medici.",
-      "detail": null,
+      "detail": "„Istoriile florentine” au fost predate în 1525 papei Clement al VII-lea. „Mandragora” e încă jucată și e socotită una dintre cele mai bune comedii italiene.",
       "tags": [
         "autor"
       ],
