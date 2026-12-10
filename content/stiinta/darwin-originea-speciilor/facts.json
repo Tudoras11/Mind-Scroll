@@ -414,6 +414,218 @@
       ],
       "source": null,
       "quote": false
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0042",
+      "text": "Din cei aproape cinci ani ai călătoriei, Beagle a stat în Galápagos doar vreo cinci săptămâni.",
+      "detail": "Cea mai mare parte a timpului a mers pe coastele Americii de Sud. Galápagos a devenit celebru mai ales privind înapoi.",
+      "tags": [
+        "beagle"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "timeline",
+        "highlight": 2,
+        "items": [
+          {
+            "when": "1831",
+            "label": "plecarea"
+          },
+          {
+            "when": "1832",
+            "label": "Brazilia"
+          },
+          {
+            "when": "1835",
+            "label": "Galápagos"
+          },
+          {
+            "when": "1836",
+            "label": "întoarcerea"
+          }
+        ]
+      }
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0043",
+      "text": "Darwin a socotit că o singură pereche de elefanți ar ajunge, în circa 750 de ani fără obstacole, la aproape 19 milioane.",
+      "detail": "Cifra e din ediția a șasea. Prima ediție spunea 15 milioane în 500 de ani, un calcul pe care l-a corectat după ce a fost contestat.",
+      "tags": [
+        "mecanism"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "number",
+        "value": "19 mil.",
+        "caption": "de elefanți dintr-o singură pereche"
+      }
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0044",
+      "text": "Selecția naturală e o buclă: fiecare generație pornește de la ce a lăsat cea dinainte.",
+      "detail": "Niciun pas nu are un scop. Bucla nu caută perfecțiunea, ci păstrează ce a mers puțin mai bine în mediul de atunci.",
+      "tags": [
+        "mecanism"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "cycle",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "variație"
+          },
+          {
+            "label": "selecție"
+          },
+          {
+            "label": "moștenire"
+          }
+        ]
+      }
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0045",
+      "text": "Mâna omului, aripa liliacului, înotătoarea delfinului și piciorul calului au aceleași oase, așezate în aceeași ordine.",
+      "detail": "Pentru Darwin, un plan comun la organe cu folosințe atât de diferite se explică simplu: un strămoș comun, modificat treptat.",
+      "tags": [
+        "dovezi"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "items": [
+          {
+            "label": "mână"
+          },
+          {
+            "label": "aripă"
+          },
+          {
+            "label": "înotătoare"
+          },
+          {
+            "label": "picior"
+          }
+        ],
+        "root": "strămoș comun"
+      }
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0046",
+      "text": "Ochiul se poate forma în pași mici, fiecare util: chiar și o simplă adâncitură arată din ce parte vine lumina.",
+      "detail": "În 1994, Nilsson și Pelger au estimat, cu ipoteze prudente, că drumul de la o pată plată la un ochi cu cristalin cere sub 400.000 de generații.",
+      "tags": [
+        "dificultati"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "pată"
+          },
+          {
+            "label": "adâncitură"
+          },
+          {
+            "label": "cupă"
+          },
+          {
+            "label": "cristalin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0047",
+      "text": "Cartea celebră a fost scrisă repede. Studiul despre cirripede, rude ale crabilor, i-a luat lui Darwin opt ani.",
+      "detail": "«Originea speciilor» i-a cerut 13 luni de scris, dar după două decenii de notițe. Cirripedele l-au învățat cât de mult variază o specie.",
+      "tags": [
+        "autor"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "bars",
+        "highlight": 2,
+        "items": [
+          {
+            "label": "cirripedele",
+            "value": 96,
+            "display": "8 ani"
+          },
+          {
+            "label": "călătoria Beagle",
+            "value": 57,
+            "display": "4,8 ani"
+          },
+          {
+            "label": "scrierea cărții",
+            "value": 13,
+            "display": "13 luni"
+          }
+        ]
+      }
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0048",
+      "text": "Cu cât sapi mai jos, cu atât fosilele seamănă mai puțin cu viețuitoarele de azi. Ordinea straturilor e o cronologie.",
+      "detail": "Darwin observa că formele din straturi vecine sunt mai înrudite între ele decât cele din straturi îndepărtate, cum te aștepți la o descendență.",
+      "tags": [
+        "dovezi"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "layers",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "specii ca azi"
+          },
+          {
+            "label": "mamifere vechi"
+          },
+          {
+            "label": "reptile"
+          },
+          {
+            "label": "pești"
+          }
+        ]
+      }
+    },
+    {
+      "id": "darwin-originea-speciilor-f-0049",
+      "text": "Cum ajung plantele pe insule? Darwin a ținut semințe în apă sărată: după 28 de zile, 64 din 87 de feluri au încolțit.",
+      "detail": "Concluzia: curenții pot duce semințe sute de kilometri. Insulele se pot popula fără ca fiecare specie să fi fost creată acolo.",
+      "tags": [
+        "dovezi"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "plutesc"
+          },
+          {
+            "label": "28 de zile în mare"
+          },
+          {
+            "label": "încolțesc pe insulă"
+          }
+        ]
+      }
     }
   ]
 }
