@@ -167,4 +167,27 @@ class FeedComposerTest {
         val candidates = List(50) { fact("f$it") } + diagram("d", dueInHours = 24)
         assertTrue(run(40, candidates).none { it == FeedItem.Fact("d", "a") })
     }
+
+    /** Toate schemele într-un singur topic: regula „cel mult 3 la rând” are prioritate și poate doar să amâne schema. */
+    @Test fun diagram_is_late_only_when_its_topic_is_paused() {
+        val candidates = listOf("a", "b", "c").flatMap { t -> List(10) { fact("$t$it", t) } } +
+            List(7) { fact("d$it", "d") } + List(3) { diagram("dd$it", "d") }
+        var late = 0
+        repeat(5_000) { seed ->
+            val composer = FeedComposer(FeedConfig(), Random(seed))
+            val session = FeedSession()
+            val items = List(30) { composer.next(now, candidates, session).also { composer.record(session, it, hasDiagram = it.isDiagram(candidates)) } }
+            var gap = 0
+            items.forEachIndexed { i, item ->
+                if (!item.isDiagram(candidates)) { gap++; return@forEachIndexed }
+                assertTrue(gap >= 4, "seed $seed: $gap")
+                if (gap > 6) {
+                    late++
+                    assertEquals(listOf("d", "d", "d"), items.subList(i - 4, i - 1).map { it.topic }, "seed $seed: $gap")
+                }
+                gap = 0
+            }
+        }
+        assertTrue(late > 0, "cazul nu a apărut")
+    }
 }

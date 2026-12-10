@@ -136,7 +136,8 @@ class FeedViewModelTest {
         val facts = vm.state.await { it.items.size >= 30 }.items.mapNotNull { it.fact }
         val at = facts.indices.filter { facts[it].diagram != null }
         assertEquals(3, at.size, "scheme la $at")
-        assertTrue((listOf(-1) + at).zipWithNext { a, b -> b - a - 1 }.all { it in 4..6 }, "scheme la $at")
+        // Fără limită de sus: alegerea e aleatoare, iar schema așteaptă un card când topicul ei e în pauză (vezi FeedComposerTest).
+        assertTrue((listOf(-1) + at).zipWithNext { a, b -> b - a - 1 }.all { it >= 4 }, "scheme la $at")
     }
 
     @Test fun page_change_keeps_three_ahead() {
