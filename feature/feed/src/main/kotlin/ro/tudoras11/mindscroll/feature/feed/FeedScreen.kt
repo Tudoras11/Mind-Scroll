@@ -102,6 +102,8 @@ fun FeedContent(
                                 onKnew = { onKnew(item.itemId); advance() },
                                 onNew = { onNew(item.itemId); advance() },
                                 onLongPress = { flagging = item.itemId },
+                                active = pager.settledPage == page,
+                                intensity = intensity,
                             )
                             is FeedItem.Quiz -> QuizCard(
                                 question = card.question!!,
