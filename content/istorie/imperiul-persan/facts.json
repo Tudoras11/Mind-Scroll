@@ -512,6 +512,217 @@
       ],
       "source": null,
       "quote": false
+    },
+    {
+      "id": "imperiul-persan-f-0050",
+      "text": "Trei mari dinastii iraniene au stăpânit Persia înainte de islam. Între prima și a doua au venit Alexandru și urmașii lui.",
+      "detail": "Începutul parților e pus de obicei în 247 î.Hr. Împreună, parții și sasanizii au stat în fața Romei și a Bizanțului peste șapte secole.",
+      "tags": [
+        "identitate"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "timeline",
+        "items": [
+          {
+            "when": "550 î.Hr.",
+            "label": "ahemenizii"
+          },
+          {
+            "when": "247 î.Hr.",
+            "label": "parții"
+          },
+          {
+            "when": "224",
+            "label": "sasanizii"
+          },
+          {
+            "when": "651",
+            "label": "sfârșitul"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imperiul-persan-f-0051",
+      "text": "După Herodot, Babilonul plătea cel mai mare tribut în argint dintre provinciile imperiului.",
+      "detail": "India dădea separat 360 de talanți de praf de aur. Un talant avea în jur de 26–30 kg. Istoricii discută cât de exactă e lista.",
+      "tags": [
+        "economie"
+      ],
+      "source": "Herodot, Istorii, III",
+      "quote": false,
+      "diagram": {
+        "type": "bars",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "Babilon",
+            "value": 1000,
+            "display": "1.000 tal."
+          },
+          {
+            "label": "Egipt",
+            "value": 700,
+            "display": "700 tal."
+          },
+          {
+            "label": "Cilicia",
+            "value": 500,
+            "display": "500 tal."
+          }
+        ]
+      }
+    },
+    {
+      "id": "imperiul-persan-f-0052",
+      "text": "Darius s-a lăudat că palatul lui din Susa e făcut din materiale aduse din tot imperiul.",
+      "detail": "Inscripția numește și meșterii: ionieni, lidieni, egipteni, mezi, babilonieni. Clădirea însăși era o hartă a puterii lui.",
+      "tags": [
+        "darius"
+      ],
+      "source": "inscripția DSf",
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "items": [
+          {
+            "label": "cedru: Liban"
+          },
+          {
+            "label": "aur: Sardes"
+          },
+          {
+            "label": "lapis: Sogdiana"
+          },
+          {
+            "label": "fildeș: Nubia"
+          }
+        ],
+        "root": "palatul din Susa"
+      }
+    },
+    {
+      "id": "imperiul-persan-f-0053",
+      "text": "Behistun a fost pentru cuneiforme ce a fost Piatra din Rosetta pentru hieroglife: o limbă descifrată le-a deschis pe celelalte.",
+      "detail": "Grotefend ghicise primele semne persane în 1802, pornind de la numele regilor. Textul lung de la Behistun a permis verificarea.",
+      "tags": [
+        "surse"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "persana veche"
+          },
+          {
+            "label": "elamita"
+          },
+          {
+            "label": "babiloniana"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imperiul-persan-f-0054",
+      "text": "Aurul persan ținea Grecia dezbinată: regele plătea mereu tabăra mai slabă, până devenea prea puternică.",
+      "detail": "În ultimii ani ai Războiului Peloponesiac a plătit flota Spartei. Când Sparta a atacat Asia Mică, banii au mers la dușmanii ei.",
+      "tags": [
+        "diplomatie"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "cycle",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "Sparta slabă"
+          },
+          {
+            "label": "aur pentru Sparta"
+          },
+          {
+            "label": "Sparta tare"
+          },
+          {
+            "label": "aur pentru Atena"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imperiul-persan-f-0055",
+      "text": "Un oraș cucerit își putea păstra regele sau legile. Deasupra lui stătea satrapul, iar deasupra tuturor, marele rege.",
+      "detail": "Cetățile feniciene, de pildă, și-au păstrat regii și au dat flotei persane cele mai bune corăbii.",
+      "tags": [
+        "administratie"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "layers",
+        "highlight": 2,
+        "items": [
+          {
+            "label": "regele regilor"
+          },
+          {
+            "label": "satrapul"
+          },
+          {
+            "label": "regi și cetăți"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imperiul-persan-f-0056",
+      "text": "În Biblie, Cartea Esterei dă imperiului 127 de provincii. Herodot numără doar 20 de satrapii.",
+      "detail": "Cifrele nu se bat neapărat cap în cap: o satrapie putea cuprinde mai multe ținuturi. Cartea Esterei e însă o povestire, nu un document.",
+      "tags": [
+        "surse"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "number",
+        "value": "127",
+        "caption": "de provincii, după Cartea Esterei"
+      }
+    },
+    {
+      "id": "imperiul-persan-f-0057",
+      "text": "Invazia lui Xerxes n-a fost oprită definitiv la Salamina, ci un an mai târziu, pe uscat, la Plateea.",
+      "detail": "După Salamina, Xerxes s-a întors în Asia, dar a lăsat o armată sub Mardonios. Acesta a murit la Plateea.",
+      "tags": [
+        "greci"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "timeline",
+        "highlight": 2,
+        "items": [
+          {
+            "when": "490 î.Hr.",
+            "label": "Maraton"
+          },
+          {
+            "when": "480 î.Hr.",
+            "label": "Salamina"
+          },
+          {
+            "when": "479 î.Hr.",
+            "label": "Plateea"
+          }
+        ]
+      }
     }
   ]
 }
