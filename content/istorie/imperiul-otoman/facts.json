@@ -469,6 +469,212 @@
       ],
       "source": null,
       "quote": false
+    },
+    {
+      "id": "imperiul-otoman-f-0048",
+      "text": "Imperiul s-a retras din Balcani treptat: în mai puțin de un secol, state noi i-au luat locul.",
+      "detail": "Anii sunt ai recunoașterii internaționale sau ai proclamării. După războaiele balcanice din 1912–1913, în Europa i-a rămas doar o fâșie de lângă Istanbul.",
+      "tags": [
+        "declin"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "timeline",
+        "highlight": 1,
+        "items": [
+          {
+            "when": "1830",
+            "label": "Grecia"
+          },
+          {
+            "when": "1878",
+            "label": "România"
+          },
+          {
+            "when": "1908",
+            "label": "Bulgaria"
+          },
+          {
+            "when": "1912",
+            "label": "Albania"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imperiul-otoman-f-0049",
+      "text": "Cea mai lungă domnie otomană e a lui Suleiman I. Pe locul doi vine Mehmed IV, urcat pe tron la șase ani.",
+      "detail": "Mehmed IV (1648–1687) a fost înlăturat după înfrângerile care au urmat asediului Vienei, iar Abdülhamid II (1876–1909), după Revoluția Junilor Turci.",
+      "tags": [
+        "succesiune"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "bars",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "Suleiman I",
+            "value": 46,
+            "display": "46 de ani"
+          },
+          {
+            "label": "Mehmed IV",
+            "value": 39,
+            "display": "39 de ani"
+          },
+          {
+            "label": "Abdülhamid II",
+            "value": 33,
+            "display": "33 de ani"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imperiul-otoman-f-0050",
+      "text": "Un băiat luat prin devșirme putea ajunge al doilea om al imperiului, dar nu-și alegea singur drumul.",
+      "detail": "Sokollu Mehmed Pașa, născut într-o familie sârbă din Bosnia, a fost mare vizir sub trei sultani, între 1565 și 1579.",
+      "tags": [
+        "institutii"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 2,
+        "items": [
+          {
+            "label": "sat creștin"
+          },
+          {
+            "label": "școala palatului"
+          },
+          {
+            "label": "mare vizir"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imperiul-otoman-f-0051",
+      "text": "În Divan, fiecare avea domeniul lui: vizirii politica, cadiaskerii dreptul, defterdarul banii, nișangiul actele.",
+      "detail": "Nișangiul punea pe documente tughra, semnătura caligrafică a sultanului. Orice supus putea aduce în Divan o plângere.",
+      "tags": [
+        "institutii"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "items": [
+          {
+            "label": "viziri"
+          },
+          {
+            "label": "cadiaskeri"
+          },
+          {
+            "label": "defterdar"
+          },
+          {
+            "label": "nișangiu"
+          }
+        ],
+        "root": "Divanul"
+      }
+    },
+    {
+      "id": "imperiul-otoman-f-0052",
+      "text": "Societatea otomană se împărțea în cei care slujeau statul și nu plăteau impozite și cei care le plăteau.",
+      "detail": "Primii se numeau askerî (armată, funcționari, învățați), ceilalți reaya (țărani, negustori, meșteșugari), indiferent de religie.",
+      "tags": [
+        "institutii"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "layers",
+        "highlight": 2,
+        "items": [
+          {
+            "label": "sultanul"
+          },
+          {
+            "label": "askerî: slujesc"
+          },
+          {
+            "label": "reaya: plătesc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imperiul-otoman-f-0053",
+      "text": "Cucerirea hrănea armata: pământul nou devenea timar, timarul întreținea cavaleri, iar cavalerii cucereau mai departe.",
+      "detail": "Când granițele s-au oprit, în secolul al XVII-lea, roata s-a blocat. Statul a trecut la soldați plătiți și la strângerea taxelor prin arendă.",
+      "tags": [
+        "expansiune"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "cycle",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "cucerire"
+          },
+          {
+            "label": "timaruri noi"
+          },
+          {
+            "label": "mai mulți cavaleri"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imperiul-otoman-f-0054",
+      "text": "Murad V a domnit doar 93 de zile, în 1876. A fost înlăturat pentru boală psihică, iar în locul lui a venit Abdülhamid II.",
+      "detail": "A fost cea mai scurtă domnie otomană. A trăit apoi închis în palatul Çırağan, până la moarte, în 1904.",
+      "tags": [
+        "succesiune"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "number",
+        "value": "93 de zile",
+        "caption": "domnia lui Murad V"
+      }
+    },
+    {
+      "id": "imperiul-otoman-f-0055",
+      "text": "Cafeaua a ajuns la Istanbul din lumea arabă, iar primele cafenele s-au deschis pe la 1554. De acolo, obiceiul a trecut în Europa.",
+      "detail": "Cronicarul Peçevi spune că le-au deschis doi negustori, din Alep și din Damasc. Autoritățile le-au închis de mai multe ori: acolo se discuta politică.",
+      "tags": [
+        "cultura"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "Yemen"
+          },
+          {
+            "label": "Istanbul"
+          },
+          {
+            "label": "Europa"
+          }
+        ]
+      }
     }
   ]
 }
