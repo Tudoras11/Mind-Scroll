@@ -492,6 +492,227 @@
       ],
       "source": null,
       "quote": false
+    },
+    {
+      "id": "machiavelli-f-0049",
+      "text": "Viața lui Machiavelli a urmat soarta familiei Medici: a urcat când ei erau alungați și a căzut când s-au întors.",
+      "detail": "În 1527, Medici au fost alungați din nou. Republica nu l-a mai chemat pe Machiavelli în funcție, iar el a murit după câteva săptămâni.",
+      "tags": [
+        "autor"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "timeline",
+        "highlight": 2,
+        "items": [
+          {
+            "when": "1494",
+            "label": "Medici cad"
+          },
+          {
+            "when": "1498",
+            "label": "e secretar"
+          },
+          {
+            "when": "1512",
+            "label": "Medici revin"
+          },
+          {
+            "when": "1527",
+            "label": "moartea"
+          }
+        ]
+      }
+    },
+    {
+      "id": "machiavelli-f-0050",
+      "text": "Machiavelli împarte mințile în trei: cele care înțeleg singure, cele care înțeleg ce le arată alții și cele care nu înțeleg deloc.",
+      "detail": "Primele sunt excelente, celelalte bune, ultimele inutile. Un principe din a doua categorie se descurcă, dacă știe să-și aleagă sfetnicul.",
+      "tags": [
+        "calitati"
+      ],
+      "source": "Principele, cap. 22",
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "singure"
+          },
+          {
+            "label": "cu ajutor"
+          },
+          {
+            "label": "deloc"
+          }
+        ],
+        "root": "trei feluri de minți"
+      }
+    },
+    {
+      "id": "machiavelli-f-0051",
+      "text": "Formele de guvernare se strică pe rând și se înlocuiesc, în cerc.",
+      "detail": "Guvernarea populară se strică și ea, devine anarhie, iar anarhia cheamă un nou principe. Ideea vine de la istoricul grec Polibiu.",
+      "tags": [
+        "popor"
+      ],
+      "source": "Discursuri, I, 2",
+      "quote": false,
+      "diagram": {
+        "type": "cycle",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "principat"
+          },
+          {
+            "label": "tiranie"
+          },
+          {
+            "label": "aristocrație"
+          },
+          {
+            "label": "oligarhie"
+          },
+          {
+            "label": "popor"
+          }
+        ]
+      }
+    },
+    {
+      "id": "machiavelli-f-0052",
+      "text": "Relele statului sunt ca o boală: la început ușor de tratat și greu de văzut, mai târziu ușor de văzut și greu de tratat.",
+      "detail": "De aici sfatul lui: principele prudent caută problemele cât sunt mici. Când le vede toată lumea, e de obicei târziu.",
+      "tags": [
+        "principate"
+      ],
+      "source": "Principele, cap. 3",
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "greu de văzut"
+          },
+          {
+            "label": "vizibilă pentru toți"
+          },
+          {
+            "label": "greu de tratat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "machiavelli-f-0053",
+      "text": "Un principe se poate apăra cu patru feluri de trupe. Doar cele proprii îl fac stăpân pe soarta lui.",
+      "detail": "Cele mixte, jumătate proprii și jumătate mercenare, sunt mai bune decât mercenarii, dar mai slabe decât o armată a ta.",
+      "tags": [
+        "arme"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "proprie"
+          },
+          {
+            "label": "mercenară"
+          },
+          {
+            "label": "auxiliară"
+          },
+          {
+            "label": "mixtă"
+          }
+        ],
+        "root": "armata"
+      }
+    },
+    {
+      "id": "machiavelli-f-0054",
+      "text": "Imită-i pe cei mari, chiar dacă nu-i ajungi: arcașul priceput ochește mai sus decât ținta, ca săgeata să ajungă la ea.",
+      "detail": "Așa își justifică Machiavelli exemplele uriașe, ca Moise sau Cirus. Nu cere să-i egalezi, ci să-ți folosești toată puterea.",
+      "tags": [
+        "principate"
+      ],
+      "source": "Principele, cap. 6",
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "ținta e departe"
+          },
+          {
+            "label": "ochești mai sus"
+          },
+          {
+            "label": "nimerești ținta"
+          }
+        ]
+      }
+    },
+    {
+      "id": "machiavelli-f-0055",
+      "text": "Machiavelli laudă Franța pentru parlament: un judecător așezat între nobili și popor, care îl ferește pe rege de ura ambelor părți.",
+      "detail": "Regula lui: principele dă altora hotărârile care supără și păstrează pentru sine favorurile.",
+      "tags": [
+        "popor"
+      ],
+      "source": "Principele, cap. 19",
+      "quote": false,
+      "diagram": {
+        "type": "layers",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "regele"
+          },
+          {
+            "label": "parlamentul"
+          },
+          {
+            "label": "nobilii"
+          },
+          {
+            "label": "poporul"
+          }
+        ]
+      }
+    },
+    {
+      "id": "machiavelli-f-0056",
+      "text": "Pentru Machiavelli, cearta dintre popor și Senat a întărit Roma: din tulburări au ieșit legi care apărau libertatea.",
+      "detail": "Cei mai mulți vedeau în aceste conflicte o slăbiciune. El răspunde că din ele s-au născut tribunii poporului.",
+      "tags": [
+        "popor"
+      ],
+      "source": "Discursuri, I, 4",
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "conflict"
+          },
+          {
+            "label": "legi bune"
+          },
+          {
+            "label": "libertate"
+          }
+        ]
+      }
     }
   ]
 }
