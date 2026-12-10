@@ -1,0 +1,9 @@
+<resources>
+    <!-- Descrierea schemelor pentru TalkBack; elementele sunt despărțite prin „; ”. -->
+    <string name="diagram_steps">Pași: %1$s</string>
+    <string name="diagram_timeline">Cronologie: %1$s</string>
+    <string name="diagram_bars">Comparație: %1$s</string>
+    <string name="diagram_cycle">Ciclu: %1$s</string>
+    <string name="diagram_layers">Straturi, de sus în jos: %1$s</string>
+    <string name="diagram_tree">%1$s, cu ramurile: %2$s</string>
+</resources>
