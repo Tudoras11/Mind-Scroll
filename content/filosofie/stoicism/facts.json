@@ -644,6 +644,223 @@
       ],
       "source": null,
       "quote": false
+    },
+    {
+      "id": "stoicism-f-0065",
+      "text": "Trei stoici celebri, trei vieți foarte diferite: un senator bogat, un fost sclav și un împărat.",
+      "detail": "Anii sunt cei ai morții; al lui Epictet e aproximativ. Doctrina cerea același lucru de la toți: să judeci bine ce depinde de tine.",
+      "tags": [
+        "istorie"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "timeline",
+        "highlight": 1,
+        "items": [
+          {
+            "when": "65",
+            "label": "Seneca"
+          },
+          {
+            "when": "135",
+            "label": "Epictet"
+          },
+          {
+            "when": "180",
+            "label": "Marcus"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stoicism-f-0066",
+      "text": "Printre lucrurile indiferente, stoicii aveau și o a treia clasă: cele care nu merită nici alese, nici evitate.",
+      "detail": "Exemplul lor: dacă numărul firelor tale de păr e par sau impar. Sănătatea e preferată, boala respinsă, dar niciuna nu te face bun sau rău.",
+      "tags": [
+        "etica"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "highlight": 2,
+        "items": [
+          {
+            "label": "preferate"
+          },
+          {
+            "label": "respinse"
+          },
+          {
+            "label": "neutre"
+          }
+        ],
+        "root": "indiferente"
+      }
+    },
+    {
+      "id": "stoicism-f-0067",
+      "text": "Între ce ți se întâmplă și ce faci sunt mai mulți pași. La stoici, al doilea e în puterea ta.",
+      "detail": "Dacă accepți impresia „trebuie să mă răzbun”, impulsul și fapta vin aproape singure. De aceea exercițiul se face înainte de acord.",
+      "tags": [
+        "control"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "impresie"
+          },
+          {
+            "label": "asentiment"
+          },
+          {
+            "label": "impuls"
+          },
+          {
+            "label": "faptă"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stoicism-f-0068",
+      "text": "Același suflu, pneuma, străbate totul, dar cu tensiuni diferite, de la piatră până la om.",
+      "detail": "Fiecare treaptă le cuprinde pe cele de dedesubt. Omul are și coeziune, și creștere, și simțuri, dar rațiunea e ce îl definește.",
+      "tags": [
+        "fizica"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "layers",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "om: rațiune"
+          },
+          {
+            "label": "animal: suflet"
+          },
+          {
+            "label": "plantă: creștere"
+          },
+          {
+            "label": "piatră: coeziune"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stoicism-f-0069",
+      "text": "La stoici, lumea se naște din foc și se întoarce în foc, trecând prin celelalte elemente.",
+      "detail": "Focul devine aer, aerul apă, iar o parte din apă se așază ca pământ. La sfârșitul ciclului, totul se aprinde din nou.",
+      "tags": [
+        "fizica"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "cycle",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "foc"
+          },
+          {
+            "label": "aer"
+          },
+          {
+            "label": "apă"
+          },
+          {
+            "label": "pământ"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stoicism-f-0070",
+      "text": "Epictet împarte exercițiul filosofic în trei: ce dorești, cum te porți cu ceilalți și ce accepți ca adevărat.",
+      "detail": "Spune că începătorul trebuie să pornească de la dorințe, pentru că de acolo vin tulburările. Pierre Hadot a văzut aici cheia Meditațiilor lui Marcus.",
+      "tags": [
+        "epictet"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "dorința"
+          },
+          {
+            "label": "acțiunea"
+          },
+          {
+            "label": "asentimentul"
+          }
+        ],
+        "root": "exercițiul"
+      }
+    },
+    {
+      "id": "stoicism-f-0071",
+      "text": "Zenon explica știința cu mâna: o palmă deschisă care se strânge, pas cu pas, în pumn.",
+      "detail": "Cicero povestește gestul: palma e impresia, degetele îndoite sunt acordul, pumnul e înțelegerea. Știința e pumnul strâns în cealaltă mână și o are doar înțeleptul.",
+      "tags": [
+        "zenon"
+      ],
+      "source": "Cicero, Academica",
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 3,
+        "items": [
+          {
+            "label": "impresie"
+          },
+          {
+            "label": "acord"
+          },
+          {
+            "label": "înțelegere"
+          },
+          {
+            "label": "știință"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stoicism-f-0072",
+      "text": "Ziua unui stoic avea un ritm: dimineața te pregătești, ziua ești atent, seara îți faci socoteala.",
+      "detail": "Marcus Aurelius își scrie îndemnuri pentru dimineață, iar Seneca își descrie examenul de seară. Greșeala de azi devine tema de mâine.",
+      "tags": [
+        "exercitii"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "cycle",
+        "highlight": 2,
+        "items": [
+          {
+            "label": "pregătire"
+          },
+          {
+            "label": "atenție"
+          },
+          {
+            "label": "examen"
+          }
+        ]
+      }
     }
   ]
 }
