@@ -11,3 +11,11 @@ val MIGRATION_1_2 = object : Migration(1, 2) {
         db.execSQL("UPDATE topics SET hash = ''")
     }
 }
+
+val MIGRATION_2_3 = object : Migration(2, 3) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE `facts` ADD COLUMN `diagramJson` TEXT")
+        // Ca la v2: schemele sincronizate de aplicația veche au fost ignorate, deci topicurile se aduc din nou.
+        db.execSQL("UPDATE topics SET hash = ''")
+    }
+}

@@ -5,6 +5,7 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.Json
 import org.junit.After
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -94,5 +95,14 @@ class TopicImporterTest {
 
         assertEquals(null, db.contentDao().course("bgp"))
         assertEquals(emptyList(), db.contentDao().courseTopicIds().first())
+    }
+
+    @Test fun reimport_without_diagram_clears_it() = runTest {
+        importer.import(bundle(listOf(f1.copy(diagram = Json.parseToJsonElement("""{"type":"pie"}""")))), "h1")
+        assertEquals("""{"type":"pie"}""", db.contentDao().fact(f1.id)!!.diagramJson)
+
+        importer.import(bundle(listOf(f1)), "h2")
+
+        assertEquals(null, db.contentDao().fact(f1.id)!!.diagramJson)
     }
 }

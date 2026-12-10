@@ -44,7 +44,7 @@ class StudyRepository @Inject constructor(
         combine(content.activeItemsForTopics(topicIds), srs.observeAll(), content.topics()) { items, states, topics ->
             val stateById = states.associateBy { it.itemId }
             val order = topics.associate { it.id to it.order }
-            val facts = items.facts.map { Candidate(it.id, it.topicId, ItemKind.FACT, stateById[it.id]?.toState()) }
+            val facts = items.facts.map { Candidate(it.id, it.topicId, ItemKind.FACT, stateById[it.id]?.toState(), hasDiagram = it.diagramJson != null) }
             val questions = items.questions.map {
                 Candidate(it.id, it.topicId, ItemKind.QUESTION, stateById[it.id]?.toState(), it.toQuestion()?.factIds.orEmpty())
             }
@@ -85,7 +85,9 @@ class StudyRepository @Inject constructor(
         }
     }
 
-    suspend fun fact(id: String): Fact = content.fact(id)!!.let { Fact(it.id, it.text, it.detail, source = it.source, quote = it.quote) }
+    suspend fun fact(id: String): Fact = content.fact(id)!!.let {
+        Fact(it.id, it.text, it.detail, source = it.source, quote = it.quote, diagram = it.diagramJson?.let(json::parseToJsonElement))
+    }
 
     suspend fun question(id: String): Question = content.question(id)!!.toQuestion()!!
 }

@@ -5,6 +5,7 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.Json
 import org.junit.After
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -85,5 +86,18 @@ class StudyRepositoryTest {
         assertEquals("text greșit", db.flagDao().all().first().single().note)
         assertEquals("A1", repo.fact("a-f-1").text)
         assertEquals("?", repo.question("b-q-1").prompt)
+    }
+
+    @Test fun diagrams_are_read_back_and_marked_in_candidates() = runTest {
+        // Și un tip necunoscut se păstrează: apare după actualizarea aplicației.
+        val steps = Json.parseToJsonElement("""{"type":"steps","items":[{"label":"a"},{"label":"b"}]}""")
+        val unknown = Json.parseToJsonElement("""{"type":"pie","slices":[1,2]}""")
+        TopicImporter(db).import(
+            TopicBundle(1, meta("a", 1), listOf(Fact("a-f-1", "A1", diagram = steps), Fact("a-f-2", "A2", diagram = unknown), Fact("a-f-3", "A3")), emptyList()), "ha",
+        )
+        assertEquals(steps, repo.fact("a-f-1").diagram)
+        assertEquals(unknown, repo.fact("a-f-2").diagram)
+        assertNull(repo.fact("a-f-3").diagram)
+        assertEquals(listOf(true, true, false), repo.candidates(setOf("a")).first().map { it.hasDiagram })
     }
 }

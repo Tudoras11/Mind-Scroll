@@ -13,6 +13,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import ro.tudoras11.mindscroll.data.TopicImporter
 import ro.tudoras11.mindscroll.data.db.MIGRATION_1_2
+import ro.tudoras11.mindscroll.data.db.MIGRATION_2_3
 import ro.tudoras11.mindscroll.data.db.MindScrollDatabase
 import ro.tudoras11.mindscroll.srs.Scheduler
 import ro.tudoras11.mindscroll.srs.Sm2Scheduler
@@ -24,7 +25,7 @@ object DataModule {
     @Provides @Singleton
     fun database(@ApplicationContext context: Context): MindScrollDatabase =
         Room.databaseBuilder(context, MindScrollDatabase::class.java, MindScrollDatabase.NAME)
-            .addMigrations(MIGRATION_1_2)
+            .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
             .build()
 
     /** Un singur DataStore de preferințe pentru toată aplicația (selecție, sync, setări). */

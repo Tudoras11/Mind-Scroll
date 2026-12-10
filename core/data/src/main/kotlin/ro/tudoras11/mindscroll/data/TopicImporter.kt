@@ -30,7 +30,7 @@ class TopicImporter(private val db: MindScrollDatabase) {
                 hash = hash, schemaVersion = bundle.schemaVersion,
             ),
         )
-        dao.upsertFacts(bundle.facts.map { FactEntity(it.id, t.id, it.text, it.detail, it.source, it.quote, active = true) })
+        dao.upsertFacts(bundle.facts.map { FactEntity(it.id, t.id, it.text, it.detail, it.source, it.quote, active = true, diagramJson = it.diagram?.toString()) })
         dao.upsertQuestions(bundle.questions.map { QuestionEntity(it.id, t.id, it.type, Json.encodeToString(Question.serializer(), it), active = true) })
         bundle.course?.let { dao.upsertCourse(CourseEntity(t.id, it)) } ?: dao.deleteCourse(t.id)
         dao.deactivateFactsExcept(t.id, bundle.facts.map { it.id })

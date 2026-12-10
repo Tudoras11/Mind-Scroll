@@ -7,8 +7,10 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import ro.tudoras11.mindscroll.data.db.MIGRATION_1_2
+import ro.tudoras11.mindscroll.data.db.MIGRATION_2_3
 import ro.tudoras11.mindscroll.data.db.MindScrollDatabase
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 @RunWith(RobolectricTestRunner::class)
 class MigrationTest {
@@ -24,6 +26,34 @@ class MigrationTest {
             // Hash golit: sync-ul reimportă topicurile, ca să aducă și cursurile ignorate de aplicația veche.
             db.query("SELECT hash FROM topics").use { c -> c.moveToFirst(); assertEquals("", c.getString(0)) }
             db.query("SELECT COUNT(*) FROM courses").use { c -> c.moveToFirst(); assertEquals(0, c.getInt(0)) }
+        }
+    }
+
+    @Test fun migrate2To3_keeps_progress_and_clears_hashes() {
+        helper.createDatabase("m3.db", 2).use {
+            it.execSQL("INSERT INTO srs_state VALUES ('bgp-f-0001', 3.0, 2.5, 1000, 2, 0, 900)")
+            it.execSQL("INSERT INTO topics VALUES ('bgp', 'networking', 'BGP', NULL, 'x', 1, '{}', '[]', 'h-vechi', 1)")
+            it.execSQL("INSERT INTO facts VALUES ('bgp-f-0001', 'bgp', 'Text.', 'Detaliu.', NULL, 0, 1)")
+        }
+        helper.runMigrationsAndValidate("m3.db", 3, true, MIGRATION_2_3).use { db ->
+            db.query("SELECT itemId FROM srs_state").use { c -> c.moveToFirst(); assertEquals("bgp-f-0001", c.getString(0)) }
+            // Hash golit: aplicația veche a ignorat schemele, dar a salvat hash-ul.
+            db.query("SELECT hash FROM topics").use { c -> c.moveToFirst(); assertEquals("", c.getString(0)) }
+            db.query("SELECT text, detail, diagramJson FROM facts").use { c ->
+                c.moveToFirst()
+                assertEquals("Text.", c.getString(0))
+                assertEquals("Detaliu.", c.getString(1))
+                assertTrue(c.isNull(2))
+            }
+        }
+    }
+
+    @Test fun migrate1To3_runs_both() {
+        helper.createDatabase("m13.db", 1).use {
+            it.execSQL("INSERT INTO srs_state VALUES ('bgp-f-0001', 3.0, 2.5, 1000, 2, 0, 900)")
+        }
+        helper.runMigrationsAndValidate("m13.db", 3, true, MIGRATION_1_2, MIGRATION_2_3).use { db ->
+            db.query("SELECT COUNT(*) FROM srs_state").use { c -> c.moveToFirst(); assertEquals(1, c.getInt(0)) }
         }
     }
 }

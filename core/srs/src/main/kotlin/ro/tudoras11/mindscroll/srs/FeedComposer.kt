@@ -12,6 +12,7 @@ data class Candidate(
     val kind: ItemKind,
     val state: SrsState?,
     val linkedFactIds: List<String> = emptyList(),
+    val hasDiagram: Boolean = false,
 )
 
 sealed interface FeedItem {

@@ -42,6 +42,8 @@ data class FactEntity(
     val source: String?,
     val quote: Boolean,
     val active: Boolean,
+    /** `Fact.diagram`, brut; și tipurile pe care versiunea asta nu le știe. */
+    val diagramJson: String? = null,
 )
 
 /** `payloadJson` = `Question` codificată cu discriminatorul `type`. */
