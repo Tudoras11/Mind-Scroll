@@ -439,6 +439,216 @@
       ],
       "source": null,
       "quote": false
+    },
+    {
+      "id": "mpls-f-0045",
+      "text": "Un tunel RSVP-TE se cere într-un sens și se confirmă în celălalt: PATH merge spre ieșire, iar RESV se întoarce cu etichetele.",
+      "detail": "Fiecare router de pe drum rezervă banda și alege eticheta abia când trece RESV. Dacă un router refuză, tunelul nu se ridică.",
+      "tags": [
+        "te"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 2,
+        "items": [
+          {
+            "label": "PATH spre ieșire"
+          },
+          {
+            "label": "ieșirea răspunde"
+          },
+          {
+            "label": "RESV aduce etichete"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mpls-f-0046",
+      "text": "Cât timp Fast Reroute ocolește o legătură căzută, un pachet L3VPN poartă trei etichete, nu două.",
+      "detail": "Eticheta tunelului de rezervă stă deasupra și dispare la capătul ocolului. Trei etichete înseamnă 12 octeți în plus, de socotit la MTU.",
+      "tags": [
+        "te"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "layers",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "ocolire (FRR)"
+          },
+          {
+            "label": "transport"
+          },
+          {
+            "label": "VPN"
+          },
+          {
+            "label": "pachet IP"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mpls-f-0047",
+      "text": "O etichetă MPLS adaugă 4 octeți. Un header IPv4 are cel puțin 20, iar unul IPv6 are 40.",
+      "detail": "De aceea o stivă de două-trei etichete costă mai puțin decât un tunel care pune încă un header IP peste pachet.",
+      "tags": [
+        "header"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "bars",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "etichetă MPLS",
+            "value": 4,
+            "display": "4 octeți"
+          },
+          {
+            "label": "header IPv4",
+            "value": 20,
+            "display": "20 octeți"
+          },
+          {
+            "label": "header IPv6",
+            "value": 40,
+            "display": "40 octeți"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mpls-f-0048",
+      "text": "MPLS a apărut în anii '90, dar continuă să se schimbe: Segment Routing are o arhitectură standard abia din 2018.",
+      "detail": "RFC 3031 descrie arhitectura MPLS, RFC 4364 descrie L3VPN, iar RFC 8402 descrie Segment Routing.",
+      "tags": [
+        "istorie"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "timeline",
+        "highlight": 3,
+        "items": [
+          {
+            "when": "1996",
+            "label": "Tag Switching"
+          },
+          {
+            "when": "2001",
+            "label": "MPLS standard"
+          },
+          {
+            "when": "2006",
+            "label": "L3VPN"
+          },
+          {
+            "when": "2018",
+            "label": "Segment Routing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mpls-f-0049",
+      "text": "Un tunel RSVP-TE trăiește doar cât e reînnoit: fără mesaje periodice, routerele îi șterg starea.",
+      "detail": "Se numește soft state. Intervalul sugerat e de 30 de secunde (RFC 2205); după mai multe mesaje lipsă, rezervarea expiră singură.",
+      "tags": [
+        "te"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "cycle",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "reînnoire"
+          },
+          {
+            "label": "timerul repornește"
+          },
+          {
+            "label": "timerul scade"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mpls-f-0050",
+      "text": "Același miez MPLS duce servicii foarte diferite. Routerele din mijloc nu știu ce transportă.",
+      "detail": "EVPN (RFC 7432) e varianta mai nouă pentru Ethernet: PE-urile anunță adresele MAC prin BGP, în loc să le învețe doar din trafic.",
+      "tags": [
+        "l2vpn"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "highlight": 3,
+        "items": [
+          {
+            "label": "L3VPN"
+          },
+          {
+            "label": "VPWS"
+          },
+          {
+            "label": "VPLS"
+          },
+          {
+            "label": "EVPN"
+          }
+        ],
+        "root": "miezul MPLS"
+      }
+    },
+    {
+      "id": "mpls-f-0051",
+      "text": "Când TTL-ul expiră în miezul unui L3VPN, mesajul ICMP merge întâi până la capătul LSP-ului, apoi se întoarce la sursă.",
+      "detail": "Routerul P nu are rută spre client, așa că trimite răspunsul pe aceeași stivă de etichete. De aceea traceroute arată timpi mari chiar de la primul hop din miez.",
+      "tags": [
+        "ttl"
+      ],
+      "source": "RFC 3032",
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "TTL expiră pe P"
+          },
+          {
+            "label": "ICMP ajunge la PE"
+          },
+          {
+            "label": "se întoarce la sursă"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mpls-f-0052",
+      "text": "LSP ping folosește intenționat o destinație din 127/8, ca pachetul de test să nu scape de pe LSP și să ajungă la țintă prin rutare IP.",
+      "detail": "Un ping obișnuit poate reuși și când LSP-ul e rupt. Aici, dacă eticheta se pierde, pachetul e oprit pe loc și defectul se vede.",
+      "tags": [
+        "cli"
+      ],
+      "source": "RFC 8029",
+      "quote": false,
+      "diagram": {
+        "type": "number",
+        "value": "127/8",
+        "caption": "destinația unui LSP ping"
+      }
     }
   ]
 }
