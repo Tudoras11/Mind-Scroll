@@ -465,6 +465,221 @@
       ],
       "source": null,
       "quote": false
+    },
+    {
+      "id": "camus-mitul-lui-sisif-f-0046",
+      "text": "În fața absurdului, Camus vede trei drumuri. Două îl ocolesc: moartea și saltul în credință. Doar al treilea îl înfruntă.",
+      "detail": "Moartea suprimă omul, iar saltul suprimă tăcerea lumii. Revolta îi păstrează pe amândoi și trăiește cu tensiunea dintre ei.",
+      "tags": [
+        "revolta"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "highlight": 2,
+        "items": [
+          {
+            "label": "sinuciderea"
+          },
+          {
+            "label": "saltul"
+          },
+          {
+            "label": "revolta"
+          }
+        ],
+        "root": "în fața absurdului"
+      }
+    },
+    {
+      "id": "camus-mitul-lui-sisif-f-0047",
+      "text": "Absurdul începe cu o oboseală banală, care trezește conștiința. Urmează fie întoarcerea în rutină, fie trezirea definitivă.",
+      "detail": "Oboseala are, pentru Camus, și ceva bun: încheie o viață mecanică și pune în mișcare gândul.",
+      "tags": [
+        "sentiment"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "oboseala"
+          },
+          {
+            "label": "„de ce?”"
+          },
+          {
+            "label": "trezirea"
+          },
+          {
+            "label": "alegerea"
+          }
+        ]
+      }
+    },
+    {
+      "id": "camus-mitul-lui-sisif-f-0048",
+      "text": "Munca lui Sisif are patru timpi. Trei sunt efort și pierdere; al patrulea, coborârea, e singurul în care gândește.",
+      "detail": "Zeii au gândit pedeapsa ca pe un cerc fără ieșire. Camus nu rupe cercul, ci schimbă felul în care îl privește cel prins în el.",
+      "tags": [
+        "sisif"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "cycle",
+        "highlight": 3,
+        "items": [
+          {
+            "label": "împinge"
+          },
+          {
+            "label": "ajunge sus"
+          },
+          {
+            "label": "piatra cade"
+          },
+          {
+            "label": "coboară"
+          }
+        ]
+      }
+    },
+    {
+      "id": "camus-mitul-lui-sisif-f-0049",
+      "text": "Camus își gândea opera în cicluri, fiecare cu un mit: Sisif pentru absurd, Prometeu pentru revoltă, Nemesis pentru iubire.",
+      "detail": "Al treilea ciclu a rămas neterminat la moartea lui, în 1960. Din el făcea parte romanul „Primul om”, publicat abia în 1994.",
+      "tags": [
+        "legaturi"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "Sisif: absurdul"
+          },
+          {
+            "label": "Prometeu: revolta"
+          },
+          {
+            "label": "Nemesis: iubirea"
+          }
+        ],
+        "root": "opera lui Camus"
+      }
+    },
+    {
+      "id": "camus-mitul-lui-sisif-f-0050",
+      "text": "Sisif are aproape trei mii de ani: Homer îl arată deja împingând piatra, iar Camus îi schimbă doar sfârșitul.",
+      "detail": "Tizian l-a pictat purtând stânca pe umeri. La Homer, scena apare în „Odiseea”, când Ulise vede umbrele morților.",
+      "tags": [
+        "mit"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "timeline",
+        "highlight": 2,
+        "items": [
+          {
+            "when": "sec. 8 î.Hr.",
+            "label": "Homer"
+          },
+          {
+            "when": "1549",
+            "label": "Tizian"
+          },
+          {
+            "when": "1942",
+            "label": "Camus"
+          }
+        ]
+      }
+    },
+    {
+      "id": "camus-mitul-lui-sisif-f-0051",
+      "text": "Camus întreabă ce știe sigur. Răspunsul e scurt: că inima lui bate și că lumea se poate atinge. Restul e construcție.",
+      "detail": "Nici măcar pe sine nu se poate defini până la capăt: între certitudinea că există și conținutul ei rămâne un gol.",
+      "tags": [
+        "ratiune"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "layers",
+        "highlight": 2,
+        "items": [
+          {
+            "label": "construcții"
+          },
+          {
+            "label": "lumea pe care o ating"
+          },
+          {
+            "label": "inima pe care o simt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "camus-mitul-lui-sisif-f-0052",
+      "text": "Kirilov își duce logica până la capăt: Dumnezeu e necesar, dar nu există, deci locul lui îl iau eu.",
+      "detail": "Camus nu-i împarte concluzia, dar îl ia în serios: Kirilov vrea să le arate oamenilor, prin moartea lui, că sunt liberi.",
+      "tags": [
+        "creatie"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 2,
+        "items": [
+          {
+            "label": "Dumnezeu e necesar"
+          },
+          {
+            "label": "nu există"
+          },
+          {
+            "label": "eu sunt dumnezeu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "camus-mitul-lui-sisif-f-0053",
+      "text": "Sisif nu e singurul osândit fără sfârșit: și Tantal, Ixion și Danaidele repetă la nesfârșit același chin.",
+      "detail": "Tantal nu ajunge la apă și fructe, Ixion e legat de o roată, Danaidele umplu un vas găurit. Camus îl alege pe cel care merge, pe pământ, după piatră.",
+      "tags": [
+        "mit"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "Sisif"
+          },
+          {
+            "label": "Tantal"
+          },
+          {
+            "label": "Ixion"
+          },
+          {
+            "label": "Danaidele"
+          }
+        ],
+        "root": "osândiții"
+      }
     }
   ]
 }
