@@ -772,6 +772,299 @@
       ],
       "source": null,
       "quote": false
+    },
+    {
+      "id": "bgp-f-0075",
+      "text": "AS_PATH se citește de la coadă: ultimul AS din listă a originat prefixul, primul e vecinul care ți l-a trimis.",
+      "detail": "Fiecare AS se adaugă în față. În „64498 64497 64496”, originea e 64496, iar vecinul tău e 64498.",
+      "tags": [
+        "atribute"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "originea"
+          },
+          {
+            "label": "tranzit"
+          },
+          {
+            "label": "vecinul"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bgp-f-0076",
+      "text": "Hot potato: la rute egale, BGP scoate traficul pe ieșirea cea mai apropiată după metrica IGP. Restul drumului îl duce vecinul.",
+      "detail": "E pasul „metrică IGP mai mică spre next hop” din alegerea căii. Varianta „cold potato” ține traficul cât mai mult în rețeaua proprie.",
+      "tags": [
+        "selecție"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "intră în rețeaua ta"
+          },
+          {
+            "label": "cea mai apropiată ieșire"
+          },
+          {
+            "label": "rețeaua vecinului"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bgp-f-0077",
+      "text": "24 februarie 2008: YouTube își recuperează traficul deturnat de Pakistan Telecom cu prefixe mai specifice.",
+      "detail": "Falsul era un /24. La două /24 identice, o parte din trafic mergea tot greșit; un /25 câștigă oriunde ajunge, deși multe rețele îl filtrează. Orele sunt UTC.",
+      "tags": [
+        "incidente"
+      ],
+      "source": "RIPE NCC, YouTube Hijacking",
+      "quote": false,
+      "diagram": {
+        "type": "timeline",
+        "highlight": 2,
+        "items": [
+          {
+            "when": "18:47",
+            "label": "anunțul fals"
+          },
+          {
+            "when": "20:07",
+            "label": "YouTube: /24"
+          },
+          {
+            "when": "20:18",
+            "label": "YouTube: /25"
+          },
+          {
+            "when": "21:01",
+            "label": "fals retras"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bgp-f-0078",
+      "text": "De la incidentul AS 7007 până când peste jumătate din rutele IPv4 au avut originea semnată au trecut 27 de ani.",
+      "detail": "Pragul de 50% a fost trecut pe 1 mai 2024, după monitorul NIST. Semnătura ajută doar dacă rețelele chiar resping rutele Invalid.",
+      "tags": [
+        "securitate"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "timeline",
+        "highlight": 3,
+        "items": [
+          {
+            "when": "1997",
+            "label": "AS 7007"
+          },
+          {
+            "when": "2012",
+            "label": "standardul RPKI"
+          },
+          {
+            "when": "2017",
+            "label": "BGPsec"
+          },
+          {
+            "when": "2024",
+            "label": "50% semnate"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bgp-f-0079",
+      "text": "La începutul lui 2026, tabela globală IPv4 avea de peste patru ori mai multe prefixe decât cea IPv6.",
+      "detail": "Tabela IPv6 creștea însă mai repede: circa 9% în 2025, față de 5% la IPv4. Cifrele sunt rotunjite și diferă după locul măsurării.",
+      "tags": [
+        "scalare"
+      ],
+      "source": "Geoff Huston, BGP in 2025",
+      "quote": false,
+      "diagram": {
+        "type": "bars",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "IPv4",
+            "value": 1050000,
+            "display": "1.050.000"
+          },
+          {
+            "label": "IPv6",
+            "value": 241800,
+            "display": "241.800"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bgp-f-0080",
+      "text": "Cele mai multe AS-uri stau la marginea internetului: din circa 78.000 văzute în IPv4, doar vreo 11.400 duc și traficul altora.",
+      "detail": "Un AS de margine (stub) apare doar la capătul unui AS_PATH. Cifrele sunt de la începutul lui 2026.",
+      "tags": [
+        "scalare"
+      ],
+      "source": "Geoff Huston, BGP in 2025",
+      "quote": false,
+      "diagram": {
+        "type": "bars",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "de margine",
+            "value": 66500,
+            "display": "66.500"
+          },
+          {
+            "label": "de tranzit",
+            "value": 11400,
+            "display": "11.400"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bgp-f-0081",
+      "text": "Cu 10 routere, iBGP cere 45 de sesiuni în full mesh. Cu două route reflectors ajung 17, iar unul poate cădea fără pagube.",
+      "detail": "Un singur route reflector ar cere doar 9 sesiuni, dar ar fi un punct unic de defectare. De aceea se pun de obicei în pereche.",
+      "tags": [
+        "ibgp"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "bars",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "full mesh",
+            "value": 45,
+            "display": "45"
+          },
+          {
+            "label": "două route reflectors",
+            "value": 17,
+            "display": "17"
+          },
+          {
+            "label": "un route reflector",
+            "value": 9,
+            "display": "9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bgp-f-0082",
+      "text": "O sesiune BGP cade și revine la nesfârșit când ruta spre vecin vine chiar prin BGP.",
+      "detail": "Se numește recursive routing și apare la eBGP multihop, între loopback-uri. Soluția: o rută statică spre adresa vecinului, preferată celei din BGP.",
+      "tags": [
+        "depanare"
+      ],
+      "source": "Cisco, document 19167",
+      "quote": false,
+      "diagram": {
+        "type": "cycle",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "sesiunea urcă"
+          },
+          {
+            "label": "ruta vine prin BGP"
+          },
+          {
+            "label": "vecinul dispare"
+          },
+          {
+            "label": "sesiunea cade"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bgp-f-0083",
+      "text": "BGP construiește rutele internetului, dar e o aplicație peste TCP: vecinul trebuie să fie deja accesibil prin IP.",
+      "detail": "OSPF stă direct peste IP (protocolul 89), iar IS-IS direct peste nivelul 2. Amândouă își descoperă singure vecinii, prin mesaje Hello.",
+      "tags": [
+        "transport"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "layers",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "BGP"
+          },
+          {
+            "label": "TCP, portul 179"
+          },
+          {
+            "label": "IP"
+          },
+          {
+            "label": "Ethernet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bgp-f-0084",
+      "text": "Anycast: același prefix e anunțat din mai multe locuri, iar BGP duce fiecare utilizator spre unul dintre ele.",
+      "detail": "Așa au cele 13 identități rădăcină DNS peste 1.800 de instanțe. Câștigă drumul preferat de BGP, nu neapărat cel mai scurt pe hartă.",
+      "tags": [
+        "inginerie de trafic"
+      ],
+      "source": "root-servers.org",
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "items": [
+          {
+            "label": "București"
+          },
+          {
+            "label": "Tokyo"
+          },
+          {
+            "label": "São Paulo"
+          }
+        ],
+        "root": "același prefix"
+      }
+    },
+    {
+      "id": "bgp-f-0085",
+      "text": "BGP nu anunță fiecare schimbare pe loc: RFC 4271 sugerează cel puțin 30 de secunde între două anunțuri pentru același prefix.",
+      "detail": "Timer-ul se numește MRAI; pentru iBGP sugestia e de 5 secunde. Adună schimbările și reduce zgomotul, dar încetinește convergența.",
+      "tags": [
+        "timere"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "number",
+        "value": "30 s",
+        "caption": "între două anunțuri spre un vecin eBGP"
+      }
     }
   ]
 }
