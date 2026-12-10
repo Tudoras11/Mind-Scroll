@@ -794,6 +794,251 @@
       ],
       "source": null,
       "quote": false
+    },
+    {
+      "id": "securitate-cibernetica-f-0077",
+      "text": "WannaCry n-a fost o surpriză: patch-ul a apărut cu o lună înaintea exploit-ului public și cu două înaintea atacului.",
+      "detail": "Exploit-ul EternalBlue a fost publicat pe 14 aprilie 2017 de grupul Shadow Brokers. Fiecare etapă era un avertisment pentru cine nu actualizase.",
+      "tags": [
+        "malware",
+        "istorie"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "timeline",
+        "highlight": 0,
+        "items": [
+          {
+            "when": "14 mar.",
+            "label": "patch-ul"
+          },
+          {
+            "when": "14 apr.",
+            "label": "exploit public"
+          },
+          {
+            "when": "12 mai",
+            "label": "atacul"
+          }
+        ]
+      }
+    },
+    {
+      "id": "securitate-cibernetica-f-0078",
+      "text": "La reflexie contează amplificarea: un octet trimis unui server NTP vulnerabil poate aduce peste 500 la victimă.",
+      "detail": "Factorii sunt cei publicați de CISA; la DNS e maximul intervalului. La NTP, problema era comanda monlist, dezactivată în versiunile noi.",
+      "tags": [
+        "rețea"
+      ],
+      "source": "CISA, TA14-017A",
+      "quote": false,
+      "diagram": {
+        "type": "bars",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "NTP",
+            "value": 556.9,
+            "display": "557×"
+          },
+          {
+            "label": "CharGEN",
+            "value": 358.8,
+            "display": "359×"
+          },
+          {
+            "label": "DNS",
+            "value": 54,
+            "display": "54×"
+          }
+        ]
+      }
+    },
+    {
+      "id": "securitate-cibernetica-f-0079",
+      "text": "Recordul de DDoS raportat de Cloudflare a crescut de aproape patru ori în mai puțin de un an.",
+      "detail": "Vârfurile durează adesea sub un minut, mai puțin decât îi ia unui om să reacționeze. Apărarea trebuie să fie automată.",
+      "tags": [
+        "rețea",
+        "istorie"
+      ],
+      "source": "Cloudflare",
+      "quote": false,
+      "diagram": {
+        "type": "bars",
+        "highlight": 2,
+        "items": [
+          {
+            "label": "octombrie 2024",
+            "value": 5.6,
+            "display": "5,6 Tbps"
+          },
+          {
+            "label": "mai 2025",
+            "value": 7.3,
+            "display": "7,3 Tbps"
+          },
+          {
+            "label": "septembrie 2025",
+            "value": 22.2,
+            "display": "22,2 Tbps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "securitate-cibernetica-f-0080",
+      "text": "În răspunsul la incidente, lecțiile dintr-un atac devin pregătirea pentru următorul.",
+      "detail": "E modelul clasic din ghidul NIST SP 800-61. Etapa sărită cel mai des e ultima, analiza de după.",
+      "tags": [
+        "apărare"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "cycle",
+        "highlight": 3,
+        "items": [
+          {
+            "label": "pregătire"
+          },
+          {
+            "label": "detecție"
+          },
+          {
+            "label": "izolare și curățare"
+          },
+          {
+            "label": "lecții"
+          }
+        ]
+      }
+    },
+    {
+      "id": "securitate-cibernetica-f-0081",
+      "text": "Apărarea în adâncime pornește de la ideea că fiecare strat poate ceda, deci niciunul nu trebuie să fie singurul.",
+      "detail": "Un phishing reușit trece de primul strat. Dacă stația e actualizată, contul are drepturi puține și datele sunt criptate, paguba rămâne mică.",
+      "tags": [
+        "apărare"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "layers",
+        "highlight": 4,
+        "items": [
+          {
+            "label": "oameni"
+          },
+          {
+            "label": "rețea"
+          },
+          {
+            "label": "stații"
+          },
+          {
+            "label": "aplicații"
+          },
+          {
+            "label": "date"
+          }
+        ]
+      }
+    },
+    {
+      "id": "securitate-cibernetica-f-0082",
+      "text": "MFA înseamnă factori din categorii diferite. O parolă plus un PIN e tot un singur factor: două lucruri pe care le știi.",
+      "detail": "Telefonul sau cheia FIDO2 sunt lucruri pe care le ai, iar amprenta e ceva ce ești. Amprenta nu se poate schimba dacă se scurge.",
+      "tags": [
+        "apărare",
+        "parole"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "items": [
+          {
+            "label": "ce știi"
+          },
+          {
+            "label": "ce ai"
+          },
+          {
+            "label": "ce ești"
+          }
+        ],
+        "root": "autentificare"
+      }
+    },
+    {
+      "id": "securitate-cibernetica-f-0083",
+      "text": "Echipa Google Project Zero îi dă producătorului 90 de zile să repare o vulnerabilitate înainte să-i publice detaliile.",
+      "detail": "Termenul pune presiune pe producător. Dacă vulnerabilitatea e deja exploatată, echipa îl scurtează la 7 zile.",
+      "tags": [
+        "concepte"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "number",
+        "value": "90 de zile",
+        "caption": "până la publicarea detaliilor"
+      }
+    },
+    {
+      "id": "securitate-cibernetica-f-0084",
+      "text": "Codul din aplicația de autentificare se calculează pe loc, fără internet: telefonul și serverul au același secret și aceeași oră.",
+      "detail": "Se numește TOTP (RFC 6238), iar codul se schimbă de obicei la 30 de secunde. Dacă ceasul telefonului e dat peste cap, codurile nu mai merg.",
+      "tags": [
+        "parole"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "secret + ora"
+          },
+          {
+            "label": "HMAC"
+          },
+          {
+            "label": "6 cifre"
+          }
+        ]
+      }
+    },
+    {
+      "id": "securitate-cibernetica-f-0085",
+      "text": "Atacatorul intră rar direct la țintă: pornește de la un cont mărunt și urcă treaptă cu treaptă.",
+      "detail": "Fiecare treaptă e și o ocazie să fie văzut. De aceea contează jurnalele și alertele din interior, nu doar firewall-ul de la margine.",
+      "tags": [
+        "sistem"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "e-mail"
+          },
+          {
+            "label": "cont obișnuit"
+          },
+          {
+            "label": "altă stație"
+          },
+          {
+            "label": "admin"
+          }
+        ]
+      }
     }
   ]
 }
