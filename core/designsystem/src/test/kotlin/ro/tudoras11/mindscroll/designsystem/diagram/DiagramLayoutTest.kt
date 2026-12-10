@@ -34,7 +34,7 @@ class DiagramLayoutTest {
 
     /** Toate combinațiile grele: formă × etichetă × lățime × mărimea fontului × font. */
     private fun everyWorstCase(check: (String, DiagramLayout, Float) -> Unit) {
-        for (label in longest) for (d in biggest(label)) for (widthDp in listOf(272, 312)) {
+        for (label in longest) for (d in biggest(label)) for (widthDp in listOf(272, 312, 600, 720)) {
             for (scale in listOf(1f, 1.3f, 2f)) for (font in listOf("sans", "mono", "serif-renaissance")) {
                 val layout = testLayout(d, widthDp, scale, font)
                 check("${d::class.simpleName} „$label” ${widthDp}dp ×$scale $font", layout, widthDp * TEST_DENSITY)
@@ -55,6 +55,22 @@ class DiagramLayoutTest {
     @Test fun texts_do_not_overlap() = everyWorstCase { case, layout, _ ->
         val bounds = layout.texts().map { it.bounds.deflate(0.5f) }
         bounds.forEachIndexed { i, a -> bounds.drop(i + 1).forEach { b -> assertTrue(!a.overlaps(b), "$case: $a $b") } }
+    }
+
+    @Test fun boxes_do_not_overlap() {
+        everyWorstCase { case, layout, _ -> assertBoxesApart(case, layout) }
+        // Etichetele medii încap ca roată, deci trec pe altă așezare decât cele de lungime maximă.
+        val medium = listOf("împăratul cere tribut", "provinciile se răscoală", "armata costă mai mult", "taxele cresc din nou", "apare un rival").map(::Label)
+        for (n in 3..5) for (widthDp in listOf(272, 312, 400, 500, 560, 600, 720, 900)) for (scale in listOf(1f, 1.3f, 2f)) {
+            for (font in listOf("sans", "mono", "serif-renaissance")) {
+                assertBoxesApart("ciclu de $n ${widthDp}dp ×$scale $font", testLayout(Diagram.Cycle(medium.take(n)), widthDp, scale, font))
+            }
+        }
+    }
+
+    private fun assertBoxesApart(case: String, layout: DiagramLayout) {
+        val boxes = layout.parts.filterIsInstance<DiagramPart.Box>().map { it.rect }
+        boxes.forEachIndexed { i, a -> boxes.drop(i + 1).forEach { b -> assertTrue(!a.overlaps(b), "$case: $a $b") } }
     }
 
     @Test fun text_at_least_12sp() = everyWorstCase { case, layout, _ ->

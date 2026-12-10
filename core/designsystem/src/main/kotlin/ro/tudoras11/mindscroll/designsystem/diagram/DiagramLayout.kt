@@ -248,14 +248,16 @@ private class DiagramBuilder(
         val n = labels.size
         val angles = List(n) { -PI / 2 + 2 * PI * it / n }
         val spread = angles.maxOf { cos(it) }
+        // Pe ecran lat roata nu se întinde; lățimea ei limitează și căsuțele, ca să nu se atingă.
+        val span = minOf(width, px(420.dp))
         // Cât de late pot fi căsuțele ca cele de pe același rând să nu se atingă.
         val between = px(if (n == 4) 16.dp else 36.dp)
         val rowSpread = if (n == 5) cos(angles[2]) / spread else 1.0
-        val maxBox = ((rowSpread * width - between) / (1 + rowSpread)).toFloat()
+        val maxBox = ((rowSpread * span - between) / (1 + rowSpread)).toFloat()
         val texts = fit(labels, maxBox - 2 * padX) ?: return false
         val w = texts.boxWidth()
         val h = texts.boxHeight()
-        val rx = ((width - w) / 2 / spread).toFloat().coerceAtMost(px(150.dp))
+        val rx = ((span - w) / 2 / spread).toFloat()
         val rowStep = sin(angles[1]) - sin(angles[0])
         val ry = ((h + px(30.dp)) / rowStep).toFloat().coerceAtLeast(rx * 0.55f)
         val center = Offset(width / 2, ry + h / 2)

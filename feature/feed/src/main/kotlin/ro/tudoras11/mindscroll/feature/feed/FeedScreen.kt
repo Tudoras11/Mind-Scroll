@@ -77,6 +77,8 @@ fun FeedContent(
     val pager = rememberPagerState { state.items.size }
     val scope = rememberCoroutineScope()
     var flagging by remember { mutableStateOf<String?>(null) }
+    val restingPage by rememberRestingPage(pager)
+    val cardScroll = rememberCardScrollConnection(pager)
     LaunchedEffect(pager) { snapshotFlow { pager.currentPage }.collect(onPageChanged) }
     val theme = state.items.getOrNull(pager.currentPage)?.topic?.theme ?: DefaultTopicTheme
 
@@ -91,7 +93,8 @@ fun FeedContent(
                         state = pager,
                         key = { state.items[it].key },
                         flingBehavior = PagerDefaults.flingBehavior(pager, snapAnimationSpec = MindMotion.cardSpring),
-                        modifier = Modifier.fillMaxSize(),
+                        pageNestedScrollConnection = cardScroll,
+                        modifier = Modifier.fillMaxSize().countGestures(cardScroll),
                     ) { page ->
                         val card = state.items[page]
                         val advance: () -> Unit = { scope.launch { pager.animateScrollToPage(page + 1, animationSpec = MindMotion.cardSpring) } }
@@ -102,7 +105,7 @@ fun FeedContent(
                                 onKnew = { onKnew(item.itemId); advance() },
                                 onNew = { onNew(item.itemId); advance() },
                                 onLongPress = { flagging = item.itemId },
-                                active = pager.settledPage == page,
+                                active = restingPage == page,
                                 intensity = intensity,
                             )
                             is FeedItem.Quiz -> QuizCard(

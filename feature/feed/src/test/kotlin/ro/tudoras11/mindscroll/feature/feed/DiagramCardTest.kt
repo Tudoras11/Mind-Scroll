@@ -116,7 +116,7 @@ class DiagramCardTest {
         show(card(0, null), card(1, bars), intensity = MotionIntensity.FULL)
         rule.mainClock.advanceTimeBy(500)
         text("știam").performClick()
-        rule.mainClock.advanceTimeBy(250)
+        rule.mainClock.advanceTimeBy(150)
         assertEquals(0, barsNode().accentPixels(), "în timpul derulării")
         rule.mainClock.advanceTimeBy(5_000)
         assertTrue(barsNode().accentPixels() > 1_000)
@@ -170,6 +170,58 @@ class DiagramCardTest {
         rule.onRoot().performTouchInput { swipeUp() }
         rule.waitForIdle()
         text("Faptul 1").assertIsDisplayed()
+    }
+
+    /** Gestul obișnuit: scurt și rapid, mult sub jumătate de pagină. */
+    private fun flickUp() {
+        rule.onRoot().performTouchInput { swipeUp(startY = centerY + 75f, endY = centerY - 75f, durationMillis = 80) }
+        rule.waitForIdle()
+    }
+
+    @Test fun flick_changes_page_when_card_fits() {
+        show(card(0, bars), card(1, null))
+        flickUp()
+        text("Faptul 1").assertIsDisplayed()
+    }
+
+    @Config(qualifiers = "w320dp-h480dp-mdpi")
+    @Test fun flick_changes_page_when_card_is_at_its_end() {
+        show(card(0, steps, detail = longDetail), card(1, null))
+        text("Faptul 0").performScrollTo().performClick()
+        rule.waitForIdle()
+        scrollCardToEnd()
+        flickUp()
+        text("Faptul 1").assertIsDisplayed()
+    }
+
+    @Config(qualifiers = "w320dp-h480dp-mdpi")
+    @Test fun flick_over_unread_text_only_scrolls_the_card() {
+        show(card(0, steps, detail = longDetail), card(1, null))
+        text("Faptul 0").performScrollTo().performClick()
+        rule.waitForIdle()
+        flickUp()
+        text(longDetail).assertIsDisplayed()
+    }
+
+    @Test fun diagram_starts_right_after_the_button() {
+        rule.mainClock.autoAdvance = false
+        show(card(0, null), card(1, bars), intensity = MotionIntensity.FULL)
+        rule.mainClock.advanceTimeBy(500)
+        text("știam").performClick()
+        rule.mainClock.advanceTimeBy(480)
+        assertTrue(barsNode().accentPixels() > 0, "cardul s-a oprit, dar schema e goală")
+    }
+
+    @Test fun small_nudge_does_not_replay_the_diagram() {
+        rule.mainClock.autoAdvance = false
+        show(card(0, bars), card(1, null), intensity = MotionIntensity.FULL)
+        rule.mainClock.advanceTimeBy(3_000)
+        val complete = barsNode().accentPixels()
+        rule.onRoot().performTouchInput { swipeUp(startY = centerY + 50f, endY = centerY - 50f, durationMillis = 1_500) }
+        repeat(8) {
+            rule.mainClock.advanceTimeBy(100)
+            assertEquals(complete, barsNode().accentPixels())
+        }
     }
 
     @Test fun card_that_fits_changes_page_on_first_swipe() {
