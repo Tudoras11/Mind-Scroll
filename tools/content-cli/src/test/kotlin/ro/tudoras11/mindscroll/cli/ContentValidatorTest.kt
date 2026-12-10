@@ -69,4 +69,22 @@ class ContentValidatorTest {
         singleError({ course(okCourse.replace("</body>", "<script src=\"https://cdn.x/a.js\"></script></body>")) }, "resursă externă")
 
     @Test fun course_unknown_fact_id() = singleError({ course(okCourse.replace("bgp-f-0002", "bgp-f-0099")) }, "bgp-f-0099")
+
+    private fun File.diagram(json: String, text: String = "Al doilea fapt.") =
+        edit(facts, "\"Al doilea fapt.\"", "\"$text\", \"diagram\": $json")
+    private val okDiagram = """{"type":"steps","items":[{"label":"a"},{"label":"b"}]}"""
+
+    @Test fun valid_diagram() =
+        assertEquals(emptyList(), ContentValidator().validate(okContent().apply { diagram(okDiagram, "a".repeat(140)) }))
+
+    @Test fun unknown_diagram_type() = singleError({ diagram("""{"type":"pie"}""") }, "tip de schemă necunoscut: pie")
+
+    @Test fun diagram_without_type() = singleError({ diagram("5") }, "tip de schemă necunoscut")
+
+    @Test fun diagram_with_missing_data() = singleError({ diagram("""{"type":"steps"}""") }, "schemă stricată")
+
+    @Test fun diagram_label_too_long() =
+        singleError({ diagram("""{"type":"steps","items":[{"label":"a"},{"label":"${"b".repeat(25)}"}]}""") }, "24")
+
+    @Test fun diagram_fact_text_too_long() = singleError({ diagram(okDiagram, "a".repeat(141)) }, "140")
 }

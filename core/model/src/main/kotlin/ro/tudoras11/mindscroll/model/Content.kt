@@ -2,6 +2,7 @@ package ro.tudoras11.mindscroll.model
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
 
 const val SUPPORTED_SCHEMA_VERSION = 1
 
@@ -51,6 +52,8 @@ data class Fact(
     val tags: List<String> = emptyList(),
     val source: String? = null,
     val quote: Boolean = false,
+    /** Schema, brută: un tip necunoscut azi apare după actualizare, fără resincronizare. Vezi [parseDiagram]. */
+    val diagram: JsonElement? = null,
 )
 
 @Serializable

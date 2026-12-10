@@ -1,7 +1,9 @@
 package ro.tudoras11.mindscroll.cli
 
 import ro.tudoras11.mindscroll.model.ContentParser
+import ro.tudoras11.mindscroll.model.Diagram
 import ro.tudoras11.mindscroll.model.ParseResult
+import ro.tudoras11.mindscroll.model.parseDiagram
 import java.nio.file.Files
 import java.time.Instant
 import kotlin.test.Test
@@ -36,5 +38,15 @@ class SiteBuilderTest {
         assertEquals("<!DOCTYPE html><p>curs</p>", bgp.value.course)
         val mpls = ContentParser.parseBundle(out.resolve("topics/mpls.json").readText()) as ParseResult.Ok
         assertNull(mpls.value.course)
+    }
+
+    @Test fun diagram_reaches_bundle() {
+        val root = okContent().apply {
+            edit("networking/bgp/facts.json", "\"Al doilea fapt.\"", """"Al doilea fapt.", "diagram": {"type":"number","value":"179","caption":"portul TCP"}""")
+        }
+        val out = Files.createTempDirectory("site").toFile()
+        SiteBuilder().build(root, out, Instant.EPOCH)
+        val bgp = ContentParser.parseBundle(out.resolve("topics/bgp.json").readText()) as ParseResult.Ok
+        assertEquals(Diagram.Number("179", "portul TCP"), bgp.value.facts.firstNotNullOf { parseDiagram(it.diagram) })
     }
 }
