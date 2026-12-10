@@ -482,6 +482,222 @@
       ],
       "source": null,
       "quote": false
+    },
+    {
+      "id": "camus-strainul-f-0047",
+      "text": "Totul începe în patru zile: telegrama și priveghiul joi, înmormântarea vineri, ștrandul sâmbătă, duminica la balcon.",
+      "detail": "La proces, distanța mică dintre vineri și sâmbătă va cântări mai mult decât cele cinci focuri de pe plajă.",
+      "tags": [
+        "structura"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "timeline",
+        "highlight": 2,
+        "items": [
+          {
+            "when": "joi",
+            "label": "priveghiul"
+          },
+          {
+            "when": "vineri",
+            "label": "înmormântarea"
+          },
+          {
+            "when": "sâmbătă",
+            "label": "Marie"
+          },
+          {
+            "when": "duminică",
+            "label": "balconul"
+          }
+        ]
+      }
+    },
+    {
+      "id": "camus-strainul-f-0048",
+      "text": "Ancheta durează unsprezece luni. Meursault se obișnuiește atât de mult cu judecătorul, încât aproape îi plac întâlnirile.",
+      "detail": "Între timp, judecătorul nu-i mai vorbește despre Dumnezeu. Îl conduce la ușă, îl bate pe umăr și îi spune că pe azi s-a terminat.",
+      "tags": [
+        "proces"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "number",
+        "value": "11 luni",
+        "caption": "de anchetă înaintea procesului"
+      }
+    },
+    {
+      "id": "camus-strainul-f-0049",
+      "text": "Martorii lui Meursault îl văd ca pe un om cinstit, dar abia sunt ascultați. Sala a hotărât deja ce fel de om e.",
+      "detail": "Masson spune că e un om de treabă, iar Salamano că a fost bun cu câinele lui. Mărturia lui Marie e întoarsă de procuror împotriva acuzatului.",
+      "tags": [
+        "proces",
+        "personaje"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "Céleste"
+          },
+          {
+            "label": "Marie"
+          },
+          {
+            "label": "Masson"
+          },
+          {
+            "label": "Salamano"
+          }
+        ],
+        "root": "martorii lui"
+      }
+    },
+    {
+      "id": "camus-strainul-f-0050",
+      "text": "Plimbarea lui Salamano cu câinele se repetă de ani întregi, la fel: câinele trage, stăpânul îl bate, câinele se teme, apoi uită.",
+      "detail": "Camus arată în mic viața ca rutină. Când cercul se rupe și câinele dispare, bătrânul nu mai știe ce să facă cu el însuși.",
+      "tags": [
+        "personaje"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "cycle",
+        "highlight": 3,
+        "items": [
+          {
+            "label": "trage"
+          },
+          {
+            "label": "e bătut"
+          },
+          {
+            "label": "se teme"
+          },
+          {
+            "label": "uită"
+          }
+        ]
+      }
+    },
+    {
+      "id": "camus-strainul-f-0051",
+      "text": "Nimeni nu plănuiește crima. Fiecare pas e mărunt, iar Meursault îl face pentru că nu vede de ce ar refuza.",
+      "detail": "Scrisoarea pentru Raymond aduce bătaia, bătaia îi aduce pe arabi, iar arabii ajung pe plajă. Procurorul va citi lanțul ca pe un plan.",
+      "tags": [
+        "intriga"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "scrisoarea"
+          },
+          {
+            "label": "bătaia"
+          },
+          {
+            "label": "urmărirea"
+          },
+          {
+            "label": "plaja"
+          }
+        ]
+      }
+    },
+    {
+      "id": "camus-strainul-f-0052",
+      "text": "Trei morți țin romanul: una firească la început, o crimă la mijloc, o execuție așteptată la sfârșit.",
+      "detail": "Lumea din jur cere lacrimi pentru prima, aproape uită de a doua și o cere pe a treia.",
+      "tags": [
+        "structura"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "mama: firească"
+          },
+          {
+            "label": "arabul: crimă"
+          },
+          {
+            "label": "Meursault: pedeapsă"
+          }
+        ],
+        "root": "trei morți"
+      }
+    },
+    {
+      "id": "camus-strainul-f-0053",
+      "text": "Condamnat, Meursault pândește zorii, ora la care vin călăii. Dacă nu vine nimeni, a mai câștigat o zi.",
+      "detail": "Doarme ziua, ca noaptea să stea treaz. Abia după ce trece dimineața își dă voie să se gândească la recurs.",
+      "tags": [
+        "inchisoare"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "cycle",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "noaptea pândește"
+          },
+          {
+            "label": "zorii trec"
+          },
+          {
+            "label": "o zi câștigată"
+          }
+        ]
+      }
+    },
+    {
+      "id": "camus-strainul-f-0054",
+      "text": "După „Străinul”, Camus mută întrebarea de la omul singur la ceilalți: ce datorăm unii altora într-o lume fără sens?",
+      "detail": "În „Ciuma”, un oraș luptă împreună cu o epidemie. În „Căderea”, un avocat își judecă propria ipocrizie.",
+      "tags": [
+        "context"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "timeline",
+        "highlight": 1,
+        "items": [
+          {
+            "when": "1942",
+            "label": "Străinul"
+          },
+          {
+            "when": "1947",
+            "label": "Ciuma"
+          },
+          {
+            "when": "1951",
+            "label": "Omul revoltat"
+          },
+          {
+            "when": "1956",
+            "label": "Căderea"
+          }
+        ]
+      }
     }
   ]
 }
