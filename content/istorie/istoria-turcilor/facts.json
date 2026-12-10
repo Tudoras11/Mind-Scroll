@@ -439,6 +439,219 @@
       ],
       "source": null,
       "quote": false
+    },
+    {
+      "id": "istoria-turcilor-f-0045",
+      "text": "Turcii și-au schimbat de mai multe ori alfabetul, odată cu lumea de care se simțeau legați.",
+      "detail": "Datele sunt ale unor texte sau legi importante. În Turcia, trecerea de la literele arabe la cele latine s-a făcut în câteva luni.",
+      "tags": [
+        "limba"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "timeline",
+        "highlight": 2,
+        "items": [
+          {
+            "when": "732",
+            "label": "runiform"
+          },
+          {
+            "when": "sec. XI",
+            "label": "arab"
+          },
+          {
+            "when": "1928",
+            "label": "latin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "istoria-turcilor-f-0046",
+      "text": "Limbile turcice au mai multe ramuri. De aceea un turc înțelege ușor un azer, dar greu un kazah.",
+      "detail": "Ramura contează mai mult decât distanța pe hartă. Iakuta, vorbită în Siberia, e printre cele mai îndepărtate de turcă.",
+      "tags": [
+        "limba"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "oguză: turca"
+          },
+          {
+            "label": "kipceacă: kazaha"
+          },
+          {
+            "label": "karlucă: uzbeca"
+          },
+          {
+            "label": "siberiană: iakuta"
+          }
+        ],
+        "root": "limbile turcice"
+      }
+    },
+    {
+      "id": "istoria-turcilor-f-0047",
+      "text": "În turcă, un singur cuvânt crește cu fiecare sufix: din göz, „ochi”, ajungi la cel care vinde ochelari.",
+      "detail": "Gözlük înseamnă ochelari, gözlükçü e opticianul, iar gözlükçülük e meseria lui. Româna ar avea nevoie de cuvinte diferite.",
+      "tags": [
+        "limba"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 2,
+        "items": [
+          {
+            "label": "göz"
+          },
+          {
+            "label": "gözlük"
+          },
+          {
+            "label": "gözlükçü"
+          }
+        ]
+      }
+    },
+    {
+      "id": "istoria-turcilor-f-0048",
+      "text": "Puterea unui kagan era o roată: campania aducea pradă, prada răsplătea căpeteniile, iar căpeteniile veneau la campanie.",
+      "detail": "Mătasea chinezească servea și ea de monedă politică. Un an fără daruri putea rupe alianța.",
+      "tags": [
+        "stepa"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "cycle",
+        "highlight": 2,
+        "items": [
+          {
+            "label": "campanie"
+          },
+          {
+            "label": "pradă"
+          },
+          {
+            "label": "daruri"
+          },
+          {
+            "label": "loialitate"
+          }
+        ]
+      }
+    },
+    {
+      "id": "istoria-turcilor-f-0049",
+      "text": "În Kaganatul Turcic, funcțiile înalte mergeau la rudele kaganului: frații și fiii conduceau aripile imperiului.",
+      "detail": "Yabgu și șad erau titluri pentru rude. Inscripțiile de la Orhon se adresează begilor și poporului, budun, ca unor părți care pot greși.",
+      "tags": [
+        "gokturci"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "layers",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "kaganul"
+          },
+          {
+            "label": "yabgu și șad"
+          },
+          {
+            "label": "begii"
+          },
+          {
+            "label": "poporul"
+          }
+        ]
+      }
+    },
+    {
+      "id": "istoria-turcilor-f-0050",
+      "text": "Vechii turci numărau anii cu un ciclu de 12 animale, ca vecinii lor chinezi. Inscripțiile dau date ca „anul oii”.",
+      "detail": "Kül Tegin a murit în anul oii (731), iar fratele lui, Bilge, în anul câinelui (734). Ciclul îi ajută pe istorici să dateze textele.",
+      "tags": [
+        "orhon"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "number",
+        "value": "12",
+        "caption": "animale, câte unul pentru fiecare an"
+      }
+    },
+    {
+      "id": "istoria-turcilor-f-0051",
+      "text": "Drumul oguzilor spre Turcia de azi a durat secole și a trecut prin Asia Centrală și Iran.",
+      "detail": "Pe drum au preluat islamul și multe cuvinte persane și arabe. În Anatolia s-au amestecat cu populația de acolo.",
+      "tags": [
+        "seljucizi"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 3,
+        "items": [
+          {
+            "label": "Mongolia"
+          },
+          {
+            "label": "Asia Centrală"
+          },
+          {
+            "label": "Iran"
+          },
+          {
+            "label": "Anatolia"
+          }
+        ]
+      }
+    },
+    {
+      "id": "istoria-turcilor-f-0052",
+      "text": "De la prima mare victorie seljucidă, în Horasan, până la cucerirea Constantinopolului au trecut patru secole.",
+      "detail": "Între ele stau mongolii: înfrângerea de la Köse Dağ a spart Anatolia în state mici, din care au crescut otomanii.",
+      "tags": [
+        "rum"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "timeline",
+        "highlight": 2,
+        "items": [
+          {
+            "when": "1040",
+            "label": "Dandanakan"
+          },
+          {
+            "when": "1071",
+            "label": "Manzikert"
+          },
+          {
+            "when": "1243",
+            "label": "Köse Dağ"
+          },
+          {
+            "when": "1453",
+            "label": "Istanbul"
+          }
+        ]
+      }
     }
   ]
 }
