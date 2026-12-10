@@ -482,6 +482,216 @@
       ],
       "source": null,
       "quote": false
+    },
+    {
+      "id": "imperiul-bizantin-f-0048",
+      "text": "Constantinopolul a rezistat multor asedii. În fața unei armate străine a căzut doar de două ori: în 1204 și în 1453.",
+      "detail": "În 626, avarii au atacat dinspre Europa, în timp ce perșii așteptau peste Bosfor. Flota bizantină i-a împiedicat să se unească.",
+      "tags": [
+        "aparare"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "timeline",
+        "highlight": 3,
+        "items": [
+          {
+            "when": "626",
+            "label": "avari și perși"
+          },
+          {
+            "when": "717",
+            "label": "arabi"
+          },
+          {
+            "when": "1204",
+            "label": "cruciați"
+          },
+          {
+            "when": "1453",
+            "label": "otomani"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imperiul-bizantin-f-0049",
+      "text": "Cum pui o cupolă rotundă peste o încăpere pătrată? La Sfânta Sofia, cu pandantivi: triunghiuri curbe care umplu colțurile.",
+      "detail": "Greutatea cupolei coboară prin pandantivi în patru arcuri mari și de acolo în stâlpi. Soluția a fost preluată de biserici și moschei.",
+      "tags": [
+        "arta"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "layers",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "cupola"
+          },
+          {
+            "label": "pandantivi"
+          },
+          {
+            "label": "patru arcuri"
+          },
+          {
+            "label": "stâlpi"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imperiul-bizantin-f-0050",
+      "text": "Moneda de aur a fost aproape pură timp de secole, apoi s-a prăbușit în câteva decenii.",
+      "detail": "Purități aproximative, în carate (24 = aur pur). Împărații strâmtorați puneau tot mai mult argint. Alexios I a refăcut moneda în 1092.",
+      "tags": [
+        "economie"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "bars",
+        "highlight": 2,
+        "items": [
+          {
+            "label": "Constantin I",
+            "value": 24,
+            "display": "24 carate"
+          },
+          {
+            "label": "Romanos IV, 1071",
+            "value": 16,
+            "display": "16 carate"
+          },
+          {
+            "label": "Nikephoros III, 1081",
+            "value": 8,
+            "display": "8 carate"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imperiul-bizantin-f-0051",
+      "text": "La Hipodrom alergau patru echipe, numite după culori. Albaștrii și Verzii i-au pus în umbră pe ceilalți doi.",
+      "detail": "Pasiunea pentru culori venea de la Roma. Roșii și Albii au rămas, dar ca aliați mai mici ai celor două tabere mari.",
+      "tags": [
+        "putere"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "albaștri"
+          },
+          {
+            "label": "verzi"
+          },
+          {
+            "label": "roșii"
+          },
+          {
+            "label": "albi"
+          }
+        ],
+        "root": "cursele de care"
+      }
+    },
+    {
+      "id": "imperiul-bizantin-f-0052",
+      "text": "Secretul mătăsii a ajuns la Constantinopol prin contrabandă: niște călugări au adus ouă de viermi de mătase, pe la 552.",
+      "detail": "O versiune spune că le-au ascuns în bastoane goale pe dinăuntru. Imperiul și-a făcut propria producție, cu ateliere ținute sub control strict.",
+      "tags": [
+        "economie"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "Asia Centrală"
+          },
+          {
+            "label": "ouă ascunse"
+          },
+          {
+            "label": "Constantinopol"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imperiul-bizantin-f-0053",
+      "text": "Un șir de focuri vestea capitala despre un atac arab de la granița de est, la circa 720 km, în aproximativ o oră.",
+      "detail": "Lanțul de nouă stații e descris în surse din secolul al X-lea și atribuit lui Leon Matematicianul. Ora aprinderii arăta ce fel de veste e.",
+      "tags": [
+        "aparare"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "Loulon, la graniță"
+          },
+          {
+            "label": "focuri pe munți"
+          },
+          {
+            "label": "Marele Palat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imperiul-bizantin-f-0054",
+      "text": "În secolul al X-lea, împărații au dat legi ca marii proprietari să nu înghită pământurile țăranilor și ale soldaților.",
+      "detail": "Fără pământ, soldatul nu-și mai putea plăti calul și armele. Romanos I a dat o astfel de lege în 934, după ani în care foametea îi împinsese pe țărani să-și vândă pământul.",
+      "tags": [
+        "supravietuire"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "cycle",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "pământ"
+          },
+          {
+            "label": "soldat echipat"
+          },
+          {
+            "label": "graniță apărată"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imperiul-bizantin-f-0055",
+      "text": "De la inaugurarea Constantinopolului, în 330, până la căderea lui, în 1453, au trecut 1.123 de ani.",
+      "detail": "E mai mult decât a trecut de atunci până azi, de aproape două ori. Depinde însă de unde numeri: unii istorici pornesc de la 395.",
+      "tags": [
+        "inceputuri"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "number",
+        "value": "1.123",
+        "caption": "de ani, de la 330 la 1453"
+      }
     }
   ]
 }
