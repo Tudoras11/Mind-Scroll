@@ -512,6 +512,228 @@
       ],
       "source": null,
       "quote": false
+    },
+    {
+      "id": "nietzsche-f-0051",
+      "text": "Cele «patru mari erori» au o rădăcină comună: ne inventăm cauze, pentru că nu suportăm să nu avem una.",
+      "detail": "Nietzsche le ia pe rând, de la confuzia dintre cauză și efect până la liberul arbitru. Toate sprijină, după el, morala și religia.",
+      "tags": [
+        "erori"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "highlight": 2,
+        "items": [
+          {
+            "label": "cauză și efect"
+          },
+          {
+            "label": "cauzalitate falsă"
+          },
+          {
+            "label": "cauze imaginare"
+          },
+          {
+            "label": "liberul arbitru"
+          }
+        ],
+        "root": "patru mari erori"
+      }
+    },
+    {
+      "id": "nietzsche-f-0052",
+      "text": "«Amurgul idolilor» vine la capătul a șaisprezece ani de cărți: Nietzsche a gândit-o ca pe un rezumat al filosofiei lui.",
+      "detail": "Prima carte, «Nașterea tragediei», îl lăuda încă pe Wagner. Ultimele îl atacă.",
+      "tags": [
+        "context"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "timeline",
+        "highlight": 3,
+        "items": [
+          {
+            "when": "1872",
+            "label": "Tragedia"
+          },
+          {
+            "when": "1883",
+            "label": "Zarathustra"
+          },
+          {
+            "when": "1886",
+            "label": "Dincolo…"
+          },
+          {
+            "when": "1888",
+            "label": "Amurgul"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nietzsche-f-0053",
+      "text": "Nietzsche și Wagner au trecut de la prietenie la ruptură în zece ani.",
+      "detail": "Festivalul de la Bayreuth l-a dezamăgit: a văzut acolo un public monden, nu o renaștere a tragediei grecești.",
+      "tags": [
+        "context"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "timeline",
+        "highlight": 2,
+        "items": [
+          {
+            "when": "1868",
+            "label": "se cunosc"
+          },
+          {
+            "when": "1876",
+            "label": "Bayreuth"
+          },
+          {
+            "when": "1878",
+            "label": "ruptura"
+          },
+          {
+            "when": "1888",
+            "label": "Cazul Wagner"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nietzsche-f-0054",
+      "text": "Visezi o poveste întreagă care se încheie cu un bubuit. De fapt, bubuitul a venit primul, iar visul i-a inventat o cauză.",
+      "detail": "Exemplul lui Nietzsche e o lovitură de tun îndepărtată. Crede că facem la fel și treji: simțim ceva, apoi căutăm un motiv.",
+      "tags": [
+        "erori"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "bubuit real"
+          },
+          {
+            "label": "visul inventează"
+          },
+          {
+            "label": "pare urmarea"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nietzsche-f-0055",
+      "text": "O explicație falsă, dar cunoscută, ne liniștește. Liniștea o face să pară adevărată, așa că data viitoare o alegem din nou.",
+      "detail": "Nietzsche numește asta instinctul cauzelor: orice explicație e mai bună decât niciuna. Așa ajung unele explicații să le excludă pe toate celelalte.",
+      "tags": [
+        "erori"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "cycle",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "neliniște"
+          },
+          {
+            "label": "motiv cunoscut"
+          },
+          {
+            "label": "liniște"
+          },
+          {
+            "label": "obicei"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nietzsche-f-0056",
+      "text": "Filosofii pun sus conceptele goale și jos simțurile. Nietzsche răstoarnă scara: ce vine din simțuri e primul, nu ultimul.",
+      "detail": "Conceptele cele mai înalte sunt pentru el ultimul fum al unei realități care se evaporă.",
+      "tags": [
+        "ratiune"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "layers",
+        "highlight": 2,
+        "items": [
+          {
+            "label": "«ființa», «binele»"
+          },
+          {
+            "label": "noțiuni generale"
+          },
+          {
+            "label": "ce arată simțurile"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nietzsche-f-0057",
+      "text": "La Nietzsche, arhitectul nu e nici apolinic, nici dionisiac: în el vorbește beția marii voințe.",
+      "detail": "În clădire, spune el, mândria și victoria asupra greutății devin vizibile. De aceea arhitecții au fost mereu aproape de cei puternici.",
+      "tags": [
+        "arta"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "highlight": 2,
+        "items": [
+          {
+            "label": "apolinic: ochiul"
+          },
+          {
+            "label": "dionisiac: tot corpul"
+          },
+          {
+            "label": "arhitect: voința"
+          }
+        ],
+        "root": "beția artei"
+      }
+    },
+    {
+      "id": "nietzsche-f-0058",
+      "text": "Educația începe, pentru Nietzsche, cu văzul: să lași lucrurile să vină la tine și să nu răspunzi imediat.",
+      "detail": "A nu putea să nu reacționezi e, pentru el, semn de vulgaritate și de oboseală. Gândirea trebuie învățată ca dansul.",
+      "tags": [
+        "germanii"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "să vezi"
+          },
+          {
+            "label": "să gândești"
+          },
+          {
+            "label": "să vorbești și scrii"
+          }
+        ]
+      }
     }
   ]
 }
