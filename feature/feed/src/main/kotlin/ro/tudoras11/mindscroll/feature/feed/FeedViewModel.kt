@@ -184,8 +184,9 @@ class FeedViewModel @Inject constructor(
                 if (items.isEmpty()) items = listOf(FeedCardUi(nextKey++, item))
                 break
             }
-            composer.record(session, item)
-            card(item)?.let { items = items + it }
+            val card = card(item)
+            composer.record(session, item, hasDiagram = card?.fact?.diagram != null)
+            card?.let { items = items + it }
         }
         _state.update { it.copy(items = items, loading = false) }
     }

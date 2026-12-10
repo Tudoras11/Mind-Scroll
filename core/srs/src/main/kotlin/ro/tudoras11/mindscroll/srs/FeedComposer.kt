@@ -28,6 +28,9 @@ data class FeedConfig(
     val quizEveryMin: Int = 3,
     val quizEveryMax: Int = 5,
     val wrongRetryGap: Int = 5,
+    /** Câte fapte text între două fapte cu schemă. */
+    val diagramEveryMin: Int = 4,
+    val diagramEveryMax: Int = 6,
 )
 
 /** Memoria unei sesiuni de feed. */
@@ -39,6 +42,8 @@ class FeedSession {
     internal var position = 0
     internal var factsSinceQuiz = 0
     internal var quizTarget: Int? = null
+    internal var textSinceDiagram = 0
+    internal var diagramTarget: Int? = null
     internal var caughtUpShown = false
 }
 
@@ -67,15 +72,21 @@ class FeedComposer(private val config: FeedConfig, private val random: Random) {
         return if ((wantQuiz && questions.isNotEmpty()) || facts.isEmpty()) {
             pickQuestion(questions, now, session).let { FeedItem.Quiz(it.itemId, it.topicId) }
         } else {
-            pickFact(facts, now).let { FeedItem.Fact(it.itemId, it.topicId) }
+            pickFact(withDiagramRhythm(facts, now, session), now).let { FeedItem.Fact(it.itemId, it.topicId) }
         }
     }
 
-    fun record(session: FeedSession, item: FeedItem, wrong: Boolean = false) {
+    fun record(session: FeedSession, item: FeedItem, wrong: Boolean = false, hasDiagram: Boolean = false) {
         when (item) {
             is FeedItem.Fact -> {
                 session.shownFacts += item.itemId
                 session.factsSinceQuiz++
+                if (hasDiagram) {
+                    session.textSinceDiagram = 0
+                    session.diagramTarget = null
+                } else {
+                    session.textSinceDiagram++
+                }
                 session.card(item.itemId, item.topicId)
             }
             is FeedItem.Quiz -> {
@@ -103,6 +114,16 @@ class FeedComposer(private val config: FeedConfig, private val random: Random) {
 
     private fun FeedSession.target() =
         quizTarget ?: random.nextInt(config.quizEveryMin, config.quizEveryMax + 1).also { quizTarget = it }
+
+    private fun FeedSession.diagramTarget() =
+        diagramTarget ?: random.nextInt(config.diagramEveryMin, config.diagramEveryMax + 1).also { diagramTarget = it }
+
+    /** Ritmul schemelor. Doar între faptele noi sau scadente: o schemă știută nu revine mai devreme ca să umple golul. */
+    private fun withDiagramRhythm(facts: List<Candidate>, now: Instant, session: FeedSession): List<Candidate> {
+        if (facts.none { it.hasDiagram } || facts.none { it.isNewOrDue(now) }) return facts
+        val wantDiagram = session.textSinceDiagram >= session.diagramTarget()
+        return facts.filter { it.hasDiagram == wantDiagram }.ifEmpty { facts }
+    }
 
     private fun FeedSession.retryReady(c: Candidate) =
         wrongAt[c.itemId]?.let { position - it - 1 >= config.wrongRetryGap } ?: false

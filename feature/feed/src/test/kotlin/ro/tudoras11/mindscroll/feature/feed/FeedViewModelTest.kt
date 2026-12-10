@@ -17,6 +17,7 @@ import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import okhttp3.OkHttpClient
+import kotlinx.serialization.json.Json
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -63,6 +64,8 @@ class FeedViewModelTest {
     private lateinit var vm: FeedViewModel
     private lateinit var stats: StatsPrefs
 
+    private val diagram = Json.parseToJsonElement("""{"type":"number","value":"179","caption":"portul"}""")
+
     private fun meta(id: String, order: Int) = TopicMeta(
         schemaVersion = 1, id = id, domainId = "net", title = id.uppercase(), emoji = "🌐", order = order,
         theme = ThemeSpec(Palette("#4FD1C5", "#F6AD55", "#0B1220", "#111A2E", "#E2E8F0", "#E2E8F0"), "mono", BackgroundSpec("terminal-packets")),
@@ -76,7 +79,7 @@ class FeedViewModelTest {
         importer.import(TopicBundle(1, meta("b", 2), List(10) { Fact("b-f-$it", "B$it") }, emptyList()), "hb")
         // Toate topicurile intră înainte de ViewModel: un import ulterior schimbă selecția efectivă și reconstruiește feed-ul.
         importer.import(TopicBundle(1, meta("c", 3), List(10) { Fact("c-f-$it", "C$it") }, emptyList()), "hc")
-        importer.import(TopicBundle(1, meta("d", 4), List(10) { Fact("d-f-$it", "D$it") }, emptyList()), "hd")
+        importer.import(TopicBundle(1, meta("d", 4), List(10) { Fact("d-f-$it", "D$it", diagram = if (it < 3) diagram else null) }, emptyList()), "hd")
         val store = PreferenceDataStoreFactory.create(scope = scope) { File(tmp.root, "settings.preferences_pb") }
         selection = SelectionRepository(store)
         val prefs = SyncPrefs(store)
@@ -125,6 +128,15 @@ class FeedViewModelTest {
         vm.onPageChanged(26)
         val topics = vm.state.await { it.items.size >= 30 }.facts().map { it.topicId }
         assertEquals(setOf("a", "b", "c", "d"), topics.toSet(), "topics: $topics")
+    }
+
+    @Test fun feed_spaces_out_diagram_facts() {
+        vm.state.await { it.items.isNotEmpty() }
+        vm.onPageChanged(26)
+        val facts = vm.state.await { it.items.size >= 30 }.items.mapNotNull { it.fact }
+        val at = facts.indices.filter { facts[it].diagram != null }
+        assertEquals(3, at.size, "scheme la $at")
+        assertTrue((listOf(-1) + at).zipWithNext { a, b -> b - a - 1 }.all { it in 4..6 }, "scheme la $at")
     }
 
     @Test fun page_change_keeps_three_ahead() {

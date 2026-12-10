@@ -22,12 +22,24 @@ class FeedComposerTest {
 
     /** Ia [n] carduri; fiecare e înregistrat ca văzut. */
     private fun run(n: Int, candidates: List<Candidate>, session: FeedSession = FeedSession(), wrong: (FeedItem) -> Boolean = { false }) =
-        List(n) { composer.next(now, candidates, session).also { composer.record(session, it, wrong(it)) } }
+        List(n) { composer.next(now, candidates, session).also { composer.record(session, it, wrong(it), hasDiagram = it.isDiagram(candidates)) } }
 
     private val FeedItem.topic get() = when (this) {
         is FeedItem.Fact -> topicId
         is FeedItem.Quiz -> topicId
         else -> null
+    }
+
+    private fun diagram(id: String, topic: String = "a", dueInHours: Long? = null) = fact(id, topic, dueInHours).copy(hasDiagram = true)
+
+    private fun FeedItem.isDiagram(candidates: List<Candidate>) =
+        this is FeedItem.Fact && candidates.any { it.itemId == itemId && it.hasDiagram }
+
+    /** Câte fapte text apar înaintea fiecărei scheme. */
+    private fun diagramGaps(items: List<FeedItem>, candidates: List<Candidate>): List<Int> {
+        val facts = items.filterIsInstance<FeedItem.Fact>()
+        val at = facts.indices.filter { facts[it].isDiagram(candidates) }
+        return (listOf(-1) + at).zipWithNext { a, b -> b - a - 1 }
     }
 
     @Test fun empty_candidates_gives_Empty() {
@@ -123,5 +135,36 @@ class FeedComposerTest {
         val firsts = List(30) { seed -> FeedComposer(FeedConfig(), Random(seed)).next(now, candidates, FeedSession()) }
         assertTrue(firsts.toSet().size > 10, "firsts: $firsts")
         assertEquals(setOf("a", "b", "c"), firsts.map { it.topic }.toSet())
+    }
+
+    @Test fun diagram_every_4_to_6_text_facts() {
+        val candidates = List(500) { fact("f$it") } + List(100) { diagram("d$it") }
+        val gaps = diagramGaps(run(200, candidates), candidates)
+        assertTrue(gaps.size > 25, "gaps: $gaps")
+        assertEquals(setOf(4, 5, 6), gaps.toSet())
+    }
+
+    @Test fun quizzes_do_not_count_toward_diagram_gap() {
+        val candidates = List(500) { fact("f$it") } + List(100) { diagram("d$it") } + List(500) { question("q$it") }
+        val items = run(200, candidates)
+        assertTrue(items.any { it is FeedItem.Quiz })
+        assertEquals(setOf(4, 5, 6), diagramGaps(items, candidates).toSet())
+    }
+
+    @Test fun diagram_gap_holds_with_reviews_and_several_topics() {
+        val candidates = listOf("a", "b", "c").flatMap { t ->
+            List(100) { fact("$t-f$it", t, dueInHours = -1L - it) } + List(100) { fact("$t-n$it", t) } + List(20) { diagram("$t-d$it", t) }
+        }
+        assertEquals(setOf(4, 5, 6), diagramGaps(run(200, candidates), candidates).toSet())
+    }
+
+    @Test fun only_diagrams_left_are_still_shown() {
+        val candidates = List(5) { diagram("d$it") }
+        assertEquals(5, run(5, candidates).filterIsInstance<FeedItem.Fact>().toSet().size)
+    }
+
+    @Test fun known_diagram_is_not_pulled_before_due() {
+        val candidates = List(50) { fact("f$it") } + diagram("d", dueInHours = 24)
+        assertTrue(run(40, candidates).none { it == FeedItem.Fact("d", "a") })
     }
 }
