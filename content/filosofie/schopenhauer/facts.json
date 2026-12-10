@@ -492,6 +492,222 @@
       ],
       "source": null,
       "quote": false
+    },
+    {
+      "id": "schopenhauer-f-0049",
+      "text": "Dorința împlinită nu aduce liniște, ci loc pentru alta. Dacă alta nu vine, apare plictiseala.",
+      "detail": "De aceea Schopenhauer compară voința cu o sete care nu se stinge: satisfacția e doar o pauză între două lipsuri.",
+      "tags": [
+        "idei"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "cycle",
+        "highlight": 2,
+        "items": [
+          {
+            "label": "dorință"
+          },
+          {
+            "label": "satisfacție"
+          },
+          {
+            "label": "plictiseală"
+          }
+        ]
+      }
+    },
+    {
+      "id": "schopenhauer-f-0050",
+      "text": "Aceeași voință se arată în toată natura, pe trepte: de la greutatea pietrei până la omul care știe că vrea.",
+      "detail": "Ideea e din «Lumea ca voință și reprezentare». Omul nu stă în afara naturii: e treapta pe care voința ajunge să se vadă.",
+      "tags": [
+        "idei"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "layers",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "omul"
+          },
+          {
+            "label": "animalele"
+          },
+          {
+            "label": "plantele"
+          },
+          {
+            "label": "forțele naturii"
+          }
+        ]
+      }
+    },
+    {
+      "id": "schopenhauer-f-0051",
+      "text": "Teza de doctorat a lui Schopenhauer susține că întrebarea „de ce?” are patru răspunsuri diferite, nu unul.",
+      "detail": "«Despre împătrita rădăcină a principiului rațiunii suficiente» (1813): o piatră cade din cauze, o concluzie are temeiuri, un om are motive.",
+      "tags": [
+        "context"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "highlight": 3,
+        "items": [
+          {
+            "label": "cauze"
+          },
+          {
+            "label": "temeiuri logice"
+          },
+          {
+            "label": "spațiu și timp"
+          },
+          {
+            "label": "motive"
+          }
+        ],
+        "root": "de ce?"
+      }
+    },
+    {
+      "id": "schopenhauer-f-0052",
+      "text": "Schopenhauer a spus ce avea de spus la 30 de ani, apoi a așteptat peste trei decenii să fie citit.",
+      "detail": "În 1844 a republicat «Lumea ca voință și reprezentare» cu un al doilea volum de completări. Nici atunci n-a avut succes.",
+      "tags": [
+        "autor"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "timeline",
+        "highlight": 3,
+        "items": [
+          {
+            "when": "1813",
+            "label": "teza"
+          },
+          {
+            "when": "1818",
+            "label": "Lumea"
+          },
+          {
+            "when": "1844",
+            "label": "ediția a doua"
+          },
+          {
+            "when": "1851",
+            "label": "Parerga"
+          }
+        ]
+      }
+    },
+    {
+      "id": "schopenhauer-f-0053",
+      "text": "Schopenhauer preia de la Epicur trei feluri de nevoi. Doar primele, puține și ușor de împlinit, dor dacă lipsesc.",
+      "detail": "Hrana și hainele sunt naturale și necesare. Iubirea trupească e naturală, dar nu necesară. Luxul și strălucirea nu sunt nici una, nici alta.",
+      "tags": [
+        "ce-ai"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "necesare"
+          },
+          {
+            "label": "doar naturale"
+          },
+          {
+            "label": "lux, fără capăt"
+          }
+        ],
+        "root": "nevoi"
+      }
+    },
+    {
+      "id": "schopenhauer-f-0054",
+      "text": "Plăcerile au trei izvoare: hrana și somnul, mișcarea, apoi mintea. Cu cât urci, cu atât sunt mai rare și mai durabile.",
+      "detail": "Primele două le avem în comun cu animalele. Schopenhauer le pune sus pe cele ale sensibilității: privit, gândit, citit, ascultat muzică.",
+      "tags": [
+        "ce-esti"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "layers",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "mintea"
+          },
+          {
+            "label": "mișcarea"
+          },
+          {
+            "label": "hrana și somnul"
+          }
+        ]
+      }
+    },
+    {
+      "id": "schopenhauer-f-0055",
+      "text": "Onoarea are mai multe feluri: cea civică o au toți cât timp respectă drepturile altora, cea de funcție ține de post.",
+      "detail": "A treia e onoarea sexuală. Cea cavalerească stă separat: pentru Schopenhauer e o născocire a Evului Mediu, necunoscută anticilor.",
+      "tags": [
+        "ce-reprezinti"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "civică"
+          },
+          {
+            "label": "de funcție"
+          },
+          {
+            "label": "sexuală"
+          }
+        ],
+        "root": "onoarea"
+      }
+    },
+    {
+      "id": "schopenhauer-f-0056",
+      "text": "Din cercul dorinței există ieșiri, tot mai adânci: arta îl oprește o clipă, mila îl slăbește, renunțarea îl stinge.",
+      "detail": "E calea din opera lui principală. «Aforismele» lasă intenționat deoparte acest final și vorbesc despre cum trăiești între timp.",
+      "tags": [
+        "idei"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 2,
+        "items": [
+          {
+            "label": "arta"
+          },
+          {
+            "label": "mila"
+          },
+          {
+            "label": "renunțarea"
+          }
+        ]
+      }
     }
   ]
 }
