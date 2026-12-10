@@ -969,6 +969,272 @@
       ],
       "source": null,
       "quote": false
+    },
+    {
+      "id": "inteligenta-artificiala-f-0098",
+      "text": "Drumul unui text prin LLM: devine tokeni, apoi vectori, trece prin zeci de straturi și iese ca probabilități.",
+      "detail": "Doar ultimul pas alege un cuvânt. Tot ce e înainte sunt înmulțiri de matrice, aceleași pentru o poezie sau pentru cod.",
+      "tags": [
+        "generare"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 3,
+        "items": [
+          {
+            "label": "tokeni"
+          },
+          {
+            "label": "vectori"
+          },
+          {
+            "label": "straturi"
+          },
+          {
+            "label": "probabilități"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inteligenta-artificiala-f-0099",
+      "text": "Model collapse: modelele antrenate repetat pe text scris de alte modele pierd treptat cazurile rare, apoi sensul.",
+      "detail": "Un studiu publicat în Nature în 2024 a arătat efectul după câteva generații. Datele scrise de oameni au devenit o resursă de păstrat.",
+      "tags": [
+        "antrenare"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "cycle",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "model"
+          },
+          {
+            "label": "text generat"
+          },
+          {
+            "label": "date noi"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inteligenta-artificiala-f-0100",
+      "text": "De la GPT-1 la GPT-3, în doi ani, numărul de parametri a crescut de aproximativ 1.500 de ori.",
+      "detail": "GPT-1 e din 2018, GPT-2 din 2019, GPT-3 din 2020. La aceeași scară, bara lui GPT-1 abia se vede.",
+      "tags": [
+        "istorie"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "bars",
+        "highlight": 2,
+        "items": [
+          {
+            "label": "GPT-1",
+            "value": 0.117,
+            "display": "117 mil."
+          },
+          {
+            "label": "GPT-2",
+            "value": 1.5,
+            "display": "1,5 mld."
+          },
+          {
+            "label": "GPT-3",
+            "value": 175,
+            "display": "175 mld."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inteligenta-artificiala-f-0101",
+      "text": "Un model de 70B nu încape pe o placă de 24 GB nici cuantizat la 4 biți: doar greutățile cer cam 35 GB.",
+      "detail": "Regula: miliarde de parametri × biți ÷ 8 = GB. La asta se adaugă KV cache-ul, care crește odată cu contextul.",
+      "tags": [
+        "cuantizare"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "bars",
+        "highlight": 2,
+        "items": [
+          {
+            "label": "16 biți",
+            "value": 140,
+            "display": "140 GB"
+          },
+          {
+            "label": "8 biți",
+            "value": 70,
+            "display": "70 GB"
+          },
+          {
+            "label": "4 biți",
+            "value": 35,
+            "display": "35 GB"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inteligenta-artificiala-f-0102",
+      "text": "Înainte de ChatGPT, trei momente au schimbat părerea lumii despre AI: un șah, o competiție de imagini și un joc de Go.",
+      "detail": "Deep Blue căuta prin forță brută. AlexNet a pornit valul deep learning, iar AlphaGo a învățat și jucând împotriva lui însuși.",
+      "tags": [
+        "istorie"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "timeline",
+        "highlight": 1,
+        "items": [
+          {
+            "when": "1997",
+            "label": "Deep Blue"
+          },
+          {
+            "when": "2012",
+            "label": "AlexNet"
+          },
+          {
+            "when": "2016",
+            "label": "AlphaGo"
+          },
+          {
+            "when": "2022",
+            "label": "ChatGPT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inteligenta-artificiala-f-0103",
+      "text": "Machine learning are trei feluri clasice de a învăța: din exemple cu răspuns, din date fără răspuns sau din recompense.",
+      "detail": "Un asistent LLM le combină: pre-antrenare pe text fără etichete, apoi exemple bune scrise de oameni, apoi recompense.",
+      "tags": [
+        "concepte"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "items": [
+          {
+            "label": "supervizat"
+          },
+          {
+            "label": "nesupervizat"
+          },
+          {
+            "label": "prin recompense"
+          }
+        ],
+        "root": "cum învață"
+      }
+    },
+    {
+      "id": "inteligenta-artificiala-f-0104",
+      "text": "În 2012, AlexNet a câștigat concursul ImageNet cu 15,3% greșeli, față de 26,2% la locul doi.",
+      "detail": "Se număra greșeală dacă răspunsul corect nu era printre primele cinci încercări. Rețeaua a fost antrenată pe două plăci video de gaming.",
+      "tags": [
+        "istorie"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "bars",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "locul 2",
+            "value": 26.2,
+            "display": "26,2%"
+          },
+          {
+            "label": "AlexNet",
+            "value": 15.3,
+            "display": "15,3%"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inteligenta-artificiala-f-0105",
+      "text": "Dacă un agent face bine fiecare pas în 95% din cazuri, o sarcină de 10 pași iese complet bine doar în circa 60%.",
+      "detail": "E 0,95 la puterea 10, dacă greșelile sunt independente. De aceea ajută pașii puțini, verificările pe parcurs și posibilitatea de a repara.",
+      "tags": [
+        "agenti"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "number",
+        "value": "60%",
+        "caption": "șansa ca 10 pași să iasă toți bine"
+      }
+    },
+    {
+      "id": "inteligenta-artificiala-f-0106",
+      "text": "Distilarea învață un model mic să imite răspunsurile unuia mare. Rezultatul e mai ieftin și păstrează o parte din pricepere.",
+      "detail": "Ideea a fost popularizată în 2015 de Hinton, Vinyals și Dean. Modelul mic învață și cât de sigur era cel mare, nu doar răspunsul final.",
+      "tags": [
+        "antrenare"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 2,
+        "items": [
+          {
+            "label": "model mare"
+          },
+          {
+            "label": "răspunsuri"
+          },
+          {
+            "label": "model mic"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inteligenta-artificiala-f-0107",
+      "text": "Întrebarea ta e doar ultimul strat din ce primește modelul. Restul contextului îi influențează și el răspunsul.",
+      "detail": "Aplicația lipește totul într-un singur șir de tokeni la fiecare mesaj. Între apeluri, modelul nu ține minte nimic singur.",
+      "tags": [
+        "context"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "layers",
+        "highlight": 3,
+        "items": [
+          {
+            "label": "prompt de sistem"
+          },
+          {
+            "label": "documente"
+          },
+          {
+            "label": "conversația"
+          },
+          {
+            "label": "întrebarea ta"
+          }
+        ]
+      }
     }
   ]
 }
