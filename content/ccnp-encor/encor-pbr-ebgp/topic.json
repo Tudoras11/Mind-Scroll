@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "encor-pbr-ebgp",
+  "domainId": "ccnp-encor",
+  "title": "eBGP și PBR",
+  "subtitle": "CCNP ENCOR 350-401 · obiectivele 3.2.c și 3.2.d",
+  "emoji": "🛣️",
+  "order": 7,
+  "theme": {
+    "palette": {
+      "primary": "#D2A8FF",
+      "accent": "#FFA657",
+      "background": "#0D1117",
+      "surface": "#161B22",
+      "onBackground": "#E6EDF3",
+      "onSurface": "#E6EDF3"
+    },
+    "font": "mono",
+    "background": {
+      "key": "terminal-packets",
+      "speed": 0.9,
+      "density": 1.0
+    },
+    "particle": "bits"
+  },
+  "attribution": [
+    "Cisco 350-401 ENCOR v1.2, exam topics",
+    "RFC 4271 (BGP-4)",
+    "Cisco IOS XE IP Routing Configuration Guides: BGP și Policy-Based Routing"
+  ]
+}

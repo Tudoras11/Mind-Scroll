@@ -73,7 +73,7 @@ Acoperire pe domenii: Arhitectură 1–2, Virtualizare 3–4, Infrastructură 5�
 ## Ordinea de lucru (decizia mea)
 
 1. **Pilot: modulul 5, Layer 2.** Făcut 2026-12-18 (`encor-layer2`: 71 de fapte, 12 scheme, 60 de întrebări, curs cu 13 capitole). E tema cea mai „de bază” a examenului și fixează șablonul: ce adâncime au faptele, cum arată o întrebare de examen, cum se folosesc schemele. După pilot, ajustăm regulile de aici.
-2. Apoi în ordinea ponderii: Infrastructură (6, 7, 8, 9; modulul 6, `encor-ospf-eigrp`, făcut 2026-12-18: 74 de fapte, 12 scheme, 56 de întrebări, curs cu 14 capitole), Securitate (11, 12), Arhitectură (1, 2), Automatizare (13, 14), Virtualizare (3, 4), Assurance (10).
+2. Apoi în ordinea ponderii: Infrastructură (6, 7, 8, 9; modulul 6, `encor-ospf-eigrp`, făcut 2026-12-18: 74 de fapte, 12 scheme, 56 de întrebări, curs cu 14 capitole; modulul 7, `encor-pbr-ebgp`, făcut 2026-12-18: 57 de fapte, 10 scheme, 55 de întrebări, curs cu 13 capitole), Securitate (11, 12), Arhitectură (1, 2), Automatizare (13, 14), Virtualizare (3, 4), Assurance (10).
 3. Fiecare modul e o cerere separată (o rundă de brainstorming scurtă, apoi scris). Un push de conținut per modul.
 
 ## Reguli comune pentru toate modulele (decizia mea)

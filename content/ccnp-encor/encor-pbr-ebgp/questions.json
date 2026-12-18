@@ -1,0 +1,1006 @@
+{
+  "questions": [
+    {
+      "id": "encor-pbr-ebgp-q-0001",
+      "type": "mcq",
+      "prompt": "R1 are router bgp 64496 și neighbor 192.0.2.2 remote-as 64496. Ce fel de sesiune configurezi?",
+      "options": [
+        "eBGP",
+        "iBGP",
+        "Niciuna, comanda e respinsă",
+        "eBGP multihop"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "remote-as egal cu AS-ul propriu înseamnă iBGP. Pentru eBGP, vecinul trebuie să fie în alt AS.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0002"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0002",
+      "type": "mcq",
+      "prompt": "După no bgp default ipv4-unicast, un vecin nou nu schimbă nicio rută IPv4. Ce lipsește?",
+      "options": [
+        "neighbor X activate sub address-family ipv4",
+        "neighbor X ebgp-multihop",
+        "network 0.0.0.0",
+        "bgp router-id"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Fără activarea implicită, fiecare vecin trebuie activat în fiecare familie.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0003"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0003",
+      "type": "mcq",
+      "prompt": "Tabela de rutare are 198.51.100.0/25 și 198.51.100.128/25. Configurezi network 198.51.100.0 mask 255.255.255.0. Ce se anunță?",
+      "options": [
+        "198.51.100.0/24",
+        "Cele două /25",
+        "Nimic",
+        "198.51.100.0/25"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "network cere potrivire exactă: /24 nu există în tabelă. Rezolvi cu o rută statică 198.51.100.0/24 spre Null0.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0004",
+        "encor-pbr-ebgp-f-0052"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0004",
+      "type": "fill",
+      "prompt": "Spre ce interfață pui ruta statică ce permite anunțarea unui bloc agregat cu network? (numele interfeței)",
+      "answers": [
+        "Null0",
+        "null 0",
+        "Null 0",
+        "null0"
+      ],
+      "explanation": "Ruta spre Null0 nu cade niciodată, deci prefixul rămâne anunțat stabil.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0004",
+        "encor-pbr-ebgp-f-0052"
+      ]
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0005",
+      "type": "mcq",
+      "prompt": "Configurezi network 10.0.0.0, fără mask. Ce prefix caută BGP în tabela de rutare?",
+      "options": [
+        "10.0.0.0/8",
+        "10.0.0.0/16",
+        "10.0.0.0/24",
+        "orice prefix din 10.0.0.0/8"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Fără mask se presupune masca clasială: 10.x e clasă A, deci /8, exact.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0005"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0006",
+      "type": "mcq",
+      "prompt": "Un prefix e anunțat o dată cu network și o dată prin redistribute connected, de pe două routere egale în rest. Care câștigă la ORIGIN?",
+      "options": [
+        "Cel cu network (i)",
+        "Cel cu redistribute (?)",
+        "Egalitate, decide MED",
+        "Cel mai nou"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "ORIGIN: i bate e, care bate ?. network dă i, redistribute dă ?.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0006"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0007",
+      "type": "mcq",
+      "prompt": "În show ip bgp summary, vecinul 192.0.2.2 are în coloana State/PfxRcd valoarea 12. Ce înseamnă?",
+      "options": [
+        "Sesiunea a încercat de 12 ori",
+        "Sesiunea e Established și au venit 12 prefixe",
+        "12 secunde până la hold timeout",
+        "Starea 12 a automatului"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Un număr înseamnă Established. Un cuvânt, ca Active sau Idle, înseamnă că sesiunea nu e sus.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0008"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0008",
+      "type": "mcq",
+      "prompt": "În show ip bgp summary apare „Idle (PfxCt)”. Ce s-a întâmplat?",
+      "options": [
+        "Vecinul e oprit administrativ",
+        "Vecinul a depășit maximum-prefix și sesiunea a fost închisă",
+        "Parolă MD5 greșită",
+        "AS greșit"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Idle (Admin) ar fi însemnat neighbor shutdown.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0009"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0009",
+      "type": "mcq",
+      "prompt": "Logul arată NOTIFICATION 2/2 (peer in wrong AS), iar sesiunea pendulează. Ce corectezi?",
+      "options": [
+        "Parola MD5",
+        "remote-as din configurația unui capăt",
+        "ACL-ul de pe portul 179",
+        "network"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Codul 2 e eroare în OPEN; subcodul 2 e Bad Peer AS.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0010"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0010",
+      "type": "mcq",
+      "prompt": "Sesiunea spre 192.0.2.2 stă în Active, iar ping-ul spre 192.0.2.2 merge. Ce verifici întâi?",
+      "options": [
+        "Dacă un ACL blochează TCP 179 sau dacă vecinul are configurată altă adresă pentru tine",
+        "remote-as",
+        "LOCAL_PREF",
+        "network"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Active înseamnă că TCP nu se deschide. Cu ping funcțional, rămân filtrul pe 179 și adresa așteptată de vecin.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0007",
+        "encor-pbr-ebgp-f-0011"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0011",
+      "type": "mcq",
+      "prompt": "Logul arată %TCP-6-BADAUTH: No MD5 digest from 192.0.2.2. Ce înseamnă?",
+      "options": [
+        "Parolele diferă",
+        "Vecinul nu are parolă configurată, tu ai",
+        "Certificat expirat",
+        "AS greșit"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "„Invalid MD5 digest” ar fi însemnat parole diferite.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0012"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0012",
+      "type": "mcq",
+      "prompt": "Sesiunea e Established, dar PfxRcd e 0. Vecinul are network 203.0.113.0 mask 255.255.255.0, dar în tabela lui are doar 203.0.113.0/25. Cauza?",
+      "options": [
+        "Lipsește activate",
+        "network nu găsește prefixul exact, deci vecinul nu anunță nimic",
+        "Filtrul tău de intrare",
+        "MED prea mare"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Verifică pe vecin cu show ip bgp neighbors X advertised-routes.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0004",
+        "encor-pbr-ebgp-f-0013"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0013",
+      "type": "fill",
+      "prompt": "Ce caracter din show ip bgp marchează ruta cea mai bună? (un caracter)",
+      "answers": [
+        ">"
+      ],
+      "explanation": "* e validă, > e cea mai bună, r e RIB-failure, s e suprimată.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0014"
+      ]
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0014",
+      "type": "mcq",
+      "prompt": "Un prefix apare în show ip bgp cu next hop 0.0.0.0 și weight 32768. De unde vine?",
+      "options": [
+        "De la un vecin eBGP",
+        "E originat local pe acest router",
+        "E o rută implicită",
+        "E suprimată"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Rutele proprii au next hop 0.0.0.0 și weight 32768.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0015",
+        "encor-pbr-ebgp-f-0051",
+        "encor-pbr-ebgp-f-0055"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0015",
+      "type": "fill",
+      "prompt": "Ce weight primesc implicit rutele originate local pe un router Cisco? (numărul)",
+      "answers": [
+        "32768"
+      ],
+      "explanation": "Rutele învățate de la vecini au weight 0.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0015",
+        "encor-pbr-ebgp-f-0051"
+      ]
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0016",
+      "type": "mcq",
+      "prompt": "Ruta BGP spre 10.20.0.0/16 e cea mai bună, dar show ip bgp o arată cu r. De ce?",
+      "options": [
+        "E filtrată",
+        "Există o rută cu AD mai mic, de exemplu statică sau OSPF, așa că ruta BGP nu intră în tabela de rutare",
+        "Next hop-ul e inaccesibil",
+        "Lipsește activate"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "show ip bgp rib-failure arată motivul. Ruta poate fi totuși anunțată mai departe.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0016"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0017",
+      "type": "mcq",
+      "prompt": "Vrei să vezi ce a trimis vecinul înainte de filtrele tale de intrare. Ce comandă folosești și ce cere ea?",
+      "options": [
+        "show ip bgp neighbors X routes",
+        "show ip bgp neighbors X received-routes, cu soft-reconfiguration inbound",
+        "show ip bgp summary",
+        "show ip route bgp"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "routes arată ce ai acceptat după politică; received-routes arată ce a venit înainte.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0017"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0018",
+      "type": "mcq",
+      "prompt": "Ai schimbat un route-map de intrare. Cum îl aplici fără să închizi sesiunea?",
+      "options": [
+        "clear ip bgp X",
+        "clear ip bgp X soft in",
+        "neighbor X shutdown",
+        "reload"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Soft in cere vecinului rutele din nou, cu route refresh. clear fără soft resetează sesiunea.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0018"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0019",
+      "type": "mcq",
+      "prompt": "Ești ISP-ul și vrei să-i dai clientului doar o rută implicită. Ce folosești spre el?",
+      "options": [
+        "neighbor X default-originate, plus un filtru de ieșire care oprește restul",
+        "network 0.0.0.0 fără rută",
+        "redistribute static",
+        "aggregate-address 0.0.0.0"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "default-originate trimite 0.0.0.0/0 chiar dacă nu ai rută implicită în tabelă.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0019"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0020",
+      "type": "mcq",
+      "prompt": "Configurezi aggregate-address 10.10.0.0 255.255.0.0 summary-only. Ce văd vecinii?",
+      "options": [
+        "Doar 10.10.0.0/16",
+        "Agregatul și componentele",
+        "Doar componentele",
+        "Nimic, dacă nu ai rută statică"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "summary-only suprimă componentele, care apar local cu s.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0020"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0021",
+      "type": "mcq",
+      "prompt": "Cum activezi schimbul de prefixe IPv6 cu vecinul 2001:db8::2?",
+      "options": [
+        "neighbor 2001:db8::2 activate sub address-family ipv6 unicast",
+        "ipv6 bgp enable",
+        "network ::/0",
+        "neighbor 2001:db8::2 ebgp-multihop"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Vecinul se declară cu remote-as, apoi se activează în familia IPv6.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0021"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0022",
+      "type": "order",
+      "prompt": "Pune în ordine primii pași ai selecției Cisco:",
+      "items": [
+        "Weight",
+        "LOCAL_PREF",
+        "Originat local",
+        "AS_PATH",
+        "ORIGIN",
+        "MED"
+      ],
+      "explanation": "Mnemonicul: We Love Oranges AS Oranges Mean…",
+      "factIds": [
+        "encor-pbr-ebgp-f-0022",
+        "encor-pbr-ebgp-f-0048"
+      ]
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0023",
+      "type": "mcq",
+      "prompt": "Două rute eBGP spre același prefix sunt egale la toți pașii, până la router ID. Ce preferă Cisco implicit?",
+      "options": [
+        "Router ID-ul mai mic",
+        "Ruta cea mai veche",
+        "Ruta cea mai nouă",
+        "Load balancing"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Vechimea, pentru stabilitate. bgp bestpath compare-routerid sare peste această regulă.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0023"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0024",
+      "type": "mcq",
+      "prompt": "Vrei ca Fabrica să iasă spre internet prin ISP-A. Ce schimbi?",
+      "options": [
+        "MED spre ISP-A",
+        "LOCAL_PREF mai mare pe rutele primite de la ISP-A",
+        "Prepend spre ISP-A",
+        "Router ID-ul"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Traficul de ieșire îl alegi pe rutele primite: Weight sau LOCAL_PREF.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0024",
+        "encor-pbr-ebgp-f-0026",
+        "encor-pbr-ebgp-f-0049"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0025",
+      "type": "mcq",
+      "prompt": "Vrei ca traficul din internet să intre în Fabrica prin ISP-A. Ce faci?",
+      "options": [
+        "LOCAL_PREF mai mare pe rutele de la ISP-A",
+        "AS_PATH prepend pe anunțurile trimise spre ISP-B",
+        "Weight 200 pe ISP-A",
+        "maximum-paths 2"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Traficul de intrare îl influențezi pe rutele trimise. Drumul prin ISP-B pare mai lung.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0024",
+        "encor-pbr-ebgp-f-0027",
+        "encor-pbr-ebgp-f-0049",
+        "encor-pbr-ebgp-f-0056"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0026",
+      "type": "mcq",
+      "prompt": "Ai un singur router de margine, R1, cu doi furnizori. Care atribut e suficient ca să alegi ieșirea?",
+      "options": [
+        "Weight",
+        "MED",
+        "AS_PATH prepend",
+        "Community"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Weight e local pe router. Cu două routere de margine ai folosi LOCAL_PREF.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0025",
+        "encor-pbr-ebgp-f-0026"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0027",
+      "type": "mcq",
+      "prompt": "Fabrica are două routere de margine, fiecare cu alt ISP. De ce LOCAL_PREF e mai potrivit decât Weight?",
+      "options": [
+        "LOCAL_PREF e mai rapid",
+        "LOCAL_PREF circulă prin iBGP la toate routerele AS-ului; Weight rămâne pe un singur router",
+        "Weight nu există pe IOS XE",
+        "LOCAL_PREF se trimite și la ISP"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Toate routerele trebuie să ia aceeași decizie de ieșire.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0025",
+        "encor-pbr-ebgp-f-0026"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0028",
+      "type": "mcq",
+      "prompt": "De ce prepend-ul se face cu propriul AS și nu cu un număr oarecare?",
+      "options": [
+        "Altfel ruta e mai scurtă",
+        "Un AS străin în AS_PATH face ca acel AS să-ți respingă ruta, ca pe o buclă",
+        "IOS nu permite alt număr",
+        "MED-ul se resetează"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Un router respinge rutele care conțin propriul AS în AS_PATH.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0027"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0029",
+      "type": "mcq",
+      "prompt": "Ai două legături spre același ISP și vrei să-i sugerezi pe care să intre traficul. Ce atribut folosești?",
+      "options": [
+        "LOCAL_PREF",
+        "MED, mai mic pe legătura preferată",
+        "Weight",
+        "ORIGIN"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "MED e o sugestie către același AS vecin. ISP-ul o poate ignora.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0028"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0030",
+      "type": "mcq",
+      "prompt": "Un route-map are o singură clauză: route-map ISP-A permit 10, match ip address prefix-list CLIENT. Ce se întâmplă cu rutele care nu sunt în CLIENT?",
+      "options": [
+        "Trec neschimbate",
+        "Sunt respinse de deny-ul implicit",
+        "Primesc weight 0",
+        "Sunt marcate cu s"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Adaugă route-map ISP-A permit 20, fără match, ca restul să treacă.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0029",
+        "encor-pbr-ebgp-f-0030"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0031",
+      "type": "fill",
+      "prompt": "Ce acțiune are clauza implicită de la finalul unui route-map? (un cuvânt)",
+      "answers": [
+        "deny"
+      ],
+      "explanation": "La fel ca la ACL-uri și prefix-list-uri.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0029",
+        "encor-pbr-ebgp-f-0053"
+      ]
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0032",
+      "type": "mcq",
+      "prompt": "Ce prinde ip prefix-list P permit 10.0.0.0/8 le 24?",
+      "options": [
+        "Doar 10.0.0.0/8",
+        "Orice prefix din 10.0.0.0/8 cu lungimea de la 8 la 24",
+        "Doar /24-urile din 10/8",
+        "Orice prefix /24"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Fără ge, lungimea minimă e cea din prefix: 8.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0032"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0033",
+      "type": "mcq",
+      "prompt": "Ce prinde ip prefix-list P permit 10.0.0.0/8 ge 24 le 24?",
+      "options": [
+        "Doar 10.0.0.0/8",
+        "Doar /24-urile din 10.0.0.0/8",
+        "Orice prefix până la /24",
+        "Nimic, sintaxa e greșită"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "ge 24 și le 24 fixează lungimea exact la 24, în interiorul lui 10/8.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0032"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0034",
+      "type": "mcq",
+      "prompt": "10.1.5.0/24 se potrivește cu ip prefix-list P permit 10.1.0.0/16?",
+      "options": [
+        "Da",
+        "Nu, fără ge/le potrivirea e exactă: doar /16",
+        "Doar cu deny",
+        "Doar pentru IPv6"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ca să prindă /24-ul ar trebui 10.1.0.0/16 le 24.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0031",
+        "encor-pbr-ebgp-f-0032"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0035",
+      "type": "fill",
+      "prompt": "Ce prefix-list prinde orice prefix IPv4? (prefixul și le)",
+      "answers": [
+        "0.0.0.0/0 le 32",
+        "0.0.0.0/0 le32"
+      ],
+      "explanation": "Lungimea minimă 0, lungimea maximă 32.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0032"
+      ]
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0036",
+      "type": "mcq",
+      "prompt": "Pui maximum-paths 2, dar R1 folosește tot un singur ISP, deși rutele par egale. AS_PATH-urile diferă (64497 … față de 64498 …). De ce?",
+      "options": [
+        "maximum-paths merge doar în iBGP",
+        "Implicit, AS_PATH-urile trebuie să fie identice; ai nevoie de bgp bestpath as-path multipath-relax",
+        "Weight-ul diferă",
+        "Lipsește network"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "multipath-relax acceptă AS_PATH-uri diferite de aceeași lungime.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0033"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0037",
+      "type": "mcq",
+      "prompt": "Ce face policy-based routing?",
+      "options": [
+        "Schimbă tabela de rutare",
+        "Alege drumul pachetelor după criterii ca sursa sau portul, ocolind tabela pentru traficul ales",
+        "Filtrează rutele BGP",
+        "Înlocuiește OSPF"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Rutarea normală se uită doar la destinație.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0034"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0038",
+      "type": "fill",
+      "prompt": "Ce comandă de interfață aplică un route-map PBR pe traficul care intră? (comanda, fără numele route-map-ului)",
+      "answers": [
+        "ip policy route-map",
+        "ip policy"
+      ],
+      "explanation": "Se pune pe interfața de intrare a traficului.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0035",
+        "encor-pbr-ebgp-f-0057"
+      ]
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0039",
+      "type": "mcq",
+      "prompt": "Pui ip policy route-map OASPETI pe interfața spre ISP-B, iar oaspeții tot ies prin ISP-A. De ce?",
+      "options": [
+        "ACL greșit",
+        "Politica trebuie pusă pe interfața pe care intră traficul oaspeților, nu pe cea de ieșire",
+        "Lipsește verify-availability",
+        "ISP-B e jos"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "PBR acționează doar asupra pachetelor care intră pe interfața cu politica.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0035"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0040",
+      "type": "mcq",
+      "prompt": "Un ping lansat de pe R1 nu urmează politica PBR, deși traficul utilizatorilor o urmează. De ce?",
+      "options": [
+        "Ping-ul e ICMP",
+        "Traficul generat de router nu intră pe nicio interfață; îi trebuie ip local policy",
+        "Politica e greșită",
+        "CEF e oprit"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "ip local policy route-map NUME se aplică traficului propriu al routerului.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0036"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0041",
+      "type": "mcq",
+      "prompt": "În ACL-ul folosit de un route-map PBR, o linie deny se potrivește cu un pachet. Ce se întâmplă cu pachetul?",
+      "options": [
+        "E aruncat",
+        "Nu intră în politică și e rutat normal",
+        "E trimis la next hop-ul politicii",
+        "E trimis spre Null0"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "În PBR, ACL-ul doar alege traficul. Nu filtrează nimic.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0037",
+        "encor-pbr-ebgp-f-0038"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0042",
+      "type": "mcq",
+      "prompt": "Un pachet nu se potrivește cu nicio clauză din route-map-ul PBR. Ce se întâmplă?",
+      "options": [
+        "E aruncat de deny-ul implicit",
+        "E rutat normal",
+        "E trimis la primul next hop",
+        "E trimis înapoi"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "În BGP, deny-ul implicit ar fi filtrat ruta. În PBR înseamnă doar rutare normală.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0038"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0043",
+      "type": "mcq",
+      "prompt": "Tabela lui R1 are rute spre rețelele interne și o rută implicită spre ISP-A. Politica are set ip default next-hop 203.0.113.1 (ISP-B). Unde merge traficul oaspeților spre internet?",
+      "options": [
+        "Prin ISP-A, pe ruta implicită",
+        "Prin ISP-B: ruta implicită nu contează ca rută explicită",
+        "Nicăieri",
+        "Spre rețelele interne"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Default next-hop se folosește când tabela nu are o rută explicită; 0.0.0.0/0 nu e explicită.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0039",
+        "encor-pbr-ebgp-f-0050"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0044",
+      "type": "mcq",
+      "prompt": "Aceeași politică, aceeași tabelă. Unde merge traficul oaspeților spre serverul intern 10.0.5.10?",
+      "options": [
+        "Prin ISP-B",
+        "Normal, după ruta internă explicită",
+        "Este aruncat",
+        "Prin ISP-A"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Rețelele interne au rute explicite, deci default next-hop nu se aplică.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0039",
+        "encor-pbr-ebgp-f-0050"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0045",
+      "type": "order",
+      "prompt": "Pune în ordine felul în care PBR decide unde trimite un pachet ales de politică:",
+      "items": [
+        "set ip next-hop",
+        "tabela de rutare",
+        "set ip default next-hop"
+      ],
+      "explanation": "Next hop-ul explicit trece peste tabelă. Default next-hop vine după ea.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0039",
+        "encor-pbr-ebgp-f-0050"
+      ]
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0046",
+      "type": "mcq",
+      "prompt": "ISP-B e căzut dincolo de routerul lui de margine, dar legătura spre el e sus. Ce face set ip next-hop fără verify-availability?",
+      "options": [
+        "Observă căderea și rutează normal",
+        "Trimite în continuare traficul spre ISP-B, unde se pierde",
+        "Oprește interfața",
+        "Trece pe default next-hop"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Fără verificare, PBR vede doar că next hop-ul e conectat.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0040",
+        "encor-pbr-ebgp-f-0041"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0047",
+      "type": "fill",
+      "prompt": "Ce opțiune a lui set ip next-hop leagă next hop-ul de un obiect track? (un cuvânt compus, cu cratimă)",
+      "answers": [
+        "verify-availability",
+        "verify availability"
+      ],
+      "explanation": "De obicei, obiectul track urmărește un IP SLA.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0041"
+      ]
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0048",
+      "type": "mcq",
+      "prompt": "show ip route arată ieșirea prin ISP-A, dar un traceroute de la un oaspete trece prin ISP-B. E o eroare?",
+      "options": [
+        "Da, tabela e coruptă",
+        "Nu, PBR nu schimbă tabela de rutare; politica trimite oaspeții pe ISP-B",
+        "Da, CEF e oprit",
+        "Nu, e load balancing BGP"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "show route-map și contoarele lui confirmă că politica lucrează.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0042",
+        "encor-pbr-ebgp-f-0043"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0049",
+      "type": "mcq",
+      "prompt": "Ce arată show route-map pentru o politică PBR?",
+      "options": [
+        "Rutele BGP",
+        "Clauzele, cu contoare de potriviri în pachete și octeți",
+        "Tabela ARP",
+        "Vecinii OSPF"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "show ip policy arată interfețele pe care e aplicată fiecare politică.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0043"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0050",
+      "type": "mcq",
+      "prompt": "De ce set interface nu e o alegere bună pe o interfață Ethernet?",
+      "options": [
+        "E prea lent",
+        "Pe o rețea multi-acces, routerul nu știe cărui vecin să-i trimită pachetul",
+        "Nu merge cu IPv4",
+        "Oprește CEF"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Pe Ethernet folosești set ip next-hop. set interface merge pe legături punct la punct.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0046"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0051",
+      "type": "mcq",
+      "prompt": "Cum aplici o politică PBR traficului IPv6?",
+      "options": [
+        "ip policy route-map, cu ACL IPv6",
+        "ipv6 policy route-map pe interfață, cu match ipv6 address și set ipv6 next-hop",
+        "Nu există PBR pentru IPv6",
+        "Doar prin BGP"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Politicile IPv4 și IPv6 sunt separate.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0044"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0052",
+      "type": "mcq",
+      "prompt": "Cu ce criteriu poți trimite pachetele mari pe altă legătură decât cele mici?",
+      "options": [
+        "match length",
+        "match size-class",
+        "set mtu",
+        "match ip precedence"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "match length MIN MAX alege pachetele după dimensiune.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0045",
+        "encor-pbr-ebgp-f-0054"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0053",
+      "type": "fill",
+      "prompt": "Ce cod de origine primește un prefix intrat în BGP cu network? (o literă)",
+      "answers": [
+        "i"
+      ],
+      "explanation": "redistribute ar fi dat ?, iar e vine din vechiul EGP.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0006"
+      ]
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0054",
+      "type": "fill",
+      "prompt": "Ce cuvânt apare în State/PfxRcd când routerul încearcă fără succes să deschidă conexiunea TCP? (un cuvânt)",
+      "answers": [
+        "Active"
+      ],
+      "explanation": "Active nu înseamnă că sesiunea merge, ci că TCP încă nu s-a deschis.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0008",
+        "encor-pbr-ebgp-f-0011"
+      ]
+    },
+    {
+      "id": "encor-pbr-ebgp-q-0055",
+      "type": "fill",
+      "prompt": "Ce comandă globală aplică o politică PBR traficului generat chiar de router? (comanda, fără numele route-map-ului)",
+      "answers": [
+        "ip local policy route-map",
+        "ip local policy"
+      ],
+      "explanation": "ip policy de pe interfețe nu atinge traficul propriu al routerului.",
+      "factIds": [
+        "encor-pbr-ebgp-f-0036"
+      ]
+    }
+  ]
+}

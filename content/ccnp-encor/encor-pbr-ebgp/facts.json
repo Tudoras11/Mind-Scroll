@@ -1,0 +1,741 @@
+{
+  "facts": [
+    {
+      "id": "encor-pbr-ebgp-f-0001",
+      "text": "Modulul acoperă obiectivele 3.2.c și 3.2.d: configurezi și verifici eBGP între vecini conectați direct (relația de vecinătate și alegerea căii) și descrii policy-based routing.",
+      "detail": "Conceptele BGP de bază (atribute, stări, iBGP, securitate) sunt în topicul „BGP” din Inginerie networking. Aici accentul e pe configurare.",
+      "tags": [
+        "examen"
+      ],
+      "source": "Cisco 350-401 ENCOR v1.2, exam topics",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0002",
+      "text": "Configurarea minimă eBGP are două linii: router bgp 64496 și neighbor 192.0.2.2 remote-as 64497. Dacă remote-as diferă de AS-ul tău, sesiunea e eBGP.",
+      "detail": "Cisco deduce tipul sesiunii doar din remote-as. Același număr ca al tău înseamnă iBGP, cu regulile lui.",
+      "tags": [
+        "ebgp",
+        "config"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0003",
+      "text": "Implicit, IOS activează familia IPv4 unicast pentru fiecare vecin. Cu no bgp default ipv4-unicast, fiecare vecin trebuie activat explicit: neighbor X activate sub address-family ipv4.",
+      "detail": "Un vecin neactivat nu schimbă rute IPv4. E o capcană frecventă după ce cineva adaugă IPv6 și oprește activarea implicită.",
+      "tags": [
+        "ebgp",
+        "config"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0004",
+      "text": "network 198.51.100.0 mask 255.255.255.0 anunță prefixul doar dacă exact acest prefix, cu aceeași mască, există în tabela de rutare, din orice sursă.",
+      "detail": "Trucul obișnuit pentru un bloc agregat: o rută statică spre Null0, de exemplu ip route 198.51.100.0 255.255.255.0 Null0.",
+      "tags": [
+        "ebgp",
+        "network"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0005",
+      "text": "Fără mask, comanda network presupune masca clasială: network 10.0.0.0 caută exact 10.0.0.0/8, care rareori există în tabela de rutare.",
+      "detail": "Comanda network din BGP nu activează interfețe, ca în OSPF sau EIGRP. Ea doar alege ce prefixe din tabela de rutare intră în BGP.",
+      "tags": [
+        "ebgp",
+        "network"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0006",
+      "text": "Un prefix intrat cu network primește ORIGIN i (IGP). Unul intrat prin redistribute primește ORIGIN ? (incomplete), care pierde la egalitate.",
+      "detail": "În show ip bgp, codul de origine e ultimul caracter de pe rând, după AS_PATH.",
+      "tags": [
+        "ebgp",
+        "network"
+      ],
+      "source": "RFC 4271",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0007",
+      "text": "Între vecini conectați direct, sesiunea se face pe adresele interfețelor. Dacă inițiezi de pe altă adresă decât cea configurată la vecin, el refuză conexiunea TCP.",
+      "detail": "Pentru sesiuni între loopback-uri ai nevoie de update-source și de ebgp-multihop sau disable-connected-check. Pentru vecini direcți, nu.",
+      "tags": [
+        "ebgp",
+        "vecini"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0008",
+      "text": "show ip bgp summary arată pentru fiecare vecin coloana State/PfxRcd. Un număr înseamnă Established și câte prefixe s-au primit. Un cuvânt (Idle, Active) înseamnă că sesiunea nu e sus.",
+      "detail": "Tot acolo: AS-ul vecinului, mesajele trimise și primite și de cât timp e sesiunea sus sau jos (Up/Down).",
+      "tags": [
+        "verificare",
+        "vecini"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0009",
+      "text": "„Idle (Admin)” în show ip bgp summary înseamnă neighbor X shutdown. „Idle (PfxCt)” înseamnă că vecinul a depășit maximum-prefix și sesiunea a fost închisă.",
+      "detail": "După PfxCt, sesiunea rămâne jos până la clear ip bgp sau până expiră restart-ul configurat în maximum-prefix.",
+      "tags": [
+        "verificare",
+        "depanare"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0010",
+      "text": "Un remote-as greșit închide sesiunea imediat după OPEN, cu NOTIFICATION 2/2 (peer in wrong AS). Sesiunea pendulează între Idle și Active.",
+      "detail": "Mesajul apare în log la ambele capete. E una dintre cele mai frecvente greșeli la examen.",
+      "tags": [
+        "depanare",
+        "vecini"
+      ],
+      "source": "RFC 4271",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0011",
+      "text": "O sesiune blocată în Active înseamnă că TCP nu se deschide: adresă de vecin greșită, un ACL care blochează portul 179 sau lipsa unei rute spre vecin.",
+      "detail": "Pentru vecini conectați direct, verifică întâi interfața și ping-ul pe adresa exactă din neighbor.",
+      "tags": [
+        "depanare",
+        "vecini"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0012",
+      "text": "neighbor X password activează autentificarea MD5 pe TCP (RFC 2385). O parolă diferită sau lipsă la un capăt ține sesiunea jos, iar logul arată %TCP-6-BADAUTH.",
+      "detail": "„Invalid MD5 digest” înseamnă parole diferite. „No MD5 digest” înseamnă că vecinul nu are parolă configurată.",
+      "tags": [
+        "depanare",
+        "securitate"
+      ],
+      "source": "RFC 2385",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0013",
+      "text": "Sesiune Established, dar 0 prefixe primite: vecinul nu anunță nimic (network fără potrivire exactă), familia nu e activată sau un filtru de intrare ori ieșire oprește totul.",
+      "detail": "show ip bgp neighbors X advertised-routes pe vecin arată ce trimite. Diferența față de ce primești tu e filtrul.",
+      "tags": [
+        "depanare",
+        "verificare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0014",
+      "text": "În show ip bgp, codurile de stare: * validă, > cea mai bună, i învățată prin iBGP, r RIB-failure, s suprimată. Coloanele: Network, Next Hop, Metric (MED), LocPrf, Weight, Path.",
+      "detail": "La finalul fiecărui rând, după AS_PATH, stă codul de origine: i, e sau ?.",
+      "tags": [
+        "verificare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0015",
+      "text": "Un prefix originat local apare în show ip bgp cu next hop 0.0.0.0 și weight 32768. Așa îl recunoști imediat printre rutele învățate de la vecini.",
+      "detail": "Weight 32768 face ca ruta proprie să câștige pe routerul tău în fața oricărei rute învățate, care are implicit weight 0.",
+      "tags": [
+        "verificare"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0016",
+      "text": "RIB-failure (r) înseamnă că ruta BGP cea mai bună nu a intrat în tabela de rutare, pentru că există o rută cu AD mai mic, de exemplu statică sau OSPF.",
+      "detail": "show ip bgp rib-failure arată motivul. Implicit, ruta e anunțată mai departe vecinilor chiar dacă nu e folosită local.",
+      "tags": [
+        "verificare",
+        "depanare"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0017",
+      "text": "show ip bgp neighbors X advertised-routes arată ce trimiți. received-routes arată ce ai primit înainte de filtre și cere soft-reconfiguration inbound. routes arată ce ai acceptat.",
+      "detail": "Diferența dintre received-routes și routes e exact efectul politicii de intrare.",
+      "tags": [
+        "verificare"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0018",
+      "text": "După o politică nouă, clear ip bgp X soft in sau soft out o aplică fără să închidă sesiunea. clear ip bgp X fără soft resetează sesiunea și retrage toate rutele.",
+      "detail": "Soft in folosește route refresh dacă vecinul îl suportă. Pe routerele vechi, cere soft-reconfiguration inbound.",
+      "tags": [
+        "config",
+        "verificare"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0019",
+      "text": "neighbor X default-originate trimite vecinului o rută implicită 0.0.0.0/0, chiar dacă tu nu ai una în tabela de rutare. E felul obișnuit în care un ISP o dă clientului.",
+      "detail": "Cu un route-map adăugat, default-originate route-map NUME, ruta implicită se trimite doar cât timp o condiție e îndeplinită.",
+      "tags": [
+        "config"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0020",
+      "text": "aggregate-address 10.10.0.0 255.255.0.0 summary-only anunță agregatul și suprimă prefixele componente. Agregatul apare doar dacă măcar o componentă e în tabela BGP.",
+      "detail": "Componentele suprimate apar în show ip bgp cu s. Fără summary-only se anunță și agregatul, și componentele.",
+      "tags": [
+        "config"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0021",
+      "text": "Pentru IPv6, eBGP folosește același proces: neighbor 2001:db8::2 remote-as 64497, apoi address-family ipv6 unicast cu neighbor 2001:db8::2 activate și network pentru prefixe.",
+      "detail": "Prefixele IPv6 pot trece și peste o sesiune IPv4, prin MP-BGP, dar atunci next hop-ul trebuie fixat cu un route-map. De obicei se face o sesiune IPv6 separată.",
+      "tags": [
+        "ebgp",
+        "ipv6"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0022",
+      "text": "Un mod de a ține minte începutul selecției Cisco: „We Love Oranges AS Oranges Mean Pure Refreshment”: Weight, Local pref, Originat local, AS_PATH, Origin, MED, Paths (eBGP înaintea iBGP), Router ID.",
+      "detail": "Între ultimii pași mai sunt metrica IGP spre next hop și, pentru două rute eBGP, cea mai veche. Detaliile sunt în topicul „BGP”.",
+      "tags": [
+        "cale"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0023",
+      "text": "Dacă două rute eBGP sunt egale până la final, Cisco o păstrează pe cea mai veche, pentru stabilitate. Abia apoi decid router ID-ul mai mic și adresa de vecin mai mică.",
+      "detail": "bgp bestpath compare-routerid sare peste regula vechimii și trece direct la router ID.",
+      "tags": [
+        "cale"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0024",
+      "text": "Regula de aur la examen: traficul care pleacă din AS îl controlezi cu Weight și LOCAL_PREF, pe rutele primite. Traficul care intră îl influențezi cu AS_PATH prepend și MED, pe rutele trimise.",
+      "detail": "Trafic de ieșire → politică pe intrarea rutelor. Trafic de intrare → politică pe ieșirea rutelor. Direcțiile sunt inverse.",
+      "tags": [
+        "cale",
+        "politici"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0025",
+      "text": "Weight se setează cu neighbor X weight 200 sau cu set weight într-un route-map de intrare. Are efect doar pe routerul pe care îl configurezi; nu se anunță nimănui.",
+      "detail": "E unealta potrivită când ai un singur router de margine și vrei să alegi furnizorul de ieșire.",
+      "tags": [
+        "cale",
+        "politici"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0026",
+      "text": "LOCAL_PREF se setează cu set local-preference 150 într-un route-map de intrare sau global, cu bgp default local-preference. Prin iBGP, ajunge la toate routerele AS-ului.",
+      "detail": "Cu două routere de margine, LOCAL_PREF e alegerea corectă: weight-ul ar rămâne doar pe unul dintre ele.",
+      "tags": [
+        "cale",
+        "politici"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0027",
+      "text": "Ca traficul să intre prin ISP-A, anunți spre ISP-B cu AS_PATH mai lung: route-map de ieșire cu set as-path prepend 64496 64496.",
+      "detail": "Prepend-ul se face cu propriul AS. Un AS străin în AS_PATH ar face ca rețeaua acelui AS să-ți respingă ruta.",
+      "tags": [
+        "cale",
+        "politici"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0028",
+      "text": "MED se setează cu set metric într-un route-map de ieșire. E doar o sugestie pentru același AS vecin, când ai două legături spre el; valoarea mai mică e preferată.",
+      "detail": "Un furnizor nu e obligat să respecte MED-ul tău. Peste LOCAL_PREF-ul lui, MED-ul nu mai contează.",
+      "tags": [
+        "cale",
+        "politici"
+      ],
+      "source": "RFC 4271",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0029",
+      "text": "Un route-map are clauze numerotate, fiecare permit sau deny, cu match și set. Clauzele se evaluează în ordine, prima potrivire câștigă, iar la final există un deny implicit.",
+      "detail": "O clauză fără match se potrivește cu orice. De aceea un route-map se termină adesea cu o clauză permit goală.",
+      "tags": [
+        "politici"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0030",
+      "text": "Greșeală clasică: un route-map de intrare cu o singură clauză, permit 10 cu match pe un prefix. Toate celelalte rute cad în deny-ul implicit și dispar.",
+      "detail": "Simptomul: după ce aplici politica, show ip bgp summary arată mult mai puține prefixe primite. Adaugă route-map NUME permit 20, fără match.",
+      "tags": [
+        "politici",
+        "depanare"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0031",
+      "text": "Un prefix-list potrivește prefix și lungime: ip prefix-list CLIENT seq 5 permit 198.51.100.0/24. Fără ge sau le, potrivirea e exactă, doar /24.",
+      "detail": "Prefix-list-urile au și ele deny implicit la final. Se aplică direct, cu neighbor X prefix-list CLIENT in, sau dintr-un route-map.",
+      "tags": [
+        "politici"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0032",
+      "text": "ge și le extind potrivirea: 10.0.0.0/8 le 24 prinde orice prefix din 10/8 cu lungimea de la 8 la 24. 10.0.0.0/8 ge 24 le 24 prinde doar /24-urile din 10/8.",
+      "detail": "Regula: lungimea din prefix < ge ≤ le ≤ 32. 0.0.0.0/0 le 32 prinde orice prefix.",
+      "tags": [
+        "politici"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0033",
+      "text": "maximum-paths 2 permite load balancing peste doi vecini eBGP, dar doar dacă rutele sunt egale la toți pașii, inclusiv AS_PATH identic.",
+      "detail": "bgp bestpath as-path multipath-relax acceptă AS_PATH-uri diferite, dar de aceeași lungime. Util cu doi furnizori diferiți.",
+      "tags": [
+        "cale"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0034",
+      "text": "Policy-based routing alege drumul unui pachet după altceva decât destinația: sursă, protocol, port, lungime. Ocolește tabela de rutare pentru traficul ales.",
+      "detail": "Rutarea obișnuită se uită doar la destinație. PBR permite, de exemplu, ca oaspeții să iasă pe alt ISP decât angajații.",
+      "tags": [
+        "pbr"
+      ],
+      "source": "Cisco IOS XE IP Routing: Protocol-Independent Configuration Guide (PBR)",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0035",
+      "text": "PBR se configurează cu un route-map aplicat pe interfața pe care intră pachetele: ip policy route-map NUME. Efectul e doar asupra pachetelor care intră pe acea interfață.",
+      "detail": "Greșeala tipică: politica pusă pe interfața de ieșire, unde nu face nimic pentru traficul care pleacă pe ea.",
+      "tags": [
+        "pbr"
+      ],
+      "source": "Cisco IOS XE IP Routing: Protocol-Independent Configuration Guide (PBR)",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0036",
+      "text": "Traficul generat de router (ping, syslog, sesiuni de management) nu intră pe nicio interfață, deci ocolește ip policy. Pentru el există ip local policy route-map NUME.",
+      "detail": "Un ping de pe router care merge altfel decât traficul utilizatorilor e adesea doar efectul acestei diferențe.",
+      "tags": [
+        "pbr"
+      ],
+      "source": "Cisco IOS XE IP Routing: Protocol-Independent Configuration Guide (PBR)",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0037",
+      "text": "Un route-map PBR tipic: match ip address cu un ACL care alege traficul și set ip next-hop cu adresa spre care să-l trimită.",
+      "detail": "ACL-ul nu filtrează aici: permit înseamnă „intră în politică”, deny înseamnă „nu intră”. Niciun pachet nu e aruncat din cauza ACL-ului.",
+      "tags": [
+        "pbr"
+      ],
+      "source": "Cisco IOS XE IP Routing: Protocol-Independent Configuration Guide (PBR)",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0038",
+      "text": "În PBR, un pachet care nu se potrivește cu nicio clauză permit, sau care se potrivește cu una deny, e rutat normal, după tabela de rutare. Nu e aruncat.",
+      "detail": "Același route-map are alt efect în BGP: acolo deny înseamnă că ruta e filtrată. Sintaxa e aceeași, sensul diferă.",
+      "tags": [
+        "pbr"
+      ],
+      "source": "Cisco IOS XE IP Routing: Protocol-Independent Configuration Guide (PBR)",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0039",
+      "text": "set ip next-hop trece peste tabela de rutare. set ip default next-hop se folosește doar dacă tabela nu are o rută explicită spre destinație; ruta implicită nu contează ca explicită.",
+      "detail": "Default next-hop e potrivit pentru „trafic spre internet pe ISP-B, dar rețelele interne normal”.",
+      "tags": [
+        "pbr"
+      ],
+      "source": "Cisco IOS XE IP Routing: Protocol-Independent Configuration Guide (PBR)",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0040",
+      "text": "set ip next-hop trebuie să fie o adresă conectată direct. Dacă next hop-ul nu e accesibil, PBR ignoră setarea și pachetul e rutat normal.",
+      "detail": "Un ISP căzut dincolo de next hop nu e observat. Pentru asta există verify-availability cu IP SLA.",
+      "tags": [
+        "pbr"
+      ],
+      "source": "Cisco IOS XE IP Routing: Protocol-Independent Configuration Guide (PBR)",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0041",
+      "text": "set ip next-hop verify-availability 203.0.113.1 10 track 1 leagă next hop-ul de un obiect track, de obicei un IP SLA. Când testul pică, PBR trece la următorul next hop sau la rutarea normală.",
+      "detail": "Numărul 10 e ordinea în care se încearcă next hop-urile. Poți avea mai multe, fiecare cu propriul track.",
+      "tags": [
+        "pbr"
+      ],
+      "source": "Cisco IOS XE IP Routing: Protocol-Independent Configuration Guide (PBR)",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0042",
+      "text": "PBR nu schimbă tabela de rutare. show ip route arată drumul normal, în timp ce pachetele alese de politică merg altundeva. Un traceroute de la client arată adevărul.",
+      "detail": "La depanare, verifică întâi dacă traficul chiar trece prin interfața cu ip policy.",
+      "tags": [
+        "pbr",
+        "depanare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0043",
+      "text": "show route-map arată fiecare clauză cu contorul de potriviri (packets, bytes). show ip policy arată pe ce interfețe e aplicată fiecare politică.",
+      "detail": "Un contor care rămâne 0 înseamnă că traficul nu se potrivește cu ACL-ul sau nu intră pe interfața cu politica.",
+      "tags": [
+        "pbr",
+        "verificare"
+      ],
+      "source": "Cisco IOS XE IP Routing: Protocol-Independent Configuration Guide (PBR)",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0044",
+      "text": "Pentru IPv6, PBR are aceeași structură: match ipv6 address cu un ACL IPv6, set ipv6 next-hop, aplicat cu ipv6 policy route-map pe interfață.",
+      "detail": "Politicile IPv4 și IPv6 sunt separate. O interfață poate avea câte una din fiecare.",
+      "tags": [
+        "pbr",
+        "ipv6"
+      ],
+      "source": "Cisco IOS XE IP Routing: Protocol-Independent Configuration Guide (PBR)",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0045",
+      "text": "match length 1000 1500 alege pachetele după dimensiune. Poți trimite, de exemplu, transferurile mari pe o legătură ieftină și pachetele mici pe una cu latență mică.",
+      "detail": "Criteriile de match se pot combina în aceeași clauză. Toate trebuie îndeplinite ca pachetul să intre în politică.",
+      "tags": [
+        "pbr"
+      ],
+      "source": "Cisco IOS XE IP Routing: Protocol-Independent Configuration Guide (PBR)",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0046",
+      "text": "set interface trimite pachetul pe o interfață, nu spre o adresă. Merge pe legături punct la punct; pe Ethernet nu știe cărui vecin să-i trimită, deci se folosește set ip next-hop.",
+      "detail": "Pe o interfață multi-acces, routerul ar trebui să facă ARP pentru destinația finală, care nu e acolo.",
+      "tags": [
+        "pbr"
+      ],
+      "source": "Cisco IOS XE IP Routing: Protocol-Independent Configuration Guide (PBR)",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0047",
+      "text": "Pe platformele moderne, PBR rulează în hardware, prin CEF, la viteza rutării normale. Pe routerele vechi, fără CEF, PBR trecea prin procesor și încetinea traficul.",
+      "detail": "Dacă vezi CPU mare după ce ai aplicat PBR pe un router vechi, verifică dacă rulează CEF.",
+      "tags": [
+        "pbr"
+      ],
+      "source": "Cisco IOS XE IP Routing: Protocol-Independent Configuration Guide (PBR)",
+      "quote": false
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0048",
+      "text": "Primii cinci pași ai selecției Cisco; primul care diferă decide.",
+      "detail": "Mnemonicul continuă cu MED, Paths (eBGP înaintea iBGP) și Router ID.",
+      "tags": [
+        "cale"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false,
+      "diagram": {
+        "type": "layers",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "Weight"
+          },
+          {
+            "label": "LOCAL_PREF"
+          },
+          {
+            "label": "originat local"
+          },
+          {
+            "label": "AS_PATH"
+          },
+          {
+            "label": "ORIGIN"
+          }
+        ]
+      }
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0049",
+      "text": "Traficul care pleacă și cel care intră se controlează cu unelte diferite.",
+      "detail": "Ieșirea o hotărăști tu. Intrarea doar o sugerezi; decizia finală e a altor AS-uri.",
+      "tags": [
+        "cale",
+        "politici"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "root": "Influențezi",
+        "items": [
+          {
+            "label": "ieșirea: Weight, LP"
+          },
+          {
+            "label": "intrarea: prepend, MED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0050",
+      "text": "PBR decide în ordine: next hop explicit, apoi tabela de rutare, apoi default next-hop.",
+      "detail": "Ordinea explică de ce default next-hop nu atinge rețelele interne: ele au rute explicite în tabelă.",
+      "tags": [
+        "pbr"
+      ],
+      "source": "Cisco IOS XE IP Routing: Protocol-Independent Configuration Guide (PBR)",
+      "quote": false,
+      "diagram": {
+        "type": "layers",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "set ip next-hop"
+          },
+          {
+            "label": "tabela de rutare"
+          },
+          {
+            "label": "default next-hop"
+          }
+        ]
+      }
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0051",
+      "text": "Rutele originate local primesc weight 32768, deci câștigă pe routerul tău.",
+      "detail": "Rutele învățate de la vecini au weight 0, dacă nu îl schimbi cu neighbor weight sau cu un route-map.",
+      "tags": [
+        "verificare"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false,
+      "diagram": {
+        "type": "number",
+        "value": "32768",
+        "caption": "weight-ul rutelor originate local"
+      }
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0052",
+      "text": "network anunță un prefix doar dacă îl găsește exact în tabela de rutare.",
+      "detail": "Dacă ruta din tabelă dispare, prefixul e retras din BGP. De aceea se folosește o rută statică spre Null0, care nu cade.",
+      "tags": [
+        "ebgp",
+        "network"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "rută în RIB"
+          },
+          {
+            "label": "network exact"
+          },
+          {
+            "label": "tabela BGP"
+          },
+          {
+            "label": "anunț"
+          }
+        ]
+      }
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0053",
+      "text": "Un route-map are trei piese în fiecare clauză.",
+      "detail": "Fără match, clauza prinde orice. Fără set, o clauză permit doar lasă trecerea, neschimbat.",
+      "tags": [
+        "politici"
+      ],
+      "source": "Cisco IOS XE IP Routing: BGP Configuration Guide",
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "root": "route-map",
+        "items": [
+          {
+            "label": "seq și permit/deny"
+          },
+          {
+            "label": "match"
+          },
+          {
+            "label": "set"
+          }
+        ]
+      }
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0054",
+      "text": "PBR poate alege traficul după criterii pe care rutarea normală nu le vede.",
+      "detail": "Toate se pot combina în aceeași clauză, iar pachetul trebuie să le îndeplinească pe toate.",
+      "tags": [
+        "pbr"
+      ],
+      "source": "Cisco IOS XE IP Routing: Protocol-Independent Configuration Guide (PBR)",
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "root": "PBR potrivește",
+        "items": [
+          {
+            "label": "sursa"
+          },
+          {
+            "label": "protocol și port"
+          },
+          {
+            "label": "lungimea"
+          }
+        ]
+      }
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0055",
+      "text": "Rutele originate local au în show ip bgp next hop 0.0.0.0.",
+      "detail": "Rutele învățate de la un vecin eBGP au ca next hop adresa vecinului.",
+      "tags": [
+        "verificare"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "number",
+        "value": "0.0.0.0",
+        "caption": "next hop al rutelor originate local"
+      }
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0056",
+      "text": "Cu prepend de două ori spre ISP-B, drumul prin el pare cu două AS-uri mai lung.",
+      "detail": "Restul internetului compară lungimea AS_PATH. Drumul prin ISP-A pare mai scurt, deci traficul intră pe acolo.",
+      "tags": [
+        "cale",
+        "politici"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "bars",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "prin ISP-A",
+            "value": 2,
+            "display": "2 AS"
+          },
+          {
+            "label": "prin ISP-B",
+            "value": 4,
+            "display": "4 AS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0057",
+      "text": "PBR se construiește în patru pași, de la ACL la verificare.",
+      "detail": "Ordinea contează doar la depanare: întâi vezi dacă se potrivește ACL-ul, apoi dacă politica e pe interfața corectă.",
+      "tags": [
+        "pbr"
+      ],
+      "source": "Cisco IOS XE IP Routing: Protocol-Independent Configuration Guide (PBR)",
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 2,
+        "items": [
+          {
+            "label": "ACL"
+          },
+          {
+            "label": "route-map"
+          },
+          {
+            "label": "ip policy"
+          },
+          {
+            "label": "show route-map"
+          }
+        ]
+      }
+    }
+  ]
+}

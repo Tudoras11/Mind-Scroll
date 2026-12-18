@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eBGP și PBR pentru ENCOR — cursul</title>
+<style>
+*{box-sizing:border-box}
+html{background:var(--background);color:var(--on-background);font:17px/1.6 var(--font-body,system-ui,sans-serif);-webkit-text-size-adjust:100%}
+html[data-motion="full"]{scroll-behavior:smooth}
+html[data-motion="off"] *{transition:none!important;animation:none!important}
+html[data-motion="reduced"] *{transition-duration:.15s!important}
+body{margin:0;padding:0 16px 24px;overflow-x:hidden}
+main{max-width:840px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display,system-ui,sans-serif);line-height:1.25}
+h1{font-size:30px;margin:24px 0 4px;color:var(--primary)}
+h2{font-size:22px;margin:0 0 12px;color:var(--primary)}
+h3{font-size:18px;margin:20px 0 8px}
+p{margin:0 0 12px}
+.sub{font-size:15px;opacity:.8;margin:0 0 16px}
+a{color:var(--primary)}
+code,.mono{font-family:var(--font-mono,monospace);font-size:15px}
+code{background:color-mix(in srgb,var(--primary) 14%,transparent);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.card{background:var(--surface);color:var(--on-surface);border:1px solid color-mix(in srgb,var(--primary) 25%,transparent);border-radius:12px;padding:16px;margin:16px 0}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.kpi{background:var(--surface);color:var(--on-surface);border-radius:12px;padding:12px;border:1px solid color-mix(in srgb,var(--primary) 20%,transparent)}
+.kpi b{display:block;font-size:26px;color:var(--accent);font-family:var(--font-mono,monospace);line-height:1.2}
+.kpi span{font-size:14px;line-height:1.35;display:block}
+button,select,input{font:inherit;font-size:15px;color:var(--on-surface)}
+button{min-height:48px;min-width:48px;padding:0 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 55%,transparent);background:color-mix(in srgb,var(--primary) 12%,var(--surface));cursor:pointer;transition:background .2s,opacity .2s}
+button[aria-pressed="true"]{background:var(--primary);color:var(--background);border-color:var(--primary)}
+button:disabled{opacity:.4;cursor:default}
+select,input{min-height:48px;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 45%,transparent);background:var(--background);color:var(--on-background);padding:0 10px;max-width:100%}
+input[type=number]{width:84px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.toc a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:24px;background:var(--surface);color:var(--on-surface);text-decoration:none;font-size:15px;border:1px solid color-mix(in srgb,var(--primary) 30%,transparent)}
+section.ch{padding-top:28px;margin-top:12px;border-top:1px solid color-mix(in srgb,var(--on-background) 15%,transparent)}
+.num{font-family:var(--font-mono,monospace);font-size:14px;color:var(--accent);letter-spacing:.05em}
+.note{border-radius:10px;padding:12px 14px;margin:16px 0;font-size:16px}
+.note b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:2px 0}
+.retine{background:color-mix(in srgb,var(--primary) 12%,var(--surface));border-left:4px solid var(--primary);color:var(--on-surface)}
+.retine b{color:var(--primary)}
+.gresit{background:color-mix(in srgb,var(--accent) 12%,var(--surface));border-left:4px solid var(--accent);color:var(--on-surface)}
+.gresit b{color:var(--accent)}
+.legend{min-height:96px;font-size:16px;margin:8px 0}
+.legend .num{display:block}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:var(--font-mono,monospace);font-size:14px;fill:var(--on-surface)}
+.lk{stroke:color-mix(in srgb,var(--on-surface) 25%,transparent);stroke-width:2;fill:none}
+.lk.up{stroke:var(--primary)}
+.lk.down{stroke:var(--accent);stroke-dasharray:6 6}
+.lk.hot{stroke:var(--accent);stroke-width:4}
+.nb{fill:var(--surface);stroke:var(--primary);stroke-width:1.5}
+.nb.hot{stroke:var(--accent);stroke-width:2.5}
+.pk-ctl{fill:var(--primary)}
+.pk-upd{fill:var(--accent)}
+.pk-data{fill:var(--on-surface)}
+.pk-wd{fill:var(--surface);stroke:var(--accent);stroke-width:2.5}
+.arrow{fill:var(--accent)}
+.dim{opacity:.4}
+ul.rib{list-style:none;padding:0;margin:8px 0 0;font-family:var(--font-mono,monospace);font-size:14px}
+ul.rib li{padding:8px 10px;border-radius:8px;margin:4px 0;background:color-mix(in srgb,var(--on-surface) 6%,transparent)}
+ul.rib li.best{background:color-mix(in srgb,var(--primary) 22%,transparent);outline:1px solid var(--primary)}
+ul.rib li.gone{text-decoration:line-through;opacity:.6}
+.states{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.states span{font-family:var(--font-mono,monospace);font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--on-surface) 25%,transparent)}
+.states span.cur{background:var(--accent);color:var(--background);border-color:var(--accent)}
+.states span.was{border-color:var(--primary);color:var(--primary)}
+ol.log{font-family:var(--font-mono,monospace);font-size:14px;padding-left:24px;margin:8px 0}
+ol.log li{margin:6px 0}
+ol.log li:last-child{color:var(--accent)}
+.fields{display:grid;gap:6px}
+.fields button{text-align:left;font-family:var(--font-mono,monospace);font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 12px}
+.fields button small{font-size:14px;opacity:.75}
+.panel{background:color-mix(in srgb,var(--accent) 10%,var(--surface));border-radius:10px;padding:12px;margin-top:10px;font-size:16px;min-height:72px}
+.flow{display:flex;flex-direction:column;gap:4px;align-items:stretch;font-family:var(--font-mono,monospace);font-size:14px;text-align:center}
+.flow div{padding:10px;border-radius:8px;background:color-mix(in srgb,var(--on-surface) 7%,transparent)}
+.flow .pol{background:transparent;border:1px dashed var(--accent);color:var(--on-surface)}
+.flow i{font-style:normal;opacity:.6;line-height:1}
+.crit{display:grid;gap:6px}
+.cr{border-radius:10px;padding:8px 10px;background:color-mix(in srgb,var(--on-surface) 5%,transparent);transition:opacity .2s}
+.cr .h{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.cr .h em{font-style:normal;font-size:14px;opacity:.8;text-align:right}
+.cr .v{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.cr .v label{display:flex;gap:6px;align-items:center;font-size:14px}
+.cr.win{background:color-mix(in srgb,var(--accent) 20%,transparent);outline:2px solid var(--accent)}
+.cr.after{opacity:.4}
+.verdict{font-size:17px;margin-top:12px;padding:12px;border-radius:10px;background:color-mix(in srgb,var(--primary) 18%,transparent)}
+.verdict b{color:var(--accent)}
+.bar{height:14px;border-radius:7px;background:color-mix(in srgb,var(--on-surface) 12%,transparent);position:relative;overflow:hidden;margin:10px 0}
+.bar i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:transform .4s}
+.bar.prim i{background:var(--primary)}
+.marks{position:relative;height:20px;font-size:14px;font-family:var(--font-mono,monospace)}
+.marks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.tl{position:relative;margin:12px 0 0}
+.tl .axis{position:absolute;left:52px;top:0;bottom:0;width:2px;background:color-mix(in srgb,var(--primary) 50%,transparent)}
+.tl button{position:absolute;left:0;right:0;display:flex;align-items:center;gap:12px;background:transparent;border:0;padding:0;min-height:48px;text-align:left;transform:translateY(-50%)}
+.tl button b{width:44px;text-align:right;font-family:var(--font-mono,monospace);font-size:14px;color:var(--primary)}
+.tl button i{width:14px;height:14px;border-radius:50%;background:var(--primary);flex:none;margin-left:1px}
+.tl button span{font-size:15px}
+.tl button[aria-pressed="true"]{background:transparent;color:var(--accent)}
+.tl button[aria-pressed="true"] i{background:var(--accent)}
+.sticky{position:sticky;top:8px;z-index:2}
+pre{background:var(--background);color:var(--on-background);border:1px solid color-mix(in srgb,var(--primary) 30%,transparent);border-radius:10px;padding:12px;margin:8px 0 0;font-family:var(--font-mono,monospace);font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.cfg h3{margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.map{display:grid;gap:8px}
+.map a{display:block;padding:12px;border-radius:10px;background:var(--surface);color:var(--on-surface);text-decoration:none;border:1px solid color-mix(in srgb,var(--primary) 25%,transparent)}
+.map a b{color:var(--primary);display:block}
+.map a span{font-size:15px}
+.map .link{font-size:14px;text-align:center;color:var(--accent);font-family:var(--font-mono,monospace)}
+#quiz{width:100%;min-height:56px;font-size:18px;background:var(--accent);color:var(--background);border-color:var(--accent);margin:16px 0}
+ol.src li{margin:0;overflow-wrap:anywhere}
+ol.src a{display:block;min-height:48px;padding:12px 0}
+@media (min-width:600px){.kpis{grid-template-columns:repeat(4,1fr)}.map{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>eBGP și PBR pentru ENCOR</h1>
+<p class="sub">CCNP ENCOR 350-401, obiectivele 3.2.c și 3.2.d: un router de margine, doi furnizori și o politică pentru oaspeți.</p>
+<p>BGP pe internet e un subiect uriaș, iar topicul „BGP” din Inginerie networking îl explică pe larg. ENCOR cere ceva mai precis: să configurezi și să verifici o sesiune eBGP între vecini conectați direct, să citești outputurile și să influențezi alegerea căii. Lângă el stă policy-based routing, felul în care ocolești tabela de rutare pentru un anumit trafic. La final vei ști de ce <code>network</code> nu anunță nimic, ce înseamnă fiecare coloană din <code>show ip bgp</code>, cu ce unelte alegi ieșirea și intrarea și de ce un pachet care nu se potrivește cu politica PBR nu e aruncat.</p>
+<div class="kpis">
+ <div class="kpi"><b>2 linii</b><span>configurația minimă: router bgp și neighbor remote-as</span></div>
+ <div class="kpi"><b>32768</b><span>weight-ul rutelor originate local</span></div>
+ <div class="kpi"><b>ieșire ≠ intrare</b><span>LOCAL_PREF pentru una, prepend pentru cealaltă</span></div>
+ <div class="kpi"><b>ip policy</b><span>PBR pe interfața pe care intră traficul</span></div>
+</div>
+</header>
+
+<div class="card" id="hero">
+ <div class="num" id="hero-num">Pasul 1 din 6</div>
+ <svg id="hero-svg" height="300" role="img" aria-label="Routerul R1 al Fabricii legat la doi furnizori: sesiuni eBGP, anunțul prefixului, alegerea ieșirii și a intrării, apoi PBR pentru oaspeți"></svg>
+ <div class="legend" id="hero-leg" aria-live="polite"></div>
+ <div class="mono" style="font-size:14px">Pe R1:</div>
+ <ul class="rib" id="hero-rib"></ul>
+ <div class="row">
+  <button id="hero-play" type="button">Pauză</button>
+  <button id="hero-next" type="button">Pas următor</button>
+  <button id="hero-restart" type="button">De la capăt</button>
+ </div>
+</div>
+
+<nav class="toc" aria-label="Cuprins">
+ <a href="#c1">1 · Obiectivele</a><a href="#c2">2 · Sesiunea</a><a href="#c3">3 · network</a><a href="#c4">4 · show ip bgp</a><a href="#c5">5 · Alegerea căii</a><a href="#c6">6 · Ieșire și intrare</a><a href="#c7">7 · Route-map și prefix-list</a><a href="#c8">8 · Depanare</a><a href="#c9">9 · eBGP pentru IPv6</a><a href="#c10">10 · PBR</a><a href="#c11">11 · PBR în practică</a><a href="#c12">Configurare</a><a href="#c13">Recapitulare</a>
+</nav>
+
+<section class="ch" id="c1">
+<div class="num">CAPITOLUL 1 · OBIECTIVELE 3.2.C ȘI 3.2.D</div>
+<h2>La ENCOR, BGP înseamnă o singură sesiune eBGP pe care trebuie s-o faci să meargă și s-o controlezi</h2>
+<p>3.2.c: configurezi și verifici <b>eBGP între vecini conectați direct</b>, cu accent pe relația de vecinătate și pe alegerea căii. 3.2.d: <b>descrii policy-based routing</b>. Fără iBGP la scară, fără route reflectors, fără securitatea internetului. Pentru ele, citește topicul „BGP”.</p>
+<h3>Firma care ne însoțește</h3>
+<div class="card" id="cast">
+ <ul class="rib">
+  <li><b>Fabrica</b>, AS 64496, cu blocul public 198.51.100.0/24. Routerul de margine e R1.</li>
+  <li><b>ISP-A</b>, AS 64497, furnizorul principal. Legătura: 192.0.2.0/30, R1 .1, ISP-A .2.</li>
+  <li><b>ISP-B</b>, AS 64498, furnizorul ieftin. Legătura: 203.0.113.0/30, R1 .2, ISP-B .1.</li>
+  <li>În interior: VLAN-ul Birouri (10.0.10.0/24) și VLAN-ul Oaspeți (10.0.20.0/24).</li>
+ </ul>
+</div>
+<p>Cerințele firmei, pe care le rezolvăm pe rând: ieșirea normală prin ISP-A, intrarea tot prin ISP-A, iar oaspeții separat, prin ISP-B.</p>
+<div class="note retine" data-fact-ids="encor-pbr-ebgp-f-0001"><b>Reține</b><ul>
+ <li>3.2.c: eBGP între vecini direcți, vecinătate și alegerea căii. 3.2.d: PBR.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c2">
+<div class="num">CAPITOLUL 2</div>
+<h2>Două linii pornesc o sesiune eBGP, iar show ip bgp summary îți spune dacă a pornit</h2>
+<p>Configurația minimă: <code>router bgp 64496</code> și <code>neighbor 192.0.2.2 remote-as 64497</code>. Cisco deduce tipul sesiunii din remote-as: alt AS înseamnă eBGP. Între vecini conectați direct, sesiunea se face pe adresele interfețelor, iar fiecare capăt trebuie să aibă configurată exact adresa celuilalt.</p>
+<p>Implicit, IOS activează familia IPv4 unicast pentru fiecare vecin. Dacă cineva a scris <code>no bgp default ipv4-unicast</code>, fiecare vecin trebuie activat cu <code>neighbor X activate</code> sub <code>address-family ipv4</code>.</p>
+<p>Prima comandă de verificare e <code>show ip bgp summary</code>. Coloana <b>State/PfxRcd</b> conține fie un număr (sesiunea e Established, iar numărul e câte prefixe ai primit), fie un cuvânt (sesiunea nu e sus). Alege o situație pe legătura spre ISP-A.</p>
+<div class="card" id="ses">
+ <div class="row" role="group" aria-label="Situație">
+  <button type="button" data-s="ok" aria-pressed="true">Sănătos</button>
+  <button type="button" data-s="as" aria-pressed="false">AS greșit</button>
+  <button type="button" data-s="act" aria-pressed="false">Blocat în Active</button>
+  <button type="button" data-s="md5" aria-pressed="false">Parolă</button>
+  <button type="button" data-s="adm" aria-pressed="false">Shutdown</button>
+  <button type="button" data-s="pfx" aria-pressed="false">maximum-prefix</button>
+ </div>
+ <pre id="ses-out"></pre>
+ <div class="panel" id="ses-diag" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="encor-pbr-ebgp-f-0002 encor-pbr-ebgp-f-0003 encor-pbr-ebgp-f-0007 encor-pbr-ebgp-f-0008 encor-pbr-ebgp-f-0009 encor-pbr-ebgp-f-0010 encor-pbr-ebgp-f-0011 encor-pbr-ebgp-f-0012"><b>Reține</b><ul>
+ <li>remote-as diferit = eBGP; adresa din neighbor trebuie să fie exact a vecinului.</li>
+ <li>State/PfxRcd: număr = Established; cuvânt = jos.</li>
+ <li>2/2 = AS greșit; Active = TCP nu se deschide; BADAUTH = parolă.</li>
+ <li>Idle (Admin) = shutdown; Idle (PfxCt) = maximum-prefix.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c3">
+<div class="num">CAPITOLUL 3</div>
+<h2>network nu activează nimic: doar copiază în BGP un prefix care există deja, exact, în tabela de rutare</h2>
+<p>În OSPF și EIGRP, <code>network</code> pornește protocolul pe interfețe. În BGP face cu totul altceva: alege un prefix din tabela de rutare și îl pune în tabela BGP. Condiția e strictă: <b>același prefix, aceeași mască</b>, din orice sursă (conectat, static, OSPF). Fără <code>mask</code>, se presupune masca clasială.</p>
+<p>Fabrica vrea să anunțe 198.51.100.0/24, dar în interior blocul e împărțit în două /25. Alege ce există în tabela de rutare a lui R1 și ce scrii în BGP.</p>
+<div class="card" id="net">
+ <label class="row" style="font-size:15px"><input type="checkbox" id="net-25" checked style="min-height:24px;width:24px"> 198.51.100.0/25 și 198.51.100.128/25, conectate</label>
+ <label class="row" style="font-size:15px"><input type="checkbox" id="net-null" style="min-height:24px;width:24px"> ip route 198.51.100.0 255.255.255.0 Null0</label>
+ <div class="row"><label class="mono" style="font-size:14px" for="net-cmd">în BGP</label><select id="net-cmd"><option value="24">network 198.51.100.0 mask 255.255.255.0</option><option value="25">network 198.51.100.0 mask 255.255.255.128</option><option value="c">network 198.51.100.0</option></select></div>
+ <div class="verdict" id="net-out" aria-live="polite"></div>
+</div>
+<p>Ruta statică spre <b>Null0</b> e trucul obișnuit: nu cade niciodată, deci prefixul rămâne anunțat stabil. Iar dacă un pachet vine spre o parte nefolosită din bloc, Null0 îl aruncă în loc să-l trimită înapoi spre ISP.</p>
+<p>Un prefix intrat cu <code>network</code> are ORIGIN <b>i</b>. Unul intrat prin <code>redistribute</code> are <b>?</b>, care pierde la egalitate. Pentru blocuri mai mari, <code>aggregate-address … summary-only</code> anunță agregatul și suprimă componentele.</p>
+<div class="note retine" data-fact-ids="encor-pbr-ebgp-f-0004 encor-pbr-ebgp-f-0005 encor-pbr-ebgp-f-0006 encor-pbr-ebgp-f-0020 encor-pbr-ebgp-f-0052"><b>Reține</b><ul>
+ <li>network = potrivire exactă cu tabela de rutare.</li>
+ <li>Fără mask: masca clasială.</li>
+ <li>Statică spre Null0 pentru blocul anunțat.</li>
+ <li>network → ORIGIN i; redistribute → ?.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să scrii <code>network</code> pentru subnetul legăturii cu ISP-ul, ca în OSPF. Nu e nevoie: sesiunea merge pe adresele conectate, iar <code>network</code> e doar pentru ce vrei să anunți.</div>
+</section>
+
+<section class="ch" id="c4">
+<div class="num">CAPITOLUL 4</div>
+<h2>show ip bgp are un cod pentru fiecare întrebare: e validă, e cea mai bună, de unde vine</h2>
+<pre id="bgp-tab">R1# show ip bgp
+     Network          Next Hop       Metric LocPrf Weight Path
+ *&gt;  0.0.0.0          192.0.2.2           0    150      0 64497 i
+ *                    203.0.113.1         0             0 64498 i
+ *&gt;  198.51.100.0/24  0.0.0.0             0         32768 i
+ r&gt;  10.99.0.0/16     192.0.2.2           0    150      0 64497 i</pre>
+<p>Atinge un element ca să vezi ce înseamnă.</p>
+<div class="card" id="col">
+ <div class="fields">
+  <button type="button" data-f="star" aria-pressed="true">* <small>validă</small></button>
+  <button type="button" data-f="best">&gt; <small>cea mai bună</small></button>
+  <button type="button" data-f="r">r <small>RIB-failure</small></button>
+  <button type="button" data-f="nh">Next Hop 0.0.0.0 <small>originat local</small></button>
+  <button type="button" data-f="w">Weight 32768 <small>local</small></button>
+  <button type="button" data-f="lp">LocPrf 150 <small>politică</small></button>
+  <button type="button" data-f="path">Path 64497 i <small>AS_PATH + origine</small></button>
+ </div>
+ <div class="panel" id="col-out" aria-live="polite"></div>
+</div>
+<p>Trei comenzi completează imaginea pentru un vecin: <code>advertised-routes</code> (ce trimiți), <code>received-routes</code> (ce ai primit, înainte de filtre, cu <code>soft-reconfiguration inbound</code>) și <code>routes</code> (ce ai acceptat). Diferența dintre ultimele două e efectul exact al politicii tale de intrare.</p>
+<div class="note retine" data-fact-ids="encor-pbr-ebgp-f-0014 encor-pbr-ebgp-f-0015 encor-pbr-ebgp-f-0016 encor-pbr-ebgp-f-0017 encor-pbr-ebgp-f-0051 encor-pbr-ebgp-f-0055"><b>Reține</b><ul>
+ <li>* validă, &gt; cea mai bună, r RIB-failure, s suprimată.</li>
+ <li>Next hop 0.0.0.0 și weight 32768 = originat local.</li>
+ <li>advertised / received / routes pentru fiecare vecin.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c5">
+<div class="num">CAPITOLUL 5</div>
+<h2>Când două rute duc la același prefix, Cisco le compară pe criterii în ordine, iar primul diferit decide</h2>
+<p>R1 primește 0.0.0.0/0 de la ambii furnizori. Care intră în tabela de rutare? Ordinea Cisco începe cu „We Love Oranges AS Oranges Mean Pure Refreshment”: <b>W</b>eight, <b>L</b>OCAL_PREF, <b>O</b>riginat local, <b>AS</b>_PATH, <b>O</b>RIGIN, <b>M</b>ED, <b>P</b>aths (eBGP înaintea iBGP), apoi, între rute eBGP, cea mai veche și <b>R</b>outer ID-ul. Schimbă atributele și urmărește decizia.</p>
+<div class="card" id="bp">
+ <div id="bp-rows"></div>
+ <div class="crit" id="bp-crit"></div>
+ <div class="verdict" id="bp-out" aria-live="polite"></div>
+</div>
+<p>Dacă vrei să folosești ambii furnizori deodată, <code>maximum-paths 2</code> face load balancing, dar doar pentru rute egale la toți pașii, inclusiv cu AS_PATH identic. Cu doi furnizori diferiți ai nevoie și de <code>bgp bestpath as-path multipath-relax</code>.</p>
+<div class="note retine" data-fact-ids="encor-pbr-ebgp-f-0022 encor-pbr-ebgp-f-0023 encor-pbr-ebgp-f-0033 encor-pbr-ebgp-f-0048"><b>Reține</b><ul>
+ <li>Weight, LOCAL_PREF, local, AS_PATH, ORIGIN, MED, eBGP &gt; iBGP, cea mai veche, router ID.</li>
+ <li>maximum-paths cere rute egale; multipath-relax pentru AS_PATH-uri diferite.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c6">
+<div class="num">CAPITOLUL 6</div>
+<h2>Ieșirea o hotărăști tu, pe rutele primite; intrarea doar o sugerezi, pe rutele trimise</h2>
+<p>Asta e cea mai importantă idee a capitolului și o întrebare sigură la examen. <b>Traficul care pleacă</b> urmează rutele pe care le-ai <i>primit</i>, deci îl controlezi cu politici de intrare: Weight sau LOCAL_PREF. <b>Traficul care vine</b> urmează rutele pe care le-ai <i>trimis</i>, deci îl influențezi cu politici de ieșire: AS_PATH prepend sau MED. Decizia finală e a altor AS-uri.</p>
+<div class="card" id="inf">
+ <div class="row" role="group" aria-label="Unealtă">
+  <button type="button" data-s="w" aria-pressed="true">Weight</button>
+  <button type="button" data-s="lp" aria-pressed="false">LOCAL_PREF</button>
+  <button type="button" data-s="pp" aria-pressed="false">Prepend</button>
+  <button type="button" data-s="med" aria-pressed="false">MED</button>
+ </div>
+ <pre id="inf-out"></pre>
+ <div class="panel" id="inf-diag" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="encor-pbr-ebgp-f-0024 encor-pbr-ebgp-f-0025 encor-pbr-ebgp-f-0026 encor-pbr-ebgp-f-0027 encor-pbr-ebgp-f-0028 encor-pbr-ebgp-f-0049 encor-pbr-ebgp-f-0056"><b>Reține</b><ul>
+ <li>Ieșire: Weight (un router) sau LOCAL_PREF (tot AS-ul), pe intrarea rutelor.</li>
+ <li>Intrare: prepend cu propriul AS sau MED, pe ieșirea rutelor.</li>
+ <li>MED e doar o sugestie, pentru același AS vecin.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să pui LOCAL_PREF ca să schimbi pe unde <i>intră</i> traficul. LOCAL_PREF nu iese niciodată din AS-ul tău, deci furnizorii nici nu-l văd.</div>
+</section>
+
+<section class="ch" id="c7">
+<div class="num">CAPITOLUL 7</div>
+<h2>Route-map-ul spune ce faci, prefix-list-ul spune cu ce rute</h2>
+<p>Un <b>route-map</b> are clauze numerotate, fiecare <code>permit</code> sau <code>deny</code>, cu <code>match</code> (ce rute) și <code>set</code> (ce schimbi). Prima clauză potrivită câștigă, iar la final există un <b>deny implicit</b>. O clauză fără <code>match</code> se potrivește cu orice.</p>
+<p>Un <b>prefix-list</b> potrivește prefix și lungime. Fără <code>ge</code> sau <code>le</code>, potrivirea e exactă. <code>le 24</code> acceptă lungimi până la 24, <code>ge 24</code> de la 24 în sus. Încearcă.</p>
+<div class="card" id="pl">
+ <div class="row"><label class="mono" style="font-size:14px" for="pl-list">prefix-list</label><select id="pl-list">
+  <option value="a">permit 10.1.0.0/16</option>
+  <option value="b">permit 10.1.0.0/16 le 24</option>
+  <option value="c">permit 10.0.0.0/8 ge 24 le 24</option>
+  <option value="d">deny 10.1.9.0/24, apoi permit 0.0.0.0/0 le 32</option>
+ </select></div>
+ <div class="row"><label class="mono" style="font-size:14px" for="pl-in">prefix testat</label><input id="pl-in" value="10.1.5.0/24" aria-label="Prefixul testat" style="width:170px"><button type="button" id="pl-go">Verifică</button></div>
+ <div class="row"><button type="button" data-p="10.1.0.0/16">10.1.0.0/16</button><button type="button" data-p="10.1.5.0/24">10.1.5.0/24</button><button type="button" data-p="10.1.9.0/24">10.1.9.0/24</button><button type="button" data-p="10.1.5.128/25">10.1.5.128/25</button></div>
+ <div class="verdict" id="pl-out" aria-live="polite"></div>
+</div>
+<p>Capcana clasică: un route-map de intrare cu o singură clauză <code>permit 10</code>, cu match pe un prefix-list. Rutele potrivite primesc setarea, iar toate celelalte dispar în deny-ul implicit. Soluția e o clauză finală <code>permit 20</code>, fără match. După orice schimbare de politică: <code>clear ip bgp X soft in</code> (sau <code>out</code>), fără să închizi sesiunea.</p>
+<div class="note retine" data-fact-ids="encor-pbr-ebgp-f-0018 encor-pbr-ebgp-f-0029 encor-pbr-ebgp-f-0030 encor-pbr-ebgp-f-0031 encor-pbr-ebgp-f-0032 encor-pbr-ebgp-f-0053"><b>Reține</b><ul>
+ <li>Route-map: seq, permit/deny, match, set; deny implicit.</li>
+ <li>Prefix-list fără ge/le = exact; lungime &lt; ge ≤ le ≤ 32.</li>
+ <li>Clauza finală permit fără match lasă restul să treacă.</li>
+ <li>clear ip bgp X soft in/out aplică politica fără reset.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c8">
+<div class="num">CAPITOLUL 8</div>
+<h2>Când sesiunea e sus, dar rutele lipsesc, cauza e aproape mereu o politică sau un network</h2>
+<p>Lista scurtă, pentru „Established, dar 0 prefixe”: vecinul nu anunță nimic, pentru că <code>network</code> nu are potrivire exactă; familia nu e activată; un filtru de ieșire la el sau de intrare la tine oprește totul. Iar dacă ruta e în tabela BGP, dar nu în tabela de rutare, caută <b>r</b>: o rută cu AD mai mic a câștigat.</p>
+<div class="card" id="dbg">
+ <p style="margin-top:0"><b>Situația.</b> După ce aplici <code>neighbor 192.0.2.2 route-map ISP-A-IN in</code>, PfxRcd scade de la 812 la 1. Route-map-ul are o singură clauză: <code>permit 10</code>, <code>match ip address prefix-list DEFAULT</code>, <code>set local-preference 150</code>. Ce s-a întâmplat?</p>
+ <div class="row">
+  <button type="button" data-x="Nu. Sesiunea e sus și primește în continuare; problema e ce accepți.">ISP-A a retras rutele</button>
+  <button type="button" data-ok="1" data-x="Corect. Doar ruta implicită se potrivește cu clauza 10; celelalte 811 cad în deny-ul implicit. Adaugă route-map ISP-A-IN permit 20, fără match.">Deny-ul implicit al route-map-ului</button>
+  <button type="button" data-x="Nu. LOCAL_PREF schimbă preferința, nu numărul de rute acceptate.">LOCAL_PREF 150 a ascuns rutele</button>
+  <button type="button" data-x="Nu. Fără soft in, politica nu s-ar fi aplicat deloc; aici s-a aplicat, prea strict.">Lipsește clear ip bgp soft</button>
+ </div>
+ <div class="panel" id="dbg-out" aria-live="polite">Alege un răspuns.</div>
+</div>
+<p>Pentru ISP-uri există și reversul: <code>neighbor X default-originate</code> trimite clientului o rută implicită chiar fără să existe una în tabela ISP-ului. Combinat cu un filtru de ieșire, clientul primește doar atât.</p>
+<div class="note retine" data-fact-ids="encor-pbr-ebgp-f-0013 encor-pbr-ebgp-f-0016 encor-pbr-ebgp-f-0019 encor-pbr-ebgp-f-0030"><b>Reține</b><ul>
+ <li>0 prefixe: network, activate sau filtre.</li>
+ <li>r: ruta BGP pierde în fața unui AD mai mic.</li>
+ <li>default-originate dă o rută implicită vecinului.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c9">
+<div class="num">CAPITOLUL 9</div>
+<h2>eBGP pentru IPv6 e același proces, cu o familie în plus</h2>
+<p>Fabrica primește de la ISP-A și blocul 2001:db8:64::/48. Procesul BGP e același; vecinul IPv6 se declară cu <code>remote-as</code> și se activează în <code>address-family ipv6 unicast</code>, unde stă și <code>network</code>-ul pentru prefixul IPv6, cu aceeași regulă a potrivirii exacte.</p>
+<pre id="cfg6">router bgp 64496
+ neighbor 2001:db8:ffff::2 remote-as 64497
+ address-family ipv4 unicast
+  no neighbor 2001:db8:ffff::2 activate
+ exit-address-family
+ address-family ipv6 unicast
+  neighbor 2001:db8:ffff::2 activate
+  network 2001:db8:64::/48
+ exit-address-family
+!
+ipv6 route 2001:db8:64::/48 Null0</pre>
+<p>Prefixele IPv6 pot călători și peste o sesiune IPv4, datorită MP-BGP, dar atunci next hop-ul IPv6 trebuie fixat cu un route-map. În practică se face o sesiune IPv6 separată, ca mai sus. Verifici cu <code>show bgp ipv6 unicast summary</code>.</p>
+<div class="note retine" data-fact-ids="encor-pbr-ebgp-f-0021"><b>Reține</b><ul>
+ <li>Vecin IPv6: remote-as, apoi activate în address-family ipv6.</li>
+ <li>Același network cu potrivire exactă; statică spre Null0.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c10">
+<div class="num">CAPITOLUL 10</div>
+<h2>PBR alege drumul după cine trimite, nu doar după unde merge pachetul</h2>
+<p>Rutarea normală se uită doar la destinație. Fabrica vrea ca oaspeții să iasă prin ISP-B, iar angajații prin ISP-A, spre aceleași destinații. Tabela de rutare nu poate face asta; <b>policy-based routing</b> poate. Un route-map alege traficul (<code>match ip address</code>, <code>match length</code>) și îi dă un drum (<code>set ip next-hop</code>). Se aplică pe interfața pe care <b>intră</b> traficul: <code>ip policy route-map OASPETI</code>.</p>
+<p>Ordinea de decizie pentru un pachet ales de politică: întâi <code>set ip next-hop</code>, apoi tabela de rutare, apoi <code>set ip default next-hop</code>. Ruta implicită nu contează ca rută explicită. Încearcă.</p>
+<div class="card" id="pbr">
+ <div class="row" role="group" aria-label="Politica">
+  <button type="button" data-k="none" aria-pressed="false">Fără politică</button>
+  <button type="button" data-k="nh" aria-pressed="true">set ip next-hop ISP-B</button>
+  <button type="button" data-k="dnh" aria-pressed="false">set ip default next-hop ISP-B</button>
+ </div>
+ <div class="row" role="group" aria-label="Pachetul">
+  <button type="button" data-d="gi" aria-pressed="true">Oaspete → internet</button>
+  <button type="button" data-d="gl" aria-pressed="false">Oaspete → server intern</button>
+  <button type="button" data-d="oi" aria-pressed="false">Birou → internet</button>
+ </div>
+ <div class="verdict" id="pbr-out" aria-live="polite"></div>
+</div>
+<p>Două lucruri surprind des. În PBR, un pachet care nu se potrivește cu nicio clauză permit e <b>rutat normal</b>, nu aruncat; același route-map ar fi filtrat ruta în BGP. Iar ACL-ul din <code>match</code> doar alege: deny înseamnă „nu intră în politică”.</p>
+<div class="note retine" data-fact-ids="encor-pbr-ebgp-f-0034 encor-pbr-ebgp-f-0035 encor-pbr-ebgp-f-0037 encor-pbr-ebgp-f-0038 encor-pbr-ebgp-f-0039 encor-pbr-ebgp-f-0045 encor-pbr-ebgp-f-0050 encor-pbr-ebgp-f-0054"><b>Reține</b><ul>
+ <li>ip policy route-map pe interfața de intrare.</li>
+ <li>next-hop → tabelă → default next-hop.</li>
+ <li>Fără potrivire = rutare normală; ACL-ul nu filtrează.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să folosești <code>set ip default next-hop</code> și să te miri că nu are efect: dacă tabela are o rută explicită spre destinație, politica nu intervine.</div>
+</section>
+
+<section class="ch" id="c11">
+<div class="num">CAPITOLUL 11</div>
+<h2>O politică PBR se verifică prin contoare, nu prin tabela de rutare</h2>
+<p>PBR nu schimbă tabela de rutare. <code>show ip route</code> arată drumul normal, iar oaspeții merg altundeva. Adevărul îl spun <code>show route-map</code> (contoare pe clauză), <code>show ip policy</code> (interfețele) și un traceroute de la client. Alege o situație.</p>
+<div class="card" id="pv">
+ <div class="row" role="group" aria-label="Situație">
+  <button type="button" data-s="ok" aria-pressed="true">Merge</button>
+  <button type="button" data-s="if" aria-pressed="false">Contor 0</button>
+  <button type="button" data-s="down" aria-pressed="false">ISP-B căzut</button>
+  <button type="button" data-s="loc" aria-pressed="false">Ping de pe R1</button>
+ </div>
+ <pre id="pv-out"></pre>
+ <div class="panel" id="pv-diag" aria-live="polite"></div>
+</div>
+<p>Alte detalii: <code>set interface</code> merge doar pe legături punct la punct, iar pe Ethernet se folosește <code>set ip next-hop</code>. Pentru IPv6, politica e separată: <code>ipv6 policy route-map</code>, cu <code>match ipv6 address</code> și <code>set ipv6 next-hop</code>. Pe platformele moderne PBR rulează în hardware, prin CEF.</p>
+<div class="note retine" data-fact-ids="encor-pbr-ebgp-f-0036 encor-pbr-ebgp-f-0040 encor-pbr-ebgp-f-0041 encor-pbr-ebgp-f-0042 encor-pbr-ebgp-f-0043 encor-pbr-ebgp-f-0044 encor-pbr-ebgp-f-0046 encor-pbr-ebgp-f-0047 encor-pbr-ebgp-f-0057"><b>Reține</b><ul>
+ <li>show route-map: contoare; show ip policy: interfețe.</li>
+ <li>Next hop-ul trebuie conectat; verify-availability + track pentru căderi mai departe.</li>
+ <li>ip local policy pentru traficul routerului.</li>
+ <li>set interface doar pe punct la punct.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c12">
+<div class="num">CONFIGURARE</div>
+<h2>R1, de la sesiune la politica pentru oaspeți</h2>
+<p>Configurația leagă toate capitolele: sesiunile, anunțul, ieșirea prin ISP-A, intrarea prin ISP-A și oaspeții prin ISP-B, cu verificarea disponibilității.</p>
+<div class="card cfg">
+ <h3>BGP <button type="button" class="copy" data-c="cfg-bgp">Copiază</button></h3>
+<pre id="cfg-bgp">ip route 198.51.100.0 255.255.255.0 Null0
+!
+ip prefix-list DEFAULT seq 5 permit 0.0.0.0/0
+ip prefix-list FABRICA seq 5 permit 198.51.100.0/24
+!
+route-map ISP-A-IN permit 10
+ match ip address prefix-list DEFAULT
+ set local-preference 150
+route-map ISP-A-IN permit 20
+!
+route-map ISP-B-OUT permit 10
+ match ip address prefix-list FABRICA
+ set as-path prepend 64496 64496
+!
+route-map DOAR-FABRICA permit 10
+ match ip address prefix-list FABRICA
+!
+router bgp 64496
+ bgp router-id 198.51.100.1
+ neighbor 192.0.2.2 remote-as 64497
+ neighbor 192.0.2.2 password Fabrica-ISP-A
+ neighbor 203.0.113.1 remote-as 64498
+ address-family ipv4 unicast
+  network 198.51.100.0 mask 255.255.255.0
+  neighbor 192.0.2.2 route-map ISP-A-IN in
+  neighbor 192.0.2.2 route-map DOAR-FABRICA out
+  neighbor 203.0.113.1 route-map ISP-B-OUT out
+  neighbor 203.0.113.1 maximum-prefix 1000</pre>
+ <h3>PBR pentru oaspeți <button type="button" class="copy" data-c="cfg-pbr">Copiază</button></h3>
+<pre id="cfg-pbr">ip sla 1
+ icmp-echo 203.0.113.1 source-interface GigabitEthernet0/0/1
+ frequency 5
+ip sla schedule 1 life forever start-time now
+track 1 ip sla 1 reachability
+!
+ip access-list extended OASPETI
+ deny   ip 10.0.20.0 0.0.0.255 10.0.0.0 0.255.255.255
+ permit ip 10.0.20.0 0.0.0.255 any
+!
+route-map OASPETI permit 10
+ match ip address OASPETI
+ set ip next-hop verify-availability 203.0.113.1 10 track 1
+!
+interface GigabitEthernet0/0/2.20
+ description VLAN Oaspeți
+ ip policy route-map OASPETI</pre>
+ <h3>Verificare <button type="button" class="copy" data-c="cfg-v">Copiază</button></h3>
+<pre id="cfg-v">show ip bgp summary
+show ip bgp
+show ip bgp neighbors 192.0.2.2 advertised-routes
+show ip bgp neighbors 192.0.2.2 routes
+show ip bgp rib-failure
+show route-map OASPETI
+show ip policy
+show track 1</pre>
+</div>
+<p>Observă linia <code>deny</code> din ACL-ul OASPETI: traficul oaspeților spre rețelele interne nu intră în politică, deci e rutat normal. ACL-ul nu blochează nimic.</p>
+</section>
+
+<section class="ch" id="c13">
+<div class="num">RECAPITULARE</div>
+<h2>Cum se leagă totul</h2>
+<p>Fiecare capitol răspunde la o întrebare ridicată de cel dinainte.</p>
+<div class="map">
+ <a href="#c2"><b>Sesiunea</b><span>remote-as, adrese exacte; State/PfxRcd.</span></a>
+ <div class="link">↓ ce anunț?</div>
+ <a href="#c3"><b>network</b><span>Potrivire exactă; statică spre Null0.</span></a>
+ <div class="link">↓ ce văd?</div>
+ <a href="#c4"><b>show ip bgp</b><span>*, &gt;, r; 0.0.0.0 și 32768.</span></a>
+ <div class="link">↓ care rută câștigă?</div>
+ <a href="#c5"><b>Alegerea căii</b><span>W, LP, local, AS_PATH, ORIGIN, MED…</span></a>
+ <div class="link">↓ cum o schimb?</div>
+ <a href="#c6"><b>Ieșire și intrare</b><span>LP pe rutele primite; prepend pe cele trimise.</span></a>
+ <div class="link">↓ cu ce unelte?</div>
+ <a href="#c7"><b>Route-map și prefix-list</b><span>Deny implicit; ge și le.</span></a>
+ <div class="link">↓ și dacă lipsesc rute?</div>
+ <a href="#c8"><b>Depanare</b><span>network, activate, filtre, RIB-failure.</span></a>
+ <div class="link">↓ și oaspeții?</div>
+ <a href="#c10"><b>PBR</b><span>ip policy pe intrare; next-hop → tabelă → default.</span></a>
+ <div class="link">↓ cum știu că merge?</div>
+ <a href="#c11"><b>PBR în practică</b><span>Contoare, verify-availability, local policy.</span></a>
+</div>
+<p style="margin-top:16px">Firul firmei: R1 anunță 198.51.100.0/24 la ambii furnizori, iese prin ISP-A cu LOCAL_PREF 150, atrage traficul de intrare tot prin ISP-A făcând drumul prin ISP-B mai lung și trimite oaspeții prin ISP-B cu PBR, cât timp IP SLA vede ISP-B viu.</p>
+</section>
+
+<footer>
+<button type="button" id="quiz" hidden>Exersează în Quiz</button>
+<h3>Surse</h3>
+<ol class="src">
+ <li><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf">Cisco – 350-401 ENCOR v1.2, exam topics</a></li>
+ <li><a href="https://www.rfc-editor.org/rfc/rfc4271">RFC 4271 – A Border Gateway Protocol 4 (BGP-4)</a></li>
+ <li><a href="https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html">Cisco – BGP Best Path Selection Algorithm</a></li>
+</ol>
+</footer>
+</main>
+<script>
+{
+const D = document, R = D.documentElement;
+const $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
+const motion = () => R.getAttribute('data-motion') || 'full';
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = D.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const label = (parent, x, y, s, attrs = {}) => { const t = el('text', { x, y, 'text-anchor': 'middle', 'dominant-baseline': 'middle', ...attrs }, parent); t.textContent = s; return t; };
+const press = (btns, on) => btns.forEach(b => b.setAttribute('aria-pressed', String(b === on)));
+const onResize = (node, fn) => { let w = 0; new ResizeObserver(() => { const nw = node.clientWidth; if (nw && nw !== w) { w = nw; fn(nw); } }).observe(node); };
+/* un grup de butoane cu aria-pressed: la clic apelează fn(valoare) */
+const toggle = (sel, key, fn) => { const bs = $$(sel); bs.forEach(b => b.addEventListener('click', () => { press(bs, b); fn(b.dataset[key]); })); const on = bs.find(b => b.getAttribute('aria-pressed') === 'true') || bs[0]; press(bs, on); fn(on.dataset[key]); };
+/* situații cu output de show și diagnostic */
+const scen = (id, S) => { const out = $('#' + id + '-out'), diag = $('#' + id + '-diag'); toggle('#' + id + ' [data-s]', 's', k => { out.textContent = S[k][0]; diag.innerHTML = S[k][1]; }); };
+const tester = id => { const out = $('#' + id + '-out'), bs = $$('#' + id + ' [data-x]'); bs.forEach(b => b.addEventListener('click', () => { press(bs, b); out.innerHTML = (b.dataset.ok !== undefined ? '<b>✓</b> ' : '<b>✗</b> ') + b.dataset.x; })); };
+
+/* ---------- puntea cu aplicația ---------- */
+const bridge = window.MindScroll;
+const chs = $$('section.ch');
+if (bridge) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) bridge.chapter(chs.indexOf(e.target), chs.length); }), { rootMargin: '-45% 0px -50% 0px' });
+  chs.forEach(c => io.observe(c));
+  const q = $('#quiz'); q.hidden = false; q.addEventListener('click', () => bridge.openQuiz());
+}
+
+/* ---------- animația principală ---------- */
+{
+  const box = $('#hero'), svg = $('#hero-svg'), leg = $('#hero-leg'), rib = $('#hero-rib'), num = $('#hero-num');
+  const bPlay = $('#hero-play'), bNext = $('#hero-next'), bRe = $('#hero-restart');
+  const N = { bir: [.11, .22, 'Birouri', ''], oas: [.11, .78, 'Oaspeți', ''], r1: [.38, .5, 'R1', 'AS 64496'], a: [.68, .2, 'ISP-A', 'AS 64497'], b: [.68, .8, 'ISP-B', 'AS 64498'], net: [.91, .5, 'Internet', ''] };
+  const LK = [['bir', 'r1'], ['oas', 'r1'], ['r1', 'a'], ['r1', 'b'], ['a', 'net'], ['b', 'net']];
+  const ses = [0, .5].flatMap(o => [{ p: ['r1', 'a'], k: 'ctl', r: 1, o }, { p: ['a', 'r1'], k: 'ctl', r: 1, o: o + .25 }, { p: ['r1', 'b'], k: 'ctl', r: 1, o }, { p: ['b', 'r1'], k: 'ctl', r: 1, o: o + .25 }]);
+  const data = (path, o0 = 0) => [0, .33, .66].map(o => ({ p: path, k: 'data', r: 1, o: o + o0 }));
+  const S = [
+    { t: 'Sesiunile. R1 deschide TCP 179 spre ISP-A și spre ISP-B, pe adresele interfețelor. OPEN, KEEPALIVE, apoi Established. show ip bgp summary arată un număr în State/PfxRcd.', pk: ses, rib: [['192.0.2.2    AS 64497   State/PfxRcd 0', ''], ['203.0.113.1  AS 64498   State/PfxRcd 0', '']] },
+    { t: 'Anunțul. Ruta statică spre Null0 pune 198.51.100.0/24 în tabela de rutare, iar network îl găsește exact și îl trimite ambilor furnizori într-un UPDATE.', pk: [{ p: ['r1', 'a'], k: 'upd', r: 1 }, { p: ['r1', 'b'], k: 'upd', r: 1, o: .3 }], rib: [['*>  198.51.100.0/24  0.0.0.0      32768 i', 'best']] },
+    { t: 'Rutele primite. Fiecare ISP trimite o rută implicită. R1 are acum două căi spre 0.0.0.0/0; fără politică ar decide AS_PATH-ul egal, apoi vechimea.', pk: [{ p: ['a', 'r1'], k: 'upd', r: 1 }, { p: ['b', 'r1'], k: 'upd', r: 1, o: .3 }], rib: [['*   0.0.0.0  192.0.2.2         0 64497 i', ''], ['*   0.0.0.0  203.0.113.1       0 64498 i', '']] },
+    { t: 'Ieșirea. Un route-map de intrare pune LOCAL_PREF 150 pe ruta de la ISP-A. Ea devine cea mai bună, iar traficul birourilor iese prin ISP-A.', pk: data(['bir', 'r1', 'a', 'net']), hot: ['r1', 'a'], hl: [0, 2, 4], rib: [['*>  0.0.0.0  192.0.2.2   150   0 64497 i', 'best'], ['*   0.0.0.0  203.0.113.1       0 64498 i', '']] },
+    { t: 'Intrarea. Spre ISP-B, R1 anunță prefixul cu AS_PATH 64496 64496 64496. Restul internetului vede drumul prin ISP-B mai lung, deci traficul spre Fabrica intră prin ISP-A.', pk: data(['net', 'a', 'r1', 'bir']), hot: ['r1', 'a'], hl: [0, 2, 4], rib: [['spre ISP-A: 198.51.100.0/24  AS_PATH 64496', 'best'], ['spre ISP-B: 198.51.100.0/24  AS_PATH 64496 64496 64496', '']] },
+    { t: 'PBR. Pe subinterfața Oaspeți, ip policy route-map OASPETI trimite traficul oaspeților la next hop-ul ISP-B. Birourile ies în continuare prin ISP-A, după tabela de rutare.', pk: [...data(['bir', 'r1', 'a', 'net']), ...data(['oas', 'r1', 'b', 'net'], .15)], hot: ['r1'], hl: [0, 1, 2, 3, 4, 5], rib: [['route-map OASPETI permit 10 · next-hop 203.0.113.1', 'best'], ['Policy routing matches: 18342 packets', '']] }
+  ];
+  let W = 0, H = 300, step = 0, playing = motion() !== 'off', visible = false, timer = 0, raf = 0, t0 = 0, pks = [];
+  const gL = el('g', {}, svg), gP = el('g', {}, svg), gN = el('g', {}, svg);
+  const P = k => [N[k][0] * W, N[k][1] * H];
+  const lines = [], nodes = {};
+
+  function draw(w) {
+    W = w; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    gL.replaceChildren(); gN.replaceChildren(); lines.length = 0;
+    LK.forEach(([x, y]) => { const [x1, y1] = P(x), [x2, y2] = P(y); lines.push(el('line', { x1, y1, x2, y2, class: 'lk' }, gL)); });
+    const bw = Math.min(96, W * .24), bh = 46;
+    for (const k in N) {
+      const [x, y] = P(k), g = el('g', {}, gN), ww = N[k][3] ? bw : Math.min(84, W * .2), hh = N[k][3] ? bh : 34;
+      nodes[k] = el('rect', { x: x - ww / 2, y: y - hh / 2, width: ww, height: hh, rx: 10, class: 'nb' }, g);
+      if (N[k][3]) { label(g, x, y - 9, N[k][2]); label(g, x, y + 11, N[k][3], { opacity: .75 }); } else label(g, x, y, N[k][2]);
+    }
+    apply();
+  }
+
+  function apply() {
+    const s = S[step], full = motion() === 'full';
+    num.textContent = `Pasul ${step + 1} din ${S.length}`;
+    leg.textContent = s.t;
+    rib.replaceChildren(...s.rib.map(([t, c]) => { const li = D.createElement('li'); li.textContent = t; if (c) li.className = c; return li; }));
+    const hl = s.hl || [];
+    lines.forEach((l, i) => l.setAttribute('class', 'lk ' + (hl.includes(i) ? 'up hot' : 'up')));
+    for (const k in nodes) nodes[k].setAttribute('class', 'nb' + ((s.hot || []).includes(k) ? ' hot' : ''));
+    bNext.disabled = step === S.length - 1;
+    gP.replaceChildren();
+    const seen = new Set();
+    pks = s.pk.map(q => {
+      if (full) return { q, e: el('circle', { r: q.k === 'ctl' ? 4 : 6, class: 'pk-' + q.k }, gP) };
+      if (seen.has(q.p.join())) return null; seen.add(q.p.join());
+      for (let i = 0; i + 1 < q.p.length; i++) {
+        const [x1, y1] = P(q.p[i]), [x2, y2] = P(q.p[i + 1]), a = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+        el('polygon', { points: '-8,-7 8,0 -8,7', class: q.k === 'ctl' ? 'pk-ctl' : 'arrow', transform: `translate(${(x1 + x2) / 2} ${(y1 + y2) / 2}) rotate(${a})` }, gP);
+      }
+      return null;
+    }).filter(Boolean);
+    t0 = performance.now();
+    run();
+  }
+
+  const SEG = 950;
+  function frame(now) {
+    raf = 0;
+    for (const { q, e } of pks) {
+      const segs = q.p.length - 1;
+      const f = ((now - t0) / (SEG * segs) + (q.o || 0)) % 1;
+      const i = Math.min(segs - 1, Math.floor(f * segs)), u = f * segs - i;
+      const [x1, y1] = P(q.p[i]), [x2, y2] = P(q.p[i + 1]);
+      e.setAttribute('transform', `translate(${x1 + (x2 - x1) * u} ${y1 + (y2 - y1) * u})`);
+    }
+    if (pks.length && visible && playing) raf = requestAnimationFrame(frame);
+  }
+
+  function run() {
+    clearTimeout(timer);
+    if (!visible || !playing) { if (raf) cancelAnimationFrame(raf); raf = 0; return; }
+    if (motion() === 'full' && pks.length && !raf) raf = requestAnimationFrame(frame);
+    if (step < S.length - 1) timer = setTimeout(() => { step++; apply(); }, motion() === 'full' ? 5600 : 7000);
+  }
+
+  bPlay.hidden = motion() === 'off';
+  bPlay.addEventListener('click', () => { playing = !playing; bPlay.textContent = playing ? 'Pauză' : 'Continuă'; run(); });
+  bNext.addEventListener('click', () => { if (step < S.length - 1) { step++; apply(); } });
+  bRe.addEventListener('click', () => { step = 0; playing = motion() !== 'off'; bPlay.textContent = 'Pauză'; apply(); });
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; run(); }).observe(box);
+  onResize(svg, draw);
+}
+
+/* ---------- sesiunea ---------- */
+{
+  const H = 'R1# show ip bgp summary\nNeighbor     V    AS  MsgRcvd MsgSent  Up/Down  State/PfxRcd\n';
+  const row = st => `192.0.2.2    4 64497      ${st === '1' ? '412     398 1d02h' : '  0       0 never'}  ${st}\n203.0.113.1  4 64498      301     297 1d02h    1`;
+  scen('ses', {
+    ok: [H + row('1'), '<b>Sănătos.</b> Ambii vecini au un număr în State/PfxRcd: sunt Established și fiecare a trimis câte o rută, implicita.'],
+    as: [H + row('Idle') + '\n\n%BGP-3-NOTIFICATION: received from neighbor 192.0.2.2\n  active 2/2 (peer in wrong AS)', '<b>remote-as greșit.</b> ISP-A e în AS 64497, dar la el R1 apare configurat cu alt AS (sau invers). OPEN-ul e respins cu 2/2, iar sesiunea pendulează între Idle și Active.'],
+    act: [H + row('Active'), '<b>TCP nu se deschide.</b> Ping-ul spre 192.0.2.2 merge, deci rămân: un ACL care blochează TCP 179 sau o adresă greșită în <code>neighbor</code> la unul dintre capete.'],
+    md5: [H + row('Active') + '\n\n%TCP-6-BADAUTH: Invalid MD5 digest from 192.0.2.2(179)\n  to 192.0.2.1(26013)', '<b>Parole diferite.</b> „Invalid MD5 digest”: ambii au parolă, dar diferită. „No MD5 digest” ar însemna că un capăt nu are deloc.'],
+    adm: [H + row('Idle (Admin)'), '<b>Oprit administrativ.</b> Cineva a dat <code>neighbor 192.0.2.2 shutdown</code>. Configurația rămâne, iar <code>no neighbor 192.0.2.2 shutdown</code> repornește sesiunea.'],
+    pfx: [H + row('Idle (PfxCt)'), '<b>maximum-prefix depășit.</b> Vecinul a trimis mai multe prefixe decât limita, iar R1 a închis sesiunea. Rămâne jos până la <code>clear ip bgp 192.0.2.2</code> sau până expiră restart-ul configurat.']
+  });
+}
+
+/* ---------- network ---------- */
+{
+  const c25 = $('#net-25'), cnull = $('#net-null'), cmd = $('#net-cmd'), out = $('#net-out');
+  const go = () => {
+    const rib = [];
+    if (c25.checked) rib.push('198.51.100.0/25', '198.51.100.128/25');
+    if (cnull.checked) rib.push('198.51.100.0/24');
+    const want = { 24: '198.51.100.0/24', 25: '198.51.100.0/25', c: '198.51.100.0/24' }[cmd.value];
+    const hit = rib.includes(want);
+    out.innerHTML = `Tabela de rutare: ${rib.length ? rib.join(', ') : 'nimic din bloc'}.<br>` + (cmd.value === 'c' ? 'Fără mask, 198.51.100.0 e clasă C, deci masca clasială e /24. ' : '') +
+      `BGP caută exact <b>${want}</b>: ` + (hit ? `îl găsește și îl anunță${want.endsWith('/25') ? ', dar doar jumătate din bloc; cealaltă /25 lipsește din internet.' : '.'}` : 'nu îl găsește, deci <b>nu anunță nimic</b>. Adaugă ruta statică spre Null0.');
+  };
+  [c25, cnull].forEach(x => x.addEventListener('change', go)); cmd.addEventListener('change', go); go();
+}
+
+/* ---------- show ip bgp ---------- */
+{
+  const X = {
+    star: '<b>*</b> Ruta e validă: next hop-ul e accesibil și nu a fost respinsă. Fără *, ruta există în tabelă, dar nu poate fi folosită.',
+    best: '<b>&gt;</b> Ruta e cea mai bună pentru prefix. Doar ea intră în tabela de rutare și doar ea se anunță mai departe.',
+    r: '<b>r</b> RIB-failure. Ruta BGP e cea mai bună, dar în tabela de rutare a intrat altă rută spre 10.99.0.0/16, cu AD mai mic (statică sau OSPF). show ip bgp rib-failure arată care.',
+    nh: '<b>Next Hop 0.0.0.0</b> Prefixul e originat chiar pe R1, cu network. Rutele învățate au ca next hop adresa vecinului.',
+    w: '<b>Weight 32768</b> Valoarea automată pentru rutele originate local. Rutele învățate au 0. Weight nu părăsește routerul.',
+    lp: '<b>LocPrf 150</b> Pus de route-map-ul ISP-A-IN. Fără politică, coloana rămâne goală pentru rutele eBGP, iar valoarea folosită e 100.',
+    path: '<b>Path 64497 i</b> AS_PATH-ul, citit de la stânga (vecinul) la dreapta (originea), apoi codul de origine: i (network), e (EGP), ? (redistribute).'
+  };
+  const out = $('#col-out');
+  toggle('#col [data-f]', 'f', k => { out.innerHTML = X[k]; });
+}
+
+/* ---------- alegerea căii ---------- */
+{
+  const F = [['Weight', 'w', [0, 100, 200]], ['LOCAL_PREF', 'lp', [100, 150]], ['AS_PATH (lungime)', 'len', [1, 2, 3]], ['ORIGIN', 'org', ['i', '?']], ['MED', 'med', [0, 50]]];
+  const P = { A: { w: 0, lp: 100, len: 1, org: 'i', med: 0 }, B: { w: 0, lp: 100, len: 1, org: 'i', med: 50 } };
+  const rows = $('#bp-rows'), crit = $('#bp-crit'), out = $('#bp-out');
+  ['A', 'B'].forEach(k => {
+    const r = D.createElement('div'); r.className = 'row';
+    r.innerHTML = `<span class="mono" style="font-size:14px;min-width:60px">ISP-${k}</span>` + F.map(([n, f, vs]) => `<label style="font-size:14px">${n.split(' ')[0]} <select data-p="${k}" data-f="${f}" aria-label="${n} ISP-${k}">${vs.map(v => `<option${v === P[k][f] ? ' selected' : ''}>${v}</option>`).join('')}</select></label>`).join('');
+    rows.append(r);
+  });
+  $$('#bp-rows select').forEach(s => s.addEventListener('change', () => { const v = s.value; P[s.dataset.p][s.dataset.f] = isNaN(Number(v)) ? v : Number(v); go(); }));
+  const C = [
+    ['Weight mai mare', (a, b) => a.w === b.w ? null : a.w > b.w ? 'A' : 'B'],
+    ['LOCAL_PREF mai mare', (a, b) => a.lp === b.lp ? null : a.lp > b.lp ? 'A' : 'B'],
+    ['Originată local', () => null, 'ambele sunt învățate'],
+    ['AS_PATH mai scurt', (a, b) => a.len === b.len ? null : a.len < b.len ? 'A' : 'B'],
+    ['ORIGIN mai mic (i < ?)', (a, b) => a.org === b.org ? null : a.org === 'i' ? 'A' : 'B'],
+    ['MED mai mic', () => null, 'nu se compară: vin din AS-uri vecine diferite'],
+    ['eBGP înaintea iBGP', () => null, 'ambele eBGP'],
+    ['Cea mai veche rută eBGP', () => 'A', 'ruta de la ISP-A a venit prima']
+  ];
+  function go() {
+    let win = null, at = -1;
+    C.forEach(([, fn], i) => { if (win === null) { const w = fn(P.A, P.B); if (w) { win = w; at = i; } } });
+    crit.replaceChildren(...C.map(([n, , note], i) => {
+      const d = D.createElement('div'); d.className = 'cr' + (i === at ? ' win' : i > at ? ' after' : '');
+      d.innerHTML = `<div class="h"><span>${i + 1}. ${n}</span><em>${i < at ? (note || 'egal') : i === at ? 'decide: ISP-' + win : ''}</em></div>`;
+      return d;
+    }));
+    out.innerHTML = `Cea mai bună: <b>ruta prin ISP-${win}</b>, decisă la pasul ${at + 1}, „${C[at][0]}”.` + (at === 5 ? '' : P.A.med !== P.B.med && at > 5 ? ' MED-ul diferit nu a contat: implicit se compară doar între rute din același AS vecin.' : '');
+  }
+  go();
+}
+
+/* ---------- ieșire și intrare ---------- */
+scen('inf', {
+  w: ['route-map ISP-A-IN permit 10\n set weight 200\nroute-map ISP-A-IN permit 20\n!\nrouter bgp 64496\n address-family ipv4\n  neighbor 192.0.2.2 route-map ISP-A-IN in', '<b>Ieșire, doar pe R1.</b> Rutele de la ISP-A primesc weight 200 și câștigă pe R1. Weight nu se anunță nimănui, deci e suficient doar cu un singur router de margine.'],
+  lp: ['route-map ISP-A-IN permit 10\n set local-preference 150\nroute-map ISP-A-IN permit 20\n!\nrouter bgp 64496\n address-family ipv4\n  neighbor 192.0.2.2 route-map ISP-A-IN in', '<b>Ieșire, pentru tot AS-ul.</b> LOCAL_PREF 150 circulă prin iBGP la toate routerele Fabricii. Cu două routere de margine, toate aleg aceeași ieșire.'],
+  pp: ['route-map ISP-B-OUT permit 10\n match ip address prefix-list FABRICA\n set as-path prepend 64496 64496\n!\nrouter bgp 64496\n address-family ipv4\n  neighbor 203.0.113.1 route-map ISP-B-OUT out', '<b>Intrare.</b> Anunțul spre ISP-B pare cu două AS-uri mai lung. Restul internetului preferă drumul prin ISP-A. Prepend-ul se face cu propriul AS, altfel ruta ar fi respinsă ca buclă.'],
+  med: ['route-map SPRE-A-LINK2 permit 10\n set metric 50\n!\nrouter bgp 64496\n address-family ipv4\n  neighbor 192.0.2.6 route-map SPRE-A-LINK2 out', '<b>Intrare, sugestie.</b> Are sens doar cu două legături spre același ISP: pe cea de rezervă anunți MED mai mare. ISP-ul poate ignora sugestia, iar LOCAL_PREF-ul lui o bate oricum.']
+});
+
+/* ---------- prefix-list ---------- */
+{
+  const L = {
+    a: [['permit', '10.1.0.0/16']],
+    b: [['permit', '10.1.0.0/16', null, 24]],
+    c: [['permit', '10.0.0.0/8', 24, 24]],
+    d: [['deny', '10.1.9.0/24'], ['permit', '0.0.0.0/0', null, 32]]
+  };
+  const ip2n = s => { const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(s); if (!m) return null; const p = m.slice(1).map(Number); if (p.some(x => x > 255)) return null; return ((p[0] << 24) >>> 0) + (p[1] << 16) + (p[2] << 8) + p[3]; };
+  const pfx = s => { const [a, l] = String(s).trim().split('/'); const n = ip2n(a || ''), len = Number(l); if (n === null || !/^\d{1,2}$/.test(l || '') || len > 32) return null; return { n, len }; };
+  const inside = (x, e) => e.len === 0 || (x.n >>> (32 - e.len)) === (e.n >>> (32 - e.len));
+  const sel = $('#pl-list'), inp = $('#pl-in'), out = $('#pl-out');
+  const go = () => {
+    const x = pfx(inp.value);
+    if (!x) { out.innerHTML = '<b>Prefix invalid.</b> Scrie de forma 10.1.5.0/24.'; return; }
+    const lines = [];
+    for (const [act, p, ge, le] of L[sel.value]) {
+      const e = pfx(p), lo = ge ?? e.len, hi = le ?? (ge ? 32 : e.len);
+      const ok = x.len >= e.len && inside(x, e) && x.len >= lo && x.len <= hi;
+      lines.push(`${act} ${p}${ge ? ' ge ' + ge : ''}${le ? ' le ' + le : ''}: lungimi ${lo}–${hi} → ${ok ? '<b>se potrivește</b>' : 'nu'}`);
+      if (ok) { out.innerHTML = lines.join('<br>') + `<br>Rezultat: <b>${act}</b>.`; return; }
+    }
+    out.innerHTML = lines.join('<br>') + '<br>Rezultat: <b>deny implicit</b> (nicio linie nu s-a potrivit).';
+  };
+  sel.addEventListener('change', go); $('#pl-go').addEventListener('click', go);
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  $$('#pl [data-p]').forEach(b => b.addEventListener('click', () => { inp.value = b.dataset.p; go(); }));
+  go();
+}
+
+tester('dbg');
+
+/* ---------- PBR ---------- */
+{
+  const out = $('#pbr-out');
+  let k = 'nh', d = 'gi';
+  const show = () => {
+    const guest = d !== 'oi', internal = d === 'gl';
+    let r;
+    if (!guest || k === 'none') r = internal ? 'Rutare normală: ruta internă spre 10.0.5.0/24.' : 'Rutare normală: ruta implicită, cea mai bună prin ISP-A (LOCAL_PREF 150).';
+    else if (k === 'nh') r = internal ? '<b>Spre ISP-B!</b> set ip next-hop trece peste tabelă, deci și traficul spre serverul intern pleacă la ISP-B și se pierde. De aceea ACL-ul real exclude rețelele interne cu o linie deny.' : '<b>Spre ISP-B.</b> Pachetul se potrivește, iar next hop-ul explicit trece peste tabela de rutare.';
+    else r = internal ? '<b>Normal, spre serverul intern.</b> Tabela are o rută explicită spre 10.0.5.0/24, deci default next-hop nu intervine.' : '<b>Spre ISP-B.</b> Spre internet, tabela are doar ruta implicită, care nu contează ca explicită, deci se aplică default next-hop.';
+    out.innerHTML = r + (guest && k !== 'none' ? '<br><span style="font-size:14px">ACL-ul din simulator: permit ip 10.0.20.0 0.0.0.255 any.</span>' : !guest ? '<br><span style="font-size:14px">Birourile nu se potrivesc cu ACL-ul: rutare normală, orice politică ar fi.</span>' : '');
+  };
+  toggle('#pbr [data-k]', 'k', v => { k = v; show(); });
+  toggle('#pbr [data-d]', 'd', v => { d = v; show(); });
+}
+
+/* ---------- PBR: verificare ---------- */
+{
+  const RM = n => `R1# show route-map OASPETI\nroute-map OASPETI, permit, sequence 10\n  Match clauses:\n    ip address (access-lists): OASPETI\n  Set clauses:\n    ip next-hop verify-availability 203.0.113.1 10 track 1 [${n ? 'up' : 'down'}]\n  Policy routing matches: ${n} packets\n`;
+  scen('pv', {
+    ok: [RM(18342) + '\nR1# show ip policy\nInterface      Route map\nGi0/0/2.20     OASPETI', '<b>Merge.</b> Contorul crește, iar politica e pe subinterfața Oaspeți, unde intră traficul lor.'],
+    if: [RM(0).replace('[down]', '[up]') + '\nR1# show ip policy\nInterface      Route map\nGi0/0/1        OASPETI', '<b>Contor 0.</b> Politica e pe Gi0/0/1, interfața spre ISP-B, unde traficul oaspeților <i>iese</i>. PBR acționează doar pe intrare: mut-o pe Gi0/0/2.20.'],
+    down: ['R1# show track 1\nTrack 1\n  IP SLA 1 reachability\n  Reachability is Down\n\n' + RM(0), '<b>ISP-B căzut.</b> IP SLA nu mai primește răspuns, track 1 e Down, iar PBR sare peste next hop. Oaspeții ies temporar prin rutarea normală, prin ISP-A. Fără verify-availability, ar fi fost trimiși în continuare spre ISP-B.'],
+    loc: ['R1# traceroute 198.18.0.1 source 10.0.20.1\n  1 192.0.2.2 1 msec      ← ISP-A, nu ISP-B\n  2 …', '<b>Traficul routerului ocolește ip policy.</b> Pachetele generate de R1 nu intră pe Gi0/0/2.20, chiar dacă au sursa din VLAN-ul Oaspeți. Testează de pe un client sau adaugă ip local policy route-map.']
+  });
+}
+
+/* ---------- copiere ---------- */
+$$('.copy').forEach(b => b.addEventListener('click', () => {
+  const text = $('#' + b.dataset.c).textContent;
+  const done = () => { b.textContent = 'Copiat'; setTimeout(() => b.textContent = 'Copiază', 1500); };
+  const fallback = () => { const t = D.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; D.body.append(t); t.select(); try { D.execCommand('copy'); done(); } catch (e) { b.textContent = 'Selectează manual'; } t.remove(); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+}));
+}
+</script>
+</body>
+</html>
