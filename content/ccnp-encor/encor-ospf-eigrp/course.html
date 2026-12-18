@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSPF și EIGRP pentru ENCOR — cursul</title>
+<style>
+*{box-sizing:border-box}
+html{background:var(--background);color:var(--on-background);font:17px/1.6 var(--font-body,system-ui,sans-serif);-webkit-text-size-adjust:100%}
+html[data-motion="full"]{scroll-behavior:smooth}
+html[data-motion="off"] *{transition:none!important;animation:none!important}
+html[data-motion="reduced"] *{transition-duration:.15s!important}
+body{margin:0;padding:0 16px 24px;overflow-x:hidden}
+main{max-width:840px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display,system-ui,sans-serif);line-height:1.25}
+h1{font-size:30px;margin:24px 0 4px;color:var(--primary)}
+h2{font-size:22px;margin:0 0 12px;color:var(--primary)}
+h3{font-size:18px;margin:20px 0 8px}
+p{margin:0 0 12px}
+.sub{font-size:15px;opacity:.8;margin:0 0 16px}
+a{color:var(--primary)}
+code,.mono{font-family:var(--font-mono,monospace);font-size:15px}
+code{background:color-mix(in srgb,var(--primary) 14%,transparent);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.card{background:var(--surface);color:var(--on-surface);border:1px solid color-mix(in srgb,var(--primary) 25%,transparent);border-radius:12px;padding:16px;margin:16px 0}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.kpi{background:var(--surface);color:var(--on-surface);border-radius:12px;padding:12px;border:1px solid color-mix(in srgb,var(--primary) 20%,transparent)}
+.kpi b{display:block;font-size:26px;color:var(--accent);font-family:var(--font-mono,monospace);line-height:1.2}
+.kpi span{font-size:14px;line-height:1.35;display:block}
+button,select,input{font:inherit;font-size:15px;color:var(--on-surface)}
+button{min-height:48px;min-width:48px;padding:0 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 55%,transparent);background:color-mix(in srgb,var(--primary) 12%,var(--surface));cursor:pointer;transition:background .2s,opacity .2s}
+button[aria-pressed="true"]{background:var(--primary);color:var(--background);border-color:var(--primary)}
+button:disabled{opacity:.4;cursor:default}
+select,input{min-height:48px;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 45%,transparent);background:var(--background);color:var(--on-background);padding:0 10px;max-width:100%}
+input[type=number]{width:84px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.toc a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:24px;background:var(--surface);color:var(--on-surface);text-decoration:none;font-size:15px;border:1px solid color-mix(in srgb,var(--primary) 30%,transparent)}
+section.ch{padding-top:28px;margin-top:12px;border-top:1px solid color-mix(in srgb,var(--on-background) 15%,transparent)}
+.num{font-family:var(--font-mono,monospace);font-size:14px;color:var(--accent);letter-spacing:.05em}
+.note{border-radius:10px;padding:12px 14px;margin:16px 0;font-size:16px}
+.note b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:2px 0}
+.retine{background:color-mix(in srgb,var(--primary) 12%,var(--surface));border-left:4px solid var(--primary);color:var(--on-surface)}
+.retine b{color:var(--primary)}
+.gresit{background:color-mix(in srgb,var(--accent) 12%,var(--surface));border-left:4px solid var(--accent);color:var(--on-surface)}
+.gresit b{color:var(--accent)}
+.legend{min-height:96px;font-size:16px;margin:8px 0}
+.legend .num{display:block}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:var(--font-mono,monospace);font-size:14px;fill:var(--on-surface)}
+.lk{stroke:color-mix(in srgb,var(--on-surface) 25%,transparent);stroke-width:2;fill:none}
+.lk.up{stroke:var(--primary)}
+.lk.down{stroke:var(--accent);stroke-dasharray:6 6}
+.lk.hot{stroke:var(--accent);stroke-width:4}
+.nb{fill:var(--surface);stroke:var(--primary);stroke-width:1.5}
+.nb.hot{stroke:var(--accent);stroke-width:2.5}
+.pk-ctl{fill:var(--primary)}
+.pk-upd{fill:var(--accent)}
+.pk-data{fill:var(--on-surface)}
+.pk-wd{fill:var(--surface);stroke:var(--accent);stroke-width:2.5}
+.arrow{fill:var(--accent)}
+.dim{opacity:.4}
+ul.rib{list-style:none;padding:0;margin:8px 0 0;font-family:var(--font-mono,monospace);font-size:14px}
+ul.rib li{padding:8px 10px;border-radius:8px;margin:4px 0;background:color-mix(in srgb,var(--on-surface) 6%,transparent)}
+ul.rib li.best{background:color-mix(in srgb,var(--primary) 22%,transparent);outline:1px solid var(--primary)}
+ul.rib li.gone{text-decoration:line-through;opacity:.6}
+.states{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.states span{font-family:var(--font-mono,monospace);font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--on-surface) 25%,transparent)}
+.states span.cur{background:var(--accent);color:var(--background);border-color:var(--accent)}
+.states span.was{border-color:var(--primary);color:var(--primary)}
+ol.log{font-family:var(--font-mono,monospace);font-size:14px;padding-left:24px;margin:8px 0}
+ol.log li{margin:6px 0}
+ol.log li:last-child{color:var(--accent)}
+.fields{display:grid;gap:6px}
+.fields button{text-align:left;font-family:var(--font-mono,monospace);font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 12px}
+.fields button small{font-size:14px;opacity:.75}
+.panel{background:color-mix(in srgb,var(--accent) 10%,var(--surface));border-radius:10px;padding:12px;margin-top:10px;font-size:16px;min-height:72px}
+.flow{display:flex;flex-direction:column;gap:4px;align-items:stretch;font-family:var(--font-mono,monospace);font-size:14px;text-align:center}
+.flow div{padding:10px;border-radius:8px;background:color-mix(in srgb,var(--on-surface) 7%,transparent)}
+.flow .pol{background:transparent;border:1px dashed var(--accent);color:var(--on-surface)}
+.flow i{font-style:normal;opacity:.6;line-height:1}
+.crit{display:grid;gap:6px}
+.cr{border-radius:10px;padding:8px 10px;background:color-mix(in srgb,var(--on-surface) 5%,transparent);transition:opacity .2s}
+.cr .h{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.cr .h em{font-style:normal;font-size:14px;opacity:.8;text-align:right}
+.cr .v{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.cr .v label{display:flex;gap:6px;align-items:center;font-size:14px}
+.cr.win{background:color-mix(in srgb,var(--accent) 20%,transparent);outline:2px solid var(--accent)}
+.cr.after{opacity:.4}
+.verdict{font-size:17px;margin-top:12px;padding:12px;border-radius:10px;background:color-mix(in srgb,var(--primary) 18%,transparent)}
+.verdict b{color:var(--accent)}
+.bar{height:14px;border-radius:7px;background:color-mix(in srgb,var(--on-surface) 12%,transparent);position:relative;overflow:hidden;margin:10px 0}
+.bar i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:transform .4s}
+.bar.prim i{background:var(--primary)}
+.marks{position:relative;height:20px;font-size:14px;font-family:var(--font-mono,monospace)}
+.marks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.tl{position:relative;margin:12px 0 0}
+.tl .axis{position:absolute;left:52px;top:0;bottom:0;width:2px;background:color-mix(in srgb,var(--primary) 50%,transparent)}
+.tl button{position:absolute;left:0;right:0;display:flex;align-items:center;gap:12px;background:transparent;border:0;padding:0;min-height:48px;text-align:left;transform:translateY(-50%)}
+.tl button b{width:44px;text-align:right;font-family:var(--font-mono,monospace);font-size:14px;color:var(--primary)}
+.tl button i{width:14px;height:14px;border-radius:50%;background:var(--primary);flex:none;margin-left:1px}
+.tl button span{font-size:15px}
+.tl button[aria-pressed="true"]{background:transparent;color:var(--accent)}
+.tl button[aria-pressed="true"] i{background:var(--accent)}
+.sticky{position:sticky;top:8px;z-index:2}
+pre{background:var(--background);color:var(--on-background);border:1px solid color-mix(in srgb,var(--primary) 30%,transparent);border-radius:10px;padding:12px;margin:8px 0 0;font-family:var(--font-mono,monospace);font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.cfg h3{margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.map{display:grid;gap:8px}
+.map a{display:block;padding:12px;border-radius:10px;background:var(--surface);color:var(--on-surface);text-decoration:none;border:1px solid color-mix(in srgb,var(--primary) 25%,transparent)}
+.map a b{color:var(--primary);display:block}
+.map a span{font-size:15px}
+.map .link{font-size:14px;text-align:center;color:var(--accent);font-family:var(--font-mono,monospace)}
+#quiz{width:100%;min-height:56px;font-size:18px;background:var(--accent);color:var(--background);border-color:var(--accent);margin:16px 0}
+ol.src li{margin:0;overflow-wrap:anywhere}
+ol.src a{display:block;min-height:48px;padding:12px 0}
+@media (min-width:600px){.kpis{grid-template-columns:repeat(4,1fr)}.map{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<h1>OSPF și EIGRP pentru ENCOR</h1>
+<p class="sub">CCNP ENCOR 350-401, obiectivele 3.2.a și 3.2.b: două feluri de a afla drumul, pe aceeași firmă.</p>
+<p>Un router află drumurile în două feluri. Fie ascultă ce îi spun vecinii și are încredere în ei, ca EIGRP. Fie strânge harta completă a zonei și calculează singur, ca OSPF. Examenul îți cere să compari cele două moduri și să configurezi OSPF pe mai multe zone, pentru IPv4 și IPv6. La final vei ști cum se calculează metricile, de ce un feasible successor preia instant, de ce doi vecini OSPF rămân în ExStart, cum se alege DR-ul, ce LSA-uri opresc zonele stub și unde ai voie să sumarizezi.</p>
+<div class="kpis">
+ <div class="kpi"><b>90 / 110</b><span>distanța administrativă EIGRP intern / OSPF</span></div>
+ <div class="kpi"><b>RD &lt; FD</b><span>condiția unui feasible successor</span></div>
+ <div class="kpi"><b>7</b><span>stări ale unui vecin OSPF, până la Full</span></div>
+ <div class="kpi"><b>100 Mb/s</b><span>referința implicită a costului OSPF</span></div>
+</div>
+</header>
+
+<div class="card" id="hero">
+ <div class="num" id="hero-num">Pasul 1 din 7</div>
+ <svg id="hero-svg" height="300" role="img" aria-label="Patru routere OSPF în romb: hello-uri, inundarea LSA-urilor, arborele SPF al lui R1, traficul și reconvergența după o pană"></svg>
+ <div class="legend" id="hero-leg" aria-live="polite"></div>
+ <div class="mono" style="font-size:14px">Ce știe R1 despre 10.4.0.0/24 (LAN-ul din spatele lui R4):</div>
+ <ul class="rib" id="hero-rib"></ul>
+ <div class="row">
+  <button id="hero-play" type="button">Pauză</button>
+  <button id="hero-next" type="button">Pas următor</button>
+  <button id="hero-restart" type="button">De la capăt</button>
+ </div>
+</div>
+
+<nav class="toc" aria-label="Cuprins">
+ <a href="#c1">1 · Harta</a><a href="#c2">2 · Vecini EIGRP</a><a href="#c3">3 · Metrica EIGRP</a><a href="#c4">4 · DUAL</a><a href="#c5">5 · Query și stub</a><a href="#c6">6 · OSPF și costul</a><a href="#c7">7 · Adiacența</a><a href="#c8">8 · DR și tipuri de rețea</a><a href="#c9">9 · Zone și LSA</a><a href="#c10">10 · Sumarizare și filtrare</a><a href="#c11">11 · OSPFv3</a><a href="#c12">12 · Comparația</a><a href="#c13">Configurare</a><a href="#c14">Recapitulare</a>
+</nav>
+
+<section class="ch" id="c1">
+<div class="num">CAPITOLUL 1 · OBIECTIVELE 3.2.A ȘI 3.2.B</div>
+<h2>Examenul îți cere să compari două filozofii și să configurezi una dintre ele</h2>
+<p>3.2.a e despre <b>comparație</b>: distance vector avansat față de link-state, load balancing, alegerea căii, cum funcționează fiecare, metrici și tipuri de zone. 3.2.b e despre <b>configurare</b>: OSPFv2 și OSPFv3 în mai multe zone normale, cu sumarizare și filtrare, adiacențe, tipurile de rețea point-to-point și broadcast și passive-interface.</p>
+<p>Observă asimetria: EIGRP trebuie să-l <i>înțelegi</i>, OSPF trebuie să-l <i>configurezi</i>. De aceea cursul începe cu EIGRP, ca termen de comparație, și apoi intră în detaliile OSPF.</p>
+<h3>Firma care ne însoțește</h3>
+<div class="card" id="cast">
+ <ul class="rib">
+  <li><b>Sediul Fabricii</b> rulează OSPF. Zona 0: R1 (miezul), R2 și R3 (ABR-uri). Zona 1, Producția, în spatele lui R2. Zona 2, Depozitul vechi, în spatele lui R3.</li>
+  <li><b>Depozitul nou</b>, cumpărat recent, vine cu rețeaua lui: EIGRP AS 100, cu hub-ul R7 și filialele R8 și R9.</li>
+  <li>Adrese: 10.0.0.0/16 în zona 0, 10.1.0.0/16 în zona 1, 10.2.0.0/16 în zona 2, 10.100.0.0/16 la depozitul nou.</li>
+ </ul>
+</div>
+<div class="note retine" data-fact-ids="encor-ospf-eigrp-f-0001"><b>Reține</b><ul>
+ <li>3.2.a: comparația EIGRP–OSPF. 3.2.b: OSPFv2/v3, zone, sumarizare, filtrare, tipuri de rețea, passive-interface.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c2">
+<div class="num">CAPITOLUL 2</div>
+<h2>EIGRP are încredere în vecini, așa că întâi verifică dacă sunt vecini adevărați</h2>
+<p>EIGRP e un protocol <b>distance vector avansat</b>. Ca orice distance vector, nu vede harta: știe doar distanța și direcția pe care i le spun vecinii. „Avansat” înseamnă că păstrează într-o <b>tabelă de topologie</b> drumurile tuturor vecinilor, nu doar pe cel mai bun, și trimite doar schimbările, nu tabela întreagă periodic.</p>
+<p>EIGRP rulează direct peste IP, protocolul <b>88</b>, cu hello-uri la 224.0.0.10. Un mic protocol intern, <b>RTP</b>, confirmă pachetele Update, Query și Reply. Timerele implicite: hello 5 s, hold 15 s. Spre deosebire de OSPF, timerele nu trebuie să fie egale la cei doi vecini.</p>
+<p>R7, hub-ul depozitului, are probleme cu filialele. Alege o situație.</p>
+<div class="card" id="nbr">
+ <div class="row" role="group" aria-label="Situație">
+  <button type="button" data-s="ok" aria-pressed="true">Sănătos</button>
+  <button type="button" data-s="as" aria-pressed="false">AS diferit</button>
+  <button type="button" data-s="k" aria-pressed="false">K diferite</button>
+  <button type="button" data-s="t" aria-pressed="false">Timere diferite</button>
+  <button type="button" data-s="q" aria-pressed="false">Q Cnt blocat</button>
+ </div>
+ <pre id="nbr-out"></pre>
+ <div class="panel" id="nbr-diag" aria-live="polite"></div>
+</div>
+<p>Rutele EIGRP apar în tabela de rutare cu <b>D</b> (interne, AD 90) și <b>D EX</b> (externe, AD 170). Sumarele locale spre Null0 au AD 5.</p>
+<div class="note retine" data-fact-ids="encor-ospf-eigrp-f-0002 encor-ospf-eigrp-f-0003 encor-ospf-eigrp-f-0004 encor-ospf-eigrp-f-0005 encor-ospf-eigrp-f-0006 encor-ospf-eigrp-f-0018 encor-ospf-eigrp-f-0069"><b>Reține</b><ul>
+ <li>Protocol IP 88, multicast 224.0.0.10, RTP pentru Update/Query/Reply.</li>
+ <li>Vecini: același AS, aceleași K, același subnet, aceeași autentificare.</li>
+ <li>Hello 5 s, hold 15 s; nu trebuie să fie egale.</li>
+ <li>AD: 90 intern, 170 extern, 5 sumar.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c3">
+<div class="num">CAPITOLUL 3</div>
+<h2>Metrica EIGRP pedepsește cea mai lentă legătură și adună întârzierile</h2>
+<p>Formula clasică: <code>256 × (10^7 / banda minimă în kb/s + suma întârzierilor în µs / 10)</code>. Implicit contează doar banda și întârzierea (K1 = K3 = 1). Banda e cea mai mică de pe tot drumul, iar întârzierile se adună. Construiește drumul de la R8 la serverul din spatele lui R7.</p>
+<div class="card" id="met">
+ <div id="met-hops"></div>
+ <div class="row"><button type="button" id="met-add">Adaugă legătură</button><button type="button" id="met-del">Scoate legătură</button></div>
+ <div class="verdict" id="met-out" aria-live="polite"></div>
+</div>
+<p>Observă două lucruri. Întâi, o singură legătură lentă domină tot drumul. Apoi, la 10 Gb/s termenul de bandă e deja 1, deci peste această viteză metrica clasică nu mai deosebește legăturile. De aceea EIGRP în <b>named mode</b> (<code>router eigrp DEPOZIT</code>) folosește <b>metrici wide</b>, pe 64 de biți.</p>
+<div class="note retine" data-fact-ids="encor-ospf-eigrp-f-0007 encor-ospf-eigrp-f-0008 encor-ospf-eigrp-f-0009 encor-ospf-eigrp-f-0066"><b>Reține</b><ul>
+ <li>256 × (10^7/BWmin + Σdelay/10); MTU-ul nu intră niciodată.</li>
+ <li>Gigabit conectat direct: 2816.</li>
+ <li>Pentru a influența drumul, schimbi <code>delay</code>, nu <code>bandwidth</code>.</li>
+ <li>Named mode: metrici wide pentru legături peste 1 Gb/s.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să crezi că <code>bandwidth</code> schimbă viteza interfeței. Schimbă doar valoarea folosită de metrici și de QoS; legătura merge la fel de repede.</div>
+</section>
+
+<section class="ch" id="c4">
+<div class="num">CAPITOLUL 4</div>
+<h2>DUAL păstrează o rezervă sigură, ca să nu întrebe pe nimeni când cade drumul principal</h2>
+<p>Pentru fiecare destinație, R7 compară drumurile prin fiecare vecin. Două cuvinte de bază: <b>reported distance (RD)</b>, metrica anunțată de vecin, și <b>feasible distance (FD)</b>, cea mai bună metrică a lui R7. Vecinul cu drumul cel mai bun e <b>successor</b>. Un vecin cu <b>RD &lt; FD</b> devine <b>feasible successor</b>: o rezervă garantat fără buclă, pentru că e mai aproape de destinație decât R7.</p>
+<p>Schimbă valorile și urmărește ce alege R7 spre 10.100.9.0/24.</p>
+<div class="card" id="dual">
+ <div id="dual-rows"></div>
+ <div class="row"><label class="mono" style="font-size:14px" for="dual-var">variance</label><select id="dual-var"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+ <div class="verdict" id="dual-out" aria-live="polite"></div>
+</div>
+<h3>Load balancing</h3>
+<p>EIGRP folosește implicit până la 4 drumuri egale (<code>maximum-paths</code>). Cu <code>variance n</code> intră și drumurile inegale, dar doar dacă sunt <b>feasible successors</b> și au metrica mai mică decât n × FD. Variance nu ocolește garanția de lipsă a buclelor. Traficul se împarte invers proporțional cu metrica.</p>
+<p>În <code>show ip eigrp topology</code>, fiecare drum apare cu (metrica prin vecin / RD). Un vecin care nu îndeplinește condiția nu apare deloc; îl vezi doar cu <code>show ip eigrp topology all-links</code>.</p>
+<div class="note retine" data-fact-ids="encor-ospf-eigrp-f-0010 encor-ospf-eigrp-f-0011 encor-ospf-eigrp-f-0012 encor-ospf-eigrp-f-0016 encor-ospf-eigrp-f-0019"><b>Reține</b><ul>
+ <li>FD = cea mai bună metrică a mea; RD = metrica vecinului.</li>
+ <li>Feasible successor: RD &lt; FD; preia instant, fără Query.</li>
+ <li>Variance: doar feasible successors cu metrica &lt; n × FD.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să compari RD-ul cu metrica totală a rezervei. Condiția privește RD-ul vecinului față de FD-ul tău actual, nu metrica drumului prin el.</div>
+</section>
+
+<section class="ch" id="c5">
+<div class="num">CAPITOLUL 5</div>
+<h2>Fără rezervă, EIGRP întreabă vecinii, iar întrebările trebuie oprite undeva</h2>
+<p>Dacă successor-ul cade și nu există feasible successor, ruta trece din <b>Passive</b> în <b>Active</b>. R7 trimite <b>Query</b> tuturor vecinilor și așteaptă <b>Reply</b> de la fiecare. Un vecin care nu știe nici el răspunsul își întreabă la rândul lui vecinii. Într-o rețea mare, fără limite, Query-ul se poate plimba departe.</p>
+<div class="card" id="qry">
+ <div class="row" role="group" aria-label="Scenariu">
+  <button type="button" data-s="fs" aria-pressed="true">Cu feasible successor</button>
+  <button type="button" data-s="q" aria-pressed="false">Fără rezervă</button>
+  <button type="button" data-s="sia" aria-pressed="false">Stuck in active</button>
+  <button type="button" data-s="stub" aria-pressed="false">Filiale stub</button>
+ </div>
+ <ol class="log" id="qry-log" aria-live="polite"></ol>
+ <div class="row"><button type="button" id="qry-prev">Înapoi</button><button type="button" id="qry-next">Înainte</button><span class="mono" id="qry-n" style="font-size:14px"></span></div>
+</div>
+<p>Două unelte limitează Query-urile. <code>eigrp stub</code> pe filiale îi spune hub-ului să nu le mai întrebe nimic: o filială nu e tranzit pentru nimeni. <b>Sumarizarea</b> oprește Query-ul la granița sumarului, pentru că dincolo de ea nimeni nu cunoaște prefixul detaliat. În EIGRP poți sumariza pe orice interfață; auto-summary e oprit implicit de la IOS 15.0.</p>
+<div class="note retine" data-fact-ids="encor-ospf-eigrp-f-0013 encor-ospf-eigrp-f-0014 encor-ospf-eigrp-f-0015 encor-ospf-eigrp-f-0017 encor-ospf-eigrp-f-0070 encor-ospf-eigrp-f-0072"><b>Reține</b><ul>
+ <li>Fără feasible successor: Active, Query, Reply.</li>
+ <li>Active timer 3 min; SIA-Query la jumătate; vecinul tăcut e resetat.</li>
+ <li>Stub-urile și sumarizarea opresc Query-urile.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c6">
+<div class="num">CAPITOLUL 6</div>
+<h2>OSPF dă fiecărui router aceeași hartă și îl lasă să calculeze singur</h2>
+<p>OSPF e <b>link-state</b>. Fiecare router descrie legăturile lui într-un LSA și îl inundă în zonă. Toate routerele dintr-o zonă ajung cu aceeași <b>LSDB</b>, iar fiecare rulează <b>SPF</b> (Dijkstra) cu el însuși ca rădăcină. Animația de la început arată exact asta.</p>
+<p>OSPF rulează peste IP, protocolul <b>89</b>, cu 224.0.0.5 pentru toate routerele și 224.0.0.6 pentru DR și BDR. Are distanța administrativă <b>110</b>. Fiecare router are un <b>router ID</b> pe 32 de biți: din <code>router-id</code>, altfel din cea mai mare loopback, altfel din cea mai mare adresă activă. Se schimbă doar după <code>clear ip ospf process</code>.</p>
+<h3>Costul</h3>
+<p>Costul unei interfețe = banda de referință / banda interfeței. Referința implicită e 100 Mb/s, iar costul nu coboară sub 1. Costul unui drum e suma costurilor interfețelor de <b>ieșire</b>. Schimbă referința și vezi ce se întâmplă.</p>
+<div class="card" id="cost">
+ <div class="row"><label class="mono" style="font-size:14px" for="cost-ref">reference-bandwidth</label><select id="cost-ref"><option value="100">100 Mb/s (implicit)</option><option value="1000">1 Gb/s</option><option value="10000">10 Gb/s</option><option value="100000">100 Gb/s</option></select></div>
+ <div id="cost-bars"></div>
+ <div class="panel" id="cost-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="encor-ospf-eigrp-f-0021 encor-ospf-eigrp-f-0022 encor-ospf-eigrp-f-0023 encor-ospf-eigrp-f-0024 encor-ospf-eigrp-f-0025 encor-ospf-eigrp-f-0026 encor-ospf-eigrp-f-0064 encor-ospf-eigrp-f-0065"><b>Reține</b><ul>
+ <li>Link-state: aceeași LSDB în zonă, SPF pe fiecare router.</li>
+ <li>Protocol 89; 224.0.0.5 și 224.0.0.6; AD 110.</li>
+ <li>Cost = referință / bandă; referința identică pe toate routerele.</li>
+ <li>Router ID: manual → loopback → interfață; se aplică după <code>clear ip ospf process</code>.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să schimbi referința doar pe un router. Costurile lui nu mai sunt comparabile cu ale celorlalți, iar drumurile devin ciudate și asimetrice.</div>
+</section>
+
+<section class="ch" id="c7">
+<div class="num">CAPITOLUL 7</div>
+<h2>Doi vecini OSPF trec prin șapte stări, iar starea în care se blochează îți spune cauza</h2>
+<p>Stările: <b>Down</b>, <b>Init</b> (am primit un hello, dar nu mă văd în el), <b>2-Way</b> (ne vedem reciproc), <b>ExStart</b> (alegem cine conduce schimbul), <b>Exchange</b> (schimbăm DBD-uri, adică cuprinsul bazelor), <b>Loading</b> (cerem cu LSR ce ne lipsește) și <b>Full</b>. Urmărește R1 și R2 în patru situații.</p>
+<div class="card" id="fsm">
+ <div class="row" role="group" aria-label="Scenariu">
+  <button type="button" data-s="ok" aria-pressed="true">Totul merge</button>
+  <button type="button" data-s="mtu" aria-pressed="false">MTU diferit</button>
+  <button type="button" data-s="hello" aria-pressed="false">Hello diferit</button>
+  <button type="button" data-s="uni" aria-pressed="false">Legătură unidirecțională</button>
+ </div>
+ <div class="states" id="fsm-states"></div>
+ <ol class="log" id="fsm-log" aria-live="polite"></ol>
+ <div class="row"><button type="button" id="fsm-prev">Înapoi</button><button type="button" id="fsm-next">Înainte</button><span class="mono" id="fsm-n" style="font-size:14px"></span></div>
+</div>
+<p>Lista completă de condiții pentru adiacență: aceeași zonă, același subnet și aceeași mască (pe broadcast), aceleași hello și dead (10/40 s pe Ethernet), aceeași autentificare, același tip de zonă (flag-ul stub), router ID-uri unice. Tipurile de rețea incompatibile pot ajunge în Full fără să instaleze rute, deci verifică și ele.</p>
+<div class="note retine" data-fact-ids="encor-ospf-eigrp-f-0027 encor-ospf-eigrp-f-0028 encor-ospf-eigrp-f-0029 encor-ospf-eigrp-f-0030 encor-ospf-eigrp-f-0031 encor-ospf-eigrp-f-0036 encor-ospf-eigrp-f-0063 encor-ospf-eigrp-f-0071"><b>Reține</b><ul>
+ <li>Down, Init, 2-Way, ExStart, Exchange, Loading, Full.</li>
+ <li>Blocat în Init: hello într-o singură direcție.</li>
+ <li>Nu apare deloc: zonă, subnet, timere, autentificare sau flag stub.</li>
+ <li>Blocat în ExStart/Exchange: MTU.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c8">
+<div class="num">CAPITOLUL 8</div>
+<h2>Pe Ethernet, OSPF alege un DR ca să nu vorbească fiecare cu fiecare</h2>
+<p>Tipul de rețea decide dacă există DR. Pe <b>broadcast</b> (implicit pe Ethernet), routerele aleg un <b>DR</b> și un <b>BDR</b>. Fiecare formează Full doar cu ele, iar DROther-ii rămân în 2-Way între ei. Cu 10 routere pe un segment, în loc de 45 de adiacențe Full rămân 17. Pe <b>point-to-point</b> (seriale, GRE) nu există DR.</p>
+<p>Alegerea: <b>prioritatea</b> interfeței cea mai mare (implicit 1; 0 = nu candidează), apoi <b>router ID</b>-ul cel mai mare. Și, important, alegerea <b>nu e preemptivă</b>.</p>
+<div class="card" id="dr">
+ <div id="dr-rows"></div>
+ <label class="row" style="font-size:15px"><input type="checkbox" id="dr-late" style="min-height:24px;width:24px"> R4 pornește după ce ceilalți au ales deja</label>
+ <div class="verdict" id="dr-out" aria-live="polite"></div>
+</div>
+<p>Pe o legătură Ethernet cu doar două routere, DR-ul nu aduce nimic. <code>ip ospf network point-to-point</code> elimină alegerea, LSA-ul de tip 2 și cele 40 s de așteptare dinaintea alegerii.</p>
+<h3>passive-interface</h3>
+<p>Pe interfețele spre utilizatori, OSPF nu are ce vecini să găsească, dar nici nu trebuie să lase pe cineva să devină vecin. <code>passive-interface</code> oprește hello-urile, iar subnetul rămâne anunțat. Practica sigură: <code>passive-interface default</code>, apoi <code>no passive-interface</code> doar pe legăturile spre alte routere.</p>
+<div class="note retine" data-fact-ids="encor-ospf-eigrp-f-0020 encor-ospf-eigrp-f-0032 encor-ospf-eigrp-f-0033 encor-ospf-eigrp-f-0034 encor-ospf-eigrp-f-0035 encor-ospf-eigrp-f-0037 encor-ospf-eigrp-f-0073"><b>Reține</b><ul>
+ <li>Broadcast: DR și BDR; DROther-ii stau în 2-Way între ei.</li>
+ <li>DR: prioritate maximă, apoi router ID maxim; prioritate 0 = niciodată.</li>
+ <li>Fără preempțiune.</li>
+ <li>Două routere pe Ethernet: tipul point-to-point.</li>
+ <li>Passive: fără hello, cu anunț.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să vezi 2WAY/DROTHER și să crezi că e o problemă. Între doi DROther, 2-Way e exact starea corectă.</div>
+</section>
+
+<section class="ch" id="c9">
+<div class="num">CAPITOLUL 9</div>
+<h2>Zonele împart harta, iar fiecare tip de zonă decide ce LSA-uri au voie să intre</h2>
+<p>Zona 0 e <b>backbone</b>-ul. Orice altă zonă trebuie s-o atingă, iar traficul dintre zone trece prin ea. R2 și R3 sunt <b>ABR</b>-uri: stau în zona 0 și în altă zonă. Un router care injectează rute din afara OSPF e <b>ASBR</b>. Câștigul zonelor: o schimbare în zona 1 declanșează SPF complet doar acolo. Restul domeniului vede doar un LSA de tip 3 schimbat.</p>
+<ul>
+ <li><b>Tip 1, Router</b>: fiecare router, în zona lui. <b>Tip 2, Network</b>: DR-ul, pentru segmentul lui. Nu ies din zonă.</li>
+ <li><b>Tip 3, Summary</b>: ABR-ul anunță rețelele unei zone în celelalte. <b>Tip 4, ASBR Summary</b>: unde e ASBR-ul.</li>
+ <li><b>Tip 5, External</b>: rutele ASBR-ului, inundate peste tot. <b>Tip 7</b>: rutele externe dintr-o NSSA, transformate în tip 5 de ABR.</li>
+</ul>
+<p>Alege tipul zonei 2 și vezi ce LSA-uri ajung în ea.</p>
+<div class="card" id="area">
+ <div class="row" role="group" aria-label="Tipul zonei">
+  <button type="button" data-a="norm" aria-pressed="true">Normală</button>
+  <button type="button" data-a="stub" aria-pressed="false">Stub</button>
+  <button type="button" data-a="tstub" aria-pressed="false">Totally stubby</button>
+  <button type="button" data-a="nssa" aria-pressed="false">NSSA</button>
+  <button type="button" data-a="tnssa" aria-pressed="false">Totally NSSA</button>
+ </div>
+ <div class="states" id="area-lsa"></div>
+ <pre id="area-cfg"></pre>
+ <div class="panel" id="area-out" aria-live="polite"></div>
+</div>
+<p>Toate routerele unei zone stub sau NSSA trebuie configurate la fel. Tipul zonei e un flag în hello, iar un router care nu-l are nici nu devine vecin.</p>
+<h3>Alegerea căii</h3>
+<p>OSPF compară întâi <b>tipul</b> rutei, abia apoi costul: <b>O</b> (intra-area) bate <b>O IA</b> (inter-area), care bate <b>E1/N1</b>, care bat <b>E2/N2</b>. Rutele E2, implicite la redistribuire, au metrica fixă (20) și nu adună costul intern. E1 îl adună, deci e mai bună când ai mai mulți ASBR.</p>
+<div class="card" id="path">
+ <p style="margin-top:0"><b>Situația.</b> R1 are spre 10.2.5.0/24 o rută <code>O IA</code> cu cost 40 și una <code>O E1</code> cu cost 12. Pe care o instalează?</p>
+ <div class="row">
+  <button type="button" data-ok="1" data-x="Corect. Tipul de rută decide înaintea costului: inter-area bate orice externă.">O IA, cost 40</button>
+  <button type="button" data-x="Nu. Costul contează doar între rute de același tip. O rută externă pierde în fața oricărei rute inter-area.">O E1, cost 12</button>
+  <button type="button" data-x="Nu. OSPF face load balancing doar între rute de același tip și cu același cost.">Ambele</button>
+ </div>
+ <div class="panel" id="path-out" aria-live="polite">Alege un răspuns.</div>
+</div>
+<div class="note retine" data-fact-ids="encor-ospf-eigrp-f-0038 encor-ospf-eigrp-f-0039 encor-ospf-eigrp-f-0040 encor-ospf-eigrp-f-0041 encor-ospf-eigrp-f-0042 encor-ospf-eigrp-f-0043 encor-ospf-eigrp-f-0044 encor-ospf-eigrp-f-0045 encor-ospf-eigrp-f-0046 encor-ospf-eigrp-f-0047 encor-ospf-eigrp-f-0067 encor-ospf-eigrp-f-0068"><b>Reține</b><ul>
+ <li>Zona 0 în centru; ABR între zone, ASBR spre exterior.</li>
+ <li>Stub: fără 4 și 5; totally stubby: și fără 3 (doar default).</li>
+ <li>NSSA: ASBR local prin tip 7.</li>
+ <li>O &gt; O IA &gt; E1/N1 &gt; E2/N2, înaintea costului.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c10">
+<div class="num">CAPITOLUL 10</div>
+<h2>În OSPF sumarizezi și filtrezi doar la granițe, pentru că în interiorul zonei toți trebuie să vadă același lucru</h2>
+<p>Toate routerele unei zone au aceeași LSDB. Nimeni din interior nu poate ascunde un detaliu fără să strice harta celorlalți. De aceea sumarizarea se face doar pe <b>ABR</b> (<code>area 1 range</code>, pentru rutele inter-area) și pe <b>ASBR</b> (<code>summary-address</code>, pentru cele externe). Sumarul instalează local o rută spre Null0, care aruncă pachetele spre părțile inexistente ale sumarului.</p>
+<p>R2 e ABR-ul zonei 1 (Producția, 10.1.0.0/16, cu 12 subnet-uri /24). Alege ce configurezi pe el și vezi ce apare în tabela lui R1, din zona 0.</p>
+<div class="card" id="sum">
+ <div class="row" role="group" aria-label="Configurare">
+  <button type="button" data-s="none" aria-pressed="true">Nimic</button>
+  <button type="button" data-s="range" aria-pressed="false">area 1 range</button>
+  <button type="button" data-s="fl" aria-pressed="false">filter-list</button>
+  <button type="button" data-s="dl" aria-pressed="false">distribute-list pe R1</button>
+ </div>
+ <pre id="sum-out"></pre>
+ <div class="panel" id="sum-diag" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="encor-ospf-eigrp-f-0048 encor-ospf-eigrp-f-0049 encor-ospf-eigrp-f-0050"><b>Reține</b><ul>
+ <li>Sumar doar pe ABR (<code>area range</code>) și ASBR (<code>summary-address</code>).</li>
+ <li>Sumarul pune local o rută spre Null0.</li>
+ <li><code>filter-list</code> oprește LSA-ul de tip 3 la graniță.</li>
+ <li><code>distribute-list in</code> afectează doar tabela locală; LSDB-ul rămâne.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să folosești <code>distribute-list in</code> ca să „ascunzi” o rețea de restul OSPF. LSA-ul circulă mai departe; doar routerul pe care ai pus filtrul nu mai instalează ruta.</div>
+</section>
+
+<section class="ch" id="c11">
+<div class="num">CAPITOLUL 11</div>
+<h2>OSPFv3 e același OSPF, mutat de pe subnet pe legătură</h2>
+<p>Pentru IPv6, Fabrica rulează <b>OSPFv3</b> (RFC 5340). SPF-ul, zonele, stările vecinilor, alegerea DR-ului și tipurile de zone sunt aceleași. Se schimbă trei lucruri.</p>
+<div class="card" id="v3">
+ <div class="row" role="group" aria-label="Aspect">
+  <button type="button" data-v="nbr" aria-pressed="true">Vecinii</button>
+  <button type="button" data-v="lsa" aria-pressed="false">LSA-urile</button>
+  <button type="button" data-v="auth" aria-pressed="false">Autentificarea</button>
+  <button type="button" data-v="cfg" aria-pressed="false">Configurarea</button>
+ </div>
+ <div class="panel" id="v3-out" aria-live="polite"></div>
+</div>
+<p>Prin <b>address families</b>, OSPFv3 poate transporta și rute IPv4 (<code>ospfv3 1 ipv4 area 0</code>). Fiecare familie are instanța ei, cu LSDB separat, dar o singură sintaxă pentru ambele.</p>
+<div class="note retine" data-fact-ids="encor-ospf-eigrp-f-0051 encor-ospf-eigrp-f-0052 encor-ospf-eigrp-f-0053 encor-ospf-eigrp-f-0054 encor-ospf-eigrp-f-0055 encor-ospf-eigrp-f-0074"><b>Reține</b><ul>
+ <li>Vecini pe link-local; router ID tot pe 32 de biți, manual dacă nu există IPv4.</li>
+ <li>Prefixele în LSA de tip 8 și 9; tipurile 1 și 2 doar topologie.</li>
+ <li>Autentificare prin IPsec sau authentication trailer.</li>
+ <li>Activare pe interfață + <code>ipv6 unicast-routing</code>.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c12">
+<div class="num">CAPITOLUL 12</div>
+<h2>EIGRP și OSPF rezolvă aceeași problemă cu încredere diferită</h2>
+<p>Asta e miezul lui 3.2.a. Alege un criteriu.</p>
+<div class="card" id="cmp">
+ <div class="row" role="group" aria-label="Criteriu">
+  <button type="button" data-c="tip" aria-pressed="true">Tipul</button>
+  <button type="button" data-c="met" aria-pressed="false">Metrica</button>
+  <button type="button" data-c="lb" aria-pressed="false">Load balancing</button>
+  <button type="button" data-c="conv" aria-pressed="false">Convergența</button>
+  <button type="button" data-c="design" aria-pressed="false">Designul</button>
+ </div>
+ <div class="fields" id="cmp-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="encor-ospf-eigrp-f-0056 encor-ospf-eigrp-f-0057 encor-ospf-eigrp-f-0058"><b>Reține</b><ul>
+ <li>OSPF: doar ECMP. EIGRP: ECMP + variance.</li>
+ <li>EIGRP cu feasible successor: convergență locală, instant.</li>
+ <li>OSPF: zone și sumar la granițe. EIGRP: fără zone, sumar oriunde.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c13">
+<div class="num">CONFIGURARE</div>
+<h2>Sediul Fabricii, în comenzi IOS XE</h2>
+<p>R2 e ABR între zona 0 și zona 1, care e totally stubby. Pe legăturile dintre routere folosim tipul point-to-point, iar referința de cost e 100 Gb/s peste tot.</p>
+<div class="card cfg">
+ <h3>R2 (ABR) <button type="button" class="copy" data-c="cfg-r2">Copiază</button></h3>
+<pre id="cfg-r2">ipv6 unicast-routing
+!
+router ospf 1
+ router-id 2.2.2.2
+ auto-cost reference-bandwidth 100000
+ passive-interface default
+ no passive-interface GigabitEthernet0/0/0
+ no passive-interface GigabitEthernet0/0/1
+ area 1 stub no-summary
+ area 1 range 10.1.0.0 255.255.0.0
+!
+interface GigabitEthernet0/0/0
+ description spre R1, zona 0
+ ip address 10.0.12.2 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf 1 area 0
+ ipv6 address 2001:db8:0:12::2/64
+ ospfv3 1 ipv6 area 0
+!
+interface GigabitEthernet0/0/1
+ description spre R4, zona 1
+ ip address 10.1.24.2 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf 1 area 1
+ ipv6 address 2001:db8:1:24::2/64
+ ospfv3 1 ipv6 area 1
+!
+router ospfv3 1
+ router-id 2.2.2.2
+ address-family ipv6 unicast
+  area 1 stub no-summary</pre>
+ <h3>R7 (hub EIGRP, named mode) <button type="button" class="copy" data-c="cfg-r7">Copiază</button></h3>
+<pre id="cfg-r7">router eigrp DEPOZIT
+ address-family ipv4 unicast autonomous-system 100
+  network 10.100.0.0 0.0.255.255
+  af-interface default
+   passive-interface
+  exit-af-interface
+  af-interface GigabitEthernet0/0/0
+   no passive-interface
+  exit-af-interface
+  topology base
+   variance 2
+  exit-af-topology</pre>
+ <h3>Filiala R8 <button type="button" class="copy" data-c="cfg-r8">Copiază</button></h3>
+<pre id="cfg-r8">router eigrp DEPOZIT
+ address-family ipv4 unicast autonomous-system 100
+  network 10.100.8.0 0.0.0.255
+  eigrp stub connected summary</pre>
+ <h3>Verificare <button type="button" class="copy" data-c="cfg-v">Copiază</button></h3>
+<pre id="cfg-v">show ip ospf neighbor
+show ip ospf interface brief
+show ip ospf database
+show ip route ospf
+show ospfv3 neighbor
+show ip eigrp neighbors
+show ip eigrp topology
+show ip protocols</pre>
+</div>
+</section>
+
+<section class="ch" id="c14">
+<div class="num">RECAPITULARE</div>
+<h2>Cum se leagă totul</h2>
+<p>Fiecare capitol răspunde la o întrebare ridicată de cel dinainte.</p>
+<div class="map">
+ <a href="#c2"><b>Vecini EIGRP</b><span>AS, K, subnet, autentificare; protocol 88.</span></a>
+ <div class="link">↓ cum compară drumurile?</div>
+ <a href="#c3"><b>Metrica EIGRP</b><span>Bandă minimă, întârzieri adunate; 2816.</span></a>
+ <div class="link">↓ ce face când cade drumul?</div>
+ <a href="#c4"><b>DUAL</b><span>RD &lt; FD: feasible successor, preluare instant; variance.</span></a>
+ <div class="link">↓ și fără rezervă?</div>
+ <a href="#c5"><b>Query și stub</b><span>Active, Query, SIA; stub și sumar opresc întrebările.</span></a>
+ <div class="link">↓ cum face celălalt protocol?</div>
+ <a href="#c6"><b>OSPF și costul</b><span>Aceeași LSDB, SPF local; cost = referință / bandă.</span></a>
+ <div class="link">↓ cum ajung la aceeași hartă?</div>
+ <a href="#c7"><b>Adiacența</b><span>Șapte stări; Init, ExStart și MTU.</span></a>
+ <div class="link">↓ și pe un segment cu mulți?</div>
+ <a href="#c8"><b>DR și tipuri de rețea</b><span>DR/BDR fără preempțiune; point-to-point; passive.</span></a>
+ <div class="link">↓ cum crește fără să explodeze?</div>
+ <a href="#c9"><b>Zone și LSA</b><span>Tipuri 1–5 și 7; stub, NSSA; O &gt; O IA &gt; E1 &gt; E2.</span></a>
+ <div class="link">↓ cum micșorez tabelele?</div>
+ <a href="#c10"><b>Sumarizare și filtrare</b><span>Doar pe ABR și ASBR; filter-list față de distribute-list.</span></a>
+ <div class="link">↓ și pentru IPv6?</div>
+ <a href="#c11"><b>OSPFv3</b><span>Link-local, LSA 8 și 9, IPsec.</span></a>
+</div>
+<p style="margin-top:16px">Firul firmei: sediul rulează OSPF cu zona 0 în centru, iar zona Producției e totally stubby și sumarizată de R2 într-un singur /16. Depozitul nou păstrează EIGRP, cu filiale stub și o rezervă sigură spre fiecare prefix. Când o legătură cade, OSPF reinundă și recalculează, iar EIGRP trece direct pe feasible successor.</p>
+</section>
+
+<footer>
+<button type="button" id="quiz" hidden>Exersează în Quiz</button>
+<h3>Surse</h3>
+<ol class="src">
+ <li><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf">Cisco – 350-401 ENCOR v1.2, exam topics</a></li>
+ <li><a href="https://www.rfc-editor.org/rfc/rfc2328">RFC 2328 – OSPF Version 2</a></li>
+ <li><a href="https://www.rfc-editor.org/rfc/rfc5340">RFC 5340 – OSPF for IPv6</a></li>
+ <li><a href="https://www.rfc-editor.org/rfc/rfc7868">RFC 7868 – Cisco's Enhanced Interior Gateway Routing Protocol (EIGRP)</a></li>
+</ol>
+</footer>
+</main>
+
+<script>
+{
+const D = document, R = D.documentElement;
+const $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
+const motion = () => R.getAttribute('data-motion') || 'full';
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = D.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const label = (parent, x, y, s, attrs = {}) => { const t = el('text', { x, y, 'text-anchor': 'middle', 'dominant-baseline': 'middle', ...attrs }, parent); t.textContent = s; return t; };
+const press = (btns, on) => btns.forEach(b => b.setAttribute('aria-pressed', String(b === on)));
+const onResize = (node, fn) => { let w = 0; new ResizeObserver(() => { const nw = node.clientWidth; if (nw && nw !== w) { w = nw; fn(nw); } }).observe(node); };
+/* un grup de butoane cu aria-pressed: la clic apelează fn(valoare) */
+const toggle = (sel, key, fn) => { const bs = $$(sel); bs.forEach(b => b.addEventListener('click', () => { press(bs, b); fn(b.dataset[key]); })); const on = bs.find(b => b.getAttribute('aria-pressed') === 'true') || bs[0]; press(bs, on); fn(on.dataset[key]); };
+/* situații cu output de show și diagnostic */
+const scen = (id, S) => { const out = $('#' + id + '-out'), diag = $('#' + id + '-diag'); toggle('#' + id + ' [data-s]', 's', k => { out.textContent = S[k][0]; diag.innerHTML = S[k][1]; }); };
+/* pași Înapoi/Înainte pe scenarii; pasul e [indexul stării sau null, text] */
+const stepper = (id, S, states) => {
+  const log = $('#' + id + '-log'), n = $('#' + id + '-n'), prev = $('#' + id + '-prev'), next = $('#' + id + '-next'), st = states && $('#' + id + '-states');
+  if (st) st.replaceChildren(...states.map(s => { const x = D.createElement('span'); x.textContent = s; return x; }));
+  let cur = [], i = 0;
+  const show = () => {
+    log.replaceChildren(...cur.slice(0, i + 1).map(([, t]) => { const li = D.createElement('li'); li.textContent = t; return li; }));
+    n.textContent = `${i + 1} / ${cur.length}`; prev.disabled = i === 0; next.disabled = i === cur.length - 1;
+    if (st) { const seen = new Set(cur.slice(0, i).map(c => c[0])); [...st.children].forEach((x, k) => x.className = k === cur[i][0] ? 'cur' : seen.has(k) ? 'was' : ''); }
+  };
+  prev.addEventListener('click', () => { if (i) { i--; show(); } });
+  next.addEventListener('click', () => { if (i < cur.length - 1) { i++; show(); } });
+  toggle('#' + id + ' [data-s]', 's', k => { cur = S[k]; i = 0; show(); });
+};
+const tester = id => { const out = $('#' + id + '-out'), bs = $$('#' + id + ' [data-x]'); bs.forEach(b => b.addEventListener('click', () => { press(bs, b); out.innerHTML = (b.dataset.ok !== undefined ? '<b>✓</b> ' : '<b>✗</b> ') + b.dataset.x; })); };
+
+/* ---------- puntea cu aplicația ---------- */
+const bridge = window.MindScroll;
+const chs = $$('section.ch');
+if (bridge) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) bridge.chapter(chs.indexOf(e.target), chs.length); }), { rootMargin: '-45% 0px -50% 0px' });
+  chs.forEach(c => io.observe(c));
+  const q = $('#quiz'); q.hidden = false; q.addEventListener('click', () => bridge.openQuiz());
+}
+
+/* ---------- animația principală ---------- */
+{
+  const box = $('#hero'), svg = $('#hero-svg'), leg = $('#hero-leg'), rib = $('#hero-rib'), num = $('#hero-num');
+  const bPlay = $('#hero-play'), bNext = $('#hero-next'), bRe = $('#hero-restart');
+  const N = { r1: [.13, .5, 'R1'], r2: [.5, .14, 'R2'], r3: [.5, .86, 'R3'], r4: [.87, .5, 'R4'] };
+  const LK = [['r1', 'r2', 1], ['r2', 'r4', 1], ['r1', 'r3', 1], ['r3', 'r4', 10]];
+  const hello = LK.flatMap(([x, y], i) => [{ p: [x, y], k: 'ctl', r: 1, o: i * .2 }, { p: [y, x], k: 'ctl', r: 1, o: .5 + i * .2 }]);
+  const flood = [['r4', 'r2'], ['r4', 'r3'], ['r2', 'r1'], ['r3', 'r1'], ['r1', 'r2'], ['r1', 'r3']].map((p, i) => ({ p, k: 'upd', r: 1, o: i * .15 }));
+  const data = path => [0, .33, .66].map(o => ({ p: path, k: 'data', r: 1, o }));
+  const S = [
+    { t: 'Hello. Fiecare router trimite hello-uri la 224.0.0.5 pe fiecare legătură. Vecinii se descoperă și trec prin 2-Way spre Full.', pk: hello, rib: [['nimic încă: vecinii abia se descoperă', '']] },
+    { t: 'Inundarea. Fiecare router își descrie legăturile într-un LSA de tip 1 și îl trimite vecinilor, care îl trimit mai departe. Fiecare LSA e confirmat cu LSAck.', pk: flood, rib: [['LSDB: se adună LSA-urile lui R1, R2, R3, R4', '']] },
+    { t: 'Harta. Toate cele patru routere au acum aceeași LSDB. Fiecare rulează SPF cu el însuși ca rădăcină. Arborele lui R1 e evidențiat.', pk: [], hot: ['r1'], hl: [0, 1, 2], dim: [3], rib: [['10.4.0.0/24 via R2 · cost 1 + 1 = 2', 'best'], ['prin R3 · cost 1 + 10 = 11 · nu e în arbore', '']] },
+    { t: 'Traficul. Pachetele lui R1 spre LAN-ul lui R4 merg pe drumul cu costul cel mai mic: R1 → R2 → R4.', pk: data(['r1', 'r2', 'r4']), hot: ['r1'], hl: [0, 1], dim: [3], rib: [['O 10.4.0.0/24 [110/2] via R2', 'best']] },
+    { t: 'Pana. Legătura R2–R4 cade. R2 și R4 își schimbă LSA-urile și le inundă din nou. Ruta prin R2 nu mai e validă.', pk: [{ p: ['r2', 'r1'], k: 'upd', r: 1 }, { p: ['r4', 'r3', 'r1'], k: 'upd', r: 1, o: .3 }], down: [1], rib: [['O 10.4.0.0/24 [110/2] via R2 · retrasă', 'gone']] },
+    { t: 'SPF din nou. R1 recalculează arborele pe LSDB-ul nou. Singurul drum rămas trece prin R3, cu costul 11.', pk: data(['r1', 'r3', 'r4']), hot: ['r1'], hl: [2, 3], down: [1], rib: [['O 10.4.0.0/24 [110/11] via R3', 'best']] },
+    { t: 'Și EIGRP? Cu aceleași metrici, R1 ar avea FD 2 prin R2. R3 anunță RD 10, iar 10 nu e mai mic decât 2, deci R3 nu e feasible successor. R1 ar fi trecut ruta în Active și ar fi trimis Query.', pk: data(['r1', 'r3', 'r4']), hot: ['r1'], hl: [2, 3], down: [1], rib: [['EIGRP: FD 2 prin R2; RD-ul lui R3 = 10', ''], ['10 ≥ 2 → fără feasible successor → Query', 'best']] }
+  ];
+  let W = 0, H = 300, step = 0, playing = motion() !== 'off', visible = false, timer = 0, raf = 0, t0 = 0, pks = [];
+  const gL = el('g', {}, svg), gP = el('g', {}, svg), gN = el('g', {}, svg);
+  const P = k => [N[k][0] * W, N[k][1] * H];
+  const lines = [], nodes = {};
+
+  function draw(w) {
+    W = w; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    gL.replaceChildren(); gN.replaceChildren(); lines.length = 0;
+    LK.forEach(([x, y, c]) => {
+      const [x1, y1] = P(x), [x2, y2] = P(y);
+      lines.push(el('line', { x1, y1, x2, y2, class: 'lk' }, gL));
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = y2 - y1, dy = x1 - x2, d = Math.hypot(dx, dy) || 1;
+      label(gL, mx + dx / d * 14, my + dy / d * 14, 'cost ' + c, { opacity: .8 });
+    });
+    const [x4, y4] = P('r4'); label(gL, Math.min(W - 40, x4), y4 + 42, '10.4.0.0/24', { opacity: .8 });
+    const bw = Math.min(70, W * .18), bh = 40;
+    for (const k in N) {
+      const [x, y] = P(k), g = el('g', {}, gN);
+      nodes[k] = el('rect', { x: x - bw / 2, y: y - bh / 2, width: bw, height: bh, rx: 10, class: 'nb' }, g);
+      label(g, x, y, N[k][2]);
+    }
+    apply();
+  }
+
+  function apply() {
+    const s = S[step], full = motion() === 'full';
+    num.textContent = `Pasul ${step + 1} din ${S.length}`;
+    leg.textContent = s.t;
+    rib.replaceChildren(...s.rib.map(([t, c]) => { const li = D.createElement('li'); li.textContent = t; if (c) li.className = c; return li; }));
+    const hl = s.hl || [];
+    lines.forEach((l, i) => l.setAttribute('class', 'lk ' + ((s.down || []).includes(i) ? 'down' : (s.dim || []).includes(i) ? 'dim' : hl.includes(i) ? 'up hot' : 'up')));
+    for (const k in nodes) nodes[k].setAttribute('class', 'nb' + ((s.hot || []).includes(k) ? ' hot' : ''));
+    bNext.disabled = step === S.length - 1;
+    gP.replaceChildren();
+    pks = s.pk.map(q => {
+      if (full) return { q, e: el('circle', { r: q.k === 'ctl' ? 4 : 6, class: 'pk-' + q.k }, gP) };
+      if (q.k === 'ctl' && q.o >= .5) return null;
+      for (let i = 0; i + 1 < q.p.length; i++) {
+        const [x1, y1] = P(q.p[i]), [x2, y2] = P(q.p[i + 1]), a = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+        el('polygon', { points: '-8,-7 8,0 -8,7', class: q.k === 'ctl' ? 'pk-ctl' : 'arrow', transform: `translate(${(x1 + x2) / 2} ${(y1 + y2) / 2}) rotate(${a})` }, gP);
+      }
+      return null;
+    }).filter(Boolean);
+    t0 = performance.now();
+    run();
+  }
+
+  const SEG = 1000;
+  function frame(now) {
+    raf = 0;
+    for (const { q, e } of pks) {
+      const segs = q.p.length - 1;
+      const f = ((now - t0) / (SEG * segs) + (q.o || 0)) % 1;
+      const i = Math.min(segs - 1, Math.floor(f * segs)), u = f * segs - i;
+      const [x1, y1] = P(q.p[i]), [x2, y2] = P(q.p[i + 1]);
+      e.setAttribute('transform', `translate(${x1 + (x2 - x1) * u} ${y1 + (y2 - y1) * u})`);
+    }
+    if (pks.length && visible && playing) raf = requestAnimationFrame(frame);
+  }
+
+  function run() {
+    clearTimeout(timer);
+    if (!visible || !playing) { if (raf) cancelAnimationFrame(raf); raf = 0; return; }
+    if (motion() === 'full' && pks.length && !raf) raf = requestAnimationFrame(frame);
+    if (step < S.length - 1) timer = setTimeout(() => { step++; apply(); }, motion() === 'full' ? 5600 : 7000);
+  }
+
+  bPlay.hidden = motion() === 'off';
+  bPlay.addEventListener('click', () => { playing = !playing; bPlay.textContent = playing ? 'Pauză' : 'Continuă'; run(); });
+  bNext.addEventListener('click', () => { if (step < S.length - 1) { step++; apply(); } });
+  bRe.addEventListener('click', () => { step = 0; playing = motion() !== 'off'; bPlay.textContent = 'Pauză'; apply(); });
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; run(); }).observe(box);
+  onResize(svg, draw);
+}
+
+/* ---------- vecini EIGRP ---------- */
+{
+  const H = 'EIGRP-IPv4 VR(DEPOZIT) Address-Family Neighbors for AS(100)\nH  Address      Interface  Hold Uptime    SRTT  RTO  Q   Seq\n                           (sec)          (ms)       Cnt Num\n';
+  const row = (h, a, i, hold, q) => `${h}  ${a}  ${i}    ${String(hold).padStart(2)}  02:14:51     2   100  ${q}   57`;
+  scen('nbr', {
+    ok: [H + row(0, '10.100.0.8', 'Gi0/0/0', 13, 0) + '\n' + row(1, '10.100.0.9', 'Gi0/0/1', 12, 0), '<b>Sănătos.</b> Ambii vecini, hold time care scade de la 15 și se reîncarcă la fiecare hello, Q Cnt 0.'],
+    as: [H + row(1, '10.100.0.9', 'Gi0/0/1', 12, 0), '<b>R8 lipsește</b>, fără niciun mesaj de eroare. R8 are <code>autonomous-system 200</code>, iar R7 ignoră hello-urile din alt AS. Compară <code>show ip protocols</code> pe ambele.'],
+    k: ['%DUAL-5-NBRCHANGE: EIGRP-IPv4 100: Neighbor 10.100.0.8\n(GigabitEthernet0/0/0) is down: K-value mismatch', '<b>K-uri diferite.</b> Cineva a schimbat <code>metric weights</code> pe R8. Cu K-uri diferite, cei doi ar calcula metrici incompatibile, deci EIGRP refuză adiacența.'],
+    t: [H + row(0, '10.100.0.8', 'Gi0/0/0', 13, 0) + '\n' + row(1, '10.100.0.9', 'Gi0/0/1', 41, 0), '<b>Totul e în regulă.</b> R9 are hello 15 s și hold 45 s, deci R7 vede 41 s rămase. În EIGRP timerele nu trebuie să fie egale; în OSPF aceeași diferență ar fi blocat adiacența.'],
+    q: [H + row(0, '10.100.0.8', 'Gi0/0/0', 13, 0) + '\n' + row(1, '10.100.0.9', 'Gi0/0/1', 12, 7), '<b>Q Cnt 7 pentru R9.</b> Șapte pachete fiabile așteaptă Ack. Hello-urile trec, deci vecinul pare viu, dar unicast-ul sau pachetele mari nu ajung. Suspecți: MTU, un ACL, o legătură cu pierderi.']
+  });
+}
+
+/* ---------- metrica EIGRP ---------- */
+{
+  const SP = [['10 Mb/s', 10000, 1000], ['100 Mb/s', 100000, 100], ['1 Gb/s', 1000000, 10], ['10 Gb/s', 10000000, 10]];
+  const box = $('#met-hops'), out = $('#met-out');
+  let hops = [2, 1];
+  const draw = () => {
+    box.replaceChildren(...hops.map((h, i) => {
+      const r = D.createElement('div'); r.className = 'row';
+      r.innerHTML = `<label class="mono" style="font-size:14px;min-width:110px">legătura ${i + 1}</label><select aria-label="Viteza legăturii ${i + 1}">${SP.map((s, k) => `<option value="${k}"${k === h ? ' selected' : ''}>${s[0]} · delay ${s[2]} µs</option>`).join('')}</select>`;
+      $('select', r).addEventListener('change', e => { hops[i] = Number(e.target.value); calc(); });
+      return r;
+    }));
+    $('#met-del').disabled = hops.length < 2; $('#met-add').disabled = hops.length > 3;
+    calc();
+  };
+  const calc = () => {
+    const bw = Math.min(...hops.map(h => SP[h][1])), dl = hops.reduce((a, h) => a + SP[h][2], 0);
+    const tb = Math.floor(1e7 / bw), td = Math.floor(dl / 10), m = 256 * (tb + td);
+    out.innerHTML = `Banda minimă: ${bw.toLocaleString('ro-RO')} kb/s → 10^7 / ${bw.toLocaleString('ro-RO')} = <b>${tb}</b><br>Întârzieri: ${dl} µs → ${dl} / 10 = <b>${td}</b><br>Metrica: 256 × (${tb} + ${td}) = <b>${m.toLocaleString('ro-RO')}</b>` +
+      (tb > td * 5 ? '<br>Banda minimă domină: o singură legătură lentă hotărăște tot drumul.' : '');
+  };
+  $('#met-add').addEventListener('click', () => { if (hops.length < 4) { hops.push(2); draw(); } });
+  $('#met-del').addEventListener('click', () => { if (hops.length > 1) { hops.pop(); draw(); } });
+  draw();
+}
+
+/* ---------- DUAL ---------- */
+{
+  const NB = [['R9', 1000, 2000], ['R8', 1000, 2500], ['R6', 500, 3500]];
+  const box = $('#dual-rows'), out = $('#dual-out'), vs = $('#dual-var');
+  const ins = NB.map(([n, l, rd]) => {
+    const r = D.createElement('div'); r.className = 'row';
+    r.innerHTML = `<span class="mono" style="font-size:14px;min-width:40px">${n}</span><label style="font-size:14px">legătura <input type="number" min="1" step="100" value="${l}" aria-label="Metrica legăturii spre ${n}"></label><label style="font-size:14px">RD <input type="number" min="0" step="100" value="${rd}" aria-label="Reported distance ${n}"></label>`;
+    box.append(r); const [a, b] = $$('input', r); a.addEventListener('input', go); b.addEventListener('input', go); return [a, b];
+  });
+  function go() {
+    const v = Number(vs.value);
+    const p = NB.map(([n], i) => ({ n, l: Number(ins[i][0].value), rd: Number(ins[i][1].value) })).map(x => ({ ...x, m: x.l + x.rd }));
+    if (p.some(x => !Number.isFinite(x.m) || x.l < 1 || x.rd < 0)) { out.innerHTML = '<b>Date invalide.</b> Metricile sunt numere pozitive.'; return; }
+    const fd = Math.min(...p.map(x => x.m));
+    p.forEach(x => { x.succ = x.m === fd; x.fs = !x.succ && x.rd < fd; x.use = x.succ || (x.fs && x.m < v * fd); });
+    const succ = p.filter(x => x.succ), fs = p.filter(x => x.fs);
+    out.innerHTML = `FD = <b>${fd}</b><br>` + p.map(x => `${x.n}: ${x.l} + ${x.rd} = ${x.m} · ${x.succ ? '<b>successor</b>' : x.fs ? `feasible successor (RD ${x.rd} &lt; FD ${fd})` : `nu e rezervă (RD ${x.rd} ≥ FD ${fd})`}${x.use ? ' · în tabela de rutare' : ''}`).join('<br>') +
+      `<br><br>Dacă ${succ[0].n} cade: ` + (succ.length > 1 ? `rămâne ${succ[1].n}, cu aceeași metrică.` : fs.length ? `${fs.sort((a, b) => a.m - b.m)[0].n} preia <b>instant</b>, fără Query.` : 'nu există rezervă sigură; ruta trece în <b>Active</b> și R7 trimite Query.') +
+      (v > 1 ? `<br>Cu variance ${v} intră doar feasible successors cu metrica &lt; ${v * fd}.` : '');
+  }
+  vs.addEventListener('change', go); go();
+}
+
+/* ---------- Query, SIA, stub ---------- */
+stepper('qry', {
+  fs: [[null, 'R9, successor-ul spre 10.100.9.0/24, cade.'], [null, 'R7 are în tabela de topologie pe R8, cu RD 2500 < FD 3000: feasible successor.'], [null, 'R7 îl instalează imediat. Niciun Query, nicio așteptare. Ruta rămâne Passive tot timpul.']],
+  q: [[null, 'Successor-ul cade, iar niciun vecin nu îndeplinește RD < FD.'], [null, 'Ruta trece în Active. R7 trimite Query lui R8 și lui R6.'], [null, 'R8 nu are nici el alt drum, așa că își întreabă la rândul lui vecinii.'], [null, 'Reply-urile se întorc din aproape în aproape. R7 alege cel mai bun drum primit, iar ruta revine Passive.']],
+  sia: [[null, 'R7 trimite Query. Un vecin aflat la capătul unei legături cu pierderi nu răspunde.'], [null, 'La 90 s (jumătate din active timer), R7 îi trimite SIA-Query: „mai lucrezi la răspuns?”.'], [null, 'Nu vine nici SIA-Reply.'], [null, 'La 180 s ruta e stuck in active. R7 resetează vecinul tăcut, iar toate rutele învățate de la el dispar.']],
+  stub: [[null, 'R8 și R9 au eigrp stub connected summary.'], [null, 'R7 află din hello-urile lor că sunt stub.'], [null, 'Când R7 caută o rută pierdută, nu le mai trimite Query: o filială nu e tranzit pentru nimeni.'], [null, 'Query-urile rămân în nucleu, iar o filială cu legătură proastă nu mai poate bloca tot depozitul.']]
+});
+
+/* ---------- costul OSPF ---------- */
+{
+  const IF = [['100 Mb/s', 100], ['1 Gb/s', 1000], ['10 Gb/s', 10000], ['100 Gb/s', 100000]];
+  const bars = $('#cost-bars'), out = $('#cost-out'), ref = $('#cost-ref');
+  const rows = IF.map(([n]) => { const d = D.createElement('div'); d.innerHTML = `<div class="mono" style="font-size:14px">${n}: <b></b></div><div class="bar prim"><i></i></div>`; bars.append(d); return [$('b', d), $('i', d)]; });
+  const go = () => {
+    const r = Number(ref.value), c = IF.map(([, bw]) => Math.max(1, Math.floor(r / bw))), mx = Math.max(...c);
+    c.forEach((x, i) => { rows[i][0].textContent = 'cost ' + x; rows[i][1].style.transform = `scaleX(${x / mx})`; });
+    const ones = IF.filter((_, i) => c[i] === 1).map(x => x[0]);
+    out.innerHTML = ones.length > 1 ? `<b>${ones.join(', ')}</b> au toate costul 1. Pentru SPF sunt identice, deci un drum prin legături lente poate câștiga.` : '<b>Toate vitezele au costuri diferite.</b> Pune aceeași valoare pe toate routerele, cu <code>auto-cost reference-bandwidth</code>.';
+  };
+  ref.addEventListener('change', go); go();
+}
+
+/* ---------- adiacența OSPF ---------- */
+stepper('fsm', {
+  ok: [[0, 'R1 și R2 pornesc OSPF pe legătura dintre ei.'], [1, 'R1 primește hello-ul lui R2, dar încă nu se vede în lista de vecini din el: Init.'], [2, 'Fiecare apare în hello-ul celuilalt: 2-Way. Pe broadcast, aici se alege DR-ul.'], [3, 'ExStart: aleg master-ul schimbului, routerul cu router ID-ul mai mare.'], [4, 'Exchange: își trimit DBD-uri, adică lista antetelor LSA din fiecare bază.'], [5, 'Loading: fiecare cere cu LSR ce-i lipsește și primește LSA-urile în LSU.'], [6, 'Full: LSDB-urile sunt identice. Fiecare rulează SPF.']],
+  mtu: [[2, 'R1 are MTU 9000 (jumbo), R2 are 1500. Hello-urile trec, deci ajung în 2-Way.'], [3, 'ExStart: R1 trimite un DBD care anunță MTU 9000.'], [4, 'R2 refuză DBD-ul: MTU-ul anunțat e mai mare decât al lui.'], [3, 'R1 retransmite, nu primește confirmare și o ia de la capăt. Vecinii pendulează între ExStart și Exchange.'], [3, 'Remediu: același MTU la ambele capete. ip ospf mtu-ignore doar ascunde problema.']],
+  hello: [[0, 'R1 are hello 10 s, R2 are hello 5 s.'], [0, 'R1 aruncă hello-urile lui R2: hello și dead trebuie să fie identice.'], [0, 'Vecinul nici nu apare în show ip ospf neighbor. debug ip ospf hello arată „Mismatched hello parameters”.'], [0, 'La fel arată și o zonă greșită, alt subnet sau flag-ul stub diferit: hello-ul e respins înainte de Init.']],
+  uni: [[0, 'Un ACL de pe R2 blochează pachetele spre 224.0.0.5 la intrare.'], [1, 'R1 primește hello-urile lui R2, dar R2 nu le primește pe ale lui R1.'], [1, 'Hello-ul lui R2 nu-l conține pe R1, așa că R1 rămâne în Init.'], [1, 'Init blocat înseamnă hello într-o singură direcție: ACL, fibră defectă, multicast filtrat.']]
+}, ['Down', 'Init', '2-Way', 'ExStart', 'Exchange', 'Loading', 'Full']);
+
+/* ---------- alegerea DR ---------- */
+{
+  const RT = [['R1', '1.1.1.1', 1], ['R2', '2.2.2.2', 2], ['R3', '3.3.3.3', 3], ['R4', '4.4.4.4', 4]];
+  const box = $('#dr-rows'), out = $('#dr-out'), late = $('#dr-late');
+  const sels = RT.map(([n, rid]) => {
+    const r = D.createElement('div'); r.className = 'row';
+    r.innerHTML = `<label class="mono" style="font-size:14px;min-width:150px">${n} · RID ${rid}</label><select aria-label="Prioritatea ${n}">${[0, 1, 10, 255].map(p => `<option${p === 1 ? ' selected' : ''}>${p}</option>`).join('')}</select>`;
+    box.append(r); const s = $('select', r); s.addEventListener('change', go); return s;
+  });
+  const elect = rs => { const c = rs.filter(x => x.p > 0).sort((a, b) => b.p - a.p || b.k - a.k); return [c[0], c[1]]; };
+  function go() {
+    const rs = RT.map(([n, rid, k], i) => ({ n, k, p: Number(sels[i].value) }));
+    let dr, bdr, note = '';
+    if (late.checked) {
+      [dr, bdr] = elect(rs.slice(0, 3));
+      const r4 = rs[3];
+      if (!dr) { [dr, bdr] = elect(rs); note = 'Nu exista încă un DR, deci R4 a participat la alegere.'; }
+      else if (!bdr && r4.p > 0) { bdr = r4; note = 'Lipsea BDR-ul, deci R4 l-a ocupat.'; }
+      else note = r4.p > 0 && (r4.p > dr.p || (r4.p === dr.p && r4.k > dr.k)) ? 'R4 ar fi câștigat alegerea, dar alegerea nu e preemptivă: R4 rămâne DROther până cad DR-ul și BDR-ul.' : 'R4 intră ca DROther.';
+    } else note = 'Toți au pornit odată, deci alegerea s-a făcut între toți.';
+    out.innerHTML = `DR: <b>${dr ? dr.n : 'nimeni'}</b> · BDR: <b>${bdr ? bdr.n : 'nimeni'}</b><br>${note}` + (rs.some(x => x.p === 0) ? '<br>Routerele cu prioritatea 0 nu candidează niciodată.' : '');
+  }
+  late.addEventListener('change', go); go();
+}
+
+/* ---------- tipuri de zone ---------- */
+{
+  const T = ['tip 1', 'tip 2', 'tip 3', 'tip 4', 'tip 5', 'tip 7', 'default'];
+  const A = {
+    norm: [[0, 1, 2, 3, 4], 'router ospf 1\n network 10.2.0.0 0.0.255.255 area 2', '<b>Normală.</b> Primește tot: rețelele celorlalte zone (3), drumul spre ASBR (4) și rutele externe (5).'],
+    stub: [[0, 1, 2, 6], 'router ospf 1\n area 2 stub          ! pe toate routerele zonei', '<b>Stub.</b> Fără 4 și 5. ABR-ul trimite în loc o rută implicită de tip 3. Nu poate exista ASBR în zonă.'],
+    tstub: [[0, 1, 6], 'router ospf 1\n area 2 stub no-summary ! pe ABR\n area 2 stub            ! pe celelalte', '<b>Totally stubby.</b> Fără 3, 4 și 5: doar ruta implicită. Tabela routerelor din zonă devine minusculă.'],
+    nssa: [[0, 1, 2, 5], 'router ospf 1\n area 2 nssa          ! pe toate routerele zonei', '<b>NSSA.</b> Fără 4 și 5 din afară, dar un ASBR local poate injecta rute ca tip 7. ABR-ul le transformă în tip 5. Pe Cisco, ruta implicită nu vine automat.'],
+    tnssa: [[0, 1, 5, 6], 'router ospf 1\n area 2 nssa no-summary ! pe ABR\n area 2 nssa            ! pe celelalte', '<b>Totally NSSA.</b> Ca NSSA, dar fără tip 3; ABR-ul trimite ruta implicită.']
+  };
+  const box = $('#area-lsa'), cfg = $('#area-cfg'), out = $('#area-out');
+  box.replaceChildren(...T.map(t => { const s = D.createElement('span'); s.textContent = t; return s; }));
+  toggle('#area [data-a]', 'a', k => { const [on, c, t] = A[k]; [...box.children].forEach((s, i) => s.className = on.includes(i) ? 'cur' : ''); cfg.textContent = c; out.innerHTML = t; });
+}
+
+tester('path');
+
+/* ---------- sumarizare și filtrare ---------- */
+{
+  const H = 'R1# show ip route ospf\n';
+  scen('sum', {
+    none: [H + 'O IA  10.1.1.0/24 [110/3] via 10.0.12.2, Gi0/0/0\nO IA  10.1.2.0/24 [110/3] via 10.0.12.2, Gi0/0/0\n…\nO IA  10.1.12.0/24 [110/3] via 10.0.12.2, Gi0/0/0\n(12 rute O IA din zona 1)', '<b>Fără sumar</b>, fiecare /24 din zona 1 devine un LSA de tip 3 și o rută pe fiecare router din zona 0. Orice subnet care flapează în zona 1 se vede peste tot.'],
+    range: [H + 'O IA  10.1.0.0/16 [110/3] via 10.0.12.2, Gi0/0/0\n\nR2# show ip route 10.1.0.0 255.255.0.0\nO     10.1.0.0/16 is a summary, Null0', '<b>area 1 range 10.1.0.0 255.255.0.0</b> pe R2: un singur LSA de tip 3. R2 pune local o rută spre Null0, care aruncă pachetele spre subnet-uri inexistente din /16.'],
+    fl: [H + 'O IA  10.1.1.0/24 [110/3] via 10.0.12.2, Gi0/0/0\n…\n(11 rute; 10.1.9.0/24 lipsește)\n\nR1# show ip ospf database summary 10.1.9.0\n(nimic)', '<b>area 0 filter-list prefix FARA9 in</b> pe R2 oprește LSA-ul de tip 3 pentru 10.1.9.0/24 la graniță. Niciun router din zona 0 nu mai are LSA-ul, deci nici ruta.'],
+    dl: [H + 'O IA  10.1.1.0/24 [110/3] via 10.0.12.2, Gi0/0/0\n…\n(11 rute; 10.1.9.0/24 lipsește)\n\nR1# show ip ospf database summary 10.1.9.0\n  Link State ID: 10.1.9.0 (summary Network Number)\n  Advertising Router: 2.2.2.2', '<b>distribute-list prefix FARA9 in</b> pe R1 scoate ruta doar din tabela lui R1. LSA-ul e tot în LSDB, iar R3 și ceilalți vecini folosesc ruta în continuare.']
+  });
+}
+
+/* ---------- OSPFv3 ---------- */
+{
+  const X = {
+    nbr: '<b>Vecinii.</b> OSPFv3 rulează pe legătură, nu pe subnet: doi vecini pot avea prefixe globale diferite. Hello-urile pleacă de pe adresele <b>link-local</b> spre FF02::5. Router ID-ul rămâne pe 32 de biți, scris ca IPv4; fără nicio adresă IPv4 pe router, îl dai manual.',
+    lsa: '<b>LSA-urile.</b> Tipurile 1 și 2 descriu doar topologia, fără prefixe. Prefixele stau în LSA-uri noi: <b>Link (tip 8)</b>, cu adresa link-local și prefixele legăturii, și <b>Intra-Area-Prefix (tip 9)</b>. Tipul 3 devine Inter-Area-Prefix, iar tipul 4 Inter-Area-Router.',
+    auth: '<b>Autentificarea.</b> OSPFv3 nu are câmpurile de autentificare din OSPFv2. Folosește <b>IPsec</b> (AH sau ESP), configurat pe interfață sau pe zonă, sau authentication trailer-ul din RFC 7166.',
+    cfg: '<b>Configurarea.</b> Fără <code>network</code>: activezi pe interfață, cu <code>ospfv3 1 ipv6 area 0</code> (sau, în sintaxa veche, <code>ipv6 ospf 1 area 0</code>). Înainte de toate: <code>ipv6 unicast-routing</code>. Verifici cu <code>show ospfv3 neighbor</code>.'
+  };
+  const out = $('#v3-out');
+  toggle('#v3 [data-v]', 'v', k => { out.innerHTML = X[k]; });
+}
+
+/* ---------- comparația ---------- */
+{
+  const C = {
+    tip: ['Distance vector avansat. Știe distanța și direcția de la vecini, dar păstrează toate drumurile lor în tabela de topologie.', 'Link-state. Fiecare router are harta completă a zonei și calculează singur, cu SPF.'],
+    met: ['Bandă minimă și suma întârzierilor (K1, K3). Named mode: metrici wide, pe 64 de biți.', 'Cost = referință / bandă, adunat pe interfețele de ieșire. Referința implicită: 100 Mb/s.'],
+    lb: ['ECMP (maximum-paths, implicit 4) și căi inegale cu variance, doar prin feasible successors.', 'Doar ECMP, implicit 4 căi. Pentru două drumuri diferite, le egalizezi costul.'],
+    conv: ['Cu feasible successor: instant și local. Fără: Query-uri, iar timpul depinde de cât de departe ajung.', 'Inundare LSA și SPF pe fiecare router: de la sub o secundă la câteva secunde cu timerele implicite.'],
+    design: ['Fără zone. Sumarizare pe orice interfață; stub-urile limitează Query-urile. Practic doar Cisco.', 'Ierarhie în jurul zonei 0. Sumarizare doar pe ABR și ASBR. Standard deschis (RFC 2328, RFC 5340).']
+  };
+  const out = $('#cmp-out');
+  toggle('#cmp [data-c]', 'c', k => { out.innerHTML = `<div class="panel"><b>EIGRP.</b> ${C[k][0]}</div><div class="panel"><b>OSPF.</b> ${C[k][1]}</div>`; });
+}
+
+/* ---------- copiere ---------- */
+$$('.copy').forEach(b => b.addEventListener('click', () => {
+  const text = $('#' + b.dataset.c).textContent;
+  const done = () => { b.textContent = 'Copiat'; setTimeout(() => b.textContent = 'Copiază', 1500); };
+  const fallback = () => { const t = D.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; D.body.append(t); t.select(); try { D.execCommand('copy'); done(); } catch (e) { b.textContent = 'Selectează manual'; } t.remove(); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+}));
+}
+</script>
+</body>
+</html>

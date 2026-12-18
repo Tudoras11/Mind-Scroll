@@ -1,0 +1,1020 @@
+{
+  "questions": [
+    {
+      "id": "encor-ospf-eigrp-q-0001",
+      "type": "mcq",
+      "prompt": "Cum se descrie corect EIGRP?",
+      "options": [
+        "Link-state, ca OSPF",
+        "Distance vector avansat, cu tabelă de topologie și actualizări parțiale",
+        "Path-vector, ca BGP",
+        "Distance vector clasic, cu actualizări periodice complete"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "EIGRP știe doar ce spun vecinii, dar păstrează toate drumurile lor și trimite doar schimbările.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0002"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0002",
+      "type": "fill",
+      "prompt": "Ce număr de protocol IP folosește EIGRP? (numărul)",
+      "answers": [
+        "88"
+      ],
+      "explanation": "OSPF folosește 89. Niciunul nu stă peste TCP sau UDP.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0003"
+      ]
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0003",
+      "type": "mcq",
+      "prompt": "R1 are hello 5 s și hold 15 s, iar R2 are hello 10 s și hold 30 s. Devin vecini EIGRP?",
+      "options": [
+        "Nu, timerele trebuie să fie egale",
+        "Da, timerele nu trebuie să se potrivească",
+        "Doar dacă au și aceleași K",
+        "Doar în named mode"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Fiecare își anunță hold time-ul, iar vecinul îl respectă. La OSPF, aceeași diferență ar bloca adiacența.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0004",
+        "encor-ospf-eigrp-f-0005",
+        "encor-ospf-eigrp-f-0069"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0004",
+      "type": "mcq",
+      "prompt": "Doi vecini EIGRP nu se formează, iar logul arată „K-value mismatch”. Ce s-a întâmplat?",
+      "options": [
+        "Numerele de AS diferă",
+        "Pe unul dintre routere s-au schimbat valorile K ale metricii",
+        "MTU-ul diferă",
+        "Hello-urile diferă"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Valorile K trebuie să fie identice, pentru că altfel routerele ar calcula metricile diferit.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0005",
+        "encor-ospf-eigrp-f-0069"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0005",
+      "type": "mcq",
+      "prompt": "Care factori intră implicit în metrica EIGRP clasică?",
+      "options": [
+        "Banda minimă și suma întârzierilor",
+        "Banda, întârzierea, load și reliability",
+        "Doar numărul de hop-uri",
+        "Banda și MTU-ul"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "K1 și K3 sunt 1, restul 0. MTU-ul nu intră niciodată în metrică.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0007"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0006",
+      "type": "fill",
+      "prompt": "Ce metrică EIGRP clasică are o rețea conectată direct pe GigabitEthernet? (numărul)",
+      "answers": [
+        "2816"
+      ],
+      "explanation": "(10^7 / 1.000.000 + 10 / 10) × 256 = (10 + 1) × 256.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0007",
+        "encor-ospf-eigrp-f-0066"
+      ]
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0007",
+      "type": "mcq",
+      "prompt": "Un drum EIGRP trece printr-o legătură de 10 Gb/s, apoi printr-una de 100 Mb/s. Ce bandă intră în metrică?",
+      "options": [
+        "10 Gb/s",
+        "100 Mb/s",
+        "Media celor două",
+        "Suma celor două"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Contează banda cea mai mică de pe drum. Întârzierile, în schimb, se adună.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0008"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0008",
+      "type": "mcq",
+      "prompt": "De ce folosește named mode metrici wide, pe 64 de biți?",
+      "options": [
+        "Pentru autentificare",
+        "Ca să deosebească legăturile mai rapide de 1 Gb/s",
+        "Ca să permită zone",
+        "Ca să elimine Query-urile"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Metrica clasică dă aproape aceeași valoare pentru 10 Gb/s și pentru 100 Gb/s.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0009"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0009",
+      "type": "mcq",
+      "prompt": "În show ip eigrp topology apare „via 10.0.0.2 (3328/2816)”. Ce e 2816?",
+      "options": [
+        "Feasible distance-ul routerului",
+        "Reported distance-ul vecinului 10.0.0.2",
+        "Costul OSPF",
+        "Hold time-ul"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Primul număr e metrica prin acel vecin, al doilea e metrica pe care o anunță vecinul.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0010",
+        "encor-ospf-eigrp-f-0019"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0010",
+      "type": "mcq",
+      "prompt": "FD-ul lui R1 spre 10.9.0.0/24 e 3000. Vecinul B anunță RD 2500, vecinul C anunță RD 3200. Cine poate fi feasible successor?",
+      "options": [
+        "Doar B",
+        "Doar C",
+        "Amândoi",
+        "Niciunul"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Feasibility condition cere RD < FD. 2500 < 3000 trece, 3200 nu.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0011",
+        "encor-ospf-eigrp-f-0012"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0011",
+      "type": "mcq",
+      "prompt": "De ce garantează feasibility condition lipsa buclelor?",
+      "options": [
+        "Pentru că vecinul are aceeași bandă",
+        "Pentru că un vecin mai aproape de destinație decât tine nu poate ajunge acolo prin tine",
+        "Pentru că RTP confirmă pachetele",
+        "Pentru că Query-urile sunt multicast"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Dacă drumul vecinului ar trece prin tine, distanța lui ar fi mai mare decât a ta.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0012"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0012",
+      "type": "mcq",
+      "prompt": "Successor-ul lui R1 cade, iar R1 are un feasible successor. Ce se întâmplă?",
+      "options": [
+        "R1 trimite Query tuturor vecinilor",
+        "R1 trece imediat pe feasible successor, fără Query",
+        "Ruta e ștearsă până la următorul update",
+        "Ruta intră în stuck in active"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "E cazul cel mai rapid: decizia e locală.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0012",
+        "encor-ospf-eigrp-f-0057"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0013",
+      "type": "mcq",
+      "prompt": "Successor-ul cade, iar R1 nu are feasible successor. Ce face R1?",
+      "options": [
+        "Alege imediat drumul cu metrica următoare",
+        "Trece ruta în Active și trimite Query vecinilor",
+        "Resetează toți vecinii",
+        "Așteaptă 180 s și apoi alege"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Fără o rezervă sigură, R1 trebuie să afle de la vecini dacă au alt drum.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0013",
+        "encor-ospf-eigrp-f-0070"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0014",
+      "type": "order",
+      "prompt": "Pune în ordine evenimentele unui stuck in active:",
+      "items": [
+        "Query trimis",
+        "SIA-Query la 90 s",
+        "Vecinul nu răspunde",
+        "Vecin resetat la 180 s"
+      ],
+      "explanation": "Active timer e 3 minute. La jumătate se verifică dacă vecinul trăiește.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0014",
+        "encor-ospf-eigrp-f-0072"
+      ]
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0015",
+      "type": "mcq",
+      "prompt": "Un hub EIGRP are 200 de filiale. Ce limitează cel mai bine Query-urile trimise spre ele?",
+      "options": [
+        "variance 2",
+        "eigrp stub pe filiale",
+        "maximum-paths 1",
+        "Hello mai rar"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Hub-ul nu trimite Query-uri vecinilor stub. Sumarizarea ajută la fel.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0015"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0016",
+      "type": "mcq",
+      "prompt": "R1 are spre o destinație successor-ul cu FD 1000 și un feasible successor cu metrica 1800. Ce variance minimă le folosește pe amândouă?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "18"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ruta intră dacă metrica e mai mică decât variance × FD: 1800 < 2 × 1000.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0016"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0017",
+      "type": "mcq",
+      "prompt": "Un drum EIGRP are metrica de 1,5 ori FD-ul, dar vecinul nu îndeplinește feasibility condition. Intră cu variance 2?",
+      "options": [
+        "Da",
+        "Nu, variance folosește doar feasible successors",
+        "Doar dacă maximum-paths e 1",
+        "Doar în named mode"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Variance nu ocolește garanția de lipsă a buclelor.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0016"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0018",
+      "type": "fill",
+      "prompt": "Ce distanță administrativă are o rută sumară EIGRP spre Null0, pe routerul care face sumarul? (numărul)",
+      "answers": [
+        "5"
+      ],
+      "explanation": "AD-ul mic ține ruta de aruncare deasupra oricărei rute dinamice pentru același prefix.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0006",
+        "encor-ospf-eigrp-f-0017"
+      ]
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0019",
+      "type": "mcq",
+      "prompt": "show ip eigrp neighbors arată pentru un vecin Q Cnt 7, care nu scade. Ce înseamnă?",
+      "options": [
+        "Vecinul are 7 rute",
+        "Sunt 7 pachete neconfirmate: vecinul nu primește sau nu răspunde",
+        "Vecinul e stub",
+        "Hold time-ul e 7 s"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Q Cnt e coada de pachete fiabile care așteaptă Ack.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0018"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0020",
+      "type": "fill",
+      "prompt": "Ce distanță administrativă are OSPF? (numărul)",
+      "answers": [
+        "110"
+      ],
+      "explanation": "EIGRP intern are 90, deci câștigă în fața OSPF pentru același prefix.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0023",
+        "encor-ospf-eigrp-f-0065"
+      ]
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0021",
+      "type": "fill",
+      "prompt": "Ce algoritm rulează fiecare router OSPF pe LSDB? (numele autorului sau acronimul)",
+      "answers": [
+        "Dijkstra",
+        "SPF",
+        "shortest path first"
+      ],
+      "explanation": "Fiecare router e rădăcina propriului arbore de drumuri minime.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0021"
+      ]
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0022",
+      "type": "fill",
+      "prompt": "La ce adresă multicast trimit DROther-ii LSA-urile pe un segment broadcast? (IPv4)",
+      "answers": [
+        "224.0.0.6"
+      ],
+      "explanation": "224.0.0.6 ajunge la DR și BDR. DR-ul le retrimite tuturor, la 224.0.0.5.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0022",
+        "encor-ospf-eigrp-f-0033"
+      ]
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0023",
+      "type": "mcq",
+      "prompt": "Același prefix e învățat din EIGRP intern și din OSPF. Ce instalează routerul?",
+      "options": [
+        "Ruta OSPF, pentru că e standard",
+        "Ruta EIGRP, cu AD 90 față de 110",
+        "Pe amândouă, în load balancing",
+        "Ruta cu metrica mai mică"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Metricile din protocoale diferite nu se compară. Decide distanța administrativă.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0006",
+        "encor-ospf-eigrp-f-0023",
+        "encor-ospf-eigrp-f-0065"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0024",
+      "type": "fill",
+      "prompt": "Cu referința implicită, ce cost OSPF are o interfață de 10 Gb/s? (numărul)",
+      "answers": [
+        "1"
+      ],
+      "explanation": "100 Mb/s / 10 Gb/s dă sub 1, iar costul nu coboară sub 1.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0024",
+        "encor-ospf-eigrp-f-0064"
+      ]
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0025",
+      "type": "mcq",
+      "prompt": "Pui auto-cost reference-bandwidth 100000 doar pe R1. Ce se întâmplă?",
+      "options": [
+        "Toate routerele preiau valoarea",
+        "Costurile lui R1 nu mai sunt comparabile cu ale celorlalți, iar drumurile pot deveni asimetrice",
+        "Adiacențele cad",
+        "Nimic, valoarea e doar informativă"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Referința se setează identic peste tot. IOS chiar afișează un avertisment în acest sens.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0024"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0026",
+      "type": "mcq",
+      "prompt": "R1 are router-id implicit, ales dintr-o loopback. Adaugi o loopback cu adresă mai mare. Când se schimbă router ID-ul?",
+      "options": [
+        "Imediat",
+        "După clear ip ospf process sau repornire",
+        "După 30 de minute",
+        "Niciodată"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Router ID-ul se alege la pornirea procesului și nu se schimbă de la sine.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0026"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0027",
+      "type": "order",
+      "prompt": "Pune în ordine stările unui vecin OSPF:",
+      "items": [
+        "Init",
+        "2-Way",
+        "ExStart",
+        "Exchange",
+        "Loading",
+        "Full"
+      ],
+      "explanation": "Down vine înainte de Init. Rutele se calculează din LSDB-ul complet, după Full.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0028",
+        "encor-ospf-eigrp-f-0063"
+      ]
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0028",
+      "type": "mcq",
+      "prompt": "R1 are hello 10 s, R2 are hello 5 s pe aceeași legătură Ethernet. Ce se întâmplă?",
+      "options": [
+        "Adiacența se formează, timerele se negociază",
+        "Adiacența nu se formează",
+        "Se formează doar 2-Way",
+        "R2 devine DR"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "La OSPF, hello și dead trebuie să fie identice. La EIGRP n-ar fi contat.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0029",
+        "encor-ospf-eigrp-f-0030"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0029",
+      "type": "mcq",
+      "prompt": "Doi vecini OSPF rămân în EXSTART. Cauza cea mai probabilă?",
+      "options": [
+        "Zone diferite",
+        "MTU diferit pe interfețe",
+        "Hello diferit",
+        "Prioritate 0"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Hello sau zona greșite ar opri vecinii înainte de 2-Way. ExStart și Exchange trimit la MTU.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0031",
+        "encor-ospf-eigrp-f-0036"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0030",
+      "type": "mcq",
+      "prompt": "Un vecin OSPF apare în INIT și nu înaintează. Ce arată asta?",
+      "options": [
+        "MTU diferit",
+        "Hello-urile ajung doar într-o direcție: vecinul nu se vede în hello-ul primit",
+        "Vecinul e DR",
+        "Zona e stub"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "De verificat: un ACL, o legătură unidirecțională sau o problemă de multicast.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0028",
+        "encor-ospf-eigrp-f-0036"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0031",
+      "type": "fill",
+      "prompt": "Care e tipul de rețea OSPF implicit pe o interfață Ethernet? (un cuvânt)",
+      "answers": [
+        "broadcast"
+      ],
+      "explanation": "Broadcast înseamnă alegere de DR și BDR.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0032"
+      ]
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0032",
+      "type": "mcq",
+      "prompt": "Pe un segment cu R1 (prioritate 1, RID 1.1.1.1), R2 (prioritate 1, RID 2.2.2.2) și R3 (prioritate 0, RID 9.9.9.9), cine devine DR?",
+      "options": [
+        "R1",
+        "R2",
+        "R3",
+        "Nimeni"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "R3 cu prioritatea 0 nu candidează. Între R1 și R2, la prioritate egală, câștigă router ID-ul mai mare.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0034"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0033",
+      "type": "mcq",
+      "prompt": "R4, cu prioritate 200, intră pe un segment unde R2 e deja DR. Ce se întâmplă?",
+      "options": [
+        "R4 devine DR imediat",
+        "R2 rămâne DR; alegerea nu e preemptivă",
+        "R4 devine BDR automat",
+        "Se reface alegerea"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "R4 devine DR doar când DR-ul și BDR-ul actuali dispar.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0034"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0034",
+      "type": "mcq",
+      "prompt": "În show ip ospf neighbor, doi DROther se văd reciproc ca 2WAY/DROTHER. E o problemă?",
+      "options": [
+        "Da, ar trebui să fie FULL",
+        "Nu, e normal pe un segment broadcast",
+        "Da, MTU-ul diferă",
+        "Da, zona e greșită"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "DROther-ii formează Full doar cu DR și BDR.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0033",
+        "encor-ospf-eigrp-f-0036"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0035",
+      "type": "mcq",
+      "prompt": "Ce câștigi punând ip ospf network point-to-point pe o legătură Ethernet între două routere?",
+      "options": [
+        "Cost mai mic",
+        "Fără alegere de DR, fără LSA de tip 2 și fără cele 40 s de așteptare",
+        "Autentificare automată",
+        "Hello mai rar"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Pe o legătură cu doar două routere, DR-ul nu aduce nimic.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0035"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0036",
+      "type": "mcq",
+      "prompt": "Pe o interfață OSPF configurezi passive-interface. Ce se întâmplă cu subnetul ei?",
+      "options": [
+        "Dispare din OSPF",
+        "E anunțat în continuare, dar pe interfață nu se mai formează vecini",
+        "E anunțat ca extern",
+        "E filtrat de ABR"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Pasiv înseamnă fără hello-uri, nu fără anunț.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0020",
+        "encor-ospf-eigrp-f-0037"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0037",
+      "type": "mcq",
+      "prompt": "Zona 2 e legată doar de zona 1, nu și de zona 0. Ce se întâmplă cu rutele ei?",
+      "options": [
+        "Ajung normal în tot domeniul",
+        "Nu ajung în restul domeniului fără un virtual link prin zona 1",
+        "Ajung ca rute externe",
+        "Zona 1 devine backbone"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Orice zonă trebuie să atingă zona 0. Virtual link-ul e soluția de avarie.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0038"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0038",
+      "type": "fill",
+      "prompt": "Ce tip de LSA generează un ABR ca să anunțe rețelele zonei 1 în zona 0? (numărul)",
+      "answers": [
+        "3"
+      ],
+      "explanation": "Tipurile 1 și 2 rămân în zona lor. Tipul 3 e sumarul inter-area.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0040",
+        "encor-ospf-eigrp-f-0041"
+      ]
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0039",
+      "type": "fill",
+      "prompt": "Ce tip de LSA anunță rutele externe într-o zonă NSSA? (numărul)",
+      "answers": [
+        "7"
+      ],
+      "explanation": "ABR-ul îl transformă în tipul 5 pentru restul domeniului.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0042"
+      ]
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0040",
+      "type": "mcq",
+      "prompt": "Ce LSA-uri lipsesc dintr-o zonă totally stubby?",
+      "options": [
+        "Doar tipul 5",
+        "Tipurile 3, 4 și 5, cu excepția rutei implicite de tip 3",
+        "Tipurile 1 și 2",
+        "Doar tipul 7"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Stub oprește 4 și 5. Totally stubby oprește în plus tipul 3, păstrând doar ruta implicită.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0043",
+        "encor-ospf-eigrp-f-0068"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0041",
+      "type": "mcq",
+      "prompt": "Pe care router dai area 1 stub no-summary?",
+      "options": [
+        "Pe toate routerele din zona 1",
+        "Doar pe ABR; celelalte au area 1 stub",
+        "Doar pe ASBR",
+        "Pe routerele din zona 0"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "no-summary are efect doar pe ABR, care e singurul care generează LSA-uri de tip 3.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0043"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0042",
+      "type": "mcq",
+      "prompt": "O filială cu zona 2 are nevoie de un ASBR local spre un partener, dar nu vrea rutele externe ale restului rețelei. Ce tip de zonă?",
+      "options": [
+        "stub",
+        "totally stubby",
+        "NSSA",
+        "normală"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Stub-ul nu permite ASBR. NSSA permite, prin LSA de tip 7.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0044"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0043",
+      "type": "mcq",
+      "prompt": "R1 are area 1 stub, iar vecinul lui din zona 1 nu are. Ce se întâmplă?",
+      "options": [
+        "Adiacența se formează normal",
+        "Adiacența nu se formează: flag-ul stub din hello diferă",
+        "Zona devine NSSA",
+        "R1 devine ABR"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Tipul zonei e un flag în hello, ca hello/dead. Trebuie să fie identic.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0045"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0044",
+      "type": "mcq",
+      "prompt": "R1 are spre 10.5.0.0/24 o rută O IA cu cost 10 și o rută O E1 cu cost 5. Pe care o instalează?",
+      "options": [
+        "O E1, cost mai mic",
+        "O IA, tipul de rută contează înaintea costului",
+        "Pe amândouă",
+        "Niciuna"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ordinea: O, O IA, E1/N1, E2/N2. Costul decide doar în același tip.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0046",
+        "encor-ospf-eigrp-f-0067"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0045",
+      "type": "order",
+      "prompt": "Pune rutele OSPF în ordinea preferinței:",
+      "items": [
+        "O (intra-area)",
+        "O IA (inter-area)",
+        "O E1",
+        "O E2"
+      ],
+      "explanation": "N1 stă cu E1, iar N2 cu E2.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0046",
+        "encor-ospf-eigrp-f-0067"
+      ]
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0046",
+      "type": "mcq",
+      "prompt": "Doi ASBR redistribuie același prefix ca E2, cu metrica 20. Ce decide alegerea?",
+      "options": [
+        "Nimic, se face load balancing mereu",
+        "Costul intern până la fiecare ASBR (forward metric)",
+        "Router ID-ul ASBR-ului",
+        "Prima rută învățată"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Metrica E2 e egală, așa că decide drumul intern până la ASBR. Cu E1, costul acela ar fi fost adunat din start.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0047"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0047",
+      "type": "mcq",
+      "prompt": "Unde poți sumariza rute în OSPF?",
+      "options": [
+        "Pe orice interfață",
+        "Doar pe ABR (area range) și pe ASBR (summary-address)",
+        "Doar în zona 0",
+        "Doar pe DR"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "În interiorul unei zone toate LSDB-urile trebuie să fie identice.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0048"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0048",
+      "type": "mcq",
+      "prompt": "Vrei ca zona 0 să nu mai primească 10.1.9.0/24 din zona 1, fără să atingi celelalte prefixe. Ce folosești pe ABR?",
+      "options": [
+        "distribute-list in pe ABR",
+        "area 0 filter-list prefix NUME in (sau area 1 filter-list … out)",
+        "passive-interface",
+        "ip ospf cost"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "filter-list oprește LSA-ul de tip 3 la graniță. distribute-list in ar scoate ruta doar din tabela ABR-ului.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0050"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0049",
+      "type": "mcq",
+      "prompt": "Pe R5 pui distribute-list in care blochează 10.7.0.0/24. Ce văd vecinii lui R5?",
+      "options": [
+        "Nici ei nu mai au ruta",
+        "Au în continuare ruta; LSDB-ul nu se schimbă, doar tabela lui R5",
+        "Văd ruta ca externă",
+        "Pierd adiacența cu R5"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "distribute-list in pe OSPF filtrează doar ce intră în RIB-ul local.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0050"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0050",
+      "type": "mcq",
+      "prompt": "De pe ce adrese își trimit hello-urile vecinii OSPFv3?",
+      "options": [
+        "De pe adresele globale",
+        "De pe adresele link-local",
+        "De pe loopback-uri",
+        "De pe adresele IPv4"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "OSPFv3 rulează pe legătură, nu pe subnet.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0051",
+        "encor-ospf-eigrp-f-0074"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0051",
+      "type": "mcq",
+      "prompt": "Un router are doar adrese IPv6 și OSPFv3 nu pornește. Ce lipsește probabil?",
+      "options": [
+        "Un router-id configurat manual",
+        "O zonă stub",
+        "Un DR",
+        "network 0.0.0.0"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Router ID-ul e tot pe 32 de biți. Fără nicio adresă IPv4, trebuie dat manual.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0051"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0052",
+      "type": "mcq",
+      "prompt": "Cum activezi OSPFv3 pe o interfață?",
+      "options": [
+        "network 2001:db8::/32 area 0",
+        "ipv6 ospf 1 area 0 pe interfață",
+        "router ospf 1 + ipv6 enable",
+        "ospf ipv6 area 0 global"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "OSPFv3 nu are network. Ai nevoie și de ipv6 unicast-routing.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0052"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0053",
+      "type": "mcq",
+      "prompt": "În OSPFv3, unde stau prefixele unei zone?",
+      "options": [
+        "În LSA-urile de tip 1 și 2",
+        "În LSA-urile de tip 8 (Link) și 9 (Intra-Area-Prefix)",
+        "Doar în tipul 5",
+        "În hello-uri"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Tipurile 1 și 2 descriu doar topologia.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0053",
+        "encor-ospf-eigrp-f-0074"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0054",
+      "type": "mcq",
+      "prompt": "Cum se autentifică OSPFv3?",
+      "options": [
+        "Cu MD5 în antet, ca OSPFv2",
+        "Prin IPsec (AH/ESP) sau authentication trailer",
+        "Nu se poate autentifica",
+        "Cu parolă în clar"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "OSPFv3 nu are câmpurile de autentificare din OSPFv2.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0054"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0055",
+      "type": "mcq",
+      "prompt": "Ai două drumuri OSPF spre o destinație: cost 10 și cost 15. Câte instalează routerul?",
+      "options": [
+        "Ambele, proporțional",
+        "Doar pe cel cu cost 10; OSPF face doar ECMP",
+        "Ambele, dacă pui variance 2",
+        "Niciunul"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Variance există doar în EIGRP. În OSPF egalizezi costurile ca să folosești ambele drumuri.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0056",
+        "encor-ospf-eigrp-f-0016"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-ospf-eigrp-q-0056",
+      "type": "mcq",
+      "prompt": "Care afirmație despre design e corectă?",
+      "options": [
+        "EIGRP cere zona 0",
+        "OSPF poate sumariza pe orice interfață",
+        "EIGRP poate sumariza pe orice interfață; OSPF doar la granițele zonelor",
+        "Ambele cer zone"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "OSPF are ierarhie de zone, iar EIGRP nu.",
+      "factIds": [
+        "encor-ospf-eigrp-f-0058",
+        "encor-ospf-eigrp-f-0048",
+        "encor-ospf-eigrp-f-0017"
+      ],
+      "difficulty": 2
+    }
+  ]
+}

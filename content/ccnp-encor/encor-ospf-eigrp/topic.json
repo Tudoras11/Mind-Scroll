@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "encor-ospf-eigrp",
+  "domainId": "ccnp-encor",
+  "title": "OSPF și EIGRP",
+  "subtitle": "CCNP ENCOR 350-401 · obiectivele 3.2.a și 3.2.b",
+  "emoji": "🧭",
+  "order": 6,
+  "theme": {
+    "palette": {
+      "primary": "#79C0FF",
+      "accent": "#F2CC60",
+      "background": "#0D1117",
+      "surface": "#161B22",
+      "onBackground": "#E6EDF3",
+      "onSurface": "#E6EDF3"
+    },
+    "font": "mono",
+    "background": {
+      "key": "terminal-packets",
+      "speed": 0.9,
+      "density": 1.0
+    },
+    "particle": "bits"
+  },
+  "attribution": [
+    "Cisco 350-401 ENCOR v1.2, exam topics",
+    "RFC 2328 (OSPFv2), RFC 5340 (OSPFv3), RFC 7868 (EIGRP)",
+    "Cisco IOS XE IP Routing Configuration Guide"
+  ]
+}
