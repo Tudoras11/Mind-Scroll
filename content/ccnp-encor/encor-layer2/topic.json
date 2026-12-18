@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "encor-layer2",
+  "domainId": "ccnp-encor",
+  "title": "Layer 2: trunk, EtherChannel, STP",
+  "subtitle": "CCNP ENCOR 350-401 · obiectivul 3.1",
+  "emoji": "🔀",
+  "order": 5,
+  "theme": {
+    "palette": {
+      "primary": "#7EE787",
+      "accent": "#FFA657",
+      "background": "#0D1117",
+      "surface": "#161B22",
+      "onBackground": "#E6EDF3",
+      "onSurface": "#E6EDF3"
+    },
+    "font": "mono",
+    "background": {
+      "key": "terminal-packets",
+      "speed": 0.9,
+      "density": 1.0
+    },
+    "particle": "bits"
+  },
+  "attribution": [
+    "Cisco 350-401 ENCOR v1.2, exam topics",
+    "IEEE 802.1Q (VLAN, RSTP, MST) și IEEE 802.1AX (LACP)",
+    "Cisco Catalyst 9300 Layer 2 Configuration Guide"
+  ]
+}

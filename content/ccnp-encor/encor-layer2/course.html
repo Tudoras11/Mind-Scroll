@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer 2 pentru ENCOR — cursul</title>
+<style>
+*{box-sizing:border-box}
+html{background:var(--background);color:var(--on-background);font:17px/1.6 var(--font-body,system-ui,sans-serif);-webkit-text-size-adjust:100%}
+html[data-motion="full"]{scroll-behavior:smooth}
+html[data-motion="off"] *{transition:none!important;animation:none!important}
+html[data-motion="reduced"] *{transition-duration:.15s!important}
+body{margin:0;padding:0 16px 24px;overflow-x:hidden}
+main{max-width:840px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display,system-ui,sans-serif);line-height:1.25}
+h1{font-size:30px;margin:24px 0 4px;color:var(--primary)}
+h2{font-size:22px;margin:0 0 12px;color:var(--primary)}
+h3{font-size:18px;margin:20px 0 8px}
+p{margin:0 0 12px}
+.sub{font-size:15px;opacity:.8;margin:0 0 16px}
+a{color:var(--primary)}
+code,.mono{font-family:var(--font-mono,monospace);font-size:15px}
+code{background:color-mix(in srgb,var(--primary) 14%,transparent);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.card{background:var(--surface);color:var(--on-surface);border:1px solid color-mix(in srgb,var(--primary) 25%,transparent);border-radius:12px;padding:16px;margin:16px 0}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.kpi{background:var(--surface);color:var(--on-surface);border-radius:12px;padding:12px;border:1px solid color-mix(in srgb,var(--primary) 20%,transparent)}
+.kpi b{display:block;font-size:26px;color:var(--accent);font-family:var(--font-mono,monospace);line-height:1.2}
+.kpi span{font-size:14px;line-height:1.35;display:block}
+button,select,input{font:inherit;font-size:15px;color:var(--on-surface)}
+button{min-height:48px;min-width:48px;padding:0 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 55%,transparent);background:color-mix(in srgb,var(--primary) 12%,var(--surface));cursor:pointer;transition:background .2s,opacity .2s}
+button[aria-pressed="true"]{background:var(--primary);color:var(--background);border-color:var(--primary)}
+button:disabled{opacity:.4;cursor:default}
+select,input{min-height:48px;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 45%,transparent);background:var(--background);color:var(--on-background);padding:0 10px;max-width:100%}
+input[type=number]{width:84px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.toc a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:24px;background:var(--surface);color:var(--on-surface);text-decoration:none;font-size:15px;border:1px solid color-mix(in srgb,var(--primary) 30%,transparent)}
+section.ch{padding-top:28px;margin-top:12px;border-top:1px solid color-mix(in srgb,var(--on-background) 15%,transparent)}
+.num{font-family:var(--font-mono,monospace);font-size:14px;color:var(--accent);letter-spacing:.05em}
+.note{border-radius:10px;padding:12px 14px;margin:16px 0;font-size:16px}
+.note b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:2px 0}
+.retine{background:color-mix(in srgb,var(--primary) 12%,var(--surface));border-left:4px solid var(--primary);color:var(--on-surface)}
+.retine b{color:var(--primary)}
+.gresit{background:color-mix(in srgb,var(--accent) 12%,var(--surface));border-left:4px solid var(--accent);color:var(--on-surface)}
+.gresit b{color:var(--accent)}
+.legend{min-height:96px;font-size:16px;margin:8px 0}
+.legend .num{display:block}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:var(--font-mono,monospace);font-size:14px;fill:var(--on-surface)}
+.lk{stroke:color-mix(in srgb,var(--on-surface) 25%,transparent);stroke-width:2;fill:none}
+.lk.up{stroke:var(--primary)}
+.lk.down{stroke:var(--accent);stroke-dasharray:6 6}
+.lk.hot{stroke:var(--accent);stroke-width:4}
+.nb{fill:var(--surface);stroke:var(--primary);stroke-width:1.5}
+.nb.hot{stroke:var(--accent);stroke-width:2.5}
+.pk-ctl{fill:var(--primary)}
+.pk-upd{fill:var(--accent)}
+.pk-data{fill:var(--on-surface)}
+.pk-wd{fill:var(--surface);stroke:var(--accent);stroke-width:2.5}
+.arrow{fill:var(--accent)}
+.dim{opacity:.4}
+ul.rib{list-style:none;padding:0;margin:8px 0 0;font-family:var(--font-mono,monospace);font-size:14px}
+ul.rib li{padding:8px 10px;border-radius:8px;margin:4px 0;background:color-mix(in srgb,var(--on-surface) 6%,transparent)}
+ul.rib li.best{background:color-mix(in srgb,var(--primary) 22%,transparent);outline:1px solid var(--primary)}
+ul.rib li.gone{text-decoration:line-through;opacity:.6}
+.states{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.states span{font-family:var(--font-mono,monospace);font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--on-surface) 25%,transparent)}
+.states span.cur{background:var(--accent);color:var(--background);border-color:var(--accent)}
+.states span.was{border-color:var(--primary);color:var(--primary)}
+ol.log{font-family:var(--font-mono,monospace);font-size:14px;padding-left:24px;margin:8px 0}
+ol.log li{margin:6px 0}
+ol.log li:last-child{color:var(--accent)}
+.fields{display:grid;gap:6px}
+.fields button{text-align:left;font-family:var(--font-mono,monospace);font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 12px}
+.fields button small{font-size:14px;opacity:.75}
+.panel{background:color-mix(in srgb,var(--accent) 10%,var(--surface));border-radius:10px;padding:12px;margin-top:10px;font-size:16px;min-height:72px}
+.flow{display:flex;flex-direction:column;gap:4px;align-items:stretch;font-family:var(--font-mono,monospace);font-size:14px;text-align:center}
+.flow div{padding:10px;border-radius:8px;background:color-mix(in srgb,var(--on-surface) 7%,transparent)}
+.flow .pol{background:transparent;border:1px dashed var(--accent);color:var(--on-surface)}
+.flow i{font-style:normal;opacity:.6;line-height:1}
+.crit{display:grid;gap:6px}
+.cr{border-radius:10px;padding:8px 10px;background:color-mix(in srgb,var(--on-surface) 5%,transparent);transition:opacity .2s}
+.cr .h{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.cr .h em{font-style:normal;font-size:14px;opacity:.8;text-align:right}
+.cr .v{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.cr .v label{display:flex;gap:6px;align-items:center;font-size:14px}
+.cr.win{background:color-mix(in srgb,var(--accent) 20%,transparent);outline:2px solid var(--accent)}
+.cr.after{opacity:.4}
+.verdict{font-size:17px;margin-top:12px;padding:12px;border-radius:10px;background:color-mix(in srgb,var(--primary) 18%,transparent)}
+.verdict b{color:var(--accent)}
+.bar{height:14px;border-radius:7px;background:color-mix(in srgb,var(--on-surface) 12%,transparent);position:relative;overflow:hidden;margin:10px 0}
+.bar i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:transform .4s}
+.bar.prim i{background:var(--primary)}
+.marks{position:relative;height:20px;font-size:14px;font-family:var(--font-mono,monospace)}
+.marks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.tl{position:relative;margin:12px 0 0}
+.tl .axis{position:absolute;left:52px;top:0;bottom:0;width:2px;background:color-mix(in srgb,var(--primary) 50%,transparent)}
+.tl button{position:absolute;left:0;right:0;display:flex;align-items:center;gap:12px;background:transparent;border:0;padding:0;min-height:48px;text-align:left;transform:translateY(-50%)}
+.tl button b{width:44px;text-align:right;font-family:var(--font-mono,monospace);font-size:14px;color:var(--primary)}
+.tl button i{width:14px;height:14px;border-radius:50%;background:var(--primary);flex:none;margin-left:1px}
+.tl button span{font-size:15px}
+.tl button[aria-pressed="true"]{background:transparent;color:var(--accent)}
+.tl button[aria-pressed="true"] i{background:var(--accent)}
+.sticky{position:sticky;top:8px;z-index:2}
+pre{background:var(--background);color:var(--on-background);border:1px solid color-mix(in srgb,var(--primary) 30%,transparent);border-radius:10px;padding:12px;margin:8px 0 0;font-family:var(--font-mono,monospace);font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.cfg h3{margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.map{display:grid;gap:8px}
+.map a{display:block;padding:12px;border-radius:10px;background:var(--surface);color:var(--on-surface);text-decoration:none;border:1px solid color-mix(in srgb,var(--primary) 25%,transparent)}
+.map a b{color:var(--primary);display:block}
+.map a span{font-size:15px}
+.map .link{font-size:14px;text-align:center;color:var(--accent);font-family:var(--font-mono,monospace)}
+#quiz{width:100%;min-height:56px;font-size:18px;background:var(--accent);color:var(--background);border-color:var(--accent);margin:16px 0}
+ol.src li{margin:0;overflow-wrap:anywhere}
+ol.src a{display:block;min-height:48px;padding:12px 0}
+@media (min-width:600px){.kpis{grid-template-columns:repeat(4,1fr)}.map{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<h1>Layer 2 pentru ENCOR: trunk, EtherChannel, STP</h1>
+<p class="sub">CCNP ENCOR 350-401, obiectivul 3.1, explicat pe un singur campus care merge din capitol în capitol.</p>
+<p>Nivelul 2 pare simplu până cade. Un trunk care nu mai duce un VLAN, un EtherChannel cu un membru suspendat sau un switch pus de cineva sub birou pot opri o clădire întreagă. Examenul te pune exact în fața acestor situații: îți arată un output de <code>show</code> și te întreabă ce s-a întâmplat. La final vei ști cum negociază un trunk, cum se formează și se depanează un EtherChannel, cum alege STP drumurile, de ce RSTP e rapid, cum se construiește o regiune MST și ce face fiecare protecție.</p>
+<div class="kpis">
+ <div class="kpi"><b>4 octeți</b><span>tag 802.1Q; VLAN-uri 1–4094</span></div>
+ <div class="kpi"><b>8 + 8</b><span>porturi LACP active și în standby</span></div>
+ <div class="kpi"><b>50 s → 1 s</b><span>convergența 802.1D față de RSTP</span></div>
+ <div class="kpi"><b>3</b><span>valori identice fac o regiune MST</span></div>
+</div>
+</header>
+
+<div class="card" id="hero">
+ <div class="num" id="hero-num">Pasul 1 din 6</div>
+ <svg id="hero-svg" height="300" role="img" aria-label="Trei switch-uri în triunghi și un PC; o buclă, alegerea root-ului, un port blocat și preluarea după o pană"></svg>
+ <div class="legend" id="hero-leg" aria-live="polite"></div>
+ <div class="mono" style="font-size:14px">Porturile lui Acc-1, ca în show spanning-tree:</div>
+ <ul class="rib" id="hero-rib"></ul>
+ <div class="row">
+  <button id="hero-play" type="button">Pauză</button>
+  <button id="hero-next" type="button">Pas următor</button>
+  <button id="hero-restart" type="button">De la capăt</button>
+ </div>
+</div>
+
+<nav class="toc" aria-label="Cuprins">
+ <a href="#c1">1 · Campusul</a><a href="#c2">2 · 802.1Q</a><a href="#c3">3 · DTP</a><a href="#c4">4 · Depanare trunk</a><a href="#c5">5 · EtherChannel</a><a href="#c6">6 · Depanare EtherChannel</a><a href="#c7">7 · Root bridge</a><a href="#c8">8 · Roluri și cost</a><a href="#c9">9 · RSTP</a><a href="#c10">10 · PVST+ și MST</a><a href="#c11">11 · Protecții</a><a href="#c12">Configurare</a><a href="#c13">Recapitulare</a>
+</nav>
+
+<section class="ch" id="c1">
+<div class="num">CAPITOLUL 1 · OBIECTIVUL 3.1</div>
+<h2>Examenul nu te întreabă ce e un VLAN, ci de ce nu merge</h2>
+<p>Obiectivul 3.1 are trei părți: <b>depanezi</b> trunk-uri 802.1Q statice și dinamice, <b>depanezi</b> EtherChannel static și dinamic, <b>configurezi și verifici</b> RSTP, MST și protecțiile STP, ca root guard și BPDU guard. Verbele contează. „Depanezi” înseamnă că primești un simptom și un output și trebuie să găsești cauza.</p>
+<p>Infrastructura are 30% din examen, cea mai mare pondere. Layer 2 e prima ei parte și baza pentru tot restul: HSRP, routing-ul între VLAN-uri și SD-Access stau toate pe un nivel 2 care funcționează.</p>
+<h3>Campusul care ne însoțește</h3>
+<p>Urmărim aceeași rețea în fiecare capitol: clădirea unei fabrici mici, cu o topologie clasică pe două niveluri.</p>
+<div class="card" id="cast">
+ <ul class="rib">
+  <li><b>Dist-1 și Dist-2</b>: switch-uri de distribuție, legate între ele prin Port-channel 1 (două legături, LACP). Dist-1 e root pentru VLAN-urile pare.</li>
+  <li><b>Acc-1 și Acc-2</b>: switch-uri de acces, fiecare cu câte un uplink spre ambele distribuții.</li>
+  <li><b>VLAN 10</b> Birouri, <b>VLAN 20</b> Voce, <b>VLAN 30</b> Producție, <b>VLAN 99</b> native, nefolosit pentru trafic.</li>
+ </ul>
+</div>
+<p>Fiecare switch de acces are două drumuri în sus. Redundanța e scopul, dar tot ea creează bucle. Restul cursului e despre cum ții redundanța fără bucle.</p>
+<div class="note retine" data-fact-ids="encor-layer2-f-0001 encor-layer2-f-0002"><b>Reține</b><ul>
+ <li>3.1 = trunk 802.1Q, EtherChannel, RSTP, MST și protecțiile STP.</li>
+ <li>Un VLAN e un domeniu de broadcast; între VLAN-uri treci doar prin L3.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c2">
+<div class="num">CAPITOLUL 2</div>
+<h2>Un trunk duce mai multe VLAN-uri pe un fir pentru că fiecare cadru poartă o etichetă</h2>
+<p>Între Acc-1 și Dist-1 trec cadre din VLAN 10, 20 și 30. Ca Dist-1 să știe unde aparține fiecare, Acc-1 inserează în cadru un <b>tag 802.1Q</b> de 4 octeți, imediat după adresa MAC sursă. Atinge câmpurile ca să vezi ce face fiecare.</p>
+<div class="card" id="tag">
+ <div class="fields">
+  <button type="button" data-f="dst">MAC destinație <small>6 octeți</small></button>
+  <button type="button" data-f="src">MAC sursă <small>6 octeți</small></button>
+  <button type="button" data-f="tpid" aria-pressed="true">TPID 0x8100 <small>16 biți</small></button>
+  <button type="button" data-f="pcp">PCP <small>3 biți</small></button>
+  <button type="button" data-f="dei">DEI <small>1 bit</small></button>
+  <button type="button" data-f="vid">VLAN ID <small>12 biți</small></button>
+  <button type="button" data-f="type">EtherType <small>2 octeți</small></button>
+  <button type="button" data-f="fcs">FCS <small>recalculat</small></button>
+ </div>
+ <div class="panel" id="tag-out" aria-live="polite"></div>
+</div>
+<p>Cei 12 biți de VLAN ID dau 4096 de valori. 0 și 4095 sunt rezervate, deci rămân <b>1–4094</b>. Pe Cisco, 1002–1005 sunt păstrate pentru tehnologii vechi (FDDI, Token Ring), iar 1006–4094 se numesc <i>extended range</i>.</p>
+<h3>Native VLAN-ul</h3>
+<p>Un VLAN de pe trunk circulă <b>fără tag</b>: native VLAN-ul, implicit VLAN 1. Orice cadru fără tag primit pe trunk ajunge în el. În campus am ales VLAN 99, nefolosit pentru trafic, ca un cadru fără tag să nu aterizeze într-un VLAN de utilizatori.</p>
+<p>Dacă native VLAN-ul diferă la cele două capete, trunk-ul rămâne sus, dar cele două VLAN-uri native se contopesc: ce pleacă fără tag din VLAN 1 al lui Acc-1 ajunge în VLAN 99 al lui Dist-1. CDP raportează „Native VLAN mismatch”, iar Rapid PVST+ blochează portul pentru VLAN-urile afectate.</p>
+<div class="note retine" data-fact-ids="encor-layer2-f-0003 encor-layer2-f-0004 encor-layer2-f-0005 encor-layer2-f-0006 encor-layer2-f-0062"><b>Reține</b><ul>
+ <li>Tag de 4 octeți: TPID 0x8100, PCP (3 biți), DEI (1 bit), VLAN ID (12 biți).</li>
+ <li>VLAN-uri 1–4094; 1002–1005 rezervate pe Cisco.</li>
+ <li>Native VLAN = fără tag, implicit 1; nepotrivirea amestecă traficul, nu oprește trunk-ul.</li>
+ <li><code>vlan dot1q tag native</code> etichetează și native VLAN-ul.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>„Native mismatch oprește trunk-ul.” Nu îl oprește. Tocmai de aceea e periculos: traficul trece, doar că în VLAN-ul greșit.</div>
+</section>
+
+<section class="ch" id="c3">
+<div class="num">CAPITOLUL 3</div>
+<h2>DTP negociază trunk-ul, iar rezultatul depinde de cine cere și cine doar acceptă</h2>
+<p>Un port Cisco poate fi în patru moduri: <b>access</b>, <b>trunk</b>, <b>dynamic desirable</b> (cere trunk) și <b>dynamic auto</b> (acceptă trunk dacă i se cere). Negocierea o face <b>DTP</b>, un protocol Cisco. Alege modurile celor două capete ale legăturii Acc-1–Dist-1.</p>
+<div class="card" id="dtp">
+ <div class="row"><label class="mono" style="font-size:14px" for="dtp-a">Acc-1</label><select id="dtp-a"><option>access</option><option selected>dynamic auto</option><option>dynamic desirable</option><option>trunk</option></select></div>
+ <div class="row"><label class="mono" style="font-size:14px" for="dtp-b">Dist-1</label><select id="dtp-b"><option>access</option><option selected>dynamic auto</option><option>dynamic desirable</option><option>trunk</option></select></div>
+ <div class="verdict" id="dtp-out" aria-live="polite"></div>
+</div>
+<p>Regula de memorat: <b>trebuie ca măcar un capăt să ceară</b>. auto + auto rămâne access, pentru că amândouă așteaptă. trunk + access e o greșeală de configurare, nu o negociere: un capăt etichetează, celălalt nu, deci trece doar traficul fără tag.</p>
+<h3>De ce DTP se oprește în producție</h3>
+<p>Un port de birou lăsat în dynamic auto acceptă trunk de la oricine trimite DTP desirable. Un atacator cu un laptop care imită un switch primește astfel acces la toate VLAN-urile: <b>VLAN hopping</b>. De aceea, în campusul nostru, porturile spre stații sunt <code>switchport mode access</code>, iar uplink-urile sunt <code>switchport mode trunk</code> cu <code>switchport nonegotiate</code>.</p>
+<div class="note retine" data-fact-ids="encor-layer2-f-0007 encor-layer2-f-0008 encor-layer2-f-0009 encor-layer2-f-0010"><b>Reține</b><ul>
+ <li>desirable cere, auto acceptă; auto + auto = access.</li>
+ <li>trunk + auto, trunk + desirable, desirable + auto = trunk.</li>
+ <li>trunk față de access: trec doar cadrele fără tag.</li>
+ <li>În producție: trunk static + <code>nonegotiate</code>, acces static.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c4">
+<div class="num">CAPITOLUL 4</div>
+<h2>Un trunk se depanează citind patru blocuri din show interfaces trunk</h2>
+<p>Utilizatorii din VLAN 30 de pe Acc-1 nu mai ajung la server. Primul pas e mereu același: <code>show interfaces trunk</code> pe ambele capete. Outputul are patru blocuri. Un VLAN trebuie să apară în toate: <b>allowed</b>, <b>allowed and active</b>, <b>forwarding state and not pruned</b>. Locul unde dispare spune cauza.</p>
+<div class="card" id="trk">
+ <div class="row" role="group" aria-label="Situație">
+  <button type="button" data-s="add" aria-pressed="true">add uitat</button>
+  <button type="button" data-s="vlan" aria-pressed="false">VLAN lipsă</button>
+  <button type="button" data-s="stp" aria-pressed="false">Port blocat</button>
+  <button type="button" data-s="mode" aria-pressed="false">Fără trunk</button>
+ </div>
+ <pre id="trk-out"></pre>
+ <div class="panel" id="trk-diag" aria-live="polite"></div>
+</div>
+<p><code>show interfaces switchport</code> completează imaginea: arată modul <i>administrativ</i> (ce ai configurat) și modul <i>operațional</i> (ce a ieșit). „dynamic auto” configurat și „static access” operațional înseamnă că negocierea n-a produs trunk.</p>
+<p>Un detaliu de platformă: pe Catalyst 9000 există doar 802.1Q. ISL a dispărut, așa că nu mai alegi encapsularea înainte de <code>switchport mode trunk</code>, cum se făcea pe switch-urile vechi.</p>
+<div class="note retine" data-fact-ids="encor-layer2-f-0011 encor-layer2-f-0012 encor-layer2-f-0013 encor-layer2-f-0014 encor-layer2-f-0006"><b>Reține</b><ul>
+ <li><code>allowed vlan 30</code> înlocuiește lista; <code>allowed vlan add 30</code> adaugă.</li>
+ <li>Lipsește din „active” → VLAN-ul nu e creat (<code>show vlan brief</code>).</li>
+ <li>Lipsește din „forwarding” → STP îl blochează sau e prunat.</li>
+ <li>Administrative față de Operational Mode arată dacă negocierea a reușit.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să verifici doar un capăt. Lista de VLAN-uri permise și native VLAN-ul trebuie să coincidă la ambele capete.</div>
+</section>
+
+<section class="ch" id="c5">
+<div class="num">CAPITOLUL 5</div>
+<h2>EtherChannel face din mai multe legături una singură, pe care STP nu are ce bloca</h2>
+<p>Dist-1 și Dist-2 sunt legate prin două fire. Fără EtherChannel, STP ar bloca unul dintre ele, iar jumătate din bandă ar sta degeaba. Cu EtherChannel, cele două porturi devin o interfață logică, <b>Port-channel 1</b>. STP vede o singură legătură, deci nu blochează nimic.</p>
+<p>Canalul se poate forma în trei feluri: cu <b>LACP</b> (standard IEEE, modurile <b>active</b> și <b>passive</b>), cu <b>PAgP</b> (Cisco, <b>desirable</b> și <b>auto</b>) sau forțat, cu <b>on</b>, fără niciun protocol. Încearcă combinațiile.</p>
+<div class="card" id="ec">
+ <div class="row"><label class="mono" style="font-size:14px" for="ec-a">Dist-1</label><select id="ec-a"><option>on</option><option selected>active</option><option>passive</option><option>desirable</option><option>auto</option></select></div>
+ <div class="row"><label class="mono" style="font-size:14px" for="ec-b">Dist-2</label><select id="ec-b"><option>on</option><option>active</option><option selected>passive</option><option>desirable</option><option>auto</option></select></div>
+ <div class="verdict" id="ec-out" aria-live="polite"></div>
+</div>
+<p>Modul on pare comod, dar e riscant. Fără negociere, dacă la celălalt capăt porturile nu sunt în canal, poți crea chiar bucla pe care voiai s-o eviți. De aceea Cisco are <b>EtherChannel guard</b>, activ implicit, care oprește porturile când vede nepotrivirea.</p>
+<h3>Membrii trebuie să fie gemeni</h3>
+<p>Toți membrii au aceeași viteză, același duplex, același mod (access sau trunk), același VLAN de acces sau native VLAN și aceeași listă de VLAN-uri permise. Configurează interfața Port-channel, nu membrii unul câte unul: setările ei se copiază pe membri.</p>
+<p>LACP acceptă până la 16 porturi într-un grup: 8 active și 8 în hot-standby, care intră când unul activ cade. Pentru un canal L3, pui <code>no switchport</code> pe Port-channel și pe membri, iar adresa IP pe Port-channel.</p>
+<div class="note retine" data-fact-ids="encor-layer2-f-0015 encor-layer2-f-0016 encor-layer2-f-0017 encor-layer2-f-0018 encor-layer2-f-0019 encor-layer2-f-0020 encor-layer2-f-0025 encor-layer2-f-0071"><b>Reține</b><ul>
+ <li>LACP: active/passive; PAgP: desirable/auto; on fără protocol.</li>
+ <li>passive + passive și auto + auto nu formează nimic; on se potrivește doar cu on.</li>
+ <li>Membri identici: viteză, duplex, mod, VLAN-uri.</li>
+ <li>LACP: 8 active + 8 standby.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>„LACP vorbește cu PAgP.” Nu vorbește. Ambele capete trebuie să folosească același protocol, iar modul on nu vorbește cu niciunul.</div>
+</section>
+
+<section class="ch" id="c6">
+<div class="num">CAPITOLUL 6</div>
+<h2>Un EtherChannel se depanează după literele din show etherchannel summary</h2>
+<p>Fiecare membru apare cu o literă între paranteze: <b>P</b> inclus în canal, <b>s</b> suspendat, <b>I</b> stand-alone, <b>D</b> down, <b>H</b> hot-standby. Port-channel-ul însuși apare cu <b>SU</b> (L2, în uz) sau <b>RU</b> (L3, în uz). Alege o situație.</p>
+<div class="card" id="ecd">
+ <div class="row" role="group" aria-label="Situație">
+  <button type="button" data-s="ok" aria-pressed="true">Sănătos</button>
+  <button type="button" data-s="sus" aria-pressed="false">Suspendat</button>
+  <button type="button" data-s="ind" aria-pressed="false">Stand-alone</button>
+  <button type="button" data-s="hot" aria-pressed="false">Standby</button>
+ </div>
+ <pre id="ecd-out"></pre>
+ <div class="panel" id="ecd-diag" aria-live="polite"></div>
+</div>
+<h3>Banda se adună, dar nu pentru un singur flux</h3>
+<p>Switch-ul alege membrul pentru fiecare cadru printr-un <b>hash</b> pe câmpuri din antet: MAC, IP, porturi L4, după <code>port-channel load-balance</code>. Același flux dă mereu același hash, deci rămâne pe același membru și cadrele nu se reordonează. Consecința: un singur transfer mare nu poate depăși viteza unui membru.</p>
+<div class="card" id="hash">
+ <div class="row" role="group" aria-label="Trafic">
+  <button type="button" data-h="1" aria-pressed="true">Un backup server → NAS</button>
+  <button type="button" data-h="40" aria-pressed="false">40 de utilizatori</button>
+ </div>
+ <div id="hash-bars"></div>
+ <div class="panel" id="hash-out" aria-live="polite"></div>
+</div>
+<p>Două detalii LACP pe care le cere examenul. Când nu încap toate porturile, decide sistemul cu <b>system priority</b> mai mic (implicit 32768, plus MAC), apoi prioritatea de port. Iar vecinul e declarat mort după trei PDU-uri ratate: 90 s cu rata implicită, slow, sau 3 s cu <code>lacp rate fast</code>.</p>
+<div class="note retine" data-fact-ids="encor-layer2-f-0021 encor-layer2-f-0022 encor-layer2-f-0023 encor-layer2-f-0024 encor-layer2-f-0068"><b>Reține</b><ul>
+ <li>P bun; s = configurație diferită; I = vecinul nu negociază; H = standby.</li>
+ <li>Un flux stă pe un membru: hash, fără reordonare.</li>
+ <li>System priority LACP mai mic conduce alegerea porturilor active.</li>
+ <li>LACP slow: 90 s; fast: 3 s.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c7">
+<div class="num">CAPITOLUL 7</div>
+<h2>STP începe prin a alege un singur șef, root bridge-ul, după cel mai mic Bridge ID</h2>
+<p>Acc-1 are uplink spre Dist-1 și spre Dist-2, iar distribuțiile sunt legate între ele: un triunghi. Fără STP, un singur ARP broadcast se rotește în triunghi la nesfârșit. Cadrele Ethernet nu au TTL, așa că nimic nu le oprește. În câteva secunde legăturile sunt pline, iar tabelele MAC sar de pe un port pe altul.</p>
+<p>STP rezolvă problema blocând porturi până rămâne un arbore. Primul pas: switch-urile schimbă BPDU-uri și aleg <b>root bridge</b>-ul, cel cu <b>Bridge ID</b>-ul cel mai mic. BID = prioritate + MAC. Prioritatea implicită e 32768. Dacă nu o schimbi, decide MAC-ul, adică de obicei cel mai vechi switch din rețea.</p>
+<h3>Extended system ID</h3>
+<p>Cu PVST+, prioritatea are doar 4 biți proprii, iar ceilalți 12 sunt numărul VLAN-ului. De aceea prioritatea se dă în pași de 4096 și apare în output ca 32768 + VLAN. Joacă-te cu prioritățile campusului.</p>
+<div class="card" id="root">
+ <div class="row"><label class="mono" style="font-size:14px" for="root-v">VLAN</label><select id="root-v"><option>1</option><option selected>10</option><option>20</option><option>30</option></select></div>
+ <div id="root-sw"></div>
+ <div class="verdict" id="root-out" aria-live="polite"></div>
+</div>
+<p>Ca să alegi root-ul, nu te baza pe noroc. <code>spanning-tree vlan 10 root primary</code> pune prioritatea 24576 sau, dacă root-ul actual are deja mai puțin, una cu 4096 sub el. <code>root secondary</code> pune 28672. E un macro aplicat o dată: nu urmărește schimbările făcute ulterior pe alte switch-uri.</p>
+<div class="note retine" data-fact-ids="encor-layer2-f-0026 encor-layer2-f-0027 encor-layer2-f-0028 encor-layer2-f-0029 encor-layer2-f-0069"><b>Reține</b><ul>
+ <li>Fără TTL, o buclă L2 nu se stinge singură.</li>
+ <li>Root = BID minim; BID = prioritate + MAC; implicit 32768.</li>
+ <li>Pași de 4096; afișat 32768 + VLAN.</li>
+ <li><code>root primary</code> = 24576 (sau root − 4096), <code>root secondary</code> = 28672.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să lași prioritățile implicite. Root-ul ajunge un switch de acces vechi, iar traficul dintre distribuții ocolește prin el.</div>
+</section>
+
+<section class="ch" id="c8">
+<div class="num">CAPITOLUL 8</div>
+<h2>Fiecare switch caută drumul cel mai ieftin spre root, iar fiecare segment primește un singur paznic</h2>
+<p>După alegerea root-ului, fiecare alt switch își alege un <b>root port</b>: portul cu costul total cel mai mic până la root. Costul se adună la intrare: switch-ul adaugă costul portului pe care primește BPDU-ul la costul anunțat de vecin. Root-ul anunță 0.</p>
+<p>Costul unui port depinde de viteză. Metoda <b>short</b>: 10 Mb/s = 100, 100 Mb/s = 19, 1 Gb/s = 4, 10 Gb/s = 2. Metoda <b>long</b>: 1 Gb/s = 20.000, 10 Gb/s = 2.000. Ce metodă e activă diferă după platformă și versiune, așa că verifică cu <code>show spanning-tree summary</code>.</p>
+<p>La egalitate de cost, criteriile continuă în ordine: <b>BID-ul vecinului</b> mai mic, apoi <b>prioritatea portului vecinului</b> (implicit 128), apoi <b>numărul portului vecinului</b>. Ultimele două privesc portul celuilalt switch, nu pe al tău.</p>
+<p>Pe fiecare segment există apoi un singur <b>designated port</b>: cel care oferă segmentului drumul cel mai ieftin spre root. Porturile root-ului sunt toate designated. Tot ce nu e nici root, nici designated se blochează.</p>
+<div class="card" id="rp">
+ <p style="margin-top:0"><b>Situația.</b> Acc-2 are două uplink-uri de 1 Gb/s, ambele cu cost total 8 spre root. Unul duce la Dist-1 (BID 28672.0011.1111.1111), celălalt la Dist-2 (BID 28672.0022.2222.2222). Care e root port-ul lui Acc-2?</p>
+ <div class="row">
+  <button type="button" data-x="Corect. Costul e egal, deci decide BID-ul vecinului. Prioritățile sunt egale, iar MAC-ul lui Dist-1 e mai mic." data-ok="1">Spre Dist-1</button>
+  <button type="button" data-x="Nu. Dist-2 are același cost și aceeași prioritate, dar MAC-ul lui e mai mare, deci BID-ul e mai mare.">Spre Dist-2</button>
+  <button type="button" data-x="Nu. STP alege un singur root port. Load sharing faci cu instanțe diferite, adică root-uri diferite pe VLAN.">Ambele</button>
+  <button type="button" data-x="Nu. Numărul de port contează doar la ultimul criteriu, și atunci e numărul portului vecinului.">Portul cu numărul mai mic de pe Acc-2</button>
+ </div>
+ <div class="panel" id="rp-out" aria-live="polite">Alege un răspuns.</div>
+</div>
+<p>În <code>show spanning-tree vlan 10</code> vezi totul pe un ecran: root ID-ul, propriul BID și fiecare port cu rol (Root, Desg, Altn, Back), stare (FWD, BLK, LRN), cost și tip (P2p, Edge, Shr).</p>
+<div class="note retine" data-fact-ids="encor-layer2-f-0030 encor-layer2-f-0031 encor-layer2-f-0032 encor-layer2-f-0033 encor-layer2-f-0058 encor-layer2-f-0061 encor-layer2-f-0063"><b>Reține</b><ul>
+ <li>Root port: cost → BID vecin → prioritate port vecin → număr port vecin.</li>
+ <li>Un designated pe segment; tot ce rămâne se blochează.</li>
+ <li>Short: 1 Gb/s = 4; long: 1 Gb/s = 20.000.</li>
+ <li>Costul se adună pe portul de primire.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c9">
+<div class="num">CAPITOLUL 9</div>
+<h2>RSTP e rapid pentru că negociază cu vecinul în loc să aștepte timere</h2>
+<p>STP-ul original, <b>802.1D</b>, e prudent până la lentoare. Timerele, dictate de root: hello 2 s, max age 20 s, forward delay 15 s. Un port nou trece prin <b>listening</b> 15 s și <b>learning</b> 15 s: 30 s până trimite date. Dacă BPDU-urile încetează din cauza unei pane în altă parte, se adaugă 20 s de max age: <b>50 s</b>. La un topology change, toate switch-urile scad aging-ul MAC de la 300 s la 15 s.</p>
+<p><b>RSTP</b> (802.1w, azi parte din 802.1Q) păstrează alegerea root-ului și costurile, dar schimbă mecanismul. Compară.</p>
+<div class="card" id="conv">
+ <div class="row" role="group" aria-label="Eveniment">
+  <button type="button" data-e="new" aria-pressed="true">Port nou spre PC</button>
+  <button type="button" data-e="direct" aria-pressed="false">Cade root port-ul</button>
+  <button type="button" data-e="indirect" aria-pressed="false">Pană indirectă</button>
+ </div>
+ <div class="mono" style="font-size:14px">802.1D</div><div class="bar"><i id="conv-a"></i></div>
+ <div class="mono" style="font-size:14px">RSTP</div><div class="bar prim"><i id="conv-b"></i></div>
+ <div class="panel" id="conv-out" aria-live="polite"></div>
+</div>
+<h3>Ce s-a schimbat</h3>
+<ul>
+ <li><b>Stări</b>: doar discarding, learning, forwarding. Blocking, listening și disabled au devenit discarding.</li>
+ <li><b>Roluri</b>: root, designated, plus <b>alternate</b> (drum de rezervă spre root, gata să preia imediat) și <b>backup</b> (rezervă pe același segment, rar azi).</li>
+ <li><b>BPDU-uri</b>: fiecare switch și le trimite pe ale lui la 2 s. Trei ratate (6 s) înseamnă vecin pierdut.</li>
+ <li><b>Edge ports</b> (PortFast pe Cisco): trec direct în forwarding și nu generează topology change. Un BPDU primit le face porturi obișnuite.</li>
+ <li><b>Topology change</b>: doar un port non-edge care trece în forwarding. Switch-ul golește MAC-urile de pe celelalte porturi și anunță direct, fără TCN spre root.</li>
+</ul>
+<h3>Proposal și agreement</h3>
+<p>Inima vitezei e o negociere pe fiecare legătură point-to-point. Urmărește-o între Dist-1 (root) și Acc-1.</p>
+<div class="card" id="pa">
+ <ol class="log" id="pa-log" aria-live="polite"></ol>
+ <div class="row"><button type="button" id="pa-prev">Înapoi</button><button type="button" id="pa-next">Înainte</button><span class="mono" id="pa-n" style="font-size:14px"></span></div>
+</div>
+<p>Negocierea merge doar pe legături <b>point-to-point</b>, adică full duplex. Pe o legătură <b>shared</b> (half duplex, un hub) RSTP revine la timere. Dacă știi că legătura e de fapt punct la punct, o forțezi cu <code>spanning-tree link-type point-to-point</code>.</p>
+<div class="note retine" data-fact-ids="encor-layer2-f-0034 encor-layer2-f-0035 encor-layer2-f-0036 encor-layer2-f-0066 encor-layer2-f-0037 encor-layer2-f-0038 encor-layer2-f-0039 encor-layer2-f-0040 encor-layer2-f-0041 encor-layer2-f-0042 encor-layer2-f-0043 encor-layer2-f-0060 encor-layer2-f-0064 encor-layer2-f-0067"><b>Reține</b><ul>
+ <li>802.1D: 2/20/15 s; 30 s port nou, 50 s pană indirectă.</li>
+ <li>RSTP: discarding/learning/forwarding; alternate preia imediat.</li>
+ <li>Proposal → sync → agreement, doar pe point-to-point.</li>
+ <li>Vecin pierdut în 6 s; edge ports fără TC.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>„RSTP înseamnă timere mai scurte.” Timerele sunt aceleași. RSTP e rapid pentru că nu are nevoie de ele când vecinul răspunde.</div>
+</section>
+
+<section class="ch" id="c10">
+<div class="num">CAPITOLUL 10</div>
+<h2>PVST+ dă fiecărui VLAN arborele lui, iar MST grupează VLAN-urile ca să nu ai o mie de arbori</h2>
+<p>Cisco rulează STP <b>per VLAN</b>: <b>PVST+</b> (802.1D per VLAN) și <b>Rapid PVST+</b> (RSTP per VLAN). Catalyst 9000 pornește implicit în Rapid PVST+. Avantajul: root-uri diferite pe VLAN-uri diferite. În campus, Dist-1 e root pentru VLAN-urile pare, Dist-2 pentru cele impare, iar fiecare uplink duce trafic pentru jumătate din VLAN-uri.</p>
+<p>Pune root-ul STP pe același switch cu gateway-ul HSRP activ. Dacă Dist-1 e root pentru VLAN 10, dar HSRP activ e pe Dist-2, traficul din Acc-1 urcă la Dist-1 și traversează legătura dintre distribuții ca să ajungă la gateway.</p>
+<h3>MST</h3>
+<p>Costul lui PVST+ e o instanță pentru fiecare VLAN. Cu 500 de VLAN-uri și doar două topologii logice, 498 de instanțe fac aceeași muncă. <b>MST</b> (802.1s, azi în 802.1Q) mapează VLAN-urile pe câteva <b>instanțe</b>. Instanța 0, <b>IST</b>, rulează mereu, primește VLAN-urile nemapate și e singura care trimite BPDU-uri. Celelalte, <b>MSTI</b>, călătoresc ca înregistrări în aceste BPDU-uri.</p>
+<p>Switch-urile formează o <b>regiune</b> doar dacă au identice trei valori: numele, revizia și maparea VLAN → instanță. Verifică.</p>
+<div class="card" id="mst">
+ <pre id="mst-a"></pre>
+ <div class="row"><label class="mono" style="font-size:14px" for="mst-n">Dist-2 · name</label><select id="mst-n"><option>FABRICA</option><option>Fabrica</option></select></div>
+ <div class="row"><label class="mono" style="font-size:14px" for="mst-r">revision</label><select id="mst-r"><option>1</option><option>2</option></select></div>
+ <div class="row"><label class="mono" style="font-size:14px" for="mst-m">instance 2</label><select id="mst-m"><option>vlan 20,40</option><option>vlan 20,40,50</option></select></div>
+ <div class="verdict" id="mst-out" aria-live="polite"></div>
+</div>
+<p>Între regiuni, fiecare regiune apare ca un singur switch mare. <b>CIST</b> leagă IST-urile regiunilor și interoperează cu switch-urile RSTP sau STP, prin porturile de margine (boundary ports).</p>
+<p>Capcana MST: blocarea se face <b>per instanță</b>, nu per VLAN. Dacă scoți VLAN 20 de pe trunk-ul care e forwarding în instanța lui, VLAN 20 se rupe, deși celălalt uplink îl permite: acela e blocat pentru toată instanța.</p>
+<div class="note retine" data-fact-ids="encor-layer2-f-0044 encor-layer2-f-0045 encor-layer2-f-0046 encor-layer2-f-0047 encor-layer2-f-0048 encor-layer2-f-0049 encor-layer2-f-0050 encor-layer2-f-0051 encor-layer2-f-0065"><b>Reține</b><ul>
+ <li>Catalyst 9000: Rapid PVST+ implicit; root STP aliniat cu HSRP activ.</li>
+ <li>MST: câteva instanțe pentru multe VLAN-uri; IST = instanța 0.</li>
+ <li>Regiune = nume + revizie + mapare, toate identice.</li>
+ <li>Între regiuni: CIST. Blocare per instanță.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c11">
+<div class="num">CAPITOLUL 11</div>
+<h2>Protecțiile STP decid ce se întâmplă când un port primește BPDU-uri pe care nu le aștepta</h2>
+<p>STP are încredere în orice BPDU. Un switch adus de acasă și legat sub birou, cu prioritatea 0, poate deveni root și muta traficul întregului campus prin el. Protecțiile pun limite acestei încrederi. Alege o protecție și un eveniment.</p>
+<div class="card" id="guard">
+ <div class="row" role="group" aria-label="Protecție">
+  <button type="button" data-g="pf" aria-pressed="true">Doar PortFast</button>
+  <button type="button" data-g="bg" aria-pressed="false">BPDU guard</button>
+  <button type="button" data-g="rg" aria-pressed="false">Root guard</button>
+  <button type="button" data-g="lg" aria-pressed="false">Loop guard</button>
+  <button type="button" data-g="bf" aria-pressed="false">BPDU filter pe port</button>
+ </div>
+ <div class="row" role="group" aria-label="Eveniment">
+  <button type="button" data-v="sup" aria-pressed="true">Vine un BPDU superior</button>
+  <button type="button" data-v="inf" aria-pressed="false">Vine un BPDU inferior</button>
+  <button type="button" data-v="stop" aria-pressed="false">BPDU-urile încetează</button>
+ </div>
+ <div class="verdict" id="guard-out" aria-live="polite"></div>
+</div>
+<ul>
+ <li><b>BPDU guard</b>: pe porturile spre stații. Orice BPDU pune portul în <b>err-disabled</b>. Pe interfață: <code>spanning-tree bpduguard enable</code>. Global: <code>spanning-tree portfast bpduguard default</code>, doar pe porturile cu PortFast.</li>
+ <li><b>Root guard</b>: pe porturile designated spre switch-uri care nu trebuie să devină root niciodată. Un BPDU superior pune portul în <b>root-inconsistent</b>, iar portul revine singur când BPDU-urile superioare încetează.</li>
+ <li><b>Loop guard</b>: pe porturile root și alternate. Dacă BPDU-urile încetează (fibră unidirecțională), portul intră în <b>loop-inconsistent</b> în loc să treacă în forwarding.</li>
+ <li><b>BPDU filter</b>: pe interfață ignoră complet BPDU-urile și poate ascunde o buclă. Global, pe porturile PortFast, e mai sigur: la primul BPDU primit portul renunță la PortFast și la filtru.</li>
+</ul>
+<p>Un port err-disabled rămâne oprit până la <code>shutdown</code> + <code>no shutdown</code> sau până la <code>errdisable recovery cause bpduguard</code>, care îl repornește după un interval (implicit 300 s). <code>show interfaces status err-disabled</code> arată cauza. Iar dacă <code>show spanning-tree detail</code> arată un contor de topology change care tot crește, caută un port spre stații fără PortFast.</p>
+<div class="note retine" data-fact-ids="encor-layer2-f-0052 encor-layer2-f-0053 encor-layer2-f-0054 encor-layer2-f-0055 encor-layer2-f-0056 encor-layer2-f-0057 encor-layer2-f-0059 encor-layer2-f-0070"><b>Reține</b><ul>
+ <li>BPDU guard → err-disabled, cere intervenție sau recovery.</li>
+ <li>Root guard → root-inconsistent, revine singur.</li>
+ <li>Loop guard → loop-inconsistent când BPDU-urile dispar.</li>
+ <li>BPDU filter pe interfață = risc de buclă.</li>
+</ul></div>
+<div class="note gresit"><b>Greșeală frecventă</b>Să încurci BPDU guard cu root guard. BPDU guard nu acceptă niciun BPDU. Root guard acceptă BPDU-uri și refuză doar un root nou.</div>
+</section>
+
+<section class="ch" id="c12">
+<div class="num">CONFIGURARE</div>
+<h2>Campusul întreg, în comenzi IOS XE</h2>
+<p>Configurația de mai jos leagă toate capitolele. Ia-o ca model pentru laborator: întâi trunk-urile, apoi canalul, apoi STP și protecțiile.</p>
+<div class="card cfg">
+ <h3>Dist-1 <button type="button" class="copy" data-c="cfg-d1">Copiază</button></h3>
+<pre id="cfg-d1">spanning-tree mode rapid-pvst
+spanning-tree vlan 10,20 root primary
+spanning-tree vlan 30 root secondary
+!
+interface range GigabitEthernet1/0/47 - 48
+ description spre Dist-2
+ channel-group 1 mode active
+!
+interface Port-channel1
+ switchport mode trunk
+ switchport nonegotiate
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30
+!
+interface GigabitEthernet1/0/1
+ description spre Acc-1
+ switchport mode trunk
+ switchport nonegotiate
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30
+ spanning-tree guard root</pre>
+ <h3>Acc-1 <button type="button" class="copy" data-c="cfg-a1">Copiază</button></h3>
+<pre id="cfg-a1">spanning-tree mode rapid-pvst
+spanning-tree portfast bpduguard default
+errdisable recovery cause bpduguard
+errdisable recovery interval 300
+!
+interface range GigabitEthernet1/0/49 - 50
+ description uplink-uri spre Dist-1 și Dist-2
+ switchport mode trunk
+ switchport nonegotiate
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30
+!
+interface range GigabitEthernet1/0/1 - 40
+ switchport mode access
+ switchport access vlan 10
+ switchport voice vlan 20
+ spanning-tree portfast</pre>
+ <h3>Verificare <button type="button" class="copy" data-c="cfg-v">Copiază</button></h3>
+<pre id="cfg-v">show interfaces trunk
+show interfaces Gi1/0/49 switchport
+show etherchannel summary
+show spanning-tree vlan 10
+show spanning-tree summary
+show spanning-tree inconsistentports
+show interfaces status err-disabled</pre>
+</div>
+<p>Varianta MST pentru distribuții ar înlocui prima linie cu <code>spanning-tree mode mst</code> și ar adăuga blocul <code>spanning-tree mst configuration</code>, cu <code>name</code>, <code>revision</code> și <code>instance 1 vlan 10,30</code>, identic pe toate switch-urile, plus <code>spanning-tree mst 1 priority 24576</code> pe root.</p>
+</section>
+
+<section class="ch" id="c13">
+<div class="num">RECAPITULARE</div>
+<h2>Cum se leagă totul</h2>
+<p>Fiecare capitol răspunde la o întrebare ridicată de cel dinainte.</p>
+<div class="map">
+ <a href="#c2"><b>802.1Q</b><span>Tag de 4 octeți, VLAN 1–4094, native fără tag.</span></a>
+ <div class="link">↓ cine decide că legătura e trunk?</div>
+ <a href="#c3"><b>DTP</b><span>desirable cere, auto acceptă; în producție, static.</span></a>
+ <div class="link">↓ și dacă tot nu merge?</div>
+ <a href="#c4"><b>Depanare trunk</b><span>allowed → active → forwarding; add uitat.</span></a>
+ <div class="link">↓ cum folosesc toate firele?</div>
+ <a href="#c5"><b>EtherChannel</b><span>LACP sau PAgP; membri identici; on e riscant.</span></a>
+ <div class="link">↓ ce spun literele?</div>
+ <a href="#c6"><b>Depanare EtherChannel</b><span>P, s, I, H; un flux pe un membru.</span></a>
+ <div class="link">↓ ce fac cu buclele rămase?</div>
+ <a href="#c7"><b>Root bridge</b><span>BID minim; pași de 4096; root primary.</span></a>
+ <div class="link">↓ ce porturi rămân deschise?</div>
+ <a href="#c8"><b>Roluri și cost</b><span>Root port, designated, restul blocat.</span></a>
+ <div class="link">↓ cât de repede se reface?</div>
+ <a href="#c9"><b>RSTP</b><span>Alternate, proposal/agreement, edge ports.</span></a>
+ <div class="link">↓ și cu multe VLAN-uri?</div>
+ <a href="#c10"><b>PVST+ și MST</b><span>Arbore per VLAN sau per instanță; regiunea.</span></a>
+ <div class="link">↓ și când cineva greșește?</div>
+ <a href="#c11"><b>Protecții</b><span>BPDU guard, root guard, loop guard, filter.</span></a>
+</div>
+<p style="margin-top:16px">Firul campusului: trunk-uri statice cu native VLAN 99, un Port-channel LACP între distribuții, Dist-1 root pentru VLAN-urile pare și gateway HSRP pentru ele, PortFast și BPDU guard pe porturile de birou, root guard spre switch-urile de acces. Când un uplink cade, portul alternate preia în sub o secundă.</p>
+</section>
+
+<footer>
+<button type="button" id="quiz" hidden>Exersează în Quiz</button>
+<h3>Surse</h3>
+<ol class="src">
+ <li><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf">Cisco – 350-401 ENCOR v1.2, exam topics</a></li>
+ <li><a href="https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/24062-146.html">Cisco – Understanding Rapid Spanning Tree Protocol (802.1w)</a></li>
+ <li><a href="https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/24248-147.html">Cisco – Understanding Multiple Spanning Tree Protocol (802.1s)</a></li>
+</ol>
+</footer>
+</main>
+
+<script>
+{
+const D = document, R = D.documentElement;
+const $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
+const motion = () => R.getAttribute('data-motion') || 'full';
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = D.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const label = (parent, x, y, s, attrs = {}) => { const t = el('text', { x, y, 'text-anchor': 'middle', 'dominant-baseline': 'middle', ...attrs }, parent); t.textContent = s; return t; };
+const press = (btns, on) => btns.forEach(b => b.setAttribute('aria-pressed', String(b === on)));
+const onResize = (node, fn) => { let w = 0; new ResizeObserver(() => { const nw = node.clientWidth; if (nw && nw !== w) { w = nw; fn(nw); } }).observe(node); };
+/* un grup de butoane cu aria-pressed: la clic apelează fn(valoare) */
+const toggle = (sel, key, fn) => { const bs = $$(sel); bs.forEach(b => b.addEventListener('click', () => { press(bs, b); fn(b.dataset[key]); })); const on = bs.find(b => b.getAttribute('aria-pressed') === 'true') || bs[0]; press(bs, on); fn(on.dataset[key]); };
+
+/* ---------- puntea cu aplicația ---------- */
+const bridge = window.MindScroll;
+const chs = $$('section.ch');
+if (bridge) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) bridge.chapter(chs.indexOf(e.target), chs.length); }), { rootMargin: '-45% 0px -50% 0px' });
+  chs.forEach(c => io.observe(c));
+  const q = $('#quiz'); q.hidden = false; q.addEventListener('click', () => bridge.openQuiz());
+}
+
+/* ---------- animația principală ---------- */
+{
+  const box = $('#hero'), svg = $('#hero-svg'), leg = $('#hero-leg'), rib = $('#hero-rib'), num = $('#hero-num');
+  const bPlay = $('#hero-play'), bNext = $('#hero-next'), bRe = $('#hero-restart');
+  const N = { d1: [.18, .16, 'Dist-1', 'prio 24576'], d2: [.82, .16, 'Dist-2', 'prio 32768'], a1: [.5, .6, 'Acc-1', 'prio 32768'], pc: [.5, .91, 'PC', ''] };
+  const LK = [['d1', 'd2'], ['d1', 'a1'], ['d2', 'a1'], ['a1', 'pc']];
+  const loop = o => [{ p: ['a1', 'd1', 'd2', 'a1'], k: 'upd', r: 1, o }, { p: ['a1', 'd2', 'd1', 'a1'], k: 'upd', r: 1, o: o + .5 }];
+  const bpdu = [0, .5].flatMap(o => [{ p: ['d1', 'd2'], k: 'ctl', r: 1, o }, { p: ['d1', 'a1'], k: 'ctl', r: 1, o }]);
+  const data = path => [0, .33, .66].map(o => ({ p: path, k: 'data', r: 1, o }));
+  const P49 = 'Gi1/0/49 → Dist-1', P50 = 'Gi1/0/50 → Dist-2';
+  const S = [
+    { t: 'Bucla. Trei switch-uri în triunghi, fără STP. PC-ul trimite un ARP broadcast; fiecare switch îl inundă, iar copiile se rotesc fără oprire. Cadrele n-au TTL.', pk: [...loop(0), ...loop(.25)], rib: [[P49 + '  fără STP  FWD', ''], [P50 + '  fără STP  FWD', '']] },
+    { t: 'Root bridge. Switch-urile schimbă BPDU-uri. Dist-1 are prioritatea 24576, cea mai mică, și devine root. Root-ul anunță cost 0.', pk: bpdu, hot: ['d1'], rib: [['Root ID  24586 (24576 + VLAN 10)  Dist-1', '']] },
+    { t: 'Root ports. Dist-2 ajunge la root direct, prin Port-channel 1 (cost 3). Acc-1 ajunge direct prin Gi1/0/49 (cost 4). Acestea sunt root port-urile lor.', pk: bpdu, hot: ['d1'], hl: [0, 1], rib: [[P49 + '  Root  FWD  cost 4', 'best']] },
+    { t: 'Alternate. Pe legătura Dist-2–Acc-1, Dist-2 oferă drumul mai ieftin spre root (3 față de 4), deci portul lui e designated. Portul lui Acc-1 devine alternate și blochează. Bucla a dispărut.', pk: bpdu, hot: ['d1'], hl: [0, 1], blk: 2, rib: [[P49 + '  Root  FWD  cost 4', 'best'], [P50 + '  Altn  BLK  cost 4', '']] },
+    { t: 'Traficul. Cadrele PC-ului urcă pe Acc-1 spre Dist-1. Un broadcast ajunge acum o singură dată la fiecare switch.', pk: data(['pc', 'a1', 'd1']), hot: ['d1'], hl: [1, 3], blk: 2, rib: [[P49 + '  Root  FWD  cost 4', 'best'], [P50 + '  Altn  BLK  cost 4', '']] },
+    { t: 'Pana. Gi1/0/49 cade. Cu RSTP, portul alternate devine root port pe loc, fără timere. Traficul urcă acum prin Dist-2.', pk: data(['pc', 'a1', 'd2', 'd1']), hot: ['d1'], hl: [0, 2, 3], down: [1], rib: [[P49 + '  down', 'gone'], [P50 + '  Root  FWD  cost 7', 'best']] }
+  ];
+  let W = 0, H = 300, step = 0, playing = motion() !== 'off', visible = false, timer = 0, raf = 0, t0 = 0, pks = [];
+  const gL = el('g', {}, svg), gP = el('g', {}, svg), gN = el('g', {}, svg);
+  const P = k => [N[k][0] * W, N[k][1] * H];
+  const lines = [], nodes = {};
+  let blkMark = null;
+
+  function draw(w) {
+    W = w; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    gL.replaceChildren(); gN.replaceChildren(); lines.length = 0;
+    LK.forEach(([x, y]) => { const [x1, y1] = P(x), [x2, y2] = P(y); lines.push(el('line', { x1, y1, x2, y2, class: 'lk' }, gL)); });
+    const [mx1, my1] = P('d1'), [mx2, my2] = P('d2');
+    label(gL, (mx1 + mx2) / 2, my1 - 14, 'Po1 (LACP)', { opacity: .75 });
+    const [bx1, by1] = P('d2'), [bx2, by2] = P('a1'), a = Math.atan2(by2 - by1, bx2 - bx1) * 180 / Math.PI;
+    blkMark = el('rect', { x: -3, y: -12, width: 6, height: 24, rx: 2, class: 'arrow', transform: `translate(${bx1 + (bx2 - bx1) * .8} ${by1 + (by2 - by1) * .8}) rotate(${a})` }, gL);
+    const bw = Math.min(110, W * .28), bh = 50;
+    for (const k in N) {
+      const [x, y] = P(k), g = el('g', {}, gN), h = k === 'pc' ? 34 : bh, ww = k === 'pc' ? 60 : bw;
+      nodes[k] = el('rect', { x: x - ww / 2, y: y - h / 2, width: ww, height: h, rx: 10, class: 'nb' }, g);
+      if (N[k][3]) { label(g, x, y - 9, N[k][2]); label(g, x, y + 11, N[k][3], { opacity: .75 }); } else label(g, x, y, N[k][2]);
+    }
+    apply();
+  }
+
+  function apply() {
+    const s = S[step], full = motion() === 'full';
+    num.textContent = `Pasul ${step + 1} din ${S.length}`;
+    leg.textContent = s.t;
+    rib.replaceChildren(...s.rib.map(([t, c]) => { const li = D.createElement('li'); li.textContent = t; if (c) li.className = c; return li; }));
+    const hl = s.hl || [];
+    lines.forEach((l, i) => l.setAttribute('class', 'lk ' + ((s.down || []).includes(i) ? 'down' : i === s.blk ? 'dim' : hl.includes(i) ? 'up hot' : 'up')));
+    if (blkMark) blkMark.setAttribute('opacity', s.blk === 2 ? 1 : 0);
+    for (const k in nodes) nodes[k].setAttribute('class', 'nb' + ((s.hot || []).includes(k) ? ' hot' : ''));
+    bNext.disabled = step === S.length - 1;
+    gP.replaceChildren();
+    pks = s.pk.map(q => {
+      if (full) return { q, e: el('circle', { r: q.k === 'ctl' ? 4 : 6, class: 'pk-' + q.k }, gP) };
+      if (q.o) return null;
+      for (let i = 0; i + 1 < q.p.length; i++) {
+        const [x1, y1] = P(q.p[i]), [x2, y2] = P(q.p[i + 1]), a = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+        el('polygon', { points: '-8,-7 8,0 -8,7', class: q.k === 'ctl' ? 'pk-ctl' : 'arrow', transform: `translate(${(x1 + x2) / 2} ${(y1 + y2) / 2}) rotate(${a})` }, gP);
+      }
+      return null;
+    }).filter(Boolean);
+    t0 = performance.now();
+    run();
+  }
+
+  const SEG = 900;
+  function frame(now) {
+    raf = 0;
+    for (const { q, e } of pks) {
+      const segs = q.p.length - 1;
+      const f = ((now - t0) / (SEG * segs) + (q.o || 0)) % 1;
+      const i = Math.min(segs - 1, Math.floor(f * segs)), u = f * segs - i;
+      const [x1, y1] = P(q.p[i]), [x2, y2] = P(q.p[i + 1]);
+      e.setAttribute('transform', `translate(${x1 + (x2 - x1) * u} ${y1 + (y2 - y1) * u})`);
+    }
+    if (pks.length && visible && playing) raf = requestAnimationFrame(frame);
+  }
+
+  function run() {
+    clearTimeout(timer);
+    if (!visible || !playing) { if (raf) cancelAnimationFrame(raf); raf = 0; return; }
+    if (motion() === 'full' && pks.length && !raf) raf = requestAnimationFrame(frame);
+    if (step < S.length - 1) timer = setTimeout(() => { step++; apply(); }, motion() === 'full' ? 5200 : 6500);
+  }
+
+  bPlay.hidden = motion() === 'off';
+  bPlay.addEventListener('click', () => { playing = !playing; bPlay.textContent = playing ? 'Pauză' : 'Continuă'; run(); });
+  bNext.addEventListener('click', () => { if (step < S.length - 1) { step++; apply(); } });
+  bRe.addEventListener('click', () => { step = 0; playing = motion() !== 'off'; bPlay.textContent = 'Pauză'; apply(); });
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; run(); }).observe(box);
+  onResize(svg, draw);
+}
+
+/* ---------- câmpurile tag-ului 802.1Q ---------- */
+{
+  const X = {
+    dst: '<b>MAC destinație.</b> Neschimbată de tag. Switch-ul o caută în tabela MAC a VLAN-ului din tag.',
+    src: '<b>MAC sursă.</b> Tag-ul se inserează imediat după ea, înaintea EtherType-ului original.',
+    tpid: '<b>TPID = 0x8100.</b> Stă exact unde ar fi fost EtherType-ul. Un switch care vede 0x8100 știe că urmează un tag, nu date.',
+    pcp: '<b>PCP, 3 biți.</b> Prioritatea CoS, de la 0 la 7. Telefoanele din VLAN 20 marchează vocea cu 5.',
+    dei: '<b>DEI, 1 bit.</b> Drop Eligible Indicator: cadrul poate fi aruncat primul la congestie. Fostul CFI.',
+    vid: '<b>VLAN ID, 12 biți.</b> 4096 de valori; 0 și 4095 rezervate, deci 1–4094. Aici e „eticheta” propriu-zisă.',
+    type: '<b>EtherType.</b> Tipul conținutului, de exemplu 0x0800 pentru IPv4. Împins după tag, dar neschimbat.',
+    fcs: '<b>FCS.</b> Suma de control se recalculează, pentru că tag-ul a schimbat cadrul. Cadrul crește cu 4 octeți.'
+  };
+  const out = $('#tag-out');
+  toggle('#tag [data-f]', 'f', k => { out.innerHTML = X[k]; });
+}
+
+/* ---------- DTP ---------- */
+{
+  const a = $('#dtp-a'), b = $('#dtp-b'), out = $('#dtp-out');
+  const res = (x, y) => {
+    const s = [x, y];
+    if (s.includes('access') && s.includes('trunk')) return '<b>Configurație greșită.</b> Capătul trunk etichetează, capătul access nu. Trec doar cadrele fără tag (native VLAN), care ajung în VLAN-ul de acces al vecinului.';
+    if (s.includes('access')) return '<b>access.</b> Un port access nu devine trunk, orice ar cere celălalt capăt.';
+    if (s.includes('trunk')) return '<b>trunk.</b> Capătul trunk trimite DTP cu cererea, iar celălalt acceptă.';
+    if (s.includes('dynamic desirable')) return '<b>trunk.</b> desirable cere activ, iar celălalt capăt acceptă.';
+    return '<b>access.</b> Ambele capete doar acceptă trunk; niciunul nu îl cere. Pune măcar un capăt în trunk sau desirable.';
+  };
+  const go = () => { out.innerHTML = res(a.value, b.value); };
+  a.addEventListener('change', go); b.addEventListener('change', go); go();
+}
+
+/* ---------- situații cu output ---------- */
+const scen = (id, S) => { const out = $('#' + id + '-out'), diag = $('#' + id + '-diag'); toggle('#' + id + ' [data-s]', 's', k => { out.textContent = S[k][0]; diag.innerHTML = S[k][1]; }); };
+{
+  const tr = (al, ac, fw) => `Port        Mode   Encapsulation  Status    Native vlan\nGi1/0/49    on     802.1q         trunking  99\n\nPort        Vlans allowed on trunk\nGi1/0/49    ${al}\n\nPort        Vlans allowed and active in management domain\nGi1/0/49    ${ac}\n\nPort        Vlans in spanning tree forwarding state and not pruned\nGi1/0/49    ${fw}`;
+  scen('trk', {
+    add: [tr('30', '30', '30'), '<b>Lista permisă e doar 30.</b> Cineva a dat <code>switchport trunk allowed vlan 30</code> fără <code>add</code>. VLAN 30 merge acum, dar 10 și 20 au căzut. Repară cu <code>switchport trunk allowed vlan add 10,20</code>.'],
+    vlan: [tr('10,20,30', '10,20', '10,20'), '<b>VLAN 30 e permis, dar nu e activ.</b> Nu există pe Acc-1: <code>show vlan brief</code> nu-l arată. Creează-l cu <code>vlan 30</code>.'],
+    stp: [tr('10,20,30', '10,20,30', '10,20'), '<b>VLAN 30 e activ, dar nu e în forwarding.</b> STP blochează portul pentru VLAN 30. E normal dacă acesta e uplink-ul alternate; e o problemă dacă celălalt uplink nu duce VLAN 30. Verifică <code>show spanning-tree vlan 30</code>.'],
+    mode: ['Acc-1# show interfaces Gi1/0/49 switchport\nName: Gi1/0/49\nSwitchport: Enabled\nAdministrative Mode: dynamic auto\nOperational Mode: static access\nNegotiation of Trunking: On\nAccess Mode VLAN: 1 (default)', '<b>Portul nu e trunk deloc</b>, deci nu apare în <code>show interfaces trunk</code>. E dynamic auto, iar Dist-1 e tot dynamic auto: nimeni nu cere. Pune <code>switchport mode trunk</code> pe ambele capete.']
+  });
+  const ec = (po, m) => `Flags:  D - down   P - bundled in port-channel   I - stand-alone\n        s - suspended   H - Hot-standby (LACP only)\n        S - Layer2   R - Layer3   U - in use\n\nGroup  Port-channel  Protocol  Ports\n------+-------------+---------+---------------------------\n1      ${po}      LACP      ${m}`;
+  scen('ecd', {
+    ok: [ec('Po1(SU)', 'Gi1/0/47(P)  Gi1/0/48(P)'), '<b>Sănătos.</b> SU: canal L2, în uz. Ambii membri sunt P, deci incluși în canal.'],
+    sus: [ec('Po1(SU)', 'Gi1/0/47(P)  Gi1/0/48(s)'), '<b>Gi1/0/48 e suspendat.</b> Configurația lui diferă de a canalului: altă listă de VLAN-uri, alt native VLAN, altă viteză. Compară <code>show run interface Gi1/0/48</code> cu Port-channel1.'],
+    ind: [ec('Po1(SD)', 'Gi1/0/47(I)  Gi1/0/48(I)'), '<b>Niciun membru nu a primit LACP.</b> Port-channel-ul e SD, adică down. Vecinul e probabil în <code>on</code> sau fără channel-group, ori ambele capete sunt <code>passive</code>. Porturile lucrează separat, iar STP le tratează ca legături distincte.'],
+    hot: [ec('Po1(SU)', 'Gi1/0/1(P) … Gi1/0/8(P)\n                                 Gi1/0/9(H)'), '<b>Nouă porturi, opt active.</b> LACP ține al nouălea în hot-standby. Intră în canal dacă un membru activ cade. Care rămâne în standby decid system priority și prioritatea de port.']
+  });
+}
+
+/* ---------- hash pe membri ---------- */
+{
+  const bars = $('#hash-bars'), out = $('#hash-out');
+  const M = ['Gi1/0/47', 'Gi1/0/48', 'Gi1/0/49', 'Gi1/0/50'];
+  const rows = M.map(m => { const d = D.createElement('div'); d.innerHTML = `<div class="mono" style="font-size:14px">${m}</div><div class="bar prim"><i></i></div>`; bars.append(d); return $('i', d); });
+  const L = { 1: [[100, 0, 0, 0], '<b>Un singur flux</b> dă mereu același hash, deci un singur membru. Transferul merge cu ~1 Gb/s, deși canalul are 4 Gb/s.'], 40: [[27, 24, 26, 23], '<b>Multe fluxuri</b> se împart aproape egal. Totalul poate folosi cei 4 Gb/s, dar fiecare utilizator rămâne la viteza unui membru.'] };
+  toggle('#hash [data-h]', 'h', k => { L[k][0].forEach((v, i) => rows[i].style.transform = `scaleX(${v / 100})`); out.innerHTML = L[k][1]; });
+}
+
+/* ---------- alegerea root-ului ---------- */
+{
+  const SW = [['Dist-1', '5c71.0d00.0001'], ['Dist-2', '5c71.0d00.0002'], ['Acc-1', '0000.0c12.3456']];
+  const PR = [0, 4096, 24576, 28672, 32768, 61440];
+  const box = $('#root-sw'), out = $('#root-out'), v = $('#root-v');
+  const sels = SW.map(([n, mac]) => {
+    const r = D.createElement('div'); r.className = 'row';
+    r.innerHTML = `<label class="mono" style="font-size:14px;min-width:160px">${n} · ${mac}</label><select aria-label="Prioritatea ${n}">${PR.map(p => `<option${p === 32768 ? ' selected' : ''}>${p}</option>`).join('')}</select>`;
+    box.append(r); const s = $('select', r); s.addEventListener('change', go); return s;
+  });
+  function go() {
+    const vl = Number(v.value);
+    const bid = SW.map(([n, mac], i) => ({ n, mac, p: Number(sels[i].value) + vl }));
+    const best = [...bid].sort((a, b) => a.p - b.p || (a.mac < b.mac ? -1 : 1))[0];
+    const tie = bid.filter(x => x.p === best.p).length > 1;
+    out.innerHTML = bid.map(x => `${x.n}: ${x.p}.${x.mac}`).join('<br>') + `<br><b>Root: ${best.n}.</b> ` +
+      (tie ? 'Prioritățile egale lasă decizia MAC-ului, cel mai mic. ' : 'Decide prioritatea. ') +
+      (best.n === 'Acc-1' ? 'Atenție: root-ul e un switch de acces, ales doar pentru că are cel mai vechi MAC.' : `Prioritatea afișată include VLAN ${vl}: ${best.p - vl} + ${vl}.`);
+  }
+  v.addEventListener('change', go); go();
+}
+
+/* ---------- tester root port ---------- */
+{
+  const out = $('#rp-out'), bs = $$('#rp [data-x]');
+  bs.forEach(b => b.addEventListener('click', () => { press(bs, b); out.innerHTML = (b.dataset.ok ? '<b>✓</b> ' : '<b>✗</b> ') + b.dataset.x; }));
+}
+
+/* ---------- convergența ---------- */
+{
+  const a = $('#conv-a'), b = $('#conv-b'), out = $('#conv-out'), MAX = 50;
+  const E = {
+    new: [30, 0, '<b>802.1D: 30 s</b> (listening + learning). <b>RSTP: imediat</b>, dacă portul e edge (PortFast). Fără PortFast, PC-ul ar aștepta, iar DHCP-ul poate expira.'],
+    direct: [30, 0.5, '<b>802.1D: 30 s.</b> Portul blocat trece prin listening și learning. <b>RSTP: sub o secundă.</b> Portul alternate era deja ales; devine root port pe loc.'],
+    indirect: [50, 6, '<b>802.1D: 50 s</b>: 20 s max age, apoi 15 + 15. <b>RSTP: în jur de 6 s</b>: trei hello-uri ratate, apoi preluarea rapidă.']
+  };
+  toggle('#conv [data-e]', 'e', k => { const [x, y, t] = E[k]; a.style.transform = `scaleX(${x / MAX})`; b.style.transform = `scaleX(${Math.max(y, .4) / MAX})`; out.innerHTML = t; });
+}
+
+/* ---------- proposal / agreement ---------- */
+{
+  const S = [
+    'Legătura Dist-1–Acc-1 urcă. Ambele porturi pornesc ca designated, în discarding, și trimit BPDU-uri.',
+    'Dist-1 are BPDU-ul superior: e root. Portul lui trimite un BPDU cu flag-ul proposal: „vreau să trec în forwarding”.',
+    'Sync. Acc-1 își pune toate celelalte porturi non-edge în discarding, ca să nu apară o buclă cât timp topologia se schimbă. Porturile edge spre PC-uri rămân în forwarding.',
+    'Agreement. Acc-1 face din portul spre Dist-1 root port-ul lui și răspunde cu agreement.',
+    'Dist-1 trece portul în forwarding imediat. Totul a durat cât un schimb de BPDU-uri, nu 30 s.',
+    'Valul. Acc-1 face acum proposal pe porturile lui designated spre switch-urile de sub el. Sincronizarea coboară spre margine, legătură cu legătură.'
+  ];
+  const log = $('#pa-log'), n = $('#pa-n'), prev = $('#pa-prev'), next = $('#pa-next');
+  let i = 0;
+  const show = () => { log.replaceChildren(...S.slice(0, i + 1).map(t => { const li = D.createElement('li'); li.textContent = t; return li; })); n.textContent = `${i + 1} / ${S.length}`; prev.disabled = i === 0; next.disabled = i === S.length - 1; };
+  prev.addEventListener('click', () => { if (i) { i--; show(); } });
+  next.addEventListener('click', () => { if (i < S.length - 1) { i++; show(); } });
+  show();
+}
+
+/* ---------- regiunea MST ---------- */
+{
+  $('#mst-a').textContent = 'Dist-1(config-mst)#\n name FABRICA\n revision 1\n instance 1 vlan 10,30\n instance 2 vlan 20,40';
+  const n = $('#mst-n'), r = $('#mst-r'), m = $('#mst-m'), out = $('#mst-out');
+  const go = () => {
+    const bad = [];
+    if (n.value !== 'FABRICA') bad.push('numele diferă (contează literele mari și mici)');
+    if (r.value !== '1') bad.push('revizia diferă');
+    if (m.value !== 'vlan 20,40') bad.push('maparea diferă: VLAN 50 e în instanța 2 pe Dist-2 și în IST pe Dist-1, deci digestul nu se potrivește');
+    out.innerHTML = bad.length ? `<b>Regiuni diferite.</b> ${bad.join('; ')}. Între cele două regiuni rămâne doar CIST, iar instanțele 1 și 2 nu mai traversează legătura.` : '<b>Aceeași regiune.</b> Nume, revizie și mapare identice. Instanțele 1 și 2 funcționează pe ambele switch-uri.';
+  };
+  [n, r, m].forEach(x => x.addEventListener('change', go)); go();
+}
+
+/* ---------- protecții ---------- */
+{
+  const X = {
+    pf: { sup: 'Portul își pierde statutul edge și participă la STP. Switch-ul nou devine root, iar traficul campusului se mută prin el.', inf: 'Portul își pierde statutul edge și participă la STP. Root-ul nu se schimbă, dar switch-ul străin rămâne în rețea.', stop: 'Nimic. Un port spre un PC nu primește oricum BPDU-uri.' },
+    bg: { sup: '<b>err-disabled.</b> Portul se oprește la primul BPDU, oricare ar fi.', inf: '<b>err-disabled.</b> BPDU guard nu se uită la conținut: orice BPDU oprește portul.', stop: 'Nimic. BPDU guard reacționează doar la BPDU-uri primite.' },
+    rg: { sup: '<b>root-inconsistent.</b> Portul e blocat cât timp vin BPDU-uri superioare, apoi revine singur.', inf: 'Nimic. Un BPDU inferior nu amenință root-ul, deci portul funcționează normal.', stop: 'Nimic. Root guard nu urmărește lipsa BPDU-urilor.' },
+    lg: { sup: 'Loop guard nu reacționează aici. Alegerea se face normal, deci root-ul se poate muta.', inf: 'Comportament STP normal.', stop: '<b>loop-inconsistent.</b> Portul root sau alternate rămâne blocat în loc să treacă în forwarding. Revine singur când BPDU-urile reapar.' },
+    bf: { sup: 'BPDU-ul e ignorat. STP nu află de switch-ul nou: dacă acesta e legat și în alt loc, ai o buclă pe care nimeni n-o vede.', inf: 'BPDU-ul e ignorat, la fel ca orice alt BPDU. Riscul de buclă rămâne.', stop: 'Portul nici nu trimite, nici nu ascultă BPDU-uri, deci nu observă nimic.' }
+  };
+  const out = $('#guard-out');
+  let g = 'pf', v = 'sup';
+  const show = () => { out.innerHTML = X[g][v]; };
+  toggle('#guard [data-g]', 'g', k => { g = k; show(); });
+  toggle('#guard [data-v]', 'v', k => { v = k; show(); });
+}
+
+/* ---------- copiere ---------- */
+$$('.copy').forEach(b => b.addEventListener('click', () => {
+  const text = $('#' + b.dataset.c).textContent;
+  const done = () => { b.textContent = 'Copiat'; setTimeout(() => b.textContent = 'Copiază', 1500); };
+  const fallback = () => { const t = D.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; D.body.append(t); t.select(); try { D.execCommand('copy'); done(); } catch (e) { b.textContent = 'Selectează manual'; } t.remove(); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+}));
+}
+</script>
+</body>
+</html>

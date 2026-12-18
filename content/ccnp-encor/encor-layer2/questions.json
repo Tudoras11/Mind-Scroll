@@ -1,0 +1,1109 @@
+{
+  "questions": [
+    {
+      "id": "encor-layer2-q-0001",
+      "type": "mcq",
+      "prompt": "Câți biți are câmpul VLAN ID din tag-ul 802.1Q?",
+      "options": [
+        "8",
+        "10",
+        "12",
+        "16"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "12 biți dau 4096 de valori; 0 și 4095 sunt rezervate, deci rămân 1–4094.",
+      "factIds": [
+        "encor-layer2-f-0003",
+        "encor-layer2-f-0004",
+        "encor-layer2-f-0062"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-layer2-q-0002",
+      "type": "fill",
+      "prompt": "Ce valoare are TPID-ul unui cadru cu tag 802.1Q? (în hexazecimal)",
+      "answers": [
+        "0x8100",
+        "8100",
+        "0x 8100"
+      ],
+      "explanation": "TPID-ul stă în locul EtherType-ului original și anunță că urmează un tag.",
+      "factIds": [
+        "encor-layer2-f-0003"
+      ]
+    },
+    {
+      "id": "encor-layer2-q-0003",
+      "type": "mcq",
+      "prompt": "Care VLAN-uri pot fi folosite pentru trafic pe un switch Cisco, fără excepțiile rezervate?",
+      "options": [
+        "0–4095",
+        "1–4094, minus 1002–1005",
+        "1–1005",
+        "2–4094"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "0 și 4095 sunt rezervate de standard, iar 1002–1005 sunt păstrate de Cisco pentru FDDI și Token Ring.",
+      "factIds": [
+        "encor-layer2-f-0004"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-layer2-q-0004",
+      "type": "mcq",
+      "prompt": "SW1 are native VLAN 1, SW2 are native VLAN 99 pe același trunk. Ce se întâmplă?",
+      "options": [
+        "Trunk-ul nu urcă deloc",
+        "Trunk-ul urcă, dar cadrele fără tag trec din VLAN 1 în VLAN 99",
+        "Toate VLAN-urile trec normal, fără niciun avertisment",
+        "Portul intră în err-disabled"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Nepotrivirea nu oprește trunk-ul. CDP avertizează, iar Rapid PVST+ blochează VLAN-urile afectate cu *PVID_Inc.",
+      "factIds": [
+        "encor-layer2-f-0005",
+        "encor-layer2-f-0006"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0005",
+      "type": "mcq",
+      "prompt": "Ce comandă blochează atacul double tagging pe un trunk?",
+      "options": [
+        "vlan dot1q tag native",
+        "switchport nonegotiate",
+        "spanning-tree bpduguard enable",
+        "switchport trunk allowed vlan all"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Dacă și native VLAN-ul e etichetat, al doilea tag pus de atacator nu mai ajunge să fie interpretat de switch-ul următor.",
+      "factIds": [
+        "encor-layer2-f-0005"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0006",
+      "type": "mcq",
+      "prompt": "SW1 și SW2 au ambele switchport mode dynamic auto pe legătura dintre ele. Ce devine legătura?",
+      "options": [
+        "trunk",
+        "access",
+        "trunk doar pentru VLAN 1",
+        "err-disabled"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "dynamic auto doar acceptă trunk, nu îl cere. Dacă niciun capăt nu cere, legătura rămâne access.",
+      "factIds": [
+        "encor-layer2-f-0008"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0007",
+      "type": "mcq",
+      "prompt": "SW1 are switchport mode trunk, SW2 are dynamic auto. Ce devine legătura?",
+      "options": [
+        "trunk",
+        "access",
+        "nimic, legătura cade",
+        "trunk doar dacă ambele au nonegotiate"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Capătul trunk trimite DTP cu cererea, iar dynamic auto acceptă.",
+      "factIds": [
+        "encor-layer2-f-0008"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0008",
+      "type": "mcq",
+      "prompt": "Ce comandă oprește trimiterea cadrelor DTP pe o interfață trunk?",
+      "options": [
+        "switchport nonegotiate",
+        "no switchport",
+        "spanning-tree portfast",
+        "switchport trunk native vlan 999"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "nonegotiate lasă trunk-ul activ, dar fără DTP. E necesar spre echipamente non-Cisco.",
+      "factIds": [
+        "encor-layer2-f-0007"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-layer2-q-0009",
+      "type": "mcq",
+      "prompt": "De ce lași porturile de acces cu switchport mode access, nu în dynamic auto?",
+      "options": [
+        "Pentru că dynamic auto consumă mai mult CPU",
+        "Ca un atacator să nu poată negocia trunk prin DTP",
+        "Pentru că dynamic auto dezactivează STP",
+        "Ca să permită VLAN-ul de voce"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Un port dynamic acceptă trunk de la oricine trimite DTP desirable. Așa începe VLAN hopping-ul.",
+      "factIds": [
+        "encor-layer2-f-0010"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0010",
+      "type": "mcq",
+      "prompt": "show interfaces switchport arată „Administrative Mode: dynamic auto” și „Operational Mode: static access”. Vecinul e tot dynamic auto. Cum obții trunk?",
+      "options": [
+        "Pui switchport nonegotiate pe ambele capete",
+        "Pui un capăt în mode trunk sau dynamic desirable",
+        "Schimbi native VLAN-ul pe ambele capete",
+        "Activezi PortFast"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Trebuie ca măcar un capăt să ceară trunk. nonegotiate pe două porturi dynamic nu ar negocia nimic.",
+      "factIds": [
+        "encor-layer2-f-0008",
+        "encor-layer2-f-0013"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-layer2-q-0011",
+      "type": "mcq",
+      "prompt": "Un capăt are switchport mode trunk, celălalt switchport mode access în VLAN 10. Ce merge?",
+      "options": [
+        "Toate VLAN-urile",
+        "Doar cadrele fără tag, care ajung în VLAN 10 al vecinului",
+        "Nimic, portul access intră în err-disabled",
+        "Doar VLAN 1, cu tag"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Capătul access aruncă cadrele cu tag. Trece doar native VLAN-ul, fără tag, care ajunge în VLAN-ul de acces.",
+      "factIds": [
+        "encor-layer2-f-0009"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-layer2-q-0012",
+      "type": "mcq",
+      "prompt": "Un trunk ducea VLAN-urile 10 și 20. Cineva rulează switchport trunk allowed vlan 30. Ce se întâmplă?",
+      "options": [
+        "Lista devine 10, 20, 30",
+        "Pe trunk mai trece doar VLAN 30",
+        "Comanda e respinsă până ștergi lista veche",
+        "Nimic până la shutdown/no shutdown"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Fără add, comanda înlocuiește lista. Corect: switchport trunk allowed vlan add 30.",
+      "factIds": [
+        "encor-layer2-f-0011"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0013",
+      "type": "mcq",
+      "prompt": "În show interfaces trunk, VLAN 30 apare la „allowed”, dar lipsește din „allowed and active in the management domain”. Cauza cea mai probabilă?",
+      "options": [
+        "VLAN 30 nu e creat pe switch",
+        "Native VLAN mismatch",
+        "STP blochează VLAN 30",
+        "Trunk-ul e în dynamic auto"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "„Active” înseamnă că VLAN-ul există în baza de VLAN-uri. show vlan brief confirmă.",
+      "factIds": [
+        "encor-layer2-f-0012"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-layer2-q-0014",
+      "type": "mcq",
+      "prompt": "În show interfaces trunk, VLAN 20 e la „allowed and active”, dar lipsește din „forwarding state and not pruned”. Ce verifici întâi?",
+      "options": [
+        "Dacă VLAN 20 e creat",
+        "show spanning-tree vlan 20, pentru un port blocat",
+        "Encapsularea ISL",
+        "Viteza și duplexul"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ultimul bloc arată unde portul e blocat de STP sau prunat. Un port în BLK pentru VLAN 20 explică lipsa.",
+      "factIds": [
+        "encor-layer2-f-0012",
+        "encor-layer2-f-0058"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-layer2-q-0015",
+      "type": "fill",
+      "prompt": "Ce singură encapsulare de trunk suportă Catalyst 9000? (standardul)",
+      "answers": [
+        "802.1Q",
+        "dot1q",
+        "802.1 Q",
+        "IEEE 802.1Q"
+      ],
+      "explanation": "ISL a dispărut, deci nici switchport trunk encapsulation nu mai trebuie dat.",
+      "factIds": [
+        "encor-layer2-f-0014"
+      ]
+    },
+    {
+      "id": "encor-layer2-q-0016",
+      "type": "mcq",
+      "prompt": "Care combinație de moduri formează un EtherChannel?",
+      "options": [
+        "passive + passive",
+        "auto + auto",
+        "active + passive",
+        "on + active"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Măcar un capăt LACP trebuie să fie active. on nu vorbește LACP, deci nu se potrivește cu active.",
+      "factIds": [
+        "encor-layer2-f-0016",
+        "encor-layer2-f-0017"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-layer2-q-0017",
+      "type": "mcq",
+      "prompt": "SW1 are channel-group 1 mode active, SW2 channel-group 1 mode on. Ce se întâmplă?",
+      "options": [
+        "Se formează canal LACP",
+        "Nu se formează canal LACP: capătul on nu trimite LACPDU",
+        "Se formează canal PAgP",
+        "Ambele capete trec automat în on"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Capătul active așteaptă LACPDU. Capătul on se crede în canal, iar EtherChannel guard poate opri porturile.",
+      "factIds": [
+        "encor-layer2-f-0017",
+        "encor-layer2-f-0018"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0018",
+      "type": "mcq",
+      "prompt": "De ce e riscant modul on?",
+      "options": [
+        "Pentru că limitează canalul la 2 membri",
+        "Pentru că, fără negociere, o configurație diferită la vecin poate crea o buclă",
+        "Pentru că dezactivează STP pe Port-channel",
+        "Pentru că e doar pentru L3"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Un protocol verifică acordul ambelor capete înainte să unească porturile. on trece peste verificare.",
+      "factIds": [
+        "encor-layer2-f-0018"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0019",
+      "type": "mcq",
+      "prompt": "În show etherchannel summary, Gi1/0/2 apare cu (s), iar ceilalți membri cu (P). Cauza probabilă?",
+      "options": [
+        "Vecinul nu trimite LACP",
+        "Gi1/0/2 are altă configurație decât ceilalți membri, de exemplu altă listă de VLAN-uri",
+        "Gi1/0/2 e în hot-standby",
+        "Port-channel-ul e L3"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "s = suspendat: portul nu se potrivește cu ceilalți. Fără LACP de la vecin ar fi apărut cu I.",
+      "factIds": [
+        "encor-layer2-f-0019",
+        "encor-layer2-f-0021"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-layer2-q-0020",
+      "type": "mcq",
+      "prompt": "În show etherchannel summary, un membru apare cu (I). Ce înseamnă?",
+      "options": [
+        "E inclus în canal",
+        "E stand-alone: n-a primit LACP sau PAgP de la vecin și lucrează ca port separat",
+        "E oprit administrativ",
+        "E în hot-standby"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "I = individual. Verifică modul de pe vecin și dacă acolo portul e în același channel-group.",
+      "factIds": [
+        "encor-layer2-f-0021"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0021",
+      "type": "fill",
+      "prompt": "Ce literă marchează, în show etherchannel summary, un port inclus în canal? (o literă)",
+      "answers": [
+        "P"
+      ],
+      "explanation": "P = bundled in port-channel. Port-channel-ul însuși apare cu SU sau RU.",
+      "factIds": [
+        "encor-layer2-f-0021"
+      ]
+    },
+    {
+      "id": "encor-layer2-q-0022",
+      "type": "mcq",
+      "prompt": "Un EtherChannel de 4 × 1 Gb/s duce un backup între un singur server și un singur NAS. Cu ce viteză merge transferul?",
+      "options": [
+        "Aproximativ 1 Gb/s",
+        "Aproximativ 4 Gb/s",
+        "Aproximativ 2 Gb/s",
+        "Depinde doar de STP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Hash-ul trimite un flux pe un singur membru. Patru fluxuri diferite ar folosi toată banda.",
+      "factIds": [
+        "encor-layer2-f-0015",
+        "encor-layer2-f-0022"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0023",
+      "type": "mcq",
+      "prompt": "Câte porturi poate avea un grup LACP, socotind și pe cele în hot-standby?",
+      "options": [
+        "4",
+        "8",
+        "16",
+        "32"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "8 active și 8 în standby. PAgP și modul on rămân la 8.",
+      "factIds": [
+        "encor-layer2-f-0020"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-layer2-q-0024",
+      "type": "fill",
+      "prompt": "Ce protocol standard IEEE negociază EtherChannel? (acronimul)",
+      "answers": [
+        "LACP",
+        "802.3ad",
+        "802.1AX"
+      ],
+      "explanation": "PAgP face același lucru, dar e proprietar Cisco.",
+      "factIds": [
+        "encor-layer2-f-0016",
+        "encor-layer2-f-0071"
+      ]
+    },
+    {
+      "id": "encor-layer2-q-0025",
+      "type": "mcq",
+      "prompt": "Cu lacp rate fast, în cât timp e declarat mort un vecin care nu mai trimite?",
+      "options": [
+        "1 s",
+        "3 s",
+        "30 s",
+        "90 s"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Trei PDU-uri ratate, la 1 s fiecare. Cu rata slow ar fi 90 s.",
+      "factIds": [
+        "encor-layer2-f-0024",
+        "encor-layer2-f-0068"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0026",
+      "type": "mcq",
+      "prompt": "Pe un switch cu 10 porturi într-un grup LACP, care parametru decide primul ce porturi sunt active?",
+      "options": [
+        "Prioritatea de port STP",
+        "System priority LACP, iar apoi prioritatea de port LACP",
+        "Numărul VLAN-ului de acces",
+        "Viteza Port-channel-ului"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Sistemul cu ID-ul LACP mai mic conduce alegerea, apoi decide prioritatea de port (implicit 32768, mai mic e mai bun).",
+      "factIds": [
+        "encor-layer2-f-0020",
+        "encor-layer2-f-0023"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-layer2-q-0027",
+      "type": "mcq",
+      "prompt": "De ce o buclă L2 fără STP topește rețeaua în câteva secunde?",
+      "options": [
+        "Pentru că switch-urile repornesc",
+        "Pentru că cadrele Ethernet nu au TTL și broadcast-urile se înmulțesc la nesfârșit",
+        "Pentru că ARP se oprește",
+        "Pentru că VLAN-urile se șterg"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "IP are TTL, Ethernet nu. Un cadru inundat se rotește și se multiplică până umple legăturile.",
+      "factIds": [
+        "encor-layer2-f-0026",
+        "encor-layer2-f-0069"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-layer2-q-0028",
+      "type": "mcq",
+      "prompt": "Trei switch-uri au prioritate implicită. MAC-uri: SW1 0011.1111.1111, SW2 0022.2222.2222, SW3 00AA.AAAA.AAAA. Care e root?",
+      "options": [
+        "SW1",
+        "SW2",
+        "SW3",
+        "Cel pornit primul"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "La prioritate egală decide MAC-ul cel mai mic.",
+      "factIds": [
+        "encor-layer2-f-0027"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0029",
+      "type": "mcq",
+      "prompt": "show spanning-tree vlan 20 arată „Bridge ID Priority 32788”. Ce înseamnă?",
+      "options": [
+        "Prioritatea a fost setată manual la 32788",
+        "Prioritatea implicită 32768 plus VLAN ID 20 (extended system ID)",
+        "E o eroare de configurare",
+        "Costul spre root e 32788"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Cu extended system ID, cei 12 biți de jos ai priorității sunt numărul VLAN-ului.",
+      "factIds": [
+        "encor-layer2-f-0028"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0030",
+      "type": "fill",
+      "prompt": "Ce prioritate setează spanning-tree vlan 10 root secondary? (numărul)",
+      "answers": [
+        "28672"
+      ],
+      "explanation": "root primary dă 24576, sau 4096 sub root-ul actual dacă acesta are mai puțin.",
+      "factIds": [
+        "encor-layer2-f-0029"
+      ]
+    },
+    {
+      "id": "encor-layer2-q-0031",
+      "type": "mcq",
+      "prompt": "Root-ul actual pentru VLAN 10 are prioritatea 16384. Rulezi spanning-tree vlan 10 root primary pe SW2. Ce prioritate primește SW2?",
+      "options": [
+        "24576",
+        "12288",
+        "4096",
+        "0"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Macro-ul pune 4096 sub prioritatea root-ului actual: 16384 − 4096 = 12288.",
+      "factIds": [
+        "encor-layer2-f-0029"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-layer2-q-0032",
+      "type": "order",
+      "prompt": "Pune în ordine criteriile de alegere a root port-ului:",
+      "items": [
+        "Cost spre root mai mic",
+        "BID-ul vecinului mai mic",
+        "Prioritatea portului vecinului mai mică",
+        "Numărul portului vecinului mai mic"
+      ],
+      "explanation": "Primul criteriu care diferă decide. Ultimele două privesc portul vecinului.",
+      "factIds": [
+        "encor-layer2-f-0030",
+        "encor-layer2-f-0063"
+      ]
+    },
+    {
+      "id": "encor-layer2-q-0033",
+      "type": "mcq",
+      "prompt": "SW3 are două uplink-uri cu același cost spre root: unul spre SW1 (BID 24576.0011.1111.1111), celălalt spre SW2 (BID 28672.0022.2222.2222). Care devine root port?",
+      "options": [
+        "Uplink-ul spre SW1",
+        "Uplink-ul spre SW2",
+        "Ambele, în load sharing",
+        "Cel cu numărul de port mai mic de pe SW3"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "La cost egal decide BID-ul vecinului: 24576 e mai mic.",
+      "factIds": [
+        "encor-layer2-f-0030"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0034",
+      "type": "mcq",
+      "prompt": "Cât e costul STP al unui port de 1 Gb/s cu metoda short?",
+      "options": [
+        "2",
+        "4",
+        "19",
+        "100"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Cu metoda long ar fi 20.000. show spanning-tree summary arată metoda activă.",
+      "factIds": [
+        "encor-layer2-f-0032",
+        "encor-layer2-f-0061"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-layer2-q-0035",
+      "type": "mcq",
+      "prompt": "Unde trebuie schimbate timerele STP ca să aibă efect în tot domeniul?",
+      "options": [
+        "Pe orice switch",
+        "Pe root bridge",
+        "Pe switch-urile de acces",
+        "Pe toate, identic, altfel STP cade"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Root-ul pune timerele în BPDU, iar ceilalți le folosesc pe acelea.",
+      "factIds": [
+        "encor-layer2-f-0034"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0036",
+      "type": "order",
+      "prompt": "Pune în ordine stările prin care trece un port 802.1D până trimite date:",
+      "items": [
+        "Blocking",
+        "Listening",
+        "Learning",
+        "Forwarding"
+      ],
+      "explanation": "Listening și learning durează câte 15 s (forward delay).",
+      "factIds": [
+        "encor-layer2-f-0035"
+      ]
+    },
+    {
+      "id": "encor-layer2-q-0037",
+      "type": "mcq",
+      "prompt": "În 802.1D, root port-ul unui switch rămâne sus, dar BPDU-urile încetează din cauza unei pane în altă parte. În cât timp ajunge un port blocat în forwarding?",
+      "options": [
+        "6 s",
+        "15 s",
+        "30 s",
+        "50 s"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "20 s max age, apoi 15 s listening și 15 s learning.",
+      "factIds": [
+        "encor-layer2-f-0035",
+        "encor-layer2-f-0066"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-layer2-q-0038",
+      "type": "mcq",
+      "prompt": "De ce scade aging-ul MAC la 15 s după un topology change în 802.1D?",
+      "options": [
+        "Ca să elibereze memorie",
+        "Ca intrările vechi să expire repede și cadrele să nu mai meargă spre porturi greșite",
+        "Ca root-ul să fie reales",
+        "Ca BPDU-urile să fie trimise mai des"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Altfel adresele ar rămâne 300 s asociate cu porturi pe care destinația nu mai e.",
+      "factIds": [
+        "encor-layer2-f-0036"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0039",
+      "type": "fill",
+      "prompt": "Ce stare RSTP înlocuiește blocking, listening și disabled din 802.1D? (un cuvânt)",
+      "answers": [
+        "discarding"
+      ],
+      "explanation": "RSTP are doar discarding, learning și forwarding.",
+      "factIds": [
+        "encor-layer2-f-0037"
+      ]
+    },
+    {
+      "id": "encor-layer2-q-0040",
+      "type": "mcq",
+      "prompt": "Root port-ul unui switch RSTP cade. Ce rol de port preia imediat?",
+      "options": [
+        "Designated",
+        "Alternate",
+        "Backup",
+        "Edge"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Alternate e un drum de rezervă spre root, deja calculat.",
+      "factIds": [
+        "encor-layer2-f-0038",
+        "encor-layer2-f-0064"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-layer2-q-0041",
+      "type": "mcq",
+      "prompt": "După cât timp declară RSTP un vecin pierdut când BPDU-urile încetează?",
+      "options": [
+        "2 s",
+        "6 s",
+        "20 s",
+        "50 s"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Trei hello-uri ratate × 2 s. În 802.1D, același lucru dura max age, adică 20 s.",
+      "factIds": [
+        "encor-layer2-f-0039",
+        "encor-layer2-f-0067"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0042",
+      "type": "order",
+      "prompt": "Pune în ordine pașii prin care un port RSTP point-to-point ajunge în forwarding:",
+      "items": [
+        "Proposal",
+        "Sync",
+        "Agreement",
+        "Forwarding"
+      ],
+      "explanation": "Vecinul își blochează porturile non-edge (sync) înainte să răspundă cu agreement.",
+      "factIds": [
+        "encor-layer2-f-0040",
+        "encor-layer2-f-0060"
+      ]
+    },
+    {
+      "id": "encor-layer2-q-0043",
+      "type": "mcq",
+      "prompt": "Două switch-uri RSTP sunt legate printr-un hub vechi, half duplex. De ce converge lent legătura?",
+      "options": [
+        "Pentru că hub-ul aruncă BPDU-urile",
+        "Legătura e shared: fără proposal/agreement, RSTP revine la timere",
+        "Pentru că RSTP nu merge peste hub",
+        "Pentru că portul devine edge"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Half duplex înseamnă link type shared. spanning-tree link-type point-to-point forțează tipul, dacă știi că e de fapt punct la punct.",
+      "factIds": [
+        "encor-layer2-f-0041"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-layer2-q-0044",
+      "type": "mcq",
+      "prompt": "Un port cu PortFast, fără BPDU guard, primește un BPDU. Ce se întâmplă?",
+      "options": [
+        "Intră în err-disabled",
+        "Își pierde statutul de edge și participă normal la STP",
+        "Ignoră BPDU-ul",
+        "Devine root port"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Fără BPDU guard, PortFast nu protejează: doar grăbește pornirea.",
+      "factIds": [
+        "encor-layer2-f-0042"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0045",
+      "type": "mcq",
+      "prompt": "În RSTP, ce declanșează un topology change?",
+      "options": [
+        "Un port edge care urcă",
+        "Un port non-edge care trece în forwarding",
+        "Orice port care trece în discarding",
+        "Fiecare BPDU primit"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Porturile edge nu generează TC, nici când urcă, nici când coboară.",
+      "factIds": [
+        "encor-layer2-f-0042",
+        "encor-layer2-f-0043"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0046",
+      "type": "fill",
+      "prompt": "Ce mod STP rulează implicit Catalyst 9000?",
+      "answers": [
+        "Rapid PVST+",
+        "rapid-pvst",
+        "rapid pvst",
+        "rapid pvst plus",
+        "RPVST+"
+      ],
+      "explanation": "O instanță RSTP pentru fiecare VLAN.",
+      "factIds": [
+        "encor-layer2-f-0044"
+      ]
+    },
+    {
+      "id": "encor-layer2-q-0047",
+      "type": "mcq",
+      "prompt": "Dist-1 e root STP pentru VLAN 10, dar gateway-ul HSRP activ pentru VLAN 10 e pe Dist-2. Ce se întâmplă cu traficul din Acc-1 spre gateway?",
+      "options": [
+        "Merge direct la Dist-2 pe uplink-ul blocat",
+        "Urcă la Dist-1, apoi traversează legătura dintre distribuții până la Dist-2",
+        "Se pierde",
+        "Merge prin Acc-2"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Uplink-ul spre Dist-2 e blocat pentru VLAN 10. Root-ul STP și HSRP activ trebuie aliniate.",
+      "factIds": [
+        "encor-layer2-f-0045"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-layer2-q-0048",
+      "type": "mcq",
+      "prompt": "Două switch-uri au același nume de regiune și aceeași mapare, dar revizia 1 pe unul și 2 pe celălalt. Rezultatul?",
+      "options": [
+        "Aceeași regiune, revizia nu contează",
+        "Regiuni diferite, legate prin CIST",
+        "MST se oprește pe ambele",
+        "Câștigă revizia mai mare"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Nume, revizie și mapare trebuie să fie toate identice.",
+      "factIds": [
+        "encor-layer2-f-0047",
+        "encor-layer2-f-0049",
+        "encor-layer2-f-0065"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-layer2-q-0049",
+      "type": "fill",
+      "prompt": "Ce număr are instanța MST care rulează mereu și primește VLAN-urile nemapate? (numărul)",
+      "answers": [
+        "0"
+      ],
+      "explanation": "Instanța 0 e IST. Doar ea trimite BPDU-uri.",
+      "factIds": [
+        "encor-layer2-f-0048"
+      ]
+    },
+    {
+      "id": "encor-layer2-q-0050",
+      "type": "mcq",
+      "prompt": "Ai 500 de VLAN-uri și două topologii logice. Ce câștigi trecând de la Rapid PVST+ la MST?",
+      "options": [
+        "Convergență mai rapidă pe fiecare legătură",
+        "Două instanțe STP în loc de 500, deci mai puțin CPU și mai puține BPDU-uri",
+        "Nu mai ai nevoie de trunk-uri",
+        "Root guard devine inutil"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Convergența e aceeași (RSTP). Câștigul e numărul de instanțe.",
+      "factIds": [
+        "encor-layer2-f-0046"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0051",
+      "type": "mcq",
+      "prompt": "Un switch MST are trei instanțe configurate. Câte BPDU-uri trimite pe un port la fiecare hello?",
+      "options": [
+        "Unul, care poartă înregistrări pentru toate instanțele",
+        "Trei",
+        "Patru, cu IST",
+        "Câte unul pentru fiecare VLAN"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Doar IST trimite BPDU-uri; MSTI-urile sunt înregistrări în interiorul lor.",
+      "factIds": [
+        "encor-layer2-f-0048"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0052",
+      "type": "mcq",
+      "prompt": "În MST, VLAN 20 e în instanța 1. Îl scoți de pe trunk-ul Acc-1–Dist-1, care e forwarding în instanța 1. Ce se întâmplă cu VLAN 20 pe Acc-1?",
+      "options": [
+        "Trafic preluat imediat de celălalt uplink",
+        "VLAN 20 se rupe, pentru că celălalt uplink e blocat în instanța 1",
+        "Instanța 1 se reconfigurează pentru VLAN 20",
+        "Nimic, MST blochează per VLAN"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "MST blochează per instanță. Uplink-ul care duce VLAN 20 rămâne blocat pentru toată instanța.",
+      "factIds": [
+        "encor-layer2-f-0051"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-layer2-q-0053",
+      "type": "mcq",
+      "prompt": "Un angajat leagă un switch mic la un port de birou cu PortFast și BPDU guard. Ce se întâmplă?",
+      "options": [
+        "Switch-ul devine root",
+        "Portul intră în err-disabled la primul BPDU",
+        "Portul își pierde PortFast și continuă",
+        "Nimic, BPDU guard se aplică doar pe trunk-uri"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Pentru asta există BPDU guard: un BPDU pe un port spre stații nu trebuie să apară.",
+      "factIds": [
+        "encor-layer2-f-0052"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0054",
+      "type": "mcq",
+      "prompt": "Pe portul designated al Dist-1 spre Acc-3 apare „Root Inconsistent”. Ce s-a întâmplat?",
+      "options": [
+        "Acc-3 a trimis un BPDU superior, iar root guard a blocat portul",
+        "Acc-3 nu mai trimite BPDU-uri",
+        "Portul are PortFast",
+        "Native VLAN mismatch"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Probabil cineva a scăzut prioritatea pe Acc-3. Portul revine singur când BPDU-urile superioare încetează.",
+      "factIds": [
+        "encor-layer2-f-0053"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-layer2-q-0055",
+      "type": "mcq",
+      "prompt": "Cum se recuperează un port oprit de root guard, față de unul oprit de BPDU guard?",
+      "options": [
+        "Amândouă cer shutdown + no shutdown",
+        "Root guard se recuperează singur; BPDU guard cere shutdown/no shutdown sau errdisable recovery",
+        "BPDU guard se recuperează singur; root guard cere intervenție",
+        "Amândouă revin după 300 s"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Root guard e o stare STP (root-inconsistent). BPDU guard pune portul în err-disabled.",
+      "factIds": [
+        "encor-layer2-f-0054",
+        "encor-layer2-f-0057",
+        "encor-layer2-f-0070"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0056",
+      "type": "mcq",
+      "prompt": "Pe ce porturi se aplică spanning-tree portfast bpduguard default dat global?",
+      "options": [
+        "Pe toate porturile",
+        "Doar pe porturile cu PortFast",
+        "Doar pe trunk-uri",
+        "Doar pe porturile din VLAN 1"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Varianta globală urmează PortFast. Pe interfață, bpduguard enable se aplică oricum.",
+      "factIds": [
+        "encor-layer2-f-0052"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0057",
+      "type": "mcq",
+      "prompt": "De ce BPDU filter pus pe interfață e mai periculos decât varianta globală?",
+      "options": [
+        "Pentru că oprește portul",
+        "Pentru că ignoră complet BPDU-urile, deci o buclă pe acel port nu mai e văzută",
+        "Pentru că dezactivează PortFast",
+        "Pentru că trimite BPDU-uri false"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Varianta globală renunță la filtru și la PortFast la primul BPDU primit.",
+      "factIds": [
+        "encor-layer2-f-0055"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0058",
+      "type": "mcq",
+      "prompt": "O fibră devine unidirecțională: portul alternate al lui Acc-1 nu mai primește BPDU-uri. Ce funcție împiedică trecerea lui în forwarding?",
+      "options": [
+        "BPDU guard",
+        "Root guard",
+        "Loop guard",
+        "PortFast"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Loop guard pune portul în loop-inconsistent în loc să-l lase să devină designated și forwarding.",
+      "factIds": [
+        "encor-layer2-f-0056"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-layer2-q-0059",
+      "type": "fill",
+      "prompt": "În ce stare ajunge un port oprit de BPDU guard?",
+      "answers": [
+        "err-disabled",
+        "errdisable",
+        "err disabled",
+        "error disabled"
+      ],
+      "explanation": "show interfaces status err-disabled arată cauza.",
+      "factIds": [
+        "encor-layer2-f-0052",
+        "encor-layer2-f-0057"
+      ]
+    },
+    {
+      "id": "encor-layer2-q-0060",
+      "type": "mcq",
+      "prompt": "Contorul de topology change pentru VLAN 10 crește la câteva minute. show spanning-tree detail arată ultima schimbare de pe Gi1/0/14, un port spre un PC. Remediul?",
+      "options": [
+        "Root guard pe Gi1/0/14",
+        "PortFast pe Gi1/0/14, plus BPDU guard",
+        "Schimbi root-ul",
+        "Treci pe MST"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Un port spre stație fără PortFast generează TC la fiecare urcare. Edge port-urile nu generează.",
+      "factIds": [
+        "encor-layer2-f-0059",
+        "encor-layer2-f-0042"
+      ],
+      "difficulty": 2
+    }
+  ]
+}

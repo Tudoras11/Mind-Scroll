@@ -36,6 +36,12 @@
       "name": "Tehnologie & AI",
       "emoji": "🤖",
       "order": 6
+    },
+    {
+      "id": "ccnp-encor",
+      "name": "CCNP ENCOR",
+      "emoji": "🎓",
+      "order": 7
     }
   ]
 }
