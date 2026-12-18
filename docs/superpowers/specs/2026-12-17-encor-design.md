@@ -45,7 +45,7 @@ Sursa structurii: blueprint-ul oficial **v1.2** (a înlocuit v1.1 pe 19 martie 2
 2. **B. Aceleași 14 topicuri în „Inginerie networking”.** Fără domeniu nou, dar lista ar crește de la 3 la 17 și s-ar amesteca cu BGP, MPLS și securitate.
 3. **C. 6 topicuri, câte unul pe domeniu.** Listă scurtă, dar Infrastructura (30%) ar umple singură limita de 250 KB și ar rămâne la suprafață; quiz-ul pe topic ar amesteca subiecte fără legătură.
 
-**Alegere: A (decizia mea, de confirmat).** Utilizatorul a răspuns „1” la întrebarea dacă să notez lista în repo, dar încă nu a ales între A și B.
+**Alegere: A (utilizator, 2026-12-18).** Domeniul nou `ccnp-encor` („CCNP ENCOR”, 🎓, order 7).
 
 ## Modulele
 
@@ -72,7 +72,7 @@ Acoperire pe domenii: Arhitectură 1–2, Virtualizare 3–4, Infrastructură 5�
 
 ## Ordinea de lucru (decizia mea)
 
-1. **Pilot: modulul 5, Layer 2.** E tema cea mai „de bază” a examenului și fixează șablonul: ce adâncime au faptele, cum arată o întrebare de examen, cum se folosesc schemele. După pilot, ajustăm regulile de aici.
+1. **Pilot: modulul 5, Layer 2.** Făcut 2026-12-18 (`encor-layer2`: 71 de fapte, 12 scheme, 60 de întrebări, curs cu 13 capitole). E tema cea mai „de bază” a examenului și fixează șablonul: ce adâncime au faptele, cum arată o întrebare de examen, cum se folosesc schemele. După pilot, ajustăm regulile de aici.
 2. Apoi în ordinea ponderii: Infrastructură (6, 7, 8, 9), Securitate (11, 12), Arhitectură (1, 2), Automatizare (13, 14), Virtualizare (3, 4), Assurance (10).
 3. Fiecare modul e o cerere separată (o rundă de brainstorming scurtă, apoi scris). Un push de conținut per modul.
 
@@ -92,5 +92,4 @@ Acoperire pe domenii: Arhitectură 1–2, Virtualizare 3–4, Infrastructură 5�
 
 ## De decis cu utilizatorul
 
-- A sau B (domeniu nou sau nu).
 - Dacă blueprint-ul se schimbă (v1.3), modulele afectate se actualizează; ce se șterge sau se adaugă respectă regula „id-urile nu se refolosesc”.
