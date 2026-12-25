@@ -39,6 +39,13 @@ jobs:
           # Diagnostic pentru agățarea intermitentă din testele feed (vezi ci.yml).
           ( sleep 480; free -m; for p in $(jps -q); do echo "=== $p $(jps -l | grep "^$p ")"; jcmd "$p" Thread.print; done ) &
           ./gradlew test :app:assembleRelease -PappVersion="${GITHUB_REF_NAME#v}"
+      # Fără raport, un test care pică uneori arată doar numele excepției, nu și cauza ei.
+      - name: Raportul testelor
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapoarte-teste-${{ github.run_attempt }}
+          path: '**/build/test-results/**/*.xml'
       - name: Release
         env:
           GH_TOKEN: ${{ github.token }}
