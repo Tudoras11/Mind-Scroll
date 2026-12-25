@@ -9,8 +9,10 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import ro.tudoras11.mindscroll.data.LessonRef
 import ro.tudoras11.mindscroll.data.SelectionRepository
 import ro.tudoras11.mindscroll.data.StudyRepository
+import ro.tudoras11.mindscroll.data.db.TopicEntity
 import ro.tudoras11.mindscroll.data.themeSpec
 import ro.tudoras11.mindscroll.designsystem.DefaultTopicTheme
 import ro.tudoras11.mindscroll.designsystem.TopicTheme
@@ -42,6 +44,10 @@ data class QuizSessionState(
     /** id întrebare → corect */
     val answers: Map<String, Boolean> = emptyMap(),
     val loading: Boolean = true,
+    /** id întrebare greșită → capitolul care o explică */
+    val lessons: Map<String, LessonRef> = emptyMap(),
+    /** Alta la fiecare sesiune: răspunsurile salvate de ecran nu trec într-una nouă. */
+    val session: Long = 0,
 ) {
     val current: QuizQuestionUi? get() = questions.getOrNull(index)
     val finished: Boolean get() = !loading && questions.isNotEmpty() && index >= questions.size
@@ -50,6 +56,18 @@ data class QuizSessionState(
     val byTopic: List<TopicScore>
         get() = questions.groupBy { it.topicLabel }.map { (label, qs) -> TopicScore(label, qs.count { answers[it.question.id] == true }, qs.size) }
     val celebrate: Boolean get() = questions.isNotEmpty() && correct * 5 >= questions.size * 4
+}
+
+internal fun TopicEntity.label() = "$emoji  $title"
+
+/** Întrebările alese, cu topicul și tema lor; cele dispărute între timp din conținut lipsesc. */
+internal suspend fun StudyRepository.questionsUi(picked: List<Candidate>, topics: List<TopicEntity>): List<QuizQuestionUi> {
+    val topicById = topics.associateBy { it.id }
+    return picked.mapNotNull { c ->
+        val q = runCatching { question(c.itemId) }.getOrNull() ?: return@mapNotNull null
+        val t = topicById[c.topicId]
+        QuizQuestionUi(q, c.topicId, t?.label().orEmpty(), t?.themeSpec()?.toTopicTheme() ?: DefaultTopicTheme)
+    }
 }
 
 /** Întâi cele scadente (cele mai întârziate primele), apoi cele noi (întâi cele despre fapte văzute, în ordinea primită), apoi cele mai slabe (ease mic). */
@@ -86,6 +104,10 @@ class QuizSessionViewModel @Inject constructor(
         if (questionId in _state.value.answers) return
         _state.update { it.copy(answers = it.answers + (questionId to correct)) }
         viewModelScope.launch { study.grade(questionId, q.topicId, if (correct) Grade.CORRECT else Grade.WRONG, latencyMs, clock.instant()) }
+        if (!correct) viewModelScope.launch {
+            val lesson = study.lesson(q.topicId, q.question.factIds) ?: return@launch
+            _state.update { it.copy(lessons = it.lessons + (questionId to lesson)) }
+        }
     }
 
     fun next() = _state.update { it.copy(index = it.index + 1) }
@@ -106,13 +128,7 @@ class QuizSessionViewModel @Inject constructor(
                 is QuizSource.Mistakes -> candidates.filter { it.kind == ItemKind.QUESTION }.associateBy { it.itemId }
                     .let { byId -> source.ids.distinct().mapNotNull(byId::get) }
             }
-            val topicById = topics.associateBy { it.id }
-            val questions = picked.mapNotNull { c ->
-                val q = runCatching { study.question(c.itemId) }.getOrNull() ?: return@mapNotNull null
-                val t = topicById[c.topicId]
-                QuizQuestionUi(q, c.topicId, t?.let { "${it.emoji}  ${it.title}" }.orEmpty(), t?.themeSpec()?.toTopicTheme() ?: DefaultTopicTheme)
-            }
-            _state.value = QuizSessionState(questions, loading = false)
+            _state.value = QuizSessionState(study.questionsUi(picked, topics), loading = false, session = System.nanoTime())
         }
     }
 

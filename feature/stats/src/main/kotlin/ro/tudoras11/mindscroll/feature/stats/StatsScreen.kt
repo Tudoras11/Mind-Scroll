@@ -40,6 +40,8 @@ import ro.tudoras11.mindscroll.designsystem.MindMotion
 import ro.tudoras11.mindscroll.designsystem.MotionIntensity
 import ro.tudoras11.mindscroll.designsystem.ParticleBurst
 import ro.tudoras11.mindscroll.designsystem.rememberMotionIntensity
+import ro.tudoras11.mindscroll.srs.Retention
+import ro.tudoras11.mindscroll.srs.RetentionTrend
 import kotlin.math.roundToInt
 
 /** `MistakesScreen` folosește același [StatsViewModel]; navigația (Task 17) îl dă amândurora. */
@@ -62,8 +64,29 @@ fun StatsContent(state: StatsUiState, onOpenMistakes: () -> Unit, intensity: Mot
             Text(stringResource(R.string.total_time, formatDuration(state.totalTimeMs)), style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
             Text(stringResource(R.string.goal_history, state.goal), style = MaterialTheme.typography.labelLarge, color = colors.onBackground.copy(alpha = 0.7f))
             Heatmap(state.heatmap, state.goal)
+            RetentionCard(state.retention)
             Button(onOpenMistakes) { Text(stringResource(R.string.my_mistakes, state.mistakes.size)) }
             state.topics.forEach { TopicStatsCard(it, intensity) }
+        }
+    }
+}
+
+@Composable
+private fun RetentionCard(retention: RetentionTrend) {
+    val colors = MaterialTheme.colorScheme
+    val small = MaterialTheme.typography.bodySmall
+    val dim = colors.onSurface.copy(alpha = 0.75f)
+    Surface(color = colors.surface.copy(alpha = 0.88f), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(stringResource(R.string.retention_title), style = MaterialTheme.typography.labelLarge, color = colors.primary)
+            val recent = retention.recent.percent
+            if (recent == null) {
+                Text(stringResource(R.string.retention_wait, Retention.MIN_ANSWERS, retention.recent.total), style = MaterialTheme.typography.bodyMedium, color = colors.onSurface)
+            } else {
+                Text(stringResource(R.string.retention_recent, recent), style = MaterialTheme.typography.titleMedium, color = colors.onSurface)
+                Text(stringResource(R.string.retention_basis, retention.recent.total), style = small, color = dim)
+            }
+            retention.before.percent?.let { Text(stringResource(R.string.retention_before, it, retention.before.total), style = small, color = dim) }
         }
     }
 }

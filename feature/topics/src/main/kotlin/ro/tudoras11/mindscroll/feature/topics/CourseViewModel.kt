@@ -21,6 +21,9 @@ data class CourseUi(val title: String, val html: String, val palette: Palette, v
 class CourseViewModel @Inject constructor(savedState: SavedStateHandle, study: StudyRepository) : ViewModel() {
     val topicId: String = checkNotNull(savedState["id"])
 
+    /** Din „Vezi în curs”: capitolul la care se deschide pagina, de la 0. */
+    val chapter: Int? = savedState.get<String>("chapter")?.toIntOrNull()
+
     /** Citit o dată: un sync în timpul lecturii nu reîncarcă pagina. */
     val state: StateFlow<CourseUi?> = flow {
         val topic = study.topics.first().firstOrNull { it.id == topicId } ?: return@flow

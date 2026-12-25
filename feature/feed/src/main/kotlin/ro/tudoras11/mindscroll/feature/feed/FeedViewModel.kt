@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import ro.tudoras11.mindscroll.data.LessonRef
 import ro.tudoras11.mindscroll.data.SelectionRepository
 import ro.tudoras11.mindscroll.data.StatsPrefs
 import ro.tudoras11.mindscroll.data.StudyRepository
@@ -54,6 +55,8 @@ data class FeedCardUi(
     val question: Question? = null,
     /** Fapt cu progres salvat când a intrat în feed: cardul îl verifică, nu îl prezintă. */
     val seen: Boolean = false,
+    /** După un răspuns greșit: capitolul care îl explică. */
+    val lesson: LessonRef? = null,
 )
 
 data class DailyProgress(val done: Int = 0, val goal: Int = 20, val streak: Int = 0)
@@ -89,7 +92,8 @@ class FeedViewModel @Inject constructor(
     private var topics = emptyMap<String, TopicUi>()
     private var selected: Set<String>? = null
     private var page = 0
-    private var nextKey = 0L
+    /** Pornește mereu din alt loc: cu aceleași chei, un card nou ar primi răspunsul salvat înainte de repornire. */
+    private var nextKey = System.nanoTime()
 
     private val _state = MutableStateFlow(FeedUiState())
     val state: StateFlow<FeedUiState> = _state.asStateFlow()
@@ -142,8 +146,19 @@ class FeedViewModel @Inject constructor(
 
     fun onAnswered(itemId: String, correct: Boolean, latencyMs: Long) {
         _state.update { it.copy(combo = if (correct) it.combo + 1 else 0) }
-        if (!correct) viewModelScope.launch { mutex.withLock { composer.recordWrong(session, itemId) } }
+        if (!correct) viewModelScope.launch {
+            mutex.withLock {
+                composer.recordWrong(session, itemId)
+                attachLesson(itemId)
+            }
+        }
         grade(itemId, if (correct) Grade.CORRECT else Grade.WRONG, latencyMs)
+    }
+
+    private suspend fun attachLesson(questionId: String) {
+        val card = _state.value.items.firstOrNull { it.question?.id == questionId } ?: return
+        val lesson = study.lesson((card.item as FeedItem.Quiz).topicId, card.question!!.factIds) ?: return
+        _state.update { s -> s.copy(items = s.items.map { if (it.question?.id == questionId) it.copy(lesson = lesson) else it }) }
     }
 
     fun onFlag(itemId: String, note: String?) {

@@ -14,7 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,16 +25,16 @@ import androidx.compose.ui.unit.dp
 import ro.tudoras11.mindscroll.model.AnswerChecker
 import ro.tudoras11.mindscroll.model.Question
 
-/** O singură variantă corectă: răspunde la atingere. Mai multe: bifezi, apoi „Verifică”. */
+/** O singură variantă corectă: răspunde la atingere. Mai multe: bifezi, apoi „Verifică”. La examen alegi, te poți răzgândi și confirmi. */
 @Composable
-internal fun McqContent(q: Question.Mcq, report: (Boolean) -> Unit) {
-    val order = remember(q.id) { q.options.indices.shuffled() }
-    var chosen by remember(q.id) { mutableStateOf(emptySet<Int>()) }
-    var answered by remember(q.id) { mutableStateOf<Boolean?>(null) }
+internal fun McqContent(q: Question.Mcq, exam: Boolean = false, report: (Boolean) -> Unit) {
+    val order = rememberSaveable(q.id) { q.options.indices.shuffled() }
+    var chosen by rememberSaveable(q.id) { mutableStateOf(emptySet<Int>()) }
+    var answered by rememberSaveable(q.id) { mutableStateOf<Boolean?>(null) }
     val multi = q.correct.size > 1
     val submit = { sel: Set<Int> ->
         val ok = AnswerChecker.checkMcq(sel, q.correct)
-        answered = ok
+        if (!exam) answered = ok
         report(ok)
     }
     val colors = MaterialTheme.colorScheme
@@ -60,7 +60,7 @@ internal fun McqContent(q: Question.Mcq, report: (Boolean) -> Unit) {
                             chosen = if (picked) chosen - i else chosen + i
                         } else {
                             chosen = setOf(i)
-                            submit(chosen)
+                            if (!exam) submit(chosen)
                         }
                     }
                     .padding(16.dp),
@@ -70,8 +70,8 @@ internal fun McqContent(q: Question.Mcq, report: (Boolean) -> Unit) {
                 if (mark != null) Text(mark, style = MaterialTheme.typography.titleMedium, color = colors.onSurface)
             }
         }
-        if (multi && answered == null) {
-            Button({ submit(chosen) }, enabled = chosen.isNotEmpty()) { Text(stringResource(R.string.check)) }
+        if ((multi || exam) && answered == null) {
+            Button({ submit(chosen) }, enabled = chosen.isNotEmpty()) { Text(stringResource(if (exam) R.string.answer else R.string.check)) }
         }
         AnswerFeedback(
             verdict = answered?.let { stringResource(if (it) R.string.correct else R.string.wrong) },

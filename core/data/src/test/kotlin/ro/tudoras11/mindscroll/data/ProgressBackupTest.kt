@@ -80,6 +80,16 @@ class ProgressBackupTest {
         assertEquals(Settings(30, false, MotionIntensity.REDUCED), settings.settings.first())
     }
 
+    /** Permisiunea și programarea țin de telefon: un backup nu pornește și nu oprește notificări. */
+    @Test fun import_keeps_the_reminder_of_this_phone() = runTest {
+        settings.update { it.copy(reminder = false, reminderMinute = 8 * 60) }
+        val out = ByteArrayOutputStream()
+        backup.export(out)
+        settings.update { it.copy(dailyGoal = 50, reminder = true, reminderMinute = 21 * 60) }
+        backup.import(out.toByteArray().inputStream())
+        assertEquals(Settings(reminder = true, reminderMinute = 21 * 60), settings.settings.first())
+    }
+
     @Test fun newer_version_is_rejected_and_changes_nothing() = runTest {
         seed()
         val result = backup.import("""{"version":3,"exportedAt":"x","srs":[],"reviewLog":[],"flags":[],"selection":{},"settings":{}}""".byteInputStream())

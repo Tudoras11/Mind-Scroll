@@ -20,5 +20,25 @@
     <string name="no_questions">Topicurile alese nu au întrebări.</string>
     <string name="score">%1$d / %2$d</string>
     <string name="excellent">Excelent! 🎉</string>
+    <string name="open_lesson">Vezi în curs</string>
+    <string name="answer">Răspunde</string>
+    <string name="exam_title">Simulare de examen</string>
+    <string name="exam_about">Întrebări trase la sorți, la fel de multe din fiecare modul. Afli rezultatul abia la final, într-un raport cu ce ai de reluat.</string>
+    <string name="exam_modules">Acoperă modulele scrise până acum: %1$s</string>
+    <string name="exam_length">%1$s · %2$d min</string>
+    <string name="exam_no_questions">Nu există încă întrebări pentru examen.</string>
+    <string name="exam_do_not_know">Nu știu</string>
+    <string name="exam_end">Încheie</string>
+    <string name="exam_end_title">Închei simularea?</string>
+    <string name="exam_end_text">Întrebările rămase contează ca fără răspuns.</string>
+    <string name="exam_end_confirm">Vezi raportul</string>
+    <string name="exam_continue">Continuă</string>
+    <string name="exam_score_line">%1$d%% · %2$d min din %3$d</string>
+    <string name="exam_unanswered">Fără răspuns: %1$d</string>
+    <string name="exam_by_module">Pe module, de la cel mai slab</string>
+    <string name="exam_review">De reluat</string>
+    <string name="exam_review_count">%1$s · greșeli:&#160;%2$d</string>
+    <string name="exam_mistakes_hint">Întrebările greșite sunt și în Statistici, la „Greșelile mele”.</string>
+    <string name="exam_again">Altă simulare</string>
     <string name="retry_mistakes">Reia greșelile</string>
 </resources>

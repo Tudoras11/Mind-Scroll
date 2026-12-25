@@ -1,8 +1,10 @@
 package ro.tudoras11.mindscroll.srs
 
+import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import kotlin.math.roundToInt
 
 data class ReviewEvent(val itemId: String, val topicId: String, val at: Instant, val grade: Grade)
 
@@ -10,7 +12,23 @@ enum class MasteryLevel(val label: String) {
     INCEPATOR("Începător"), FAMILIAR("Familiar"), SOLID("Solid"), EXPERT("Expert"), MAESTRU("Maestru"),
 }
 
+/** Răspunsuri la întrebări date după o pauză de cel puțin o săptămână. */
+data class Retention(val correct: Int, val total: Int) {
+    /** `null` sub [MIN_ANSWERS]: din câteva răspunsuri, procentul ar sări de la o zi la alta. */
+    val percent: Int? get() = if (total < MIN_ANSWERS) null else (100.0 * correct / total).roundToInt()
+
+    companion object {
+        const val MIN_ANSWERS = 10
+    }
+}
+
+/** Ultimele 30 de zile și tot ce a fost înaintea lor. */
+data class RetentionTrend(val recent: Retention, val before: Retention)
+
 object StatsCalculator {
+    private val RETENTION_GAP = Duration.ofDays(7)
+    private val RETENTION_WINDOW = Duration.ofDays(30)
+
     /** `null` = item nevăzut. Interval ≥ 21 zile → 1, 7–21 → 0,5, altfel 0; media pe toți itemii. */
     fun mastery(states: List<SrsState?>): Double {
         if (states.isEmpty()) return 0.0
@@ -38,6 +56,19 @@ object StatsCalculator {
         val wrong = events.count { it.grade == Grade.WRONG }
         return if (correct + wrong == 0) null else correct.toDouble() / (correct + wrong)
     }
+
+    /** Cât știi după cel puțin 7 zile fără întrebarea aceea. Faptele nu intră: „mi-am amintit” e o apreciere proprie. */
+    fun retention(events: List<ReviewEvent>, now: Instant): RetentionTrend {
+        val spaced = events.filter { it.grade == Grade.CORRECT || it.grade == Grade.WRONG }
+            .groupBy { it.itemId }.values
+            .flatMap { answers ->
+                answers.sortedBy { it.at }.zipWithNext().filter { (previous, next) -> Duration.between(previous.at, next.at) >= RETENTION_GAP }.map { it.second }
+            }
+        val (recent, before) = spaced.partition { it.at >= now - RETENTION_WINDOW }
+        return RetentionTrend(recent.toRetention(), before.toRetention())
+    }
+
+    private fun List<ReviewEvent>.toRetention() = Retention(count { it.grade == Grade.CORRECT }, size)
 
     fun dailyCounts(events: List<ReviewEvent>, zone: ZoneId): Map<LocalDate, Int> =
         events.groupingBy { it.at.atZone(zone).toLocalDate() }.eachCount()

@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
+import ro.tudoras11.mindscroll.data.LessonRef
 import ro.tudoras11.mindscroll.designsystem.AnimatedTopicTheme
 import ro.tudoras11.mindscroll.designsystem.DefaultTopicTheme
 import ro.tudoras11.mindscroll.designsystem.rememberHaptics
@@ -46,7 +47,7 @@ import ro.tudoras11.mindscroll.feature.quiz.QuizCard
 import ro.tudoras11.mindscroll.srs.FeedItem
 
 @Composable
-fun FeedScreen(onOpenSelector: () -> Unit, viewModel: FeedViewModel = hiltViewModel()) {
+fun FeedScreen(onOpenSelector: () -> Unit, onOpenLesson: (LessonRef) -> Unit, viewModel: FeedViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     FeedContent(
         state = state,
@@ -59,6 +60,7 @@ fun FeedScreen(onOpenSelector: () -> Unit, viewModel: FeedViewModel = hiltViewMo
         onRefresh = viewModel::refresh,
         onOpenSelector = onOpenSelector,
         intensity = rememberMotionIntensity(),
+        onOpenLesson = onOpenLesson,
     )
 }
 
@@ -75,6 +77,7 @@ fun FeedContent(
     onRefresh: () -> Unit,
     onOpenSelector: () -> Unit,
     intensity: MotionIntensity,
+    onOpenLesson: (LessonRef) -> Unit = {},
 ) = key(state.generation) {
     val pager = rememberPagerState { state.items.size }
     val scope = rememberCoroutineScope()
@@ -118,6 +121,7 @@ fun FeedContent(
                                 onAnswered = { correct, ms -> onAnswered(item.itemId, correct, ms) },
                                 label = card.topic?.let { "${it.emoji}  ${it.title}" },
                                 intensity = intensity,
+                                onOpenLesson = card.lesson?.let { { onOpenLesson(it) } },
                             )
                             FeedItem.AllCaughtUp -> AllCaughtUpCard()
                             FeedItem.Empty -> MessageCard("📭", stringResource(R.string.nothing_yet))

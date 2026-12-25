@@ -1,5 +1,13 @@
 package ro.tudoras11.mindscroll.feature.settings
 
+import android.Manifest
+import android.app.NotificationManager
+import android.app.TimePickerDialog
+import android.content.Context
+import android.content.Intent
+import android.os.Build
+import android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS
+import android.provider.Settings.EXTRA_APP_PACKAGE
 import android.text.format.DateUtils
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -11,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
@@ -21,12 +30,18 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ro.tudoras11.mindscroll.data.Settings
 import ro.tudoras11.mindscroll.designsystem.AnimatedTopicTheme
@@ -43,6 +58,19 @@ fun SettingsScreen(onOpenFlags: () -> Unit, onOpenAbout: () -> Unit, viewModel: 
     val message by viewModel.message.collectAsStateWithLifecycle()
     val exporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { it?.let(viewModel::export) }
     val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let(viewModel::import) }
+    val context = LocalContext.current
+    var allowed by remember { mutableStateOf(true) }
+    var refused by rememberSaveable { mutableStateOf(false) }
+    // La revenire: permisiunea se poate schimba din setările telefonului.
+    LifecycleResumeEffect(Unit) {
+        allowed = context.notificationsAllowed()
+        onPauseOrDispose { }
+    }
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        allowed = context.notificationsAllowed()
+        refused = !granted
+        if (granted) viewModel.updateReminder { it.copy(reminder = true) }
+    }
     state?.let {
         SettingsContent(
             state = it,
@@ -54,9 +82,26 @@ fun SettingsScreen(onOpenFlags: () -> Unit, onOpenAbout: () -> Unit, viewModel: 
             onOpenFlags = onOpenFlags,
             onOpenAbout = onOpenAbout,
             intensity = rememberMotionIntensity(),
+            onReminder = { on ->
+                when {
+                    !on || context.notificationsAllowed() -> viewModel.updateReminder { it.copy(reminder = on) }
+                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    else -> refused = true
+                }
+            },
+            onPickReminderTime = {
+                val minute = it.settings.reminderMinute
+                TimePickerDialog(context, { _, h, m -> viewModel.updateReminder { s -> s.copy(reminderMinute = h * 60 + m) } }, minute / 60, minute % 60, true).show()
+            },
+            notificationsBlocked = !allowed && (refused || it.settings.reminder),
+            onOpenNotificationSettings = {
+                context.startActivity(Intent(ACTION_APP_NOTIFICATION_SETTINGS).putExtra(EXTRA_APP_PACKAGE, context.packageName))
+            },
         )
     }
 }
+
+private fun Context.notificationsAllowed() = getSystemService(NotificationManager::class.java).areNotificationsEnabled()
 
 @Composable
 fun SettingsContent(
@@ -69,6 +114,10 @@ fun SettingsContent(
     onOpenFlags: () -> Unit,
     onOpenAbout: () -> Unit,
     intensity: MotionIntensity,
+    onReminder: (Boolean) -> Unit = {},
+    onPickReminderTime: () -> Unit = {},
+    notificationsBlocked: Boolean = false,
+    onOpenNotificationSettings: () -> Unit = {},
 ) {
     AnimatedTopicTheme(DefaultTopicTheme, intensity) {
         val colors = MaterialTheme.colorScheme
@@ -79,9 +128,25 @@ fun SettingsContent(
         ) {
             Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineMedium, color = colors.onBackground)
 
-            Label(stringResource(R.string.daily_goal))
+            Label(stringResource(R.string.goal_setting))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 GOALS.forEach { g -> FilterChip(s.dailyGoal == g, { onChange { it.copy(dailyGoal = g) } }, { Text("$g") }) }
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    Modifier.fillMaxWidth().toggleable(s.reminder, role = Role.Switch, onValueChange = onReminder),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Label(stringResource(R.string.reminder), Modifier.weight(1f))
+                    Switch(s.reminder, onCheckedChange = null)
+                }
+                Text(stringResource(R.string.reminder_about), style = MaterialTheme.typography.bodyMedium, color = colors.onBackground.copy(alpha = 0.7f))
+                if (s.reminder) OutlinedButton(onPickReminderTime) { Text("%02d:%02d".format(s.reminderMinute / 60, s.reminderMinute % 60)) }
+                if (notificationsBlocked) {
+                    Text(stringResource(R.string.reminder_blocked), style = MaterialTheme.typography.bodyMedium, color = colors.error)
+                    TextButton(onOpenNotificationSettings) { Text(stringResource(R.string.reminder_open_settings)) }
+                }
             }
 
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

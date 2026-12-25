@@ -24,11 +24,13 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import ro.tudoras11.mindscroll.data.LessonRef
 import ro.tudoras11.mindscroll.data.SelectionRepository
 import ro.tudoras11.mindscroll.data.StudyRepository
 import ro.tudoras11.mindscroll.data.TopicImporter
 import ro.tudoras11.mindscroll.data.db.MindScrollDatabase
 import ro.tudoras11.mindscroll.model.BackgroundSpec
+import ro.tudoras11.mindscroll.model.Fact
 import ro.tudoras11.mindscroll.model.Palette
 import ro.tudoras11.mindscroll.model.Question
 import ro.tudoras11.mindscroll.model.Selection
@@ -45,6 +47,7 @@ import java.time.Clock
 import java.time.Instant
 import java.time.ZoneOffset
 import kotlin.test.assertEquals
+import kotlin.test.assertNotEquals
 
 @RunWith(RobolectricTestRunner::class)
 class QuizSessionViewModelTest {
@@ -126,6 +129,25 @@ class QuizSessionViewModelTest {
         assertEquals(listOf(TopicScore("🌐  B", 1, 2), TopicScore("🌐  A", 1, 1)), s.byTopic)
         val log = runBlocking { withTimeout(10_000) { db.reviewLogDao().between(now, now.plusSeconds(1)).first { it.size == 3 } } }
         assertEquals(mapOf("b-q-0" to Grade.CORRECT, "b-q-1" to Grade.WRONG, "a-q-0" to Grade.CORRECT), log.associate { it.itemId to it.grade })
+    }
+
+    @Test fun a_wrong_answer_brings_the_chapter_that_explains_it() {
+        val course = """<section class="ch"><h2>Unu</h2></section><section class="ch"><h2>Doi</h2><p data-fact-ids="c-f-1"></p></section>"""
+        val questions = listOf(mcq("c-q-0"), mcq("c-q-1")).map { it.copy(factIds = listOf("c-f-1")) }
+        runBlocking { TopicImporter(db).import(TopicBundle(1, meta("c", 3), listOf(Fact("c-f-1", "C1")), questions, course), "hc") }
+        vm.open(QuizSource.Topic("c"))
+        loaded()
+        vm.onAnswered("c-q-0", true, 900)
+        vm.onAnswered("c-q-1", false, 900)
+        assertEquals(mapOf("c-q-1" to LessonRef("c", 1, "Doi")), vm.state.await { it.lessons.isNotEmpty() }.lessons)
+    }
+
+    @Test fun each_session_has_its_own_id() {
+        vm.open(QuizSource.Mistakes(listOf("b-q-0")))
+        val first = loaded().session
+        vm.onAnswered("b-q-0", false, 900)
+        vm.retryMistakes()
+        assertNotEquals(first, vm.state.await { !it.loading && it.answers.isEmpty() }.session)
     }
 
     @Test fun retry_mistakes_starts_a_session_with_the_wrong_ones() {

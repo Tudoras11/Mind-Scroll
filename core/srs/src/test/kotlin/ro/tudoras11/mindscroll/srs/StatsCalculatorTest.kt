@@ -1,5 +1,6 @@
 package ro.tudoras11.mindscroll.srs
 
+import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -54,6 +55,37 @@ class StatsCalculatorTest {
         val at = LocalDate.of(2026, 12, 5).atTime(1, 0).atZone(ZoneId.of("Europe/Bucharest")).toInstant()
         assertEquals(setOf(LocalDate.of(2026, 12, 5)), StatsCalculator.dailyCounts(listOf(ev("a", Grade.CORRECT, at)), ZoneId.of("Europe/Bucharest")).keys)
         assertEquals(setOf(LocalDate.of(2026, 12, 4)), StatsCalculator.dailyCounts(listOf(ev("a", Grade.CORRECT, at)), ZoneOffset.UTC).keys)
+    }
+
+    private fun daysAgo(days: Long) = t0.minus(Duration.ofDays(days))
+
+    @Test fun retention_counts_only_answers_after_a_week_without_that_question() {
+        val events = listOf(
+            ev("q1", Grade.WRONG, daysAgo(20)), // prima oară: nu e memorie, e noroc
+            ev("q1", Grade.CORRECT, daysAgo(14)), // după 6 zile
+            ev("q1", Grade.CORRECT, daysAgo(7)), // după 7 zile: contează
+            ev("q2", Grade.CORRECT, daysAgo(10)),
+            ev("q2", Grade.WRONG, daysAgo(1)), // după 9 zile: contează
+        )
+        assertEquals(Retention(correct = 1, total = 2), StatsCalculator.retention(events.shuffled(), now = t0).recent)
+    }
+
+    @Test fun retention_ignores_self_graded_facts() {
+        val events = listOf(ev("f1", Grade.NEW_FACT, daysAgo(20)), ev("f1", Grade.KNEW_FACT, daysAgo(2)), ev("f2", Grade.KNEW_FACT, daysAgo(20)), ev("f2", Grade.FORGOT_FACT, daysAgo(2)))
+        assertEquals(Retention(0, 0), StatsCalculator.retention(events, now = t0).recent)
+    }
+
+    @Test fun retention_splits_the_last_30_days_from_what_came_before() {
+        val events = listOf(
+            ev("q1", Grade.CORRECT, daysAgo(60)), ev("q1", Grade.WRONG, daysAgo(31)),
+            ev("q1", Grade.CORRECT, daysAgo(20)),
+        )
+        assertEquals(RetentionTrend(recent = Retention(1, 1), before = Retention(0, 1)), StatsCalculator.retention(events, now = t0))
+    }
+
+    @Test fun retention_has_a_percent_only_from_10_answers() {
+        assertNull(Retention(9, 9).percent)
+        assertEquals(67, Retention(8, 12).percent)
     }
 
     @Test fun mistakes_drop_questions_later_answered_correctly_newest_first() {

@@ -14,6 +14,11 @@ private val HEAD_END = Regex("</head>", RegexOption.IGNORE_CASE)
 /** `https://appassets…/font/<key>` → `<key>`, altfel null. */
 fun fontKeyOf(url: String): String? = url.removePrefix(COURSE_BASE_URL).takeIf { it != url && it.startsWith("font/") }?.removePrefix("font/")
 
+/** Sare la capitolul [index] (de la 0) și încă o dată după fonturi, care schimbă înălțimea paginii. */
+fun chapterScrollScript(index: Int): String =
+    "(function(){var c=document.querySelectorAll('section.ch')[$index];if(!c)return;" +
+        "var go=function(){c.scrollIntoView({behavior:'instant'})};go();document.fonts.ready.then(go)})()"
+
 /** Culorile invalide (conținut stricat) cad pe paleta implicită, ca peste tot în aplicație. */
 fun Palette.orDefault(): Palette =
     takeIf { listOf(primary, accent, background, surface, onBackground, onSurface).all(HEX::matches) } ?: DefaultPalette

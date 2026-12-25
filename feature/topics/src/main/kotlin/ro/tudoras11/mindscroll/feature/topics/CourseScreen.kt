@@ -54,6 +54,7 @@ fun CourseScreen(onBack: () -> Unit, onOpenQuiz: (String) -> Unit, viewModel: Co
         }
         CourseWebView(
             course = course,
+            startChapter = viewModel.chapter,
             onChapter = { i, n -> chapter = i; total = n },
             onOpenQuiz = { onOpenQuiz(viewModel.topicId) },
             modifier = Modifier.weight(1f).fillMaxWidth(),
@@ -63,7 +64,7 @@ fun CourseScreen(onBack: () -> Unit, onOpenQuiz: (String) -> Unit, viewModel: Co
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
-private fun CourseWebView(course: CourseUi, onChapter: (Int, Int) -> Unit, onOpenQuiz: () -> Unit, modifier: Modifier) {
+private fun CourseWebView(course: CourseUi, startChapter: Int?, onChapter: (Int, Int) -> Unit, onOpenQuiz: () -> Unit, modifier: Modifier) {
     val motion = rememberMotionIntensity()
     val chapterCb by rememberUpdatedState(onChapter)
     val quizCb by rememberUpdatedState(onOpenQuiz)
@@ -92,6 +93,10 @@ private fun CourseWebView(course: CourseUi, onChapter: (Int, Int) -> Unit, onOpe
                         val res = fontKeyOf(request.url.toString())?.let { FontCatalog.resources[it] }
                             ?: return WebResourceResponse("text/plain", "utf-8", 404, "Not Found", emptyMap(), ByteArrayInputStream(ByteArray(0)))
                         return WebResourceResponse("font/ttf", null, view.context.resources.openRawResource(res))
+                    }
+
+                    override fun onPageFinished(view: WebView, url: String) {
+                        startChapter?.let { view.evaluateJavascript(chapterScrollScript(it), null) }
                     }
 
                     override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
