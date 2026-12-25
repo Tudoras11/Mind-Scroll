@@ -24,9 +24,9 @@
     "particle": "bits"
   },
   "attribution": [
-    "OWASP Top 10 (2021)",
+    "OWASP Top 10 (2021, 2025)",
     "MITRE ATT&CK",
-    "NIST SP 800-63B – Digital Identity Guidelines",
+    "NIST SP 800-63B (rev. 4) – Digital Identity Guidelines",
     "CISA – UDP-Based Amplification Attacks (TA14-017A)",
     "Lockheed Martin – Cyber Kill Chain"
   ]

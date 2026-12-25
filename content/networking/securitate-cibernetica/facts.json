@@ -197,12 +197,12 @@
     {
       "id": "securitate-cibernetica-f-0020",
       "text": "NIST SP 800-63B recomandă parole lungi, verificate contra listelor de parole compromise, și renunțarea la schimbarea periodică forțată și la regulile de compoziție.",
-      "detail": "Regulile de compoziție produc „Parola1!”, iar schimbarea la 90 de zile produce „Parola2!”.",
+      "detail": "Regulile de compoziție produc „Parola1!”, iar schimbarea la 90 de zile produce „Parola2!”. Revizia 4, din 2025, cere cel puțin 15 caractere când parola e singurul factor.",
       "tags": [
         "parole",
         "apărare"
       ],
-      "source": "NIST SP 800-63B",
+      "source": "NIST SP 800-63B (rev. 4)",
       "quote": false
     },
     {
@@ -395,12 +395,12 @@
     },
     {
       "id": "securitate-cibernetica-f-0039",
-      "text": "Injection, care cuprinde SQL injection și XSS, e categoria A03 în OWASP Top 10 din 2021. În ediția din 2017 era pe primul loc.",
+      "text": "Injection, care cuprinde SQL injection și XSS, e categoria A05 în OWASP Top 10 din 2025. În 2021 era pe locul 3, iar în 2017 pe primul.",
       "detail": "Până în 2017, XSS era o categorie separată (A7). În 2021 a fost unită cu injection, pentru că în fond e același tip de problemă.",
       "tags": [
         "web"
       ],
-      "source": "OWASP Top 10 (2021)",
+      "source": "OWASP Top 10 (2021, 2025)",
       "quote": false
     },
     {
@@ -554,12 +554,12 @@
     },
     {
       "id": "securitate-cibernetica-f-0054",
-      "text": "Broken Access Control e pe locul 1 în OWASP Top 10 din 2021: utilizatorul poate face ce n-ar trebui, de la a citi datele altuia până la funcții de administrator.",
-      "detail": "În ediția din 2017, Broken Access Control era pe locul 5. Testele au găsit-o în aproape toate aplicațiile analizate.",
+      "text": "Broken Access Control e pe locul 1 în OWASP Top 10, în 2021 și în 2025: utilizatorul poate face ce n-ar trebui, de la a citi datele altuia până la funcții de administrator.",
+      "detail": "În ediția din 2017 era pe locul 5. Pentru ediția din 2025, OWASP a găsit o formă a problemei în toate aplicațiile testate.",
       "tags": [
         "web"
       ],
-      "source": "OWASP Top 10 (2021)",
+      "source": "OWASP Top 10 (2021, 2025)",
       "quote": false
     },
     {
@@ -618,12 +618,12 @@
     {
       "id": "securitate-cibernetica-f-0060",
       "text": "SSRF (Server-Side Request Forgery) păcălește serverul să facă o cerere spre o adresă aleasă de atacator, de regulă una internă, la care atacatorul nu ajunge direct.",
-      "detail": "Are o categorie proprie, A10, în OWASP Top 10 din 2021.",
+      "detail": "În OWASP Top 10 din 2021 avea o categorie proprie, A10. În ediția din 2025 a intrat în A01, Broken Access Control.",
       "tags": [
         "web",
         "cloud"
       ],
-      "source": "OWASP Top 10 (2021)",
+      "source": "OWASP Top 10 (2021, 2025)",
       "quote": false
     },
     {
@@ -651,11 +651,11 @@
     {
       "id": "securitate-cibernetica-f-0063",
       "text": "Configurarea greșită lasă deschis un sistem sigur în principiu: parole implicite, porturi de administrare expuse, listarea directoarelor, mesaje de eroare detaliate.",
-      "detail": "E categoria A05 în OWASP Top 10 din 2021.",
+      "detail": "E categoria A02 în OWASP Top 10 din 2025. În 2021 era A05.",
       "tags": [
         "configurare"
       ],
-      "source": "OWASP Top 10 (2021)",
+      "source": "OWASP Top 10 (2021, 2025)",
       "quote": false
     },
     {
@@ -857,7 +857,7 @@
     },
     {
       "id": "securitate-cibernetica-f-0079",
-      "text": "Recordul de DDoS raportat de Cloudflare a crescut de aproape patru ori în mai puțin de un an.",
+      "text": "Recordul de DDoS raportat de Cloudflare a crescut de peste cinci ori în circa un an.",
       "detail": "Vârfurile durează adesea sub un minut, mai puțin decât îi ia unui om să reacționeze. Apărarea trebuie să fie automată.",
       "tags": [
         "rețea",
@@ -867,7 +867,7 @@
       "quote": false,
       "diagram": {
         "type": "bars",
-        "highlight": 2,
+        "highlight": 3,
         "items": [
           {
             "label": "octombrie 2024",
@@ -883,6 +883,11 @@
             "label": "septembrie 2025",
             "value": 22.2,
             "display": "22,2 Tbps"
+          },
+          {
+            "label": "T4 2025",
+            "value": 31.4,
+            "display": "31,4 Tbps"
           }
         ]
       }

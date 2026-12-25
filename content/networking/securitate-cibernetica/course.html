@@ -98,7 +98,7 @@ ol.src a{display:block;min-height:48px;padding:12px 0}
 <p>Un atac reușit rareori e un singur truc. E un lanț: cineva păcălește un om, un program profită de un bug, un drept prea larg deschide restul. Cursul ia pe rând principalele vulnerabilități și tipuri de atac și le arată pe aceeași firmă: <b>Pâinea Bunicii</b>, o brutărie cu 12 angajați și un magazin online. Ioana e contabila, Radu e singurul om de IT, iar Mallory e atacatorul. La final vei ști cum funcționează fiecare atac, de ce funcționează și ce îl oprește.</p>
 <div class="kpis">
  <div class="kpi"><b>3</b><span>proprietăți apărate: confidențialitate, integritate, disponibilitate</span></div>
- <div class="kpi"><b>#1</b><span>Broken Access Control, în OWASP Top 10 din 2021</span></div>
+ <div class="kpi"><b>#1</b><span>Broken Access Control, în OWASP Top 10 din 2025</span></div>
  <div class="kpi"><b>1,35 Tbps</b><span>DDoS-ul prin memcached asupra GitHub, 2018</span></div>
  <div class="kpi"><b>10 / 10</b><span>scorul CVSS al lui Log4Shell</span></div>
 </div>
@@ -220,7 +220,7 @@ ol.src a{display:block;min-height:48px;padding:12px 0}
 <div class="row" id="sq-m"><button data-v="concat" aria-pressed="true">Concatenare</button><button data-v="param" aria-pressed="false">Parametrizat</button></div>
 <pre id="sq-q"></pre><div class="panel" id="sq-v" aria-live="polite"></div></div>
 <div class="card"><h3>Cum te aperi</h3><ul><li>Interogări parametrizate peste tot, fără excepții.</li><li>Contul aplicației fără drepturi de DROP sau de administrare.</li><li>ORM folosit fără SQL lipit din șiruri.</li><li>Mesaje de eroare generice pentru utilizator, detaliile doar în log.</li></ul></div>
-<div class="note retine" data-fact-ids="securitate-cibernetica-f-0036 securitate-cibernetica-f-0037 securitate-cibernetica-f-0038 securitate-cibernetica-f-0039"><b>Reține</b><ul><li>SQL injection apare când aplicația lipește textul utilizatorului direct într-o comandă SQL. O ghilimea închide șirul, iar restul input-ului devine cod executat de baza de date.</li><li>Clasicul ' OR '1'='1' -- face condiția WHERE mereu adevărată și transformă restul interogării în comentariu: login fără parolă.</li><li>Remediul e interogarea parametrizată (prepared statement): comanda și datele pleacă separat, iar baza de date nu tratează datele ca SQL. Escaparea manuală e fragilă.</li><li>Injection, care cuprinde SQL injection și XSS, e categoria A03 în OWASP Top 10 din 2021. În ediția din 2017 era pe primul loc.</li></ul></div>
+<div class="note retine" data-fact-ids="securitate-cibernetica-f-0036 securitate-cibernetica-f-0037 securitate-cibernetica-f-0038 securitate-cibernetica-f-0039"><b>Reține</b><ul><li>SQL injection apare când aplicația lipește textul utilizatorului direct într-o comandă SQL. O ghilimea închide șirul, iar restul input-ului devine cod executat de baza de date.</li><li>Clasicul ' OR '1'='1' -- face condiția WHERE mereu adevărată și transformă restul interogării în comentariu: login fără parolă.</li><li>Remediul e interogarea parametrizată (prepared statement): comanda și datele pleacă separat, iar baza de date nu tratează datele ca SQL. Escaparea manuală e fragilă.</li><li>Injection, care cuprinde SQL injection și XSS, e categoria A05 în OWASP Top 10 din 2025. În 2021 era pe locul 3, iar în 2017 pe primul.</li></ul></div>
 <div class="note gresit"><b>Greșeală frecventă</b>„Filtrez ghilimelele, deci sunt protejat.” Există câmpuri numerice fără ghilimele, codificări și dialecte SQL diferite. Doar parametrizarea elimină cauza.</div>
 </section>
 
@@ -284,7 +284,7 @@ ol.src a{display:block;min-height:48px;padding:12px 0}
 <div class="row"><button id="id-chk" aria-pressed="false">Serverul verifică proprietarul</button></div>
 <pre id="id-q"></pre><div class="panel" id="id-v" aria-live="polite"></div></div>
 <div class="card"><h3>Cum te aperi</h3><ul><li>Verificarea proprietarului la fiecare cerere: WHERE id = ? AND client_id = ?.</li><li>Deny by default: tot ce nu e permis explicit e interzis.</li><li>Teste automate cu doi utilizatori care încearcă să-și citească datele unul altuia.</li><li>Id-uri greu de ghicit doar ca plasă în plus, nu ca apărare.</li></ul></div>
-<div class="note retine" data-fact-ids="securitate-cibernetica-f-0054 securitate-cibernetica-f-0055 securitate-cibernetica-f-0056"><b>Reține</b><ul><li>Broken Access Control e pe locul 1 în OWASP Top 10 din 2021: utilizatorul poate face ce n-ar trebui, de la a citi datele altuia până la funcții de administrator.</li><li>IDOR (Insecure Direct Object Reference): schimbi /facturi/1044 în /facturi/1043 și primești factura altcuiva, pentru că serverul verifică doar că ești logat, nu și că obiectul e al tău.</li><li>Autorizarea se verifică pe server, la fiecare cerere, cu „deny by default”. Un buton ascuns în interfață nu protejează nimic.</li></ul></div>
+<div class="note retine" data-fact-ids="securitate-cibernetica-f-0054 securitate-cibernetica-f-0055 securitate-cibernetica-f-0056"><b>Reține</b><ul><li>Broken Access Control e pe locul 1 în OWASP Top 10, în 2021 și în 2025: utilizatorul poate face ce n-ar trebui, de la a citi datele altuia până la funcții de administrator.</li><li>IDOR (Insecure Direct Object Reference): schimbi /facturi/1044 în /facturi/1043 și primești factura altcuiva, pentru că serverul verifică doar că ești logat, nu și că obiectul e al tău.</li><li>Autorizarea se verifică pe server, la fiecare cerere, cu „deny by default”. Un buton ascuns în interfață nu protejează nimic.</li></ul></div>
 <div class="note gresit"><b>Greșeală frecventă</b>„Id-urile sunt UUID-uri, nu se pot ghici.” Ajung oricum în linkuri, loguri și e-mailuri. Un id secret nu înlocuiește verificarea.</div>
 </section>
 
@@ -427,9 +427,9 @@ server {
 
 <h3>Surse</h3>
 <ol class="src">
-<li><a href="https://owasp.org/Top10/">OWASP Top 10 (2021)</a></li>
+<li><a href="https://owasp.org/Top10/">OWASP Top 10 (2021, 2025)</a></li>
 <li><a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a></li>
-<li><a href="https://pages.nist.gov/800-63-3/sp800-63b.html">NIST SP 800-63B – Digital Identity Guidelines</a></li>
+<li><a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST SP 800-63B (rev. 4) – Digital Identity Guidelines</a></li>
 <li><a href="https://www.cisa.gov/news-events/alerts/2014/01/17/udp-based-amplification-attacks">CISA – UDP-Based Amplification Attacks (TA14-017A)</a></li>
 <li><a href="https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html">Lockheed Martin – Cyber Kill Chain</a></li>
 </ol>
