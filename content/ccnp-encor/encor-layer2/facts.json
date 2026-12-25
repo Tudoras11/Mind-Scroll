@@ -3,6 +3,11 @@
     {
       "id": "encor-layer2-f-0001",
       "text": "La ENCOR, Layer 2 e obiectivul 3.1: depanezi trunk-uri 802.1Q statice și dinamice, EtherChannel static și dinamic, configurezi RSTP, MST, root guard și BPDU guard.",
+      "hide": [
+        "802.1Q",
+        "EtherChannel",
+        "RSTP, MST"
+      ],
       "detail": "Obiectivul 3 (Infrastructură) are 30% din examen, cea mai mare pondere. Layer 2 e prima lui parte.",
       "tags": [
         "examen"
@@ -13,6 +18,11 @@
     {
       "id": "encor-layer2-f-0002",
       "text": "Un VLAN e un domeniu de broadcast separat logic, pe aceleași switch-uri fizice. Între două VLAN-uri traficul trece doar printr-un router sau printr-un switch L3.",
+      "hide": [
+        "domeniu de broadcast",
+        "router",
+        "switch L3"
+      ],
       "detail": "De obicei fiecare VLAN are subnetul lui. Pe un switch L3, gateway-ul VLAN-ului e un SVI, de exemplu interface vlan 10.",
       "tags": [
         "vlan"
@@ -23,6 +33,11 @@
     {
       "id": "encor-layer2-f-0003",
       "text": "802.1Q inserează un tag de 4 octeți între adresa MAC sursă și EtherType: TPID 0x8100, apoi 3 biți PCP, 1 bit DEI și 12 biți de VLAN ID.",
+      "hide": [
+        "4 octeți",
+        "EtherType",
+        "12 biți"
+      ],
       "detail": "PCP poartă prioritatea CoS (0–7), folosită de QoS la nivel 2. DEI marchează cadrele care pot fi aruncate primele la congestie.",
       "tags": [
         "802.1q"
@@ -33,6 +48,10 @@
     {
       "id": "encor-layer2-f-0004",
       "text": "VLAN ID are 12 biți, deci 0–4095, dar 0 și 4095 sunt rezervate. Rămân 1–4094. Pe Cisco, 1002–1005 sunt păstrate pentru FDDI și Token Ring și nu se pot șterge.",
+      "hide": [
+        "1–4094",
+        "1002–1005"
+      ],
       "detail": "1006–4094 se numesc extended range. VLAN 1 există mereu și nici el nu se poate șterge.",
       "tags": [
         "vlan"
@@ -43,6 +62,10 @@
     {
       "id": "encor-layer2-f-0005",
       "text": "Native VLAN-ul e VLAN-ul trimis fără tag pe un trunk 802.1Q, implicit VLAN 1. Orice cadru fără tag primit pe trunk e pus în native VLAN.",
+      "hide": [
+        "fără tag",
+        "VLAN 1"
+      ],
       "detail": "Cu vlan dot1q tag native switch-ul etichetează și native VLAN-ul. Asta blochează atacul double tagging.",
       "tags": [
         "802.1q"
@@ -53,6 +76,9 @@
     {
       "id": "encor-layer2-f-0006",
       "text": "Un native VLAN diferit la cele două capete nu oprește trunk-ul, dar amestecă traficul: cadrele fără tag din VLAN 1 al unuia ajung în VLAN 99 al celuilalt.",
+      "hide": [
+        "amestecă traficul"
+      ],
       "detail": "CDP raportează „Native VLAN mismatch”, iar Rapid PVST+ blochează portul pentru VLAN-urile afectate (*PVID_Inc).",
       "tags": [
         "depanare",
@@ -64,6 +90,10 @@
     {
       "id": "encor-layer2-f-0007",
       "text": "DTP (Dynamic Trunking Protocol) e protocolul Cisco care negociază dacă o legătură devine trunk. Modurile portului: access, trunk, dynamic desirable, dynamic auto.",
+      "hide": [
+        "DTP",
+        "Dynamic Trunking Protocol"
+      ],
       "detail": "switchport nonegotiate oprește trimiterea cadrelor DTP. E necesar spre echipamente care nu vorbesc DTP.",
       "tags": [
         "dtp"
@@ -74,6 +104,10 @@
     {
       "id": "encor-layer2-f-0008",
       "text": "dynamic desirable cere activ trunk, dynamic auto doar acceptă. auto + auto rămâne access, pentru că niciunul nu cere. desirable + auto devine trunk.",
+      "hide": [
+        "access",
+        "devine trunk"
+      ],
       "detail": "trunk + auto și trunk + desirable devin trunk. access cu orice altceva rămâne access.",
       "tags": [
         "dtp"
@@ -84,6 +118,10 @@
     {
       "id": "encor-layer2-f-0009",
       "text": "trunk la un capăt și access la celălalt e o greșeală: doar cadrele fără tag trec, în VLAN-ul de acces al vecinului. Cadrele cu tag se pierd.",
+      "hide": [
+        "fără tag",
+        "cu tag"
+      ],
       "detail": "Simptomul tipic: merge doar un VLAN, iar celelalte par „moarte” pe legătura respectivă.",
       "tags": [
         "depanare",
@@ -95,6 +133,10 @@
     {
       "id": "encor-layer2-f-0010",
       "text": "Bună practică: trunk-urile se configurează static, cu switchport mode trunk și nonegotiate. Un port lăsat dynamic permite VLAN hopping: un atacator negociază trunk.",
+      "hide": [
+        "nonegotiate",
+        "VLAN hopping"
+      ],
       "detail": "Atacatorul se prezintă ca switch cu DTP desirable. Dacă primește trunk, vede și poate trimite în toate VLAN-urile permise.",
       "tags": [
         "securitate",
@@ -106,6 +148,10 @@
     {
       "id": "encor-layer2-f-0011",
       "text": "Implicit un trunk permite VLAN-urile 1–4094. switchport trunk allowed vlan 30 înlocuiește lista; allowed vlan add 30 adaugă. Un „add” uitat e o pană clasică.",
+      "hide": [
+        "înlocuiește",
+        "adaugă"
+      ],
       "detail": "După comanda fără add, pe trunk mai trece doar VLAN 30, iar celelalte VLAN-uri se întrerup pe loc.",
       "tags": [
         "depanare",
@@ -117,6 +163,11 @@
     {
       "id": "encor-layer2-f-0012",
       "text": "show interfaces trunk are patru blocuri: modul și native VLAN-ul; VLAN-urile permise; cele permise și active; cele în forwarding și neprunate.",
+      "hide": [
+        "modul și native VLAN-ul",
+        "permise și active",
+        "în forwarding și neprunate"
+      ],
       "detail": "Un VLAN permis, dar lipsă din „allowed and active”, nu e creat pe switch. Verifică cu show vlan brief.",
       "tags": [
         "depanare",
@@ -128,6 +179,9 @@
     {
       "id": "encor-layer2-f-0013",
       "text": "show interfaces switchport arată modul administrativ și cel operațional. „Administrative Mode: dynamic auto” cu „Operational Mode: static access” spune că trunk-ul n-a fost negociat.",
+      "hide": [
+        "trunk-ul n-a fost negociat"
+      ],
       "detail": "Tot acolo apar native VLAN-ul, VLAN-ul de acces și „Negotiation of Trunking: On/Off”.",
       "tags": [
         "depanare",
@@ -139,6 +193,10 @@
     {
       "id": "encor-layer2-f-0014",
       "text": "Pe Catalyst 9000 singura encapsulare de trunk e 802.1Q. ISL, vechiul protocol Cisco, nu mai există, așa că switchport trunk encapsulation nu mai e necesar.",
+      "hide": [
+        "802.1Q",
+        "ISL"
+      ],
       "detail": "Pe switch-urile vechi care știau și ISL, encapsularea trebuia aleasă înainte de switchport mode trunk.",
       "tags": [
         "trunk"
@@ -149,6 +207,11 @@
     {
       "id": "encor-layer2-f-0015",
       "text": "EtherChannel unește 2–8 legături fizice active într-o interfață logică, Port-channel. STP vede o singură legătură, deci nu blochează nimic, iar banda se adună.",
+      "hide": [
+        "2–8",
+        "Port-channel",
+        "o singură legătură"
+      ],
       "detail": "Un flux merge mereu pe un singur membru. Câștigul se vede pe totalul traficului, nu la un singur transfer.",
       "tags": [
         "etherchannel"
@@ -159,6 +222,11 @@
     {
       "id": "encor-layer2-f-0016",
       "text": "EtherChannel se negociază cu LACP (IEEE 802.3ad, azi 802.1AX), în modurile active și passive, sau cu PAgP (Cisco), în desirable și auto. Modul on nu negociază nimic.",
+      "hide": [
+        "LACP",
+        "PAgP",
+        "on"
+      ],
       "detail": "LACP e alegerea obișnuită azi: funcționează și cu servere și echipamente de la alți producători.",
       "tags": [
         "etherchannel"
@@ -169,6 +237,10 @@
     {
       "id": "encor-layer2-f-0017",
       "text": "Canalul se formează la active + active, active + passive, desirable + desirable, desirable + auto și on + on. passive + passive și auto + auto nu formează nimic.",
+      "hide": [
+        "passive + passive",
+        "auto + auto"
+      ],
       "detail": "on + active nu formează canal LACP: capătul on nu trimite LACPDU, iar capătul active le așteaptă degeaba.",
       "tags": [
         "etherchannel"
@@ -179,6 +251,9 @@
     {
       "id": "encor-layer2-f-0018",
       "text": "Modul on e riscant: dacă celălalt capăt nu e configurat identic, poți crea o buclă. Un protocol de negociere verifică întâi că ambele capete sunt de acord.",
+      "hide": [
+        "buclă"
+      ],
       "detail": "EtherChannel guard (spanning-tree etherchannel guard misconfig, activ implicit) pune porturile în err-disabled când detectează nepotrivirea.",
       "tags": [
         "etherchannel",
@@ -190,6 +265,10 @@
     {
       "id": "encor-layer2-f-0019",
       "text": "Membrii unui EtherChannel trebuie să fie la fel: viteză, duplex, mod (access sau trunk), VLAN de acces sau native VLAN, listă de VLAN-uri permise. Altfel portul e suspendat.",
+      "hide": [
+        "viteză, duplex",
+        "suspendat"
+      ],
       "detail": "Configurează interfața Port-channel: setările ei se copiază pe membri. Editarea unui singur membru e sursa obișnuită de porturi suspendate.",
       "tags": [
         "etherchannel",
@@ -201,6 +280,10 @@
     {
       "id": "encor-layer2-f-0020",
       "text": "Un grup LACP poate avea 16 porturi: 8 active și 8 în hot-standby. Un port standby intră în canal când unul activ cade.",
+      "hide": [
+        "8 active",
+        "8 în hot-standby"
+      ],
       "detail": "Prioritatea de port LACP decide care sunt active: implicit 32768, iar valoarea mai mică e preferată.",
       "tags": [
         "etherchannel"
@@ -211,6 +294,11 @@
     {
       "id": "encor-layer2-f-0021",
       "text": "În show etherchannel summary: P = inclus în canal, s = suspendat, I = stand-alone, D = down, H = hot-standby. Port-channel-ul apare cu SU (L2) sau RU (L3) când e în uz.",
+      "hide": [
+        "inclus în canal",
+        "suspendat",
+        "stand-alone"
+      ],
       "detail": "Un membru cu I a urcat fără să primească LACP sau PAgP de la vecin, deci lucrează ca port separat, nu în canal.",
       "tags": [
         "depanare",
@@ -222,6 +310,10 @@
     {
       "id": "encor-layer2-f-0022",
       "text": "Traficul se împarte pe membri printr-un hash pe câmpuri din antet (MAC, IP, port L4), ales cu port-channel load-balance. Un flux rămâne pe același membru, fără reordonare.",
+      "hide": [
+        "hash",
+        "reordonare"
+      ],
       "detail": "Dacă tot traficul are aceeași pereche sursă-destinație, de exemplu un server și un NAS, un singur membru duce totul.",
       "tags": [
         "etherchannel"
@@ -232,6 +324,10 @@
     {
       "id": "encor-layer2-f-0023",
       "text": "La LACP, sistemul cu ID-ul cel mai mic (system priority, implicit 32768, plus MAC) decide care porturi intră active când nu încap toate.",
+      "hide": [
+        "cel mai mic",
+        "32768"
+      ],
       "detail": "Prioritatea se schimbă global, cu lacp system-priority. Ajută când vrei ca un anumit switch să conducă alegerea.",
       "tags": [
         "etherchannel"
@@ -242,6 +338,11 @@
     {
       "id": "encor-layer2-f-0024",
       "text": "LACP trimite PDU-uri la 30 s (rata slow, implicită) sau la 1 s (rata fast). Vecinul e declarat mort după trei PDU-uri ratate.",
+      "hide": [
+        "30 s",
+        "1 s",
+        "trei"
+      ],
       "detail": "Rata se schimbă pe interfață, cu lacp rate fast. E utilă când nu ai BFD și vrei să detectezi repede un membru mort.",
       "tags": [
         "etherchannel"
@@ -252,6 +353,10 @@
     {
       "id": "encor-layer2-f-0025",
       "text": "Un EtherChannel L3 se face cu no switchport pe interfața Port-channel și pe membri. Adresa IP stă pe Port-channel, nu pe membri.",
+      "hide": [
+        "no switchport",
+        "Port-channel"
+      ],
       "detail": "În show etherchannel summary apare atunci cu RU (Routed, in Use) în loc de SU.",
       "tags": [
         "etherchannel"
@@ -262,6 +367,9 @@
     {
       "id": "encor-layer2-f-0026",
       "text": "Fără STP, o buclă L2 e fatală: cadrele Ethernet nu au TTL, așa că un broadcast se rotește la nesfârșit, se multiplică și umple legăturile în câteva secunde.",
+      "hide": [
+        "TTL"
+      ],
       "detail": "Al doilea simptom e MAC flapping: aceeași adresă sursă apare alternativ pe porturi diferite.",
       "tags": [
         "stp"
@@ -272,6 +380,11 @@
     {
       "id": "encor-layer2-f-0027",
       "text": "STP alege un root bridge: switch-ul cu Bridge ID-ul cel mai mic. BID = prioritate (implicit 32768) + MAC. La prioritate egală câștigă MAC-ul cel mai mic.",
+      "hide": [
+        "root bridge",
+        "cel mai mic",
+        "32768"
+      ],
       "detail": "MAC-ul cel mai mic e adesea al celui mai vechi switch. Așa ajunge un switch de acces uitat într-un dulap root fără să vrei.",
       "tags": [
         "stp"
@@ -282,6 +395,10 @@
     {
       "id": "encor-layer2-f-0028",
       "text": "Cu PVST+, prioritatea include extended system ID: 4 biți de prioritate și 12 biți de VLAN ID. Se dă în pași de 4096, iar VLAN 10 apare cu 32778.",
+      "hide": [
+        "4096",
+        "32778"
+      ],
       "detail": "32778 = 32768 + 10. Valorile permise: 0, 4096, 8192 … 61440.",
       "tags": [
         "stp"
@@ -292,6 +409,10 @@
     {
       "id": "encor-layer2-f-0029",
       "text": "spanning-tree vlan 10 root primary setează prioritatea 24576 sau, dacă root-ul actual are deja mai puțin, una cu 4096 sub a lui. root secondary setează 28672.",
+      "hide": [
+        "24576",
+        "28672"
+      ],
       "detail": "E un macro aplicat o singură dată. Dacă alt switch scade apoi prioritatea, root primary nu reacționează.",
       "tags": [
         "stp"
@@ -302,6 +423,10 @@
     {
       "id": "encor-layer2-f-0030",
       "text": "Fiecare switch non-root alege un root port: costul cel mai mic până la root. La egalitate: BID-ul vecinului mai mic, apoi prioritatea portului vecinului, apoi numărul portului vecinului.",
+      "hide": [
+        "costul cel mai mic",
+        "BID-ul vecinului mai mic"
+      ],
       "detail": "Prioritatea implicită de port e 128, în pași de 16. Criteriile privesc mereu valorile anunțate de vecin.",
       "tags": [
         "stp"
@@ -312,6 +437,9 @@
     {
       "id": "encor-layer2-f-0031",
       "text": "Pe fiecare segment există un singur designated port: cel care oferă segmentului drumul cel mai ieftin spre root. Toate porturile root-ului sunt designated.",
+      "hide": [
+        "designated"
+      ],
       "detail": "Un port care nu e nici root, nici designated rămâne blocat. Așa dispare bucla.",
       "tags": [
         "stp"
@@ -322,6 +450,11 @@
     {
       "id": "encor-layer2-f-0032",
       "text": "Costul de port depinde de viteză. Metoda short: 10 Mb/s = 100, 100 Mb/s = 19, 1 Gb/s = 4, 10 Gb/s = 2. Metoda long: 1 Gb/s = 20.000, 10 Gb/s = 2.000.",
+      "hide": [
+        "19",
+        "4",
+        "2"
+      ],
       "detail": "Metoda implicită diferă după platformă și versiune. show spanning-tree summary arată metoda activă.",
       "tags": [
         "stp"
@@ -332,6 +465,10 @@
     {
       "id": "encor-layer2-f-0033",
       "text": "Costul până la root se adună la intrare: fiecare switch adaugă costul portului pe care primește BPDU-ul la costul anunțat de vecin. Root-ul anunță cost 0.",
+      "hide": [
+        "la intrare",
+        "0"
+      ],
       "detail": "De aceea costul unei legături poate conta doar pe o direcție: îl adună switch-ul care primește BPDU-ul pe ea.",
       "tags": [
         "stp"
@@ -342,6 +479,11 @@
     {
       "id": "encor-layer2-f-0034",
       "text": "Timerele 802.1D: hello 2 s, max age 20 s, forward delay 15 s. Le stabilește root-ul și le transmite prin BPDU pentru tot domeniul.",
+      "hide": [
+        "2 s",
+        "20 s",
+        "15 s"
+      ],
       "detail": "Timerele schimbate pe un switch care nu e root nu au efect până când acel switch devine root.",
       "tags": [
         "stp"
@@ -352,6 +494,10 @@
     {
       "id": "encor-layer2-f-0035",
       "text": "Stările 802.1D: blocking, listening, learning, forwarding (plus disabled). Un port nou petrece 15 s în listening și 15 s în learning: 30 s până trimite date.",
+      "hide": [
+        "15 s",
+        "30 s"
+      ],
       "detail": "În learning portul învață adrese MAC, dar încă nu trimite cadre. Așa evită inundarea de la pornire.",
       "tags": [
         "stp"
@@ -362,6 +508,10 @@
     {
       "id": "encor-layer2-f-0036",
       "text": "Topology change în 802.1D: switch-ul trimite TCN spre root, root-ul pune flag-ul TC în BPDU, iar toate switch-urile scad aging-ul MAC de la 300 s la 15 s.",
+      "hide": [
+        "TCN",
+        "15 s"
+      ],
       "detail": "Fără asta, cadrele ar merge minute în șir spre porturi pe care destinația nu mai e.",
       "tags": [
         "stp"
@@ -372,6 +522,9 @@
     {
       "id": "encor-layer2-f-0037",
       "text": "RSTP (802.1w, azi parte din 802.1Q) are trei stări: discarding, learning, forwarding. Blocking, listening și disabled din 802.1D au devenit toate discarding.",
+      "hide": [
+        "discarding"
+      ],
       "detail": "Starea spune ce face portul cu cadrele. Rolul, separat, spune ce loc are portul în topologie.",
       "tags": [
         "rstp"
@@ -382,6 +535,11 @@
     {
       "id": "encor-layer2-f-0038",
       "text": "Rolurile RSTP: root, designated, alternate (drum de rezervă spre root) și backup (rezervă pentru un designated pe același segment). Alternate devine root port imediat.",
+      "hide": [
+        "alternate",
+        "backup",
+        "Alternate"
+      ],
       "detail": "Backup apare doar când două porturi ale aceluiași switch stau pe un segment comun, de exemplu un hub. Azi e rar.",
       "tags": [
         "rstp"
@@ -392,6 +550,10 @@
     {
       "id": "encor-layer2-f-0039",
       "text": "În RSTP fiecare switch își trimite propriile BPDU-uri la fiecare hello, nu doar le retransmite pe ale root-ului. Trei hello-uri ratate înseamnă vecin pierdut.",
+      "hide": [
+        "propriile BPDU-uri",
+        "Trei"
+      ],
       "detail": "BPDU-urile servesc astfel și ca keepalive între vecini. Detecția durează 6 s, nu 20 s cât max age.",
       "tags": [
         "rstp"
@@ -402,6 +564,10 @@
     {
       "id": "encor-layer2-f-0040",
       "text": "Proposal/agreement: pe o legătură point-to-point, designated-ul propune, vecinul își blochează celelalte porturi non-edge (sync) și răspunde cu agreement. Totul fără timere.",
+      "hide": [
+        "își blochează celelalte porturi non-edge",
+        "fără timere"
+      ],
       "detail": "Sync-ul se propagă apoi pas cu pas spre marginea rețelei, ca un val. Fiecare legătură converge în sub o secundă.",
       "tags": [
         "rstp"
@@ -412,6 +578,10 @@
     {
       "id": "encor-layer2-f-0041",
       "text": "Tipul de legătură RSTP vine din duplex: full duplex înseamnă point-to-point, half duplex înseamnă shared. Pe shared nu există proposal/agreement, deci RSTP revine la timere.",
+      "hide": [
+        "point-to-point",
+        "shared"
+      ],
       "detail": "spanning-tree link-type point-to-point forțează tipul când duplexul nu spune adevărul.",
       "tags": [
         "rstp"
@@ -422,6 +592,10 @@
     {
       "id": "encor-layer2-f-0042",
       "text": "Un edge port (PortFast pe Cisco) trece direct în forwarding și nu generează topology change când urcă sau coboară. Dacă primește un BPDU, își pierde statutul de edge.",
+      "hide": [
+        "edge",
+        "forwarding"
+      ],
       "detail": "spanning-tree portfast pe porturile spre stații. Global, spanning-tree portfast default îl pune pe toate porturile access.",
       "tags": [
         "rstp",
@@ -433,6 +607,10 @@
     {
       "id": "encor-layer2-f-0043",
       "text": "În RSTP, topology change înseamnă doar că un port non-edge trece în forwarding. Switch-ul trimite BPDU cu flag-ul TC și golește MAC-urile învățate pe celelalte porturi.",
+      "hide": [
+        "non-edge",
+        "forwarding"
+      ],
       "detail": "Nu mai există TCN trimis întâi spre root: schimbarea se propagă direct prin rețea.",
       "tags": [
         "rstp"
@@ -443,6 +621,9 @@
     {
       "id": "encor-layer2-f-0044",
       "text": "Cisco rulează STP per VLAN: PVST+ (802.1D per VLAN) și Rapid PVST+ (RSTP per VLAN). Catalyst 9000 pornește implicit în Rapid PVST+.",
+      "hide": [
+        "Rapid PVST+"
+      ],
       "detail": "Fiecare VLAN are instanța lui, deci root-ul și porturile blocate pot fi diferite de la un VLAN la altul.",
       "tags": [
         "pvst",
@@ -454,6 +635,11 @@
     {
       "id": "encor-layer2-f-0045",
       "text": "Cu instanțe per VLAN poți împărți traficul: Dist-1 e root pentru VLAN-urile pare, Dist-2 pentru cele impare. Fiecare uplink duce trafic pentru jumătate din VLAN-uri.",
+      "hide": [
+        "pare",
+        "impare",
+        "jumătate"
+      ],
       "detail": "Pune root-ul STP pe același switch cu gateway-ul HSRP activ al VLAN-ului. Altfel traficul face un ocol prin cealaltă distribuție.",
       "tags": [
         "pvst",
@@ -465,6 +651,10 @@
     {
       "id": "encor-layer2-f-0046",
       "text": "MST (802.1s, azi în 802.1Q) mapează multe VLAN-uri pe câteva instanțe. 1000 de VLAN-uri cu două topologii logice cer două instanțe, nu 1000.",
+      "hide": [
+        "MST",
+        "două instanțe"
+      ],
       "detail": "Pe Catalyst 9300, ghidul Cisco dă până la 65 de instanțe MST. Numărul de VLAN-uri dintr-o instanță nu e limitat.",
       "tags": [
         "mst"
@@ -475,6 +665,9 @@
     {
       "id": "encor-layer2-f-0047",
       "text": "O regiune MST cere trei lucruri identice pe toate switch-urile: numele, revizia și maparea VLAN → instanță. O singură diferență mută switch-ul în altă regiune.",
+      "hide": [
+        "numele, revizia și maparea VLAN → instanță"
+      ],
       "detail": "Maparea se compară printr-un digest din BPDU. show spanning-tree mst configuration arată toate trei valorile.",
       "tags": [
         "mst"
@@ -485,6 +678,10 @@
     {
       "id": "encor-layer2-f-0048",
       "text": "Instanța 0, IST (Internal Spanning Tree), rulează mereu și primește VLAN-urile nemapate. Doar IST trimite BPDU-uri; instanțele MSTI călătoresc ca înregistrări în ele.",
+      "hide": [
+        "IST",
+        "Internal Spanning Tree"
+      ],
       "detail": "MSTI = Multiple Spanning Tree Instance. Un singur BPDU pe port poartă informații despre toate instanțele.",
       "tags": [
         "mst"
@@ -495,6 +692,10 @@
     {
       "id": "encor-layer2-f-0049",
       "text": "Între regiuni, fiecare regiune MST apare ca un singur switch mare. CIST leagă IST-urile regiunilor și interoperează cu switch-urile care rulează RSTP sau STP.",
+      "hide": [
+        "un singur switch mare",
+        "CIST"
+      ],
       "detail": "CIST = Common and Internal Spanning Tree. Porturile de la marginea unei regiuni se numesc boundary ports.",
       "tags": [
         "mst"
@@ -505,6 +706,9 @@
     {
       "id": "encor-layer2-f-0050",
       "text": "Configurare MST: spanning-tree mode mst, apoi în spanning-tree mst configuration: name, revision, instance 1 vlan 10-20. Prioritatea: spanning-tree mst 1 priority 24576.",
+      "hide": [
+        "name, revision, instance"
+      ],
       "detail": "Maparea se schimbă identic pe toate switch-urile din regiune, altfel regiunea se rupe în bucăți.",
       "tags": [
         "mst"
@@ -515,6 +719,10 @@
     {
       "id": "encor-layer2-f-0051",
       "text": "MST blochează porturi per instanță, nu per VLAN. Dacă scoți un VLAN de pe trunk-ul care rămâne forwarding în instanța lui, VLAN-ul se rupe, deși alt trunk îl duce.",
+      "hide": [
+        "per instanță",
+        "per VLAN"
+      ],
       "detail": "Regula sigură: toate trunk-urile din regiune duc toate VLAN-urile instanțelor, sau lista permisă urmează maparea.",
       "tags": [
         "mst",
@@ -526,6 +734,9 @@
     {
       "id": "encor-layer2-f-0052",
       "text": "BPDU guard pune în err-disabled un port care primește un BPDU. Se folosește spre stații, unde un BPDU înseamnă un switch pus unde nu trebuia.",
+      "hide": [
+        "err-disabled"
+      ],
       "detail": "Pe interfață: spanning-tree bpduguard enable. Global: spanning-tree portfast bpduguard default, doar pentru porturile cu PortFast.",
       "tags": [
         "protectii"
@@ -536,6 +747,10 @@
     {
       "id": "encor-layer2-f-0053",
       "text": "Root guard împiedică un port să devină root port. Dacă primește un BPDU superior, portul intră în root-inconsistent și e blocat. Revine singur când BPDU-urile superioare încetează.",
+      "hide": [
+        "root port",
+        "root-inconsistent"
+      ],
       "detail": "Se pune pe porturile designated spre switch-urile care nu trebuie să devină root niciodată. Le vezi cu show spanning-tree inconsistentports.",
       "tags": [
         "protectii"
@@ -546,6 +761,10 @@
     {
       "id": "encor-layer2-f-0054",
       "text": "BPDU guard refuză orice BPDU și oprește portul până intervine cineva. Root guard acceptă BPDU-uri, refuză doar pe cele care ar muta root-ul și se recuperează automat.",
+      "hide": [
+        "BPDU guard",
+        "Root guard"
+      ],
       "detail": "BPDU guard e pentru porturile spre stații. Root guard e pentru porturile spre alte switch-uri care nu trebuie să conducă.",
       "tags": [
         "protectii"
@@ -556,6 +775,10 @@
     {
       "id": "encor-layer2-f-0055",
       "text": "BPDU filter oprește BPDU-urile. Pe interfață le ignoră complet și poate crea bucle. Global, pe porturile PortFast, e mai sigur: la primul BPDU portul își pierde PortFast.",
+      "hide": [
+        "bucle",
+        "PortFast"
+      ],
       "detail": "Se folosește rar, de exemplu la granița cu rețeaua altei organizații care nu trebuie să participe la STP.",
       "tags": [
         "protectii"
@@ -566,6 +789,10 @@
     {
       "id": "encor-layer2-f-0056",
       "text": "Loop guard protejează porturile root și alternate: dacă BPDU-urile încetează (fibră unidirecțională, software blocat), portul intră în loop-inconsistent, nu în forwarding.",
+      "hide": [
+        "root și alternate",
+        "loop-inconsistent"
+      ],
       "detail": "Se activează global, cu spanning-tree loopguard default. Nu se combină cu root guard pe același port.",
       "tags": [
         "protectii"
@@ -576,6 +803,10 @@
     {
       "id": "encor-layer2-f-0057",
       "text": "Un port err-disabled rămâne oprit până la shutdown + no shutdown sau până la recuperarea automată: errdisable recovery cause bpduguard și un interval în secunde.",
+      "hide": [
+        "shutdown + no shutdown",
+        "errdisable recovery"
+      ],
       "detail": "show interfaces status err-disabled arată cauza fiecărui port oprit. Intervalul implicit de recuperare e 300 s.",
       "tags": [
         "protectii",
@@ -587,6 +818,11 @@
     {
       "id": "encor-layer2-f-0058",
       "text": "show spanning-tree vlan 10 arată root ID-ul, propriul bridge ID și fiecare port, cu rol (Root, Desg, Altn, Back), stare (FWD, BLK, LRN), cost și tip (P2p, Edge, Shr).",
+      "hide": [
+        "root ID-ul",
+        "rol",
+        "stare"
+      ],
       "detail": "Rândul „This bridge is the root” confirmă dintr-o privire dacă switch-ul pe care ești e root pentru acel VLAN.",
       "tags": [
         "depanare",
@@ -598,6 +834,9 @@
     {
       "id": "encor-layer2-f-0059",
       "text": "show spanning-tree detail arată câte topology change-uri au fost și de pe ce interfață a venit ultimul. Un contor care tot crește duce adesea la un port fără PortFast.",
+      "hide": [
+        "PortFast"
+      ],
       "detail": "O stație repornită de mai multe ori pe un port fără PortFast declanșează la fiecare urcare un topology change.",
       "tags": [
         "depanare",
@@ -609,6 +848,9 @@
     {
       "id": "encor-layer2-f-0060",
       "text": "Proposal/agreement aduce un port RSTP în forwarding din câțiva pași, fără să aștepte timere.",
+      "hide": [
+        "timere"
+      ],
       "detail": "Dacă vecinul nu răspunde cu agreement, de exemplu pe o legătură shared, portul revine la learning și forwarding pe timere.",
       "tags": [
         "rstp"
@@ -637,6 +879,10 @@
     {
       "id": "encor-layer2-f-0061",
       "text": "Cu metoda short, costul STP scade odată cu viteza: 100 la 10 Mb/s, doar 2 la 10 Gb/s.",
+      "hide": [
+        "100",
+        "2"
+      ],
       "detail": "La 10 Gb/s și peste, metoda short nu mai poate deosebi vitezele. De aceea există metoda long.",
       "tags": [
         "stp"
@@ -673,6 +919,10 @@
     {
       "id": "encor-layer2-f-0062",
       "text": "Tag-ul 802.1Q adaugă 4 octeți fiecărui cadru; VLAN ID-ul ocupă 12 biți din ei.",
+      "hide": [
+        "4",
+        "12"
+      ],
       "detail": "Un cadru cu tag poate avea 1522 de octeți în loc de 1518. Switch-urile moderne îl acceptă fără configurare.",
       "tags": [
         "802.1q"
@@ -688,6 +938,9 @@
     {
       "id": "encor-layer2-f-0063",
       "text": "Root port-ul se alege pe criterii în ordine; primul care diferă decide, restul nu mai contează.",
+      "hide": [
+        "primul care diferă"
+      ],
       "detail": "Ultimele două criterii privesc portul vecinului, nu pe al tău. Asta surprinde des la examen.",
       "tags": [
         "stp"
@@ -716,6 +969,10 @@
     {
       "id": "encor-layer2-f-0064",
       "text": "RSTP are patru roluri; alternate și backup așteaptă în discarding.",
+      "hide": [
+        "alternate",
+        "backup"
+      ],
       "detail": "Rolul se decide din BPDU-uri, ca în 802.1D. Diferența e că rezervele sunt pregătite să preia imediat.",
       "tags": [
         "rstp"
@@ -745,6 +1002,9 @@
     {
       "id": "encor-layer2-f-0065",
       "text": "Trei valori identice pe toate switch-urile fac o regiune MST.",
+      "hide": [
+        "regiune MST"
+      ],
       "detail": "O greșeală de tastare în nume e suficientă ca un switch să rămână singur într-o regiune proprie.",
       "tags": [
         "mst"
@@ -770,6 +1030,9 @@
     {
       "id": "encor-layer2-f-0066",
       "text": "O pană indirectă în 802.1D durează 50 s: 20 s max age, 15 s listening, 15 s learning.",
+      "hide": [
+        "50 s"
+      ],
       "detail": "Pană indirectă: legătura ta e sus, dar BPDU-urile încetează din cauza unei căderi în altă parte a rețelei.",
       "tags": [
         "stp"
@@ -802,6 +1065,10 @@
     {
       "id": "encor-layer2-f-0067",
       "text": "RSTP declară un vecin pierdut după trei hello-uri ratate, la 2 s fiecare.",
+      "hide": [
+        "trei",
+        "2 s"
+      ],
       "detail": "O legătură care cade fizic se detectează și mai repede: portul simte pierderea semnalului imediat.",
       "tags": [
         "rstp"
@@ -817,6 +1084,10 @@
     {
       "id": "encor-layer2-f-0068",
       "text": "LACP declară vecinul mort după trei PDU-uri ratate: 90 s cu rata slow, 3 s cu rata fast.",
+      "hide": [
+        "90 s",
+        "3 s"
+      ],
       "detail": "Cât timp vecinul nu e declarat mort, hash-ul poate trimite fluxuri pe un membru care nu mai duce nimic.",
       "tags": [
         "etherchannel"
@@ -843,6 +1114,9 @@
     {
       "id": "encor-layer2-f-0069",
       "text": "Fără STP, un broadcast se rotește la nesfârșit într-un triunghi de switch-uri: cadrele nu au TTL.",
+      "hide": [
+        "TTL"
+      ],
       "detail": "Fiecare switch inundă cadrul pe toate porturile, deci copiile se înmulțesc la fiecare tur.",
       "tags": [
         "stp"
@@ -867,6 +1141,9 @@
     {
       "id": "encor-layer2-f-0070",
       "text": "Cu BPDU guard și errdisable recovery, un port oprit revine singur după interval.",
+      "hide": [
+        "errdisable recovery"
+      ],
       "detail": "Dacă switch-ul pirat e tot acolo, primul BPDU oprește portul din nou. Recuperarea nu ascunde problema.",
       "tags": [
         "protectii"
@@ -895,6 +1172,11 @@
     {
       "id": "encor-layer2-f-0071",
       "text": "Un EtherChannel se negociază cu LACP sau PAgP, ori se forțează cu modul on, fără protocol.",
+      "hide": [
+        "LACP",
+        "PAgP",
+        "on"
+      ],
       "detail": "Cele două capete trebuie să folosească același mecanism: LACP nu vorbește cu PAgP.",
       "tags": [
         "etherchannel"

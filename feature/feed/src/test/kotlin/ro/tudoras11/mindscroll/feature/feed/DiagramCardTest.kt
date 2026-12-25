@@ -66,7 +66,7 @@ class DiagramCardTest {
     private fun show(vararg cards: FeedCardUi, intensity: MotionIntensity = MotionIntensity.OFF) = rule.setContent {
         FeedContent(
             state = FeedUiState(items = cards.toList(), loading = false),
-            onKnew = { knew += it }, onNew = {}, onFlag = { _, _ -> }, onAnswered = { _, _, _ -> },
+            onKnew = { knew += it }, onNew = {}, onForgot = {}, onFlag = { _, _ -> }, onAnswered = { _, _, _ -> },
             onPageChanged = {}, onRefresh = {}, onOpenSelector = {}, intensity = intensity,
         )
     }
@@ -230,6 +230,22 @@ class DiagramCardTest {
         rule.waitForIdle()
         text("Faptul 1").assertIsDisplayed()
     }
+
+    /** Fontul mono e cel mai lat: pe un telefon obișnuit, ambele butoane rămân pe un rând. */
+    private fun assertButtonsOnOneLine(seen: Boolean, left: String, right: String) {
+        val mono = theme(Palette("#4FD1C5", "#F6AD55", "#0B1220", "#111A2E", "#E2E8F0", "#E2E8F0"), "mono", "terminal-packets")
+        show(card(0, null, theme = mono).copy(seen = seen))
+        fun height(t: String) = text(t).fetchSemanticsNode().size.height
+        val oneLine = height("Atinge pentru detalii")
+        assertTrue(height(left) < 2 * oneLine, "„$left” se rupe")
+        assertTrue(height(right) < 2 * oneLine, "„$right” se rupe")
+    }
+
+    @Config(qualifiers = "w360dp-h640dp-xhdpi")
+    @Test fun review_buttons_fit_on_one_line() = assertButtonsOnOneLine(seen = true, "mi-am amintit", "am uitat")
+
+    @Config(qualifiers = "w360dp-h640dp-xhdpi")
+    @Test fun first_view_buttons_fit_on_one_line() = assertButtonsOnOneLine(seen = false, "știam", "nou pentru mine")
 
     // ---- Imagini pentru ochi, în build/diagrams
 

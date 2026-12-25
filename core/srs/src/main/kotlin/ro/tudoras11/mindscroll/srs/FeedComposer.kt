@@ -15,6 +15,10 @@ data class Candidate(
     val hasDiagram: Boolean = false,
 )
 
+/** Faptele cu progres salvat. */
+fun List<Candidate>.seenFactIds(): Set<String> =
+    filter { it.kind == ItemKind.FACT && it.state != null }.map { it.itemId }.toSet()
+
 sealed interface FeedItem {
     data class Fact(val itemId: String, val topicId: String) : FeedItem
     data class Quiz(val itemId: String, val topicId: String) : FeedItem
@@ -49,7 +53,8 @@ class FeedSession {
 
 class FeedComposer(private val config: FeedConfig, private val random: Random) {
 
-    fun next(now: Instant, candidates: List<Candidate>, session: FeedSession): FeedItem {
+    /** Cu mai mult de [maxDue] iteme scadente, cele noi așteaptă (vezi [withoutNewIfBehind]). */
+    fun next(now: Instant, candidates: List<Candidate>, session: FeedSession, maxDue: Int = Int.MAX_VALUE): FeedItem {
         if (candidates.isEmpty()) return FeedItem.Empty
         var pool = candidates.filter { it.itemId !in session.shown || session.retryReady(it) }
         if (pool.isEmpty()) {
@@ -57,7 +62,7 @@ class FeedComposer(private val config: FeedConfig, private val random: Random) {
             session.shown.clear()
             pool = candidates
         }
-        var fresh = pool.filter { it.isNewOrDue(now) || session.retryReady(it) }
+        var fresh = withoutNewIfBehind(pool.filter { it.isNewOrDue(now) || session.retryReady(it) }, candidates, now, maxDue)
         if (fresh.isEmpty()) {
             if (!session.caughtUpShown) {
                 session.caughtUpShown = true
@@ -70,9 +75,11 @@ class FeedComposer(private val config: FeedConfig, private val random: Random) {
         val facts = picks.filter { it.kind == ItemKind.FACT }
         val wantQuiz = session.factsSinceQuiz >= session.target()
         return if ((wantQuiz && questions.isNotEmpty()) || facts.isEmpty()) {
-            pickQuestion(questions, now, session).let { FeedItem.Quiz(it.itemId, it.topicId) }
+            pickQuestion(questions, candidates, now, session).let { FeedItem.Quiz(it.itemId, it.topicId) }
         } else {
-            pickFact(withDiagramRhythm(facts, now, session), now).let { FeedItem.Fact(it.itemId, it.topicId) }
+            // Un fapt uitat revine înaintea ritmului schemelor.
+            val fact = facts.firstOrNull { session.retryReady(it) } ?: pickFact(withDiagramRhythm(facts, now, session), now)
+            fact.let { FeedItem.Fact(it.itemId, it.topicId) }
         }
     }
 
@@ -80,6 +87,7 @@ class FeedComposer(private val config: FeedConfig, private val random: Random) {
         when (item) {
             is FeedItem.Fact -> {
                 session.shownFacts += item.itemId
+                session.wrongAt.remove(item.itemId)
                 session.factsSinceQuiz++
                 if (hasDiagram) {
                     session.textSinceDiagram = 0
@@ -100,7 +108,7 @@ class FeedComposer(private val config: FeedConfig, private val random: Random) {
         }
     }
 
-    /** Pentru un quiz deja înregistrat (pre-încărcat), al cărui răspuns greșit vine mai târziu: revine după `wrongRetryGap` carduri de acum. */
+    /** Pentru un card deja înregistrat (pre-încărcat): întrebarea greșită sau faptul uitat revine după `wrongRetryGap` carduri de acum. */
     fun recordWrong(session: FeedSession, itemId: String) {
         session.wrongAt[itemId] = session.position
     }
@@ -128,7 +136,19 @@ class FeedComposer(private val config: FeedConfig, private val random: Random) {
     private fun FeedSession.retryReady(c: Candidate) =
         wrongAt[c.itemId]?.let { position - it - 1 >= config.wrongRetryGap } ?: false
 
-    private fun Candidate.isNewOrDue(now: Instant) = state == null || !state.dueAt.isAfter(now)
+    private fun Candidate.isDue(now: Instant) = state != null && !state.dueAt.isAfter(now)
+
+    private fun Candidate.isNewOrDue(now: Instant) = state == null || isDue(now)
+
+    /**
+     * Restanțele întâi, altfel s-ar aduna fără limită. Topicurile neîncepute trec, ca toate cele alese să apară în feed,
+     * iar când scadentele au fost deja arătate în sesiune, cardurile noi revin.
+     */
+    private fun withoutNewIfBehind(fresh: List<Candidate>, candidates: List<Candidate>, now: Instant, maxDue: Int): List<Candidate> {
+        if (fresh.none { it.isDue(now) } || candidates.count { it.isDue(now) } <= maxDue) return fresh
+        val started = candidates.filter { it.state != null }.map { it.topicId }.toSet()
+        return fresh.filter { it.state != null || it.topicId !in started }
+    }
 
     /** Cu 2+ topicuri disponibile, topicul ultimelor `maxSameTopicRun` carduri e exclus la alegerea asta. */
     private fun withoutRunTopic(items: List<Candidate>, session: FeedSession): List<Candidate> {
@@ -138,18 +158,24 @@ class FeedComposer(private val config: FeedConfig, private val random: Random) {
         return others.ifEmpty { items }
     }
 
-    private fun pickQuestion(qs: List<Candidate>, now: Instant, session: FeedSession): Candidate {
+    private fun pickQuestion(qs: List<Candidate>, candidates: List<Candidate>, now: Instant, session: FeedSession): Candidate {
         qs.firstOrNull { session.retryReady(it) }?.let { return it }
-        val due = qs.filter { it.state != null && !it.state.dueAt.isAfter(now) }.shuffled(random)
+        val due = qs.filter { it.isDue(now) }.shuffled(random)
         return due.firstOrNull { q -> q.linkedFactIds.any { it in session.shownFacts } }
             ?: due.firstOrNull()
-            ?: qs.filter { it.state == null }.randomOrNull(random)
+            ?: pickNewQuestion(qs.filter { it.state == null }, candidates, session)
             ?: qs.minBy { it.state!!.dueAt }
+    }
+
+    /** Întâi despre un fapt deja văzut: altfel întrebarea cere ceva ce n-ai citit încă. */
+    private fun pickNewQuestion(new: List<Candidate>, candidates: List<Candidate>, session: FeedSession): Candidate? {
+        val seen = candidates.seenFactIds() + session.shownFacts
+        return new.filter { q -> q.linkedFactIds.any { it in seen } }.ifEmpty { new }.randomOrNull(random)
     }
 
     // Aleator, nu primul din listă: listele vin sortate pe topic, iar „primul” dădea mereu același început de feed și topicurile de la coadă nu apăreau.
     private fun pickFact(facts: List<Candidate>, now: Instant): Candidate {
-        val due = facts.filter { it.state != null && !it.state.dueAt.isAfter(now) }
+        val due = facts.filter { it.isDue(now) }
         val new = facts.filter { it.state == null }
         return when {
             due.isNotEmpty() && new.isNotEmpty() ->

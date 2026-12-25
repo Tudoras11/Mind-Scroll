@@ -3,6 +3,10 @@
     {
       "id": "imperiul-otoman-f-0001",
       "text": "Dinastia otomană își trage numele de la Osman I, șeful unui mic beilic turc din nord-vestul Anatoliei, la granița cu Bizanțul. Anul 1299 e data tradițională a începutului, o convenție, nu un eveniment documentat.",
+      "hide": [
+        "Osman I",
+        "1299"
+      ],
       "detail": "Cronicile de mai târziu povestesc visul lui Osman: un copac crește din pieptul lui și acoperă lumea. Legenda a servit la legitimarea dinastiei.",
       "tags": [
         "origini"
@@ -13,6 +17,10 @@
     {
       "id": "imperiul-otoman-f-0002",
       "text": "După ce mongolii i-au învins pe seljucizii din Anatolia la Köse Dağ (1243), regiunea s-a fărâmițat în beilicuri turcești. Otomanii erau unul dintre cele mai mici, dar stăteau chiar la frontiera cu Bizanțul.",
+      "hide": [
+        "mongolii",
+        "Köse Dağ"
+      ],
       "detail": "Frontiera oferea prăzi, prestigiu de gazi (luptător la hotarul credinței) și luptători care veneau de bunăvoie.",
       "tags": [
         "origini"
@@ -23,6 +31,10 @@
     {
       "id": "imperiul-otoman-f-0003",
       "text": "Orhan, fiul lui Osman, a cucerit Bursa în 1326 și a făcut-o prima capitală. Au urmat Niceea (1331) și Nicomidia (1337).",
+      "hide": [
+        "Bursa",
+        "1326"
+      ],
       "detail": "Osman a fost înmormântat la Bursa, la fel ca primii sultani. Orașul era un nod al comerțului cu mătase.",
       "tags": [
         "origini"
@@ -33,6 +45,10 @@
     {
       "id": "imperiul-otoman-f-0004",
       "text": "În 1354, un cutremur a dărâmat zidurile cetății Gallipoli, iar otomanii au ocupat-o. A fost primul lor punct de sprijin durabil în Europa.",
+      "hide": [
+        "Gallipoli",
+        "cutremur"
+      ],
       "detail": "Cetatea a fost ocupată de Süleyman Pașa, fiul lui Orhan. Bizantinii au cerut-o înapoi, dar fără succes.",
       "tags": [
         "expansiune"
@@ -43,6 +59,10 @@
     {
       "id": "imperiul-otoman-f-0005",
       "text": "Adrianopolul (Edirne) a fost cucerit în anii 1360 (anul exact e discutat). A devenit capitala imperiului până după 1453.",
+      "hide": [
+        "Adrianopolul",
+        "capitala"
+      ],
       "detail": "La Edirne s-a construit mai târziu moscheea Selimiye. Orașul a rămas reședință favorită a sultanilor și după 1453.",
       "tags": [
         "expansiune"
@@ -53,6 +73,11 @@
     {
       "id": "imperiul-otoman-f-0006",
       "text": "La Kosovo, în 1389, otomanii au învins o coaliție condusă de prințul sârb Lazăr. Sultanul Murad I a fost ucis în timpul bătăliei: e singurul sultan otoman mort pe câmpul de luptă.",
+      "hide": [
+        "Lazăr",
+        "Murad I",
+        "1389"
+      ],
       "detail": "Tradiția sârbă spune că Murad a fost înjunghiat de cavalerul Miloš Obilić. Și prințul Lazăr a murit în bătălie.",
       "tags": [
         "expansiune"
@@ -63,6 +88,10 @@
     {
       "id": "imperiul-otoman-f-0007",
       "text": "Bayezid I, poreclit Yıldırım („Fulgerul”), a zdrobit la Nicopole, în 1396, o mare cruciadă condusă de Sigismund de Luxemburg, regele Ungariei.",
+      "hide": [
+        "Fulgerul",
+        "Nicopole"
+      ],
       "detail": "La Nicopole au luptat cavaleri francezi conduși de Ioan fără Frică și oastea lui Mircea cel Bătrân.",
       "tags": [
         "expansiune"
@@ -73,6 +102,10 @@
     {
       "id": "imperiul-otoman-f-0008",
       "text": "În 1402, la Ankara, Bayezid I a fost învins și capturat de Timur (Tamerlan). A murit în captivitate în 1403, iar statul otoman a fost cât pe ce să dispară.",
+      "hide": [
+        "Timur",
+        "Ankara"
+      ],
       "detail": "Povestea cuștii de fier în care l-ar fi purtat Timur e probabil o legendă. Timur s-a întors apoi spre est.",
       "tags": [
         "criza"
@@ -83,6 +116,10 @@
     {
       "id": "imperiul-otoman-f-0009",
       "text": "După Ankara a urmat un interregn de peste un deceniu (1402–1413): fiii lui Bayezid s-au războit între ei, până când Mehmed I a reunificat statul.",
+      "hide": [
+        "interregn",
+        "Mehmed I"
+      ],
       "detail": "Frații s-au aliat pe rând cu bizantinii și cu principii vecini. Mircea cel Bătrân l-a sprijinit o vreme pe Musa.",
       "tags": [
         "criza"
@@ -93,6 +130,11 @@
     {
       "id": "imperiul-otoman-f-0010",
       "text": "La Varna, în 1444, Murad II a învins o cruciadă condusă de Vladislav, rege al Poloniei și Ungariei, și de Iancu de Hunedoara. Regele a murit în luptă.",
+      "hide": [
+        "Varna",
+        "Vladislav",
+        "Iancu de Hunedoara"
+      ],
       "detail": "Cruciada încălca un armistițiu jurat cu puțin înainte. Regele e cunoscut ca Vladislav Varnencik, după locul morții.",
       "tags": [
         "expansiune"
@@ -103,6 +145,11 @@
     {
       "id": "imperiul-otoman-f-0011",
       "text": "Mehmed II a cucerit Constantinopolul pe 29 mai 1453, după un asediu de aproape două luni. Ultimul împărat bizantin, Constantin al XI-lea, a murit apărând orașul.",
+      "hide": [
+        "Mehmed II",
+        "Constantin al XI-lea",
+        "29 mai 1453"
+      ],
       "detail": "Mehmed avea doar 21 de ani. A primit apoi porecla Fatih, „Cuceritorul”.",
       "tags": [
         "1453"
@@ -113,6 +160,9 @@
     {
       "id": "imperiul-otoman-f-0012",
       "text": "Ca să ocolească lanțul care închidea Cornul de Aur, Mehmed II a tras corăbii pe uscat, peste dealul din spatele Galatei, pe un drum de bușteni unși.",
+      "hide": [
+        "corăbii pe uscat"
+      ],
       "detail": "Sursele vorbesc de circa 70 de corăbii trase în una sau două nopți. Manevra i-a demoralizat pe apărători.",
       "tags": [
         "1453"
@@ -123,6 +173,9 @@
     {
       "id": "imperiul-otoman-f-0013",
       "text": "Asediul a folosit tunuri uriașe. Cel mai faimos a fost turnat de Orban, un meșter venit din regatul Ungariei, care își oferise întâi serviciile bizantinilor.",
+      "hide": [
+        "Orban"
+      ],
       "detail": "Tunul putea arunca ghiulele de piatră de peste jumătate de tonă, dar trăgea doar de câteva ori pe zi.",
       "tags": [
         "1453"
@@ -133,6 +186,10 @@
     {
       "id": "imperiul-otoman-f-0014",
       "text": "După 1453, Constantinopolul, numit tot mai des Istanbul, a devenit capitala. Mehmed II l-a repopulat cu musulmani, creștini și evrei și s-a considerat moștenitorul Romei (Kayser-i Rum).",
+      "hide": [
+        "Istanbul",
+        "Romei"
+      ],
       "detail": "Mehmed l-a numit patriarh pe Ghenadie Scholarios în 1454. A construit palatul Topkapı și moscheea Fatih.",
       "tags": [
         "1453"
@@ -143,6 +200,10 @@
     {
       "id": "imperiul-otoman-f-0015",
       "text": "Prin devșirme, statul lua periodic băieți din familii creștine, mai ales din Balcani. Erau convertiți, educați și deveneau ieniceri sau, cei mai dotați, administratori și chiar mari viziri.",
+      "hide": [
+        "devșirme",
+        "ieniceri"
+      ],
       "detail": "Pentru familii era o pierdere grea; pentru unii băieți, o cale spre vârful statului, inaccesibilă altfel.",
       "tags": [
         "institutii"
@@ -153,6 +214,10 @@
     {
       "id": "imperiul-otoman-f-0016",
       "text": "Ienicerii (yeni çeri, „oaste nouă”) erau infanteria permanentă a sultanului, plătită în bani: una dintre primele armate permanente din Europa. Corpul a apărut în secolul al XIV-lea, sub Murad I.",
+      "hide": [
+        "oaste nouă",
+        "infanteria permanentă"
+      ],
       "detail": "Mulți ieniceri erau recrutați prin devșirme, strângerea băieților creștini din Balcani. Mehterul, fanfara lor, e strămoșul muzicii militare europene.",
       "tags": [
         "institutii"
@@ -163,6 +228,11 @@
     {
       "id": "imperiul-otoman-f-0017",
       "text": "Prin sistemul timar, un cavaler (sipahi) primea dreptul de a strânge veniturile unor sate în schimbul serviciului militar. Pământul rămânea al statului și nu se moștenea automat.",
+      "hide": [
+        "timar",
+        "sipahi",
+        "statului"
+      ],
       "detail": "Sistemul semăna cu feudalitatea, dar statul putea retrage timarul. Sipahii erau cavaleria provincială.",
       "tags": [
         "institutii"
@@ -173,6 +243,11 @@
     {
       "id": "imperiul-otoman-f-0018",
       "text": "Statul era condus din Divan, consiliul imperial, prezidat de marele vizir. Bab-ı Âli, „Sublima Poartă”, a ajuns să desemneze guvernul otoman însuși.",
+      "hide": [
+        "Divan",
+        "marele vizir",
+        "Sublima Poartă"
+      ],
       "detail": "Numele vine de la poarta care ducea spre biroul marelui vizir. Ambasadorii străini erau „acreditați la Sublima Poartă”.",
       "tags": [
         "institutii"
@@ -183,6 +258,10 @@
     {
       "id": "imperiul-otoman-f-0019",
       "text": "Comunitățile nemusulmane (ortodocși, armeni, evrei) își conduceau singure cultul, școlile și dreptul familiei, prin liderii lor religioși, și plăteau un impozit special. „Sistemul millet” e în mare parte un termen al secolului al XIX-lea.",
+      "hide": [
+        "un impozit special",
+        "Sistemul millet"
+      ],
       "detail": "Impozitul se numea cizye. În schimb, nemusulmanii nu făceau serviciul militar.",
       "tags": [
         "institutii"
@@ -193,6 +272,10 @@
     {
       "id": "imperiul-otoman-f-0020",
       "text": "Codul de legi (kanunname) atribuit lui Mehmed II îi îngăduia sultanului nou să-și ucidă frații „pentru ordinea lumii”. Fratricidul evita războaiele civile, cu un preț crud: Mehmed III și-a ucis 19 frați în 1595.",
+      "hide": [
+        "să-și ucidă frații",
+        "19"
+      ],
       "detail": "Mehmed al III-lea a fost ultimul sultan care a aplicat legea la această scară. Sicriele fraților au ieșit din palat odată cu al tatălui.",
       "tags": [
         "succesiune"
@@ -203,6 +286,10 @@
     {
       "id": "imperiul-otoman-f-0021",
       "text": "În secolul al XVII-lea, fratricidul a fost înlocuit de kafes („cușca”): prinții trăiau izolați în palat, iar tronul trecea la cel mai vârstnic membru al dinastiei. Mulți sultani urcau pe tron fără nicio experiență.",
+      "hide": [
+        "kafes",
+        "cel mai vârstnic"
+      ],
       "detail": "Ahmed I a fost primul care nu și-a ucis fratele, Mustafa. Unii sultani au ieșit din „cușcă” după decenii de izolare.",
       "tags": [
         "succesiune"
@@ -213,6 +300,11 @@
     {
       "id": "imperiul-otoman-f-0022",
       "text": "Selim I („Yavuz”, cel Neîndurător) i-a învins pe safavizii persani la Chaldiran (1514) și pe mameluci în 1516–1517. A cucerit Siria și Egiptul și controlul asupra Meccăi și Medinei.",
+      "hide": [
+        "safavizii",
+        "mameluci",
+        "Egiptul"
+      ],
       "detail": "La Chaldiran au contat tunurile și archebuzele ienicerilor. Mamelucii au fost zdrobiți la Marj Dabiq și la Ridaniya.",
       "tags": [
         "apogeu"
@@ -223,6 +315,9 @@
     {
       "id": "imperiul-otoman-f-0023",
       "text": "Povestea că ultimul calif abbasid din Cairo i-ar fi cedat titlul lui Selim I în 1517 apare abia în secolul al XVIII-lea. Sultanii au folosit apăsat titlul de calif mai ales în perioada târzie.",
+      "hide": [
+        "calif"
+      ],
       "detail": "Califul abbasid al-Mutawakkil al III-lea a fost dus la Istanbul. Abdülhamid al II-lea a pus mare accent pe titlul de calif.",
       "tags": [
         "apogeu"
@@ -233,6 +328,11 @@
     {
       "id": "imperiul-otoman-f-0024",
       "text": "Suleiman I a domnit 46 de ani (1520–1566), cea mai lungă domnie otomană. Europenii i-au spus „Magnificul”, iar turcii, Kanuni, „Legiuitorul”, pentru legile pe care le-a sistematizat.",
+      "hide": [
+        "46",
+        "Kanuni",
+        "Magnificul"
+      ],
       "detail": "Suleiman a murit în 1566 în timpul asediului cetății Szigetvár. Moartea lui a fost ținută secretă câteva săptămâni.",
       "tags": [
         "apogeu"
@@ -243,6 +343,11 @@
     {
       "id": "imperiul-otoman-f-0025",
       "text": "La Mohács, în 1526, armata lui Suleiman a distrus armata Ungariei. Regele Ludovic al II-lea a murit în retragere. Regatul s-a rupt, iar Buda a fost anexată în 1541.",
+      "hide": [
+        "Mohács",
+        "1526",
+        "Buda"
+      ],
       "detail": "Ludovic s-a înecat într-un pârâu, fugind de pe câmpul de luptă. Bătălia a durat doar câteva ore.",
       "tags": [
         "apogeu"
@@ -253,6 +358,9 @@
     {
       "id": "imperiul-otoman-f-0026",
       "text": "Primul asediu al Vienei, în 1529, a eșuat: ploile, frigul și drumul lung de aprovizionare l-au obligat pe Suleiman să se retragă. Viena a rămas limita expansiunii în Europa centrală.",
+      "hide": [
+        "1529"
+      ],
       "detail": "Apărarea a fost condusă de contele Niklas Salm, care a murit din rănile primite. Asediul a durat doar câteva săptămâni.",
       "tags": [
         "apogeu"
@@ -263,6 +371,11 @@
     {
       "id": "imperiul-otoman-f-0027",
       "text": "Sub amiralul Hayreddin Barbarossa, flota otomană a câștigat la Preveza (1538) și a dominat Mediterana. Înfrângerea de la Lepanto (1571) a fost grea, dar flota a fost refăcută în mai puțin de un an.",
+      "hide": [
+        "Hayreddin Barbarossa",
+        "Preveza",
+        "Lepanto"
+      ],
       "detail": "La Lepanto a luptat și Cervantes, care și-a pierdut folosința mâinii stângi. Flota otomană a fost refăcută în câteva luni.",
       "tags": [
         "apogeu"
@@ -273,6 +386,10 @@
     {
       "id": "imperiul-otoman-f-0028",
       "text": "Mimar Sinan, arhitectul-șef al lui Suleiman și al urmașilor lui, a ridicat sute de clădiri. Cele mai cunoscute: moscheea Süleymaniye din Istanbul și Selimiye din Edirne, pe care el o socotea capodopera sa.",
+      "hide": [
+        "Mimar Sinan",
+        "Selimiye"
+      ],
       "detail": "Sinan provenea dintr-o familie creștină din Anatolia centrală și a fost recrutat prin devșirme. A lucrat până aproape de 90 de ani.",
       "tags": [
         "cultura"
@@ -283,6 +400,10 @@
     {
       "id": "imperiul-otoman-f-0029",
       "text": "Hürrem (Roxelana), o concubină de origine ruteană, a devenit soția legală a lui Suleiman, o ruptură de tradiție, și a avut o influență politică mare.",
+      "hide": [
+        "Hürrem",
+        "soția legală"
+      ],
       "detail": "Hürrem a mutat haremul în palatul Topkapı. Rolul ei în execuția prințului Mustafa (1553) rămâne disputat.",
       "tags": [
         "succesiune"
@@ -293,6 +414,9 @@
     {
       "id": "imperiul-otoman-f-0030",
       "text": "„Sultanatul femeilor” (aproximativ sfârșitul secolului al XVI-lea – mijlocul celui de-al XVII-lea) a fost epoca de influență a mamelor de sultani (valide sultan), ca Kösem. Istoricii de azi îl văd mai puțin ca decădere și mai mult ca o nouă formă de guvernare.",
+      "hide": [
+        "mamelor de sultani"
+      ],
       "detail": "Kösem a fost mama a doi sultani și a condus de facto zeci de ani. A fost ucisă în 1651, într-un conflict cu noua valide.",
       "tags": [
         "succesiune"
@@ -303,6 +427,10 @@
     {
       "id": "imperiul-otoman-f-0031",
       "text": "Țara Românească și Moldova n-au devenit provincii otomane. Au rămas state autonome, cu domni creștini, care plăteau tribut și recunoșteau suzeranitatea Porții. Dobrogea, în schimb, a fost administrată direct.",
+      "hide": [
+        "tribut",
+        "Dobrogea"
+      ],
       "detail": "Brăila, Giurgiu și Turnu au fost raiale, cetăți sub administrare otomană directă. Restul țărilor și-au păstrat instituțiile.",
       "tags": [
         "romani"
@@ -313,6 +441,10 @@
     {
       "id": "imperiul-otoman-f-0032",
       "text": "Ștefan cel Mare a învins la Vaslui, în ianuarie 1475, o armată otomană mult mai mare, condusă de Hadâm Suleiman Pașa. A fost una dintre cele mai grele înfrângeri otomane ale secolului.",
+      "hide": [
+        "Ștefan cel Mare",
+        "Vaslui"
+      ],
       "detail": "Bătălia s-a dat la Podul Înalt, în ceață. Papa Sixtus al IV-lea l-a numit pe Ștefan „atletul lui Hristos”.",
       "tags": [
         "romani"
@@ -323,6 +455,10 @@
     {
       "id": "imperiul-otoman-f-0033",
       "text": "Mihai Viteazul a înfruntat la Călugăreni, în august 1595, armata marelui vizir Sinan Pașa, într-o bătălie rămasă emblematică pentru rezistența Țării Românești.",
+      "hide": [
+        "Călugăreni",
+        "Sinan Pașa"
+      ],
       "detail": "Câteva luni mai târziu, cu ajutor transilvănean, Mihai i-a alungat pe otomani la Giurgiu. Sinan Pașa s-a retras peste Dunăre.",
       "tags": [
         "romani"
@@ -333,6 +469,11 @@
     {
       "id": "imperiul-otoman-f-0034",
       "text": "După 1711 în Moldova și 1716 în Țara Românească, Poarta a numit domni greci din cartierul Fanar al Istanbulului. Regimul fanariot a durat până în 1821.",
+      "hide": [
+        "Fanar",
+        "fanariot",
+        "1821"
+      ],
       "detail": "Primul domn fanariot a fost Nicolae Mavrocordat. Domniile se cumpărau și se schimbau des, ceea ce apăsa fiscal țările.",
       "tags": [
         "romani"
@@ -343,6 +484,10 @@
     {
       "id": "imperiul-otoman-f-0035",
       "text": "Al doilea asediu al Vienei (1683), condus de marele vizir Kara Mustafa Pașa, a fost spart de armata de eliberare a regelui polonez Jan III Sobieski. Kara Mustafa a fost executat pentru eșec.",
+      "hide": [
+        "1683",
+        "Jan III Sobieski"
+      ],
       "detail": "Bătălia decisivă s-a dat pe dealul Kahlenberg, pe 12 septembrie 1683. Kara Mustafa a fost sugrumat la Belgrad.",
       "tags": [
         "declin"
@@ -353,6 +498,10 @@
     {
       "id": "imperiul-otoman-f-0036",
       "text": "Pacea de la Karlowitz (1699) a adus prima mare pierdere teritorială: Ungaria și Transilvania au trecut la Habsburgi. Din acel moment, imperiul a fost în defensivă în Europa.",
+      "hide": [
+        "Karlowitz",
+        "Transilvania"
+      ],
       "detail": "Banatul a rămas otoman încă două decenii, până în 1718. Tratatul a fost negociat cu mediere engleză și olandeză.",
       "tags": [
         "declin"
@@ -363,6 +512,10 @@
     {
       "id": "imperiul-otoman-f-0037",
       "text": "İbrahim Müteferrika a deschis în 1727, cu aprobare oficială, prima tipografie care tipărea cărți în turcă cu litere arabe. Evreii, armenii și grecii din imperiu tipăreau deja de peste două secole.",
+      "hide": [
+        "İbrahim Müteferrika",
+        "tipografie"
+      ],
       "detail": "Müteferrika era un convertit de origine maghiară din Transilvania. A tipărit doar câteva zeci de titluri, mai ales dicționare, istorie și geografie.",
       "tags": [
         "reforme"
@@ -373,6 +526,10 @@
     {
       "id": "imperiul-otoman-f-0038",
       "text": "Pacea de la Küçük Kaynarca (1774), după un război pierdut cu Rusia, a făcut Crimeea „independentă”. Rusia a anexat-o în 1783 și a primit drepturi pe care le-a invocat apoi ca protectoare a ortodocșilor.",
+      "hide": [
+        "Küçük Kaynarca",
+        "Crimeea"
+      ],
       "detail": "Localitatea Küçük Kaynarca e azi în Bulgaria. Tratatul a dat Rusiei și acces liber la Marea Neagră.",
       "tags": [
         "declin"
@@ -383,6 +540,10 @@
     {
       "id": "imperiul-otoman-f-0039",
       "text": "În 1826, Mahmud II a desființat cu forța corpul ienicerilor, devenit un obstacol în calea oricărei reforme. Evenimentul a fost numit oficial „Întâmplarea fericită”.",
+      "hide": [
+        "Mahmud II",
+        "ienicerilor"
+      ],
       "detail": "Ienicerii s-au revoltat, iar Mahmud a pus tunurile pe cazărmile lor. Mii dintre ei au fost uciși.",
       "tags": [
         "reforme"
@@ -393,6 +554,10 @@
     {
       "id": "imperiul-otoman-f-0040",
       "text": "Edictul de la Gülhane (1839) a deschis Tanzimatul („reorganizarea”): siguranța vieții și a bunurilor, impozite reglementate și, treptat, egalitatea supușilor indiferent de religie.",
+      "hide": [
+        "Tanzimatul",
+        "egalitatea"
+      ],
       "detail": "Edictul a fost citit de marele vizir reformator Mustafa Reșid Pașa. În 1856, un al doilea edict a confirmat egalitatea religiilor.",
       "tags": [
         "reforme"
@@ -403,6 +568,11 @@
     {
       "id": "imperiul-otoman-f-0041",
       "text": "Prima constituție otomană a fost promulgată în 1876, cu un parlament ales. Abdülhamid II a suspendat parlamentul în 1878; Revoluția Junilor Turci a repus constituția în vigoare în 1908.",
+      "hide": [
+        "1876",
+        "Abdülhamid II",
+        "Junilor Turci"
+      ],
       "detail": "Autorul principal al constituției a fost Midhat Pașa. Abdülhamid l-a exilat curând după aceea.",
       "tags": [
         "reforme"
@@ -413,6 +583,10 @@
     {
       "id": "imperiul-otoman-f-0042",
       "text": "Expresia „omul bolnav al Europei” e atribuită țarului Nicolae I, în 1853. „Chestiunea orientală” era întrebarea marilor puteri: ce se întâmplă cu teritoriile unui imperiu care slăbește?",
+      "hide": [
+        "omul bolnav al Europei",
+        "Nicolae I"
+      ],
       "detail": "Țarul i-a spus-o ambasadorului britanic Hamilton Seymour. Puțin după aceea a izbucnit Războiul Crimeii.",
       "tags": [
         "declin"
@@ -423,6 +597,10 @@
     {
       "id": "imperiul-otoman-f-0043",
       "text": "România și-a proclamat independența în mai 1877, în timpul războiului ruso-turc. Congresul de la Berlin (1878) a recunoscut-o, alături de independența Serbiei și a Muntenegrului.",
+      "hide": [
+        "mai 1877",
+        "Berlin"
+      ],
       "detail": "Independența a fost proclamată pe 9 mai 1877 de Mihail Kogălniceanu în Parlament. România a primit Dobrogea, dar a pierdut sudul Basarabiei în favoarea Rusiei.",
       "tags": [
         "romani"
@@ -433,6 +611,10 @@
     {
       "id": "imperiul-otoman-f-0044",
       "text": "În 1915, armenii din Anatolia au fost deportați și masacrați; estimările merg de la câteva sute de mii la peste un milion de morți. Majoritatea istoricilor și multe state numesc evenimentele genocid; Turcia respinge termenul.",
+      "hide": [
+        "armenii",
+        "1915"
+      ],
       "detail": "Deportările au început cu arestarea intelectualilor armeni din Istanbul, pe 24 aprilie 1915, zi comemorată astăzi.",
       "tags": [
         "sfarsit"
@@ -443,6 +625,10 @@
     {
       "id": "imperiul-otoman-f-0045",
       "text": "Campania aliată de la Gallipoli (1915–1916) a eșuat. Unul dintre comandanții otomani care s-au remarcat acolo a fost Mustafa Kemal, viitorul Atatürk.",
+      "hide": [
+        "Gallipoli",
+        "Mustafa Kemal"
+      ],
       "detail": "Pentru australieni și neozeelandezi, campania e momentul fondator al identității naționale; 25 aprilie e Ziua ANZAC.",
       "tags": [
         "sfarsit"
@@ -453,6 +639,11 @@
     {
       "id": "imperiul-otoman-f-0046",
       "text": "Sultanatul a fost abolit la 1 noiembrie 1922, iar ultimul sultan, Mehmed VI, a plecat în exil. Republica Turcia a fost proclamată la 29 octombrie 1923, iar califatul a fost desființat în martie 1924.",
+      "hide": [
+        "1922",
+        "1923",
+        "califatul"
+      ],
       "detail": "Mehmed al VI-lea a plecat pe o navă britanică. Ultimul calif, Abdülmecid al II-lea, a murit în exil la Paris în 1944.",
       "tags": [
         "sfarsit"
@@ -463,6 +654,11 @@
     {
       "id": "imperiul-otoman-f-0047",
       "text": "Dinastia a dat 36 de sultani în peste șase secole. Capitalele au fost, pe rând, Bursa, Edirne și Istanbul; republica și-a mutat capitala la Ankara.",
+      "hide": [
+        "36",
+        "Edirne",
+        "Ankara"
+      ],
       "detail": "La Istanbul, reședința a fost palatul Topkapı, apoi, din anii 1850, palatul Dolmabahçe, de pe malul Bosforului.",
       "tags": [
         "sfarsit"
@@ -473,6 +669,9 @@
     {
       "id": "imperiul-otoman-f-0048",
       "text": "Imperiul s-a retras din Balcani treptat: în mai puțin de un secol, state noi i-au luat locul.",
+      "hide": [
+        "Balcani"
+      ],
       "detail": "Anii sunt ai recunoașterii internaționale sau ai proclamării. După războaiele balcanice din 1912–1913, în Europa i-a rămas doar o fâșie de lângă Istanbul.",
       "tags": [
         "declin"
@@ -505,6 +704,9 @@
     {
       "id": "imperiul-otoman-f-0049",
       "text": "Cea mai lungă domnie otomană e a lui Suleiman I. Pe locul doi vine Mehmed IV, urcat pe tron la șase ani.",
+      "hide": [
+        "Mehmed IV"
+      ],
       "detail": "Mehmed IV (1648–1687) a fost înlăturat după înfrângerile care au urmat asediului Vienei, iar Abdülhamid II (1876–1909), după Revoluția Junilor Turci.",
       "tags": [
         "succesiune"
@@ -536,6 +738,9 @@
     {
       "id": "imperiul-otoman-f-0050",
       "text": "Un băiat luat prin devșirme putea ajunge al doilea om al imperiului, dar nu-și alegea singur drumul.",
+      "hide": [
+        "devșirme"
+      ],
       "detail": "Sokollu Mehmed Pașa, născut într-o familie sârbă din Bosnia, a fost mare vizir sub trei sultani, între 1565 și 1579.",
       "tags": [
         "institutii"
@@ -561,6 +766,11 @@
     {
       "id": "imperiul-otoman-f-0051",
       "text": "În Divan, fiecare avea domeniul lui: vizirii politica, cadiaskerii dreptul, defterdarul banii, nișangiul actele.",
+      "hide": [
+        "politica",
+        "dreptul",
+        "banii"
+      ],
       "detail": "Nișangiul punea pe documente tughra, semnătura caligrafică a sultanului. Orice supus putea aduce în Divan o plângere.",
       "tags": [
         "institutii"
@@ -589,6 +799,10 @@
     {
       "id": "imperiul-otoman-f-0052",
       "text": "Societatea otomană se împărțea în cei care slujeau statul și nu plăteau impozite și cei care le plăteau.",
+      "hide": [
+        "slujeau statul",
+        "impozite"
+      ],
       "detail": "Primii se numeau askerî (armată, funcționari, învățați), ceilalți reaya (țărani, negustori, meșteșugari), indiferent de religie.",
       "tags": [
         "institutii"
@@ -614,6 +828,11 @@
     {
       "id": "imperiul-otoman-f-0053",
       "text": "Cucerirea hrănea armata: pământul nou devenea timar, timarul întreținea cavaleri, iar cavalerii cucereau mai departe.",
+      "hide": [
+        "cavaleri",
+        "cavalerii",
+        "pământul nou"
+      ],
       "detail": "Când granițele s-au oprit, în secolul al XVII-lea, roata s-a blocat. Statul a trecut la soldați plătiți și la strângerea taxelor prin arendă.",
       "tags": [
         "expansiune"
@@ -639,6 +858,9 @@
     {
       "id": "imperiul-otoman-f-0054",
       "text": "Murad V a domnit doar 93 de zile, în 1876. A fost înlăturat pentru boală psihică, iar în locul lui a venit Abdülhamid II.",
+      "hide": [
+        "93"
+      ],
       "detail": "A fost cea mai scurtă domnie otomană. A trăit apoi închis în palatul Çırağan, până la moarte, în 1904.",
       "tags": [
         "succesiune"
@@ -654,6 +876,10 @@
     {
       "id": "imperiul-otoman-f-0055",
       "text": "Cafeaua a ajuns la Istanbul din lumea arabă, iar primele cafenele s-au deschis pe la 1554. De acolo, obiceiul a trecut în Europa.",
+      "hide": [
+        "Cafeaua",
+        "1554"
+      ],
       "detail": "Cronicarul Peçevi spune că le-au deschis doi negustori, din Alep și din Damasc. Autoritățile le-au închis de mai multe ori: acolo se discuta politică.",
       "tags": [
         "cultura"

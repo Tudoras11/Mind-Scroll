@@ -86,7 +86,10 @@ class StudyRepository @Inject constructor(
     }
 
     suspend fun fact(id: String): Fact = content.fact(id)!!.let {
-        Fact(it.id, it.text, it.detail, source = it.source, quote = it.quote, diagram = it.diagramJson?.let(json::parseToJsonElement))
+        Fact(
+            it.id, it.text, it.detail, source = it.source, quote = it.quote, diagram = it.diagramJson?.let(json::parseToJsonElement),
+            hide = it.hideJson?.let { hide -> json.decodeFromString<List<String>>(hide) }.orEmpty(),
+        )
     }
 
     suspend fun question(id: String): Question = content.question(id)!!.toQuestion()!!

@@ -13,6 +13,7 @@ import ro.tudoras11.mindscroll.model.PARTICLE_KEYS
 import ro.tudoras11.mindscroll.model.ParseResult
 import ro.tudoras11.mindscroll.model.Question
 import ro.tudoras11.mindscroll.model.diagramProblems
+import ro.tudoras11.mindscroll.model.hideErrors
 import java.io.File
 
 data class ValidationError(val file: String, val message: String)
@@ -86,6 +87,7 @@ class ContentValidator {
         for (f in facts) {
             checkId("facts.json", f.id, 'f')
             if (f.text.length > 280) err("facts.json", "${f.id}: textul are ${f.text.length} caractere (max 280)")
+            hideErrors(f.text, f.hide).forEach { err("facts.json", "${f.id}: hide: $it") }
             f.diagram?.let { d ->
                 diagramProblems(d).forEach { err("facts.json", "${f.id}: $it") }
                 if (f.text.length > MAX_DIAGRAM_FACT_TEXT) {

@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
@@ -51,6 +52,8 @@ data class FeedCardUi(
     val topic: TopicUi? = null,
     val fact: Fact? = null,
     val question: Question? = null,
+    /** Fapt cu progres salvat când a intrat în feed: cardul îl verifică, nu îl prezintă. */
+    val seen: Boolean = false,
 )
 
 data class DailyProgress(val done: Int = 0, val goal: Int = 20, val streak: Int = 0)
@@ -131,6 +134,12 @@ class FeedViewModel @Inject constructor(
 
     fun onNew(itemId: String) = grade(itemId, Grade.NEW_FACT, null)
 
+    /** La revedere: faptul uitat revine și în sesiunea asta, ca o întrebare greșită. */
+    fun onForgot(itemId: String) {
+        viewModelScope.launch { mutex.withLock { composer.recordWrong(session, itemId) } }
+        grade(itemId, Grade.FORGOT_FACT, null)
+    }
+
     fun onAnswered(itemId: String, correct: Boolean, latencyMs: Long) {
         _state.update { it.copy(combo = if (correct) it.combo + 1 else 0) }
         if (!correct) viewModelScope.launch { mutex.withLock { composer.recordWrong(session, itemId) } }
@@ -178,8 +187,10 @@ class FeedViewModel @Inject constructor(
     private suspend fun fill() {
         var items = _state.value.items
         if (items.singleOrNull()?.item == FeedItem.Empty && candidates.isNotEmpty()) items = emptyList()
+        // Obiectivul zilnic e și pragul de restanțe peste care nu mai vin carduri noi.
+        val goal = statsPrefs.dailyGoal.first()
         while (items.size < page + 1 + AHEAD) {
-            val item = composer.next(clock.instant(), candidates, session)
+            val item = composer.next(clock.instant(), candidates, session, maxDue = goal)
             if (item == FeedItem.Empty) {
                 if (items.isEmpty()) items = listOf(FeedCardUi(nextKey++, item))
                 break
@@ -194,7 +205,10 @@ class FeedViewModel @Inject constructor(
     /** `null` dacă itemul a dispărut între timp (conținut reimportat). */
     private suspend fun card(item: FeedItem): FeedCardUi? = when (item) {
         is FeedItem.Fact -> runCatching { study.fact(item.itemId) }.getOrNull()
-            ?.let { FeedCardUi(nextKey++, item, topics[item.topicId], fact = it) }
+            ?.let { fact ->
+                val seen = candidates.any { it.itemId == item.itemId && it.state != null }
+                FeedCardUi(nextKey++, item, topics[item.topicId], fact = fact, seen = seen)
+            }
         is FeedItem.Quiz -> runCatching { study.question(item.itemId) }.getOrNull()
             ?.let { FeedCardUi(nextKey++, item, topics[item.topicId], question = it) }
         else -> FeedCardUi(nextKey++, item)

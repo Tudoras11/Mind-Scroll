@@ -30,6 +30,7 @@ import ro.tudoras11.mindscroll.data.StatsPrefs
 import ro.tudoras11.mindscroll.data.StudyRepository
 import ro.tudoras11.mindscroll.data.TopicImporter
 import ro.tudoras11.mindscroll.data.db.MindScrollDatabase
+import ro.tudoras11.mindscroll.data.db.SrsStateEntity
 import ro.tudoras11.mindscroll.model.BackgroundSpec
 import ro.tudoras11.mindscroll.model.Fact
 import ro.tudoras11.mindscroll.model.Palette
@@ -120,6 +121,40 @@ class FeedViewModelTest {
         vm.onNew(id)
         val state = runBlocking { withTimeout(10_000) { db.srsDao().observeAll().first { it.isNotEmpty() } } }.single()
         assertEquals(1.0, state.intervalDays)
+    }
+
+    @Test fun onForgot_grades_FORGOT_FACT_and_brings_the_fact_back_in_the_session() {
+        val id = vm.state.await { it.items.isNotEmpty() }.facts().first().itemId
+        vm.onForgot(id)
+        val log = runBlocking { withTimeout(10_000) { db.reviewLogDao().between(now, now.plusSeconds(1)).first { it.isNotEmpty() } } }
+        assertEquals(listOf(Grade.FORGOT_FACT), log.map { it.grade })
+        vm.onPageChanged(16)
+        assertEquals(2, vm.state.await { it.items.size >= 20 }.facts().count { it.itemId == id })
+    }
+
+    /** Topicul c, cu primele [due] fapte văzute și scadente. */
+    private fun selectWithDue(due: Int): FeedUiState {
+        val before = vm.state.await { it.items.isNotEmpty() }
+        runBlocking {
+            repeat(due) { db.srsDao().upsert(SrsStateEntity("c-f-$it", 1.0, 2.5, now.minusSeconds(60L + it), 1, 0, now.minusSeconds(90_000))) }
+            selection.update { Selection(all = false, topics = setOf("c")) }
+        }
+        return vm.state.await { it.generation > before.generation && it.items.isNotEmpty() }
+    }
+
+    @Test fun only_facts_with_progress_are_marked_as_seen() {
+        selectWithDue(3)
+        vm.onPageChanged(6)
+        val cards = vm.state.await { it.items.size >= 10 }.items.filter { it.fact != null }
+        assertEquals(setOf("c-f-0", "c-f-1", "c-f-2"), cards.filter { it.seen }.map { it.fact!!.id }.toSet())
+    }
+
+    @Test fun new_facts_wait_while_due_exceed_the_daily_goal() {
+        runBlocking { stats.setDailyGoal(2) }
+        selectWithDue(8)
+        vm.onPageChanged(4)
+        val firstEight = vm.state.await { it.items.size >= 8 }.facts().take(8).map { it.itemId }
+        assertEquals(List(8) { "c-f-$it" }.toSet(), firstEight.toSet())
     }
 
     /** Bug raportat: cu toate topicurile selectate, feed-ul arăta doar două. */

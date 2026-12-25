@@ -12,7 +12,8 @@ data class SrsState(
     val lastReviewedAt: Instant?,
 )
 
-enum class Grade { WRONG, CORRECT, KNEW_FACT, NEW_FACT }
+/** La fapte: `KNEW_FACT` = „știam” la prima vedere, „mi-am amintit” la revedere; `NEW_FACT` și `FORGOT_FACT` = „nou pentru mine”, „am uitat”. */
+enum class Grade { WRONG, CORRECT, KNEW_FACT, NEW_FACT, FORGOT_FACT }
 
 interface Scheduler {
     fun initial(itemId: String, now: Instant): SrsState

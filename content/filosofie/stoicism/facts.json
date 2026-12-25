@@ -3,6 +3,10 @@
     {
       "id": "stoicism-f-0001",
       "text": "Stoicismul e o școală filosofică întemeiată la Atena pe la 300 î.Hr. de Zenon din Citium. A durat aproape cinci secole și a ajuns, în Imperiul Roman, filosofia cea mai răspândită printre oamenii educați.",
+      "hide": [
+        "Zenon din Citium",
+        "300 î.Hr."
+      ],
       "detail": "Citium era un oraș pe coasta Ciprului. Zenon era probabil de origine feniciană, iar adversarii îi spuneau în batjocură „fenicianul”.",
       "tags": [
         "context"
@@ -13,6 +17,10 @@
     {
       "id": "stoicism-f-0002",
       "text": "Numele vine de la Stoa Poikile, „porticul pictat” din agora Atenei, unde Zenon preda în aer liber. Elevii lui s-au numit întâi „zenonieni”, apoi „stoici”, adică oamenii din portic.",
+      "hide": [
+        "Stoa Poikile",
+        "porticul pictat"
+      ],
       "detail": "Porticul avea picturi cu bătălia de la Maraton. Spre deosebire de Academie sau de Liceu, era un loc public, deschis oricui trecea.",
       "tags": [
         "context"
@@ -23,6 +31,10 @@
     {
       "id": "stoicism-f-0003",
       "text": "Diogenes Laertios povestește că Zenon, negustor, a naufragiat lângă Atena. Într-o librărie a citit despre Socrate și a întrebat unde găsește asemenea oameni; librarul i l-a arătat pe cinicul Crates, care trecea pe stradă.",
+      "hide": [
+        "a naufragiat",
+        "Crates"
+      ],
       "detail": "Zenon ar fi glumit mai târziu că a făcut o călătorie norocoasă tocmai când a naufragiat. Anecdota e târzie și probabil înfrumusețată.",
       "tags": [
         "zenon"
@@ -33,6 +45,10 @@
     {
       "id": "stoicism-f-0004",
       "text": "Stoicii se trag din Socrate prin cinici. De la aceștia au luat ideea că virtutea ajunge pentru fericire și că bunurile obișnuite nu contează, dar au renunțat la provocările lor față de convenții.",
+      "hide": [
+        "cinici",
+        "virtutea"
+      ],
       "detail": "Cinicii, ca Diogene din Sinope, trăiau demonstrativ în sărăcie. Stoicii au păstrat miezul lor etic și i-au adăugat o fizică și o logică.",
       "tags": [
         "context"
@@ -43,6 +59,9 @@
     {
       "id": "stoicism-f-0005",
       "text": "Despre fondatori avem doar fragmente. Aproape toate scrierile stoicilor greci s-au pierdut, iar ce știm vine din citate și rezumate la autori de mai târziu, ca Cicero, Plutarh, Sextus Empiricus sau Diogenes Laertios.",
+      "hide": [
+        "fragmente"
+      ],
       "detail": "De aceea stoicismul cunoscut azi e mai ales cel roman: de la Seneca, Epictet și Marcus Aurelius au rămas opere întregi.",
       "tags": [
         "surse"
@@ -53,6 +72,11 @@
     {
       "id": "stoicism-f-0006",
       "text": "Istoria școlii se împarte de obicei în trei: Stoa veche (Zenon, Cleanthes, Chrysippos), Stoa medie (Panaitios, Poseidonios) și Stoa romană (Seneca, Musonius Rufus, Epictet, Marcus Aurelius).",
+      "hide": [
+        "Zenon",
+        "Panaitios",
+        "Seneca"
+      ],
       "detail": "Împărțirea e a istoricilor moderni, nu a stoicilor. Ea arată cum s-a mutat centrul școlii de la Atena spre Rodos și Roma.",
       "tags": [
         "istorie"
@@ -63,6 +87,10 @@
     {
       "id": "stoicism-f-0007",
       "text": "Cleanthes, al doilea conducător al școlii, fusese pugilist și căra noaptea apă în grădini ca să-și plătească studiile. De la el s-a păstrat întreg „Imnul către Zeus”, o rugăciune către rațiunea care conduce lumea.",
+      "hide": [
+        "Cleanthes",
+        "Zeus"
+      ],
       "detail": "Colegii îi spuneau „măgarul”, pentru că învăța încet. El răspundea că doar el e în stare să ducă povara lui Zenon.",
       "tags": [
         "istorie"
@@ -73,6 +101,10 @@
     {
       "id": "stoicism-f-0008",
       "text": "Chrysippos, al treilea conducător, a dat doctrinei forma ei sistematică. Diogenes Laertios îi atribuie peste 700 de lucrări, iar în antichitate se spunea că fără Chrysippos n-ar fi existat Stoa.",
+      "hide": [
+        "Chrysippos",
+        "700"
+      ],
       "detail": "Din opera lui au rămas doar fragmente. O anecdotă spune că a murit de râs, după ce a văzut un măgar mâncând smochinele lui.",
       "tags": [
         "istorie"
@@ -83,6 +115,10 @@
     {
       "id": "stoicism-f-0009",
       "text": "În 155 î.Hr., Atena a trimis la Roma o ambasadă de trei filosofi, printre ei stoicul Diogene din Babilon. Prelegerile lor i-au fascinat pe tinerii romani, iar Cato cel Bătrân a cerut ca filosofii să fie trimiși repede acasă.",
+      "hide": [
+        "Diogene din Babilon",
+        "Cato cel Bătrân"
+      ],
       "detail": "Ceilalți doi erau academicianul Carneade și peripateticianul Critolaos. Carneade a vorbit o zi pentru dreptate și a doua zi împotriva ei.",
       "tags": [
         "istorie"
@@ -93,6 +129,10 @@
     {
       "id": "stoicism-f-0010",
       "text": "Panaitios din Rodos, prieten cu Scipio Aemilianus, a adaptat doctrina pentru romani: mai puțin despre înțeleptul perfect, mai mult despre omul care progresează. Cicero s-a sprijinit pe el în „Despre îndatoriri”.",
+      "hide": [
+        "Panaitios",
+        "Cicero"
+      ],
       "detail": "Elevul lui, Poseidonios, a predat la Rodos, unde au venit să-l asculte Cicero și Pompei. Era și geograf, astronom și istoric.",
       "tags": [
         "istorie"
@@ -103,6 +143,10 @@
     {
       "id": "stoicism-f-0011",
       "text": "Cato cel Tânăr a devenit eroul stoic al Romei. S-a opus lui Cezar până la capăt și, după înfrângerea de la Thapsus, s-a sinucis la Utica, în 46 î.Hr., ca să nu primească iertarea lui Cezar.",
+      "hide": [
+        "Cato cel Tânăr",
+        "Cezar"
+      ],
       "detail": "Seneca îl dă mereu ca exemplu. Dante l-a făcut păzitorul Purgatoriului, deși Cato era păgân și sinucigaș.",
       "tags": [
         "istorie"
@@ -113,6 +157,11 @@
     {
       "id": "stoicism-f-0012",
       "text": "Stoicii împărțeau filosofia în logică, fizică și etică. O comparau cu o livadă: logica e gardul, fizica e pământul cu pomii, etica e rodul.",
+      "hide": [
+        "gardul",
+        "pământul cu pomii",
+        "rodul"
+      ],
       "detail": "Comparațiile arată că părțile nu se pot despărți: etica lor se sprijină pe ce cred despre natură și despre cunoaștere.",
       "tags": [
         "sistem"
@@ -123,6 +172,9 @@
     {
       "id": "stoicism-f-0013",
       "text": "Pentru stoici, lumea e un singur organism viu, străbătut de logos, rațiunea divină. Zeul nu stă în afara lumii: e chiar rațiunea care o ordonează, numită și natură, destin sau providență.",
+      "hide": [
+        "logos"
+      ],
       "detail": "E un fel de panteism: Zeus, natura și logosul sunt nume pentru același principiu. De aici încrederea că tot ce se întâmplă are un sens.",
       "tags": [
         "fizica"
@@ -133,6 +185,10 @@
     {
       "id": "stoicism-f-0014",
       "text": "Fizica stoică e materialistă: există doar corpurile, pentru că doar ele pot acționa și suferi o acțiune. Și sufletul e un corp. Totul e ținut laolaltă de pneuma, un amestec de foc și aer care tensionează materia.",
+      "hide": [
+        "pneuma",
+        "corpurile"
+      ],
       "detail": "Timpul, locul, vidul și sensul unei propoziții nu sunt corpuri. Stoicii spuneau că ele „subzistă”, dar nu există în sens deplin.",
       "tags": [
         "fizica"
@@ -143,6 +199,9 @@
     {
       "id": "stoicism-f-0015",
       "text": "Stoicii credeau că lumea arde periodic într-o conflagrație, ekpyrosis, apoi renaște identică, cu aceleași evenimente. Ciclul se repetă la nesfârșit.",
+      "hide": [
+        "ekpyrosis"
+      ],
       "detail": "Nu toți au fost de acord: Panaitios s-a îndoit de conflagrație. Ideea revine, transformată, în eterna reîntoarcere a lui Nietzsche.",
       "tags": [
         "fizica"
@@ -153,6 +212,10 @@
     {
       "id": "stoicism-f-0016",
       "text": "Totul e determinat de destin, un lanț de cauze. Ca să lase loc răspunderii, Chrysippos a folosit imaginea cilindrului: o împingere îl pornește, dar se rostogolește după forma lui. Faptele ne provoacă, răspunsul ține de caracter.",
+      "hide": [
+        "cilindrului",
+        "caracter"
+      ],
       "detail": "Poziția e numită azi compatibilism: determinismul și răspunderea morală pot fi adevărate amândouă. Cicero o rezumă în „Despre destin”.",
       "tags": [
         "fizica",
@@ -164,6 +227,10 @@
     {
       "id": "stoicism-f-0017",
       "text": "Altă imagine a destinului: un câine legat de o căruță. Dacă vrea să meargă, merge de bunăvoie alături de ea; dacă nu vrea, e tras oricum. Omul înțelept alege să meargă.",
+      "hide": [
+        "un câine",
+        "o căruță"
+      ],
       "detail": "Imaginea vine de la un autor creștin, Hippolit, care o atribuie lui Zenon și lui Chrysippos.",
       "tags": [
         "destin"
@@ -174,6 +241,10 @@
     {
       "id": "stoicism-f-0018",
       "text": "Scopul vieții, pentru stoici, e să trăiești în acord cu natura. Pentru om, a cărui natură e rațională, asta înseamnă să trăiești după rațiune, adică virtuos.",
+      "hide": [
+        "în acord cu natura",
+        "rațiune"
+      ],
       "detail": "Formula lui Zenon era doar „a trăi în acord”. Urmașii au adăugat „cu natura”: și cu natura ta, și cu a întregului.",
       "tags": [
         "etica"
@@ -184,6 +255,9 @@
     {
       "id": "stoicism-f-0019",
       "text": "Teza centrală: virtutea e singurul bun și ajunge pentru fericire. Sănătatea, averea sau faima nu te fac nici bun, nici fericit, pentru că pot fi folosite și bine, și rău.",
+      "hide": [
+        "virtutea"
+      ],
       "detail": "Aici stoicii se despart de Aristotel, după care omul fericit are nevoie și de bunuri exterioare, nu doar de virtute.",
       "tags": [
         "etica"
@@ -194,6 +268,11 @@
     {
       "id": "stoicism-f-0020",
       "text": "Virtuțile principale sunt patru: înțelepciunea, curajul, dreptatea și cumpătarea. Ele nu se pot avea separat: cine o are cu adevărat pe una le are pe toate, fiindcă sunt forme ale aceleiași cunoașteri.",
+      "hide": [
+        "înțelepciunea",
+        "dreptatea",
+        "cumpătarea"
+      ],
       "detail": "Lista vine de la Platon. Viciile opuse sunt nesăbuința, lașitatea, nedreptatea și necumpătarea.",
       "tags": [
         "etica"
@@ -204,6 +283,11 @@
     {
       "id": "stoicism-f-0021",
       "text": "Tot ce nu e virtute sau viciu e „indiferent”: viața și moartea, sănătatea și boala, bogăția și sărăcia. Unele indiferente sunt însă „preferate”, e firesc să le alegi, iar altele „respinse”.",
+      "hide": [
+        "indiferente",
+        "indiferent",
+        "preferate"
+      ],
       "detail": "Un stoic poate deci să-și dorească sănătatea și să aibă grijă de bani. Greșeala ar fi să creadă că fericirea lui depinde de ele.",
       "tags": [
         "etica"
@@ -214,6 +298,10 @@
     {
       "id": "stoicism-f-0022",
       "text": "Imaginea arcașului, la Cicero: arcașul face tot ce poate ca să țintească bine, dar nu el decide unde ajunge săgeata. Pentru stoic, ținta e doar ocazia acțiunii; binele lui stă în felul în care trage.",
+      "hide": [
+        "arcașului",
+        "arcașul"
+      ],
       "detail": "Pasajul e în „Despre limitele binelui și răului”, cartea a III-a. Rezultatul ține și de vânt, nu doar de arcaș.",
       "tags": [
         "etica"
@@ -224,6 +312,10 @@
     {
       "id": "stoicism-f-0023",
       "text": "Înțeleptul stoic e un ideal aproape imposibil: nu greșește, nu are pasiuni și e singurul cu adevărat liber, bogat și rege. Stoicii admiteau că poate n-a existat niciunul, cu excepția, eventual, a lui Socrate.",
+      "hide": [
+        "Socrate",
+        "imposibil"
+      ],
       "detail": "Ceilalți oameni sunt „nebuni”, dar unii progresează. Seneca se socotea printre aceștia, nu printre înțelepți.",
       "tags": [
         "etica"
@@ -234,6 +326,9 @@
     {
       "id": "stoicism-f-0024",
       "text": "Paradox stoic: toate greșelile sunt la fel de grave. Cine e cu un cot sub apă se îneacă la fel de sigur ca cel aflat la sute de metri adâncime. Ori ai virtutea, ori n-o ai.",
+      "hide": [
+        "la fel de grave"
+      ],
       "detail": "Imaginea e transmisă de Plutarh. Criticii au ironizat-o; pentru stoici, virtutea pur și simplu nu are grade.",
       "tags": [
         "etica"
@@ -244,6 +339,10 @@
     {
       "id": "stoicism-f-0025",
       "text": "Oikeiosis, „apropierea de sine”: orice viețuitoare se naște legată de propria ființă și caută ce o păstrează. Omul, crescând, își descoperă rațiunea și ajunge să prețuiască ordinea și virtutea mai mult decât orice.",
+      "hide": [
+        "Oikeiosis",
+        "rațiunea"
+      ],
       "detail": "E punctul de plecare al eticii stoice: binele nu vine impus din afară, ci e dezvoltarea firească a ceea ce suntem.",
       "tags": [
         "etica"
@@ -254,6 +353,11 @@
     {
       "id": "stoicism-f-0026",
       "text": "Epictet începe „Manualul” cu o distincție: unele lucruri depind de noi, altele nu. Depind de noi judecățile, impulsurile, dorințele și aversiunile; nu depind trupul, averea, reputația și funcțiile.",
+      "hide": [
+        "judecățile",
+        "trupul",
+        "averea"
+      ],
       "detail": "Tot „Manualul” se trage din această frază. Azi ea e numită „dihotomia controlului”.",
       "tags": [
         "control"
@@ -264,6 +368,9 @@
     {
       "id": "stoicism-f-0027",
       "text": "„Nu lucrurile îi tulbură pe oameni, ci părerile lor despre lucruri.” (Epictet, „Manualul”, 5)",
+      "hide": [
+        "părerile lor despre lucruri"
+      ],
       "detail": "Exemplul lui: moartea nu e înfricoșătoare, altfel i s-ar fi părut așa și lui Socrate. Înfricoșătoare e părerea că ar fi.",
       "tags": [
         "control"
@@ -274,6 +381,9 @@
     {
       "id": "stoicism-f-0028",
       "text": "Epictet recomandă ca, în fața unei impresii neplăcute, să-i spui că e doar o aparență, nu lucrul însuși. Apoi o verifici: ține de tine? Dacă nu, nu e treaba ta să te tulburi.",
+      "hide": [
+        "o aparență"
+      ],
       "detail": "Exercițiul e în primul capitol al „Manualului”. Seamănă cu un control la vamă: nicio impresie nu trece neverificată.",
       "tags": [
         "control"
@@ -284,6 +394,10 @@
     {
       "id": "stoicism-f-0029",
       "text": "Cana spartă: Epictet sfătuiește să-ți amintești ce fel de lucru iubești. Dacă îți place o cană, spune-ți că îți place o cană; când se sparge, nu te tulburi. La fel, mai greu, cu oamenii dragi, care sunt muritori.",
+      "hide": [
+        "muritori",
+        "o cană"
+      ],
       "detail": "Pasajul (cap. 3) e printre cele mai criticate. Exercițiul nu cere să iubești mai puțin, ci să nu uiți natura celor pe care îi iubești.",
       "tags": [
         "control"
@@ -294,6 +408,9 @@
     {
       "id": "stoicism-f-0030",
       "text": "Libertatea, pentru Epictet, nu înseamnă să obții ce vrei, ci să nu vrei ce nu depinde de tine. Un sclav care judecă bine e mai liber decât un împărat sclav al dorințelor.",
+      "hide": [
+        "să nu vrei ce nu depinde de tine"
+      ],
       "detail": "Epictet vorbea din experiență: a fost el însuși sclav până la maturitate.",
       "tags": [
         "control"
@@ -304,6 +421,9 @@
     {
       "id": "stoicism-f-0031",
       "text": "Pentru stoici, pasiunile, ca frica sau mânia, sunt judecăți greșite: crezi că ți s-a întâmplat un rău sau un bine adevărat, când e vorba doar de un indiferent. De aceea pot fi vindecate prin rațiune.",
+      "hide": [
+        "judecăți greșite"
+      ],
       "detail": "Chrysippos le numea boli ale sufletului. Terapia stoică urmează modelul medicinei: întâi diagnosticul, apoi tratamentul.",
       "tags": [
         "emotii"
@@ -314,6 +434,9 @@
     {
       "id": "stoicism-f-0032",
       "text": "O emoție are doi pași. Întâi apare o impresie, de pildă „m-a jignit”, și asta nu depinde de tine. Apoi îi dai sau nu asentimentul. Acordul depinde de tine, iar acolo se joacă totul.",
+      "hide": [
+        "asentimentul"
+      ],
       "detail": "Asentimentul e locul libertății stoice. Impresia te poate surprinde; doar acordul tău o transformă în pasiune.",
       "tags": [
         "emotii"
@@ -324,6 +447,11 @@
     {
       "id": "stoicism-f-0033",
       "text": "Cele patru pasiuni de bază sunt suferința (un rău prezent), frica (un rău viitor), pofta (un bine viitor) și plăcerea excesivă (un bine prezent). Toate pornesc de la o evaluare greșită.",
+      "hide": [
+        "suferința",
+        "frica",
+        "pofta"
+      ],
       "detail": "Celelalte, ca invidia, mânia sau rușinea, sunt specii ale acestor patru.",
       "tags": [
         "emotii"
@@ -334,6 +462,11 @@
     {
       "id": "stoicism-f-0034",
       "text": "Stoicii nu cereau o viață fără emoții. Înțeleptul are „emoții bune” (eupatheiai): bucuria, prudența și voința rațională. Suferința nu are pereche bună, pentru că înțeleptul nu are niciun rău prezent.",
+      "hide": [
+        "bucuria",
+        "prudența",
+        "voința rațională"
+      ],
       "detail": "Sensul de azi al lui „stoic”, impasibil, e o simplificare a acestei idei.",
       "tags": [
         "emotii"
@@ -344,6 +477,9 @@
     {
       "id": "stoicism-f-0035",
       "text": "Seneca descrie „primele mișcări”: tresărirea la un zgomot, roșeața, un fior. Ele nu sunt pasiuni, pentru că vin fără acord și le are și înțeleptul. Pasiunea începe când accepți judecata din spatele lor.",
+      "hide": [
+        "primele mișcări"
+      ],
       "detail": "Ideea e în „Despre mânie”. Ea explică de ce un stoic poate tresări la tunet sau plânge la o înmormântare.",
       "tags": [
         "emotii"
@@ -354,6 +490,10 @@
     {
       "id": "stoicism-f-0036",
       "text": "În „Despre mânie”, Seneca susține că mânia nu e niciodată utilă, contra lui Aristotel, care o accepta cu măsură. Mânia e o nebunie scurtă: nu ascultă de rațiune și pedepsește mai mult decât trebuie.",
+      "hide": [
+        "Aristotel",
+        "nebunie scurtă"
+      ],
       "detail": "Leacul principal, după Seneca, e amânarea: lași timpului să slăbească primul impuls, înainte să faci ceva.",
       "tags": [
         "emotii",
@@ -365,6 +505,9 @@
     {
       "id": "stoicism-f-0037",
       "text": "Premeditatio malorum: stoicii își imaginau dinainte lucruri rele, ca pierderi, exil sau boală. Ce ai anticipat lovește mai slab; ce e neprevăzut lovește din plin.",
+      "hide": [
+        "Premeditatio malorum"
+      ],
       "detail": "Nu e pesimism, ci pregătire, ca un antrenament militar pe timp de pace. Seneca revine des la ea în scrisori.",
       "tags": [
         "exercitii"
@@ -375,6 +518,10 @@
     {
       "id": "stoicism-f-0038",
       "text": "Seneca recomandă ca, din când în când, să trăiești câteva zile cu foarte puțin: mâncare simplă, haine aspre. Apoi să te întrebi: de asta mă temeam?",
+      "hide": [
+        "foarte puțin",
+        "de asta mă temeam?"
+      ],
       "detail": "Exercițiul e în scrisoarea 18 către Lucilius. Scopul nu e sărăcia, ci să afli că o poți suporta.",
       "tags": [
         "exercitii",
@@ -386,6 +533,10 @@
     {
       "id": "stoicism-f-0039",
       "text": "Examenul de seară: înainte de culcare, Seneca își revedea ziua ca un judecător. Ce rău am îndreptat azi? La ce viciu am rezistat? Unde am greșit? Spunea că a luat obiceiul de la filosoful Sextius.",
+      "hide": [
+        "Examenul de seară",
+        "Sextius"
+      ],
       "detail": "Exercițiul e în „Despre mânie”, cartea a III-a. Pitagoreicii aveau un obicei asemănător.",
       "tags": [
         "exercitii",
@@ -397,6 +548,9 @@
     {
       "id": "stoicism-f-0040",
       "text": "„Privirea de sus”: Marcus Aurelius își imaginează lumea văzută de foarte departe, cu orașele, războaiele și grijile ei mărunte. Exercițiul face ambițiile și supărările să pară mici.",
+      "hide": [
+        "Privirea de sus"
+      ],
       "detail": "Ideea e mai veche, la Platon și în „Visul lui Scipio” al lui Cicero. Astronauții descriu azi ceva asemănător, „overview effect”.",
       "tags": [
         "exercitii",
@@ -408,6 +562,10 @@
     {
       "id": "stoicism-f-0041",
       "text": "Memento mori: stoicii își aminteau zilnic că sunt muritori, nu ca să se întristeze, ci ca să nu amâne viața. Marcus Aurelius își cere să facă fiecare faptă ca și cum ar fi ultima.",
+      "hide": [
+        "Memento mori",
+        "ultima"
+      ],
       "detail": "Epictet sfătuiește să nu spui niciodată despre ceva că l-ai pierdut, ci că l-ai dat înapoi.",
       "tags": [
         "exercitii"
@@ -418,6 +576,10 @@
     {
       "id": "stoicism-f-0042",
       "text": "Seneca (c. 4 î.Hr. – 65 d.Hr.) s-a născut la Corduba, în Hispania. A fost filosof, dramaturg, senator și unul dintre cei mai bogați oameni ai Romei.",
+      "hide": [
+        "Corduba",
+        "Hispania"
+      ],
       "detail": "A scris și tragedii, ca „Medeea” și „Fedra”, care au influențat teatrul Renașterii.",
       "tags": [
         "seneca"
@@ -428,6 +590,11 @@
     {
       "id": "stoicism-f-0043",
       "text": "În anul 41, împăratul Claudius l-a exilat pe Seneca în Corsica, acuzat de adulter cu o nepoată a împăratului. A fost rechemat în 49 de Agrippina, ca preceptor al tânărului Nero.",
+      "hide": [
+        "Corsica",
+        "Agrippina",
+        "Nero"
+      ],
       "detail": "Exilul a durat opt ani. Din Corsica i-a scris mamei sale, Helvia, o „consolare” pentru despărțire.",
       "tags": [
         "seneca"
@@ -438,6 +605,9 @@
     {
       "id": "stoicism-f-0044",
       "text": "În primii ani ai lui Nero, Seneca și prefectul Burrus au condus practic imperiul, iar perioada a trecut drept una bună. Pe măsură ce Nero devenea tiran, Seneca s-a retras din viața publică.",
+      "hide": [
+        "Burrus"
+      ],
       "detail": "Contradicția îl urmărește: cel mai cunoscut moralist stoic a fost consilierul unui tiran și s-a îmbogățit la curte.",
       "tags": [
         "seneca"
@@ -448,6 +618,10 @@
     {
       "id": "stoicism-f-0045",
       "text": "În 65, Nero l-a acuzat pe Seneca de implicare în conspirația lui Piso și i-a ordonat să se sinucidă. Tacit descrie cum și-a tăiat venele și a vorbit cu prietenii până la capăt, după modelul lui Socrate.",
+      "hide": [
+        "Piso",
+        "Socrate"
+      ],
       "detail": "Moartea a fost lentă: după Tacit, a cerut și otravă, apoi a fost dus într-o baie fierbinte. Implicarea lui reală în conspirație e nesigură.",
       "tags": [
         "seneca"
@@ -458,6 +632,10 @@
     {
       "id": "stoicism-f-0046",
       "text": "„Scrisorile către Lucilius” sunt 124 de scrisori morale din ultimii ani ai lui Seneca. Fiecare pornește de la ceva mărunt, o boală, o călătorie, zgomotul băilor, și ajunge la o lecție de viață.",
+      "hide": [
+        "124",
+        "Lucilius"
+      ],
       "detail": "Seneca le-a scris probabil cu gândul la publicare. Au fost cea mai citită operă stoică în Evul Mediu și în Renaștere.",
       "tags": [
         "seneca"
@@ -468,6 +646,9 @@
     {
       "id": "stoicism-f-0047",
       "text": "În „Despre scurtimea vieții”, Seneca susține că viața nu e scurtă, ci o facem noi scurtă, risipind-o pe ocupații, ambiții și plăceri. Cine trăiește atent are timp destul.",
+      "hide": [
+        "o facem noi scurtă"
+      ],
       "detail": "Tratatul e adresat lui Paulinus, înaltul funcționar care răspundea de aprovizionarea Romei cu grâne.",
       "tags": [
         "seneca"
@@ -478,6 +659,10 @@
     {
       "id": "stoicism-f-0048",
       "text": "Seneca era criticat pentru averea lui. În „Despre viața fericită” răspunde că înțeleptul poate avea bogății, dar nu depinde de ele: le ține în casă, nu în suflet.",
+      "hide": [
+        "averea",
+        "nu în suflet"
+      ],
       "detail": "Seneca admite că nu e un înțelept, ci un om care încearcă să devină mai bun. Criticii lui n-au fost convinși.",
       "tags": [
         "seneca"
@@ -488,6 +673,10 @@
     {
       "id": "stoicism-f-0049",
       "text": "Epictet (c. 50 – c. 135) s-a născut sclav la Hierapolis, în Frigia. Stăpânul lui, Epafrodit, era un libert de la curtea lui Nero. A studiat cu stoicul Musonius Rufus și a fost eliberat.",
+      "hide": [
+        "sclav",
+        "Epafrodit"
+      ],
       "detail": "Numele lui înseamnă „dobândit”. Era șchiop; o povestire spune că stăpânul i-ar fi rupt piciorul, alte surse vorbesc de o boală.",
       "tags": [
         "epictet"
@@ -498,6 +687,10 @@
     {
       "id": "stoicism-f-0050",
       "text": "Pe la 89–92, Domițian i-a alungat pe filosofi din Roma. Epictet s-a mutat la Nicopolis, în vestul Greciei, unde a deschis o școală celebră. N-a scris nimic.",
+      "hide": [
+        "Domițian",
+        "Nicopolis"
+      ],
       "detail": "Data exactă a expulzării e disputată. Școala de la Nicopolis atrăgea tineri din tot imperiul.",
       "tags": [
         "epictet"
@@ -508,6 +701,11 @@
     {
       "id": "stoicism-f-0051",
       "text": "Ce știm de la Epictet a notat elevul lui, Arrian, viitor istoric și guvernator: „Diatribele”, din care s-au păstrat patru cărți din probabil opt, și „Manualul”, un rezumat de 53 de capitole scurte.",
+      "hide": [
+        "Arrian",
+        "Diatribele",
+        "Manualul"
+      ],
       "detail": "Arrian a scris și o istorie a lui Alexandru cel Mare. „Manualul” a fost adaptat mai târziu de călugări creștini ca regulă de viață.",
       "tags": [
         "epictet"
@@ -518,6 +716,9 @@
     {
       "id": "stoicism-f-0052",
       "text": "Musonius Rufus, profesorul lui Epictet, susținea că femeile trebuie să studieze filosofia la fel ca bărbații, pentru că au aceeași rațiune și aceleași virtuți.",
+      "hide": [
+        "femeile"
+      ],
       "detail": "Era o poziție rară la Roma secolului I. Și Musonius a fost exilat de mai mulți împărați.",
       "tags": [
         "epictet"
@@ -528,6 +729,10 @@
     {
       "id": "stoicism-f-0053",
       "text": "Marcus Aurelius (121–180) a fost împărat din 161 până la moarte. A citit în tinerețe „Diatribele” lui Epictet, primite de la profesorul său, Iunius Rusticus.",
+      "hide": [
+        "161",
+        "Epictet"
+      ],
       "detail": "E ultimul dintre cei „cinci împărați buni”. Domnia i-a fost marcată de războaiele de la Dunăre și de ciuma antonină.",
       "tags": [
         "marcus"
@@ -538,6 +743,10 @@
     {
       "id": "stoicism-f-0054",
       "text": "„Către sine” (Meditațiile) sunt notițele personale ale lui Marcus Aurelius, scrise în greacă, în 12 cărți, probabil în ultimul deceniu de viață. Nu erau destinate publicării.",
+      "hide": [
+        "în greacă",
+        "12"
+      ],
       "detail": "Unele cărți au note de loc, „printre quazi, pe Gran” și „la Carnuntum”, tabere de pe frontul Dunării.",
       "tags": [
         "marcus"
@@ -548,6 +757,10 @@
     {
       "id": "stoicism-f-0055",
       "text": "Marcus își spune dimineața că va întâlni oameni nerecunoscători și răuvoitori, dar că nu se va mânia: sunt rudele lui prin rațiune și greșesc din neștiință. Iar când nu vrea să se dea jos din pat, își amintește că s-a născut ca să lucreze.",
+      "hide": [
+        "nerecunoscători",
+        "din neștiință"
+      ],
       "detail": "Cele două pasaje deschid cărțile a II-a și a V-a. Marcus repetă aceleași idei cu alte cuvinte: scrisul e un exercițiu.",
       "tags": [
         "marcus"
@@ -558,6 +771,10 @@
     {
       "id": "stoicism-f-0056",
       "text": "Prima carte a Meditațiilor e o listă de mulțumiri: ce a învățat Marcus de la bunic, de la mamă, de la profesori și de la tatăl adoptiv, Antoninus Pius.",
+      "hide": [
+        "mulțumiri",
+        "Antoninus Pius"
+      ],
       "detail": "E un gest rar în literatura antică: un împărat care își recunoaște datoriile față de alții, unul câte unul.",
       "tags": [
         "marcus"
@@ -568,6 +785,9 @@
     {
       "id": "stoicism-f-0057",
       "text": "Stoicii se considerau cetățeni ai lumii, kosmopolitai: toți oamenii împart aceeași rațiune, deci aparțin unei singure comunități. Granițele și rangurile contează mai puțin decât această înrudire.",
+      "hide": [
+        "cetățeni ai lumii"
+      ],
       "detail": "Expresia îi e atribuită cinicului Diogene. Stoicii au făcut din ea o etică.",
       "tags": [
         "cosmopolitism"
@@ -578,6 +798,10 @@
     {
       "id": "stoicism-f-0058",
       "text": "Hierocles, stoic din secolul al II-lea, desenează cercuri concentrice: tu, familia, rudele, concetățenii, omenirea. Sarcina morală e să tragi cercurile spre centru, tratându-i pe cei din afară ca pe cei apropiați.",
+      "hide": [
+        "Hierocles",
+        "cercuri concentrice"
+      ],
       "detail": "Imaginea e folosită azi în dezbaterile despre cosmopolitism, de exemplu de Martha Nussbaum.",
       "tags": [
         "cosmopolitism"
@@ -588,6 +812,9 @@
     {
       "id": "stoicism-f-0059",
       "text": "Primii creștini au preluat mult de la stoici: logosul, conștiința, egalitatea oamenilor. A circulat chiar o corespondență falsă între Seneca și apostolul Pavel, crezută autentică secole la rând.",
+      "hide": [
+        "apostolul Pavel"
+      ],
       "detail": "Faptele Apostolilor (cap. 17) povestesc o discuție a lui Pavel la Atena cu filosofi stoici și epicurei.",
       "tags": [
         "receptare"
@@ -598,6 +825,10 @@
     {
       "id": "stoicism-f-0060",
       "text": "Justus Lipsius a relansat stoicismul în 1584 cu „Despre constanță”, scris în timpul războaielor religioase din Țările de Jos. Curentul, numit neostoicism, a influențat gândirea politică și militară a secolului al XVII-lea.",
+      "hide": [
+        "Justus Lipsius",
+        "neostoicism"
+      ],
       "detail": "Lipsius a încercat să împace stoicismul cu creștinismul. Montaigne și Descartes au fost și ei influențați de stoici.",
       "tags": [
         "receptare"
@@ -608,6 +839,10 @@
     {
       "id": "stoicism-f-0061",
       "text": "Terapia cognitiv-comportamentală pornește de la o idee stoică: emoțiile depind de felul în care interpretăm evenimentele. Albert Ellis și Aaron Beck l-au numit pe Epictet printre precursori.",
+      "hide": [
+        "cognitiv-comportamentală",
+        "Epictet"
+      ],
       "detail": "Exercițiile seamănă: identifici gândul automat, îl examinezi, îl înlocuiești cu unul mai corect.",
       "tags": [
         "receptare"
@@ -618,6 +853,10 @@
     {
       "id": "stoicism-f-0062",
       "text": "Pilotul american James Stockdale, prizonier în Vietnam peste șapte ani, a povestit că învățătura lui Epictet l-a ajutat să reziste torturii și izolării.",
+      "hide": [
+        "James Stockdale",
+        "Vietnam"
+      ],
       "detail": "Când a fost doborât, în 1965, și-a spus că părăsește lumea tehnologiei și intră în lumea lui Epictet.",
       "tags": [
         "receptare"
@@ -628,6 +867,9 @@
     {
       "id": "stoicism-f-0063",
       "text": "Din 2012, cercetători de la Universitatea Exeter organizează anual „Stoic Week”, o săptămână în care mii de oameni încearcă exercițiile stoice și răspund la chestionare despre starea lor.",
+      "hide": [
+        "Stoic Week"
+      ],
       "detail": "Proiectul a devenit Modern Stoicism. Cărțile de popularizare din anii 2010 au făcut din stoicism o modă, cu riscul simplificării.",
       "tags": [
         "receptare"
@@ -638,6 +880,9 @@
     {
       "id": "stoicism-f-0064",
       "text": "Sensul de azi al cuvântului „stoic”, impasibil și fără plângere, e doar o parte din doctrină. Stoicii antici erau și logicieni, fizicieni și teoreticieni ai cetății, nu doar profesori de răbdare.",
+      "hide": [
+        "impasibil"
+      ],
       "detail": "Stoicismul popular de azi lasă deoparte fizica și teologia vechilor stoici, fără de care etica lor arăta altfel.",
       "tags": [
         "receptare"
@@ -648,6 +893,11 @@
     {
       "id": "stoicism-f-0065",
       "text": "Trei stoici celebri, trei vieți foarte diferite: un senator bogat, un fost sclav și un împărat.",
+      "hide": [
+        "un senator bogat",
+        "un fost sclav",
+        "un împărat"
+      ],
       "detail": "Anii sunt cei ai morții; al lui Epictet e aproximativ. Doctrina cerea același lucru de la toți: să judeci bine ce depinde de tine.",
       "tags": [
         "istorie"
@@ -676,6 +926,9 @@
     {
       "id": "stoicism-f-0066",
       "text": "Printre lucrurile indiferente, stoicii aveau și o a treia clasă: cele care nu merită nici alese, nici evitate.",
+      "hide": [
+        "nici alese, nici evitate"
+      ],
       "detail": "Exemplul lor: dacă numărul firelor tale de păr e par sau impar. Sănătatea e preferată, boala respinsă, dar niciuna nu te face bun sau rău.",
       "tags": [
         "etica"
@@ -702,6 +955,9 @@
     {
       "id": "stoicism-f-0067",
       "text": "Între ce ți se întâmplă și ce faci sunt mai mulți pași. La stoici, al doilea e în puterea ta.",
+      "hide": [
+        "al doilea"
+      ],
       "detail": "Dacă accepți impresia „trebuie să mă răzbun”, impulsul și fapta vin aproape singure. De aceea exercițiul se face înainte de acord.",
       "tags": [
         "control"
@@ -730,6 +986,9 @@
     {
       "id": "stoicism-f-0068",
       "text": "Același suflu, pneuma, străbate totul, dar cu tensiuni diferite, de la piatră până la om.",
+      "hide": [
+        "pneuma"
+      ],
       "detail": "Fiecare treaptă le cuprinde pe cele de dedesubt. Omul are și coeziune, și creștere, și simțuri, dar rațiunea e ce îl definește.",
       "tags": [
         "fizica"
@@ -758,6 +1017,9 @@
     {
       "id": "stoicism-f-0069",
       "text": "La stoici, lumea se naște din foc și se întoarce în foc, trecând prin celelalte elemente.",
+      "hide": [
+        "foc"
+      ],
       "detail": "Focul devine aer, aerul apă, iar o parte din apă se așază ca pământ. La sfârșitul ciclului, totul se aprinde din nou.",
       "tags": [
         "fizica"
@@ -786,6 +1048,10 @@
     {
       "id": "stoicism-f-0070",
       "text": "Epictet împarte exercițiul filosofic în trei: ce dorești, cum te porți cu ceilalți și ce accepți ca adevărat.",
+      "hide": [
+        "ce dorești",
+        "cum te porți cu ceilalți"
+      ],
       "detail": "Spune că începătorul trebuie să pornească de la dorințe, pentru că de acolo vin tulburările. Pierre Hadot a văzut aici cheia Meditațiilor lui Marcus.",
       "tags": [
         "epictet"
@@ -812,6 +1078,10 @@
     {
       "id": "stoicism-f-0071",
       "text": "Zenon explica știința cu mâna: o palmă deschisă care se strânge, pas cu pas, în pumn.",
+      "hide": [
+        "pumn",
+        "mâna"
+      ],
       "detail": "Cicero povestește gestul: palma e impresia, degetele îndoite sunt acordul, pumnul e înțelegerea. Știința e pumnul strâns în cealaltă mână și o are doar înțeleptul.",
       "tags": [
         "zenon"
@@ -840,6 +1110,10 @@
     {
       "id": "stoicism-f-0072",
       "text": "Ziua unui stoic avea un ritm: dimineața te pregătești, ziua ești atent, seara îți faci socoteala.",
+      "hide": [
+        "dimineața",
+        "seara"
+      ],
       "detail": "Marcus Aurelius își scrie îndemnuri pentru dimineață, iar Seneca își descrie examenul de seară. Greșeala de azi devine tema de mâine.",
       "tags": [
         "exercitii"

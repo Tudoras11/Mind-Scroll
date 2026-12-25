@@ -3,6 +3,10 @@
     {
       "id": "darwin-originea-speciilor-f-0001",
       "text": "Charles Darwin s-a născut pe 12 februarie 1809 la Shrewsbury, în Anglia, în aceeași zi cu Abraham Lincoln. Bunicul lui, Erasmus Darwin, scrisese deja despre transformarea speciilor.",
+      "hide": [
+        "1809",
+        "Erasmus Darwin"
+      ],
       "detail": "Erasmus Darwin a scris «Zoonomia» (1794–1796). Mama lui Charles era fiica ceramistului Josiah Wedgwood, iar familia era bogată.",
       "tags": [
         "autor"
@@ -13,6 +17,10 @@
     {
       "id": "darwin-originea-speciilor-f-0002",
       "text": "Darwin a abandonat medicina la Edinburgh, apoi a studiat la Cambridge pentru a deveni preot anglican. Pasiunea lui reală erau gândacii, geologia și colecțiile de naturalist.",
+      "hide": [
+        "medicina",
+        "preot anglican"
+      ],
       "detail": "La Edinburgh l-au îngrozit operațiile făcute fără anestezie. La Cambridge, botanistul John Stevens Henslow i-a devenit mentor.",
       "tags": [
         "autor"
@@ -23,6 +31,10 @@
     {
       "id": "darwin-originea-speciilor-f-0003",
       "text": "Între 1831 și 1836, Darwin a călătorit în jurul lumii pe nava HMS Beagle, comandată de Robert FitzRoy. Era naturalist neplătit și a petrecut mai mult timp pe uscat decât pe mare.",
+      "hide": [
+        "Beagle",
+        "Robert FitzRoy"
+      ],
       "detail": "FitzRoy căuta un însoțitor de rang social egal pentru călătoria lungă. Darwin a suferit tot drumul de rău de mare.",
       "tags": [
         "beagle"
@@ -33,6 +45,10 @@
     {
       "id": "darwin-originea-speciilor-f-0004",
       "text": "Pe Beagle, Darwin a citit «Principiile geologiei» ale lui Charles Lyell: Pământul e foarte vechi și se schimbă prin procese lente, care acționează și azi. Ideea timpului lung a devenit baza teoriei lui.",
+      "hide": [
+        "Charles Lyell",
+        "procese lente"
+      ],
       "detail": "În Chile, în 1835, Darwin a văzut un cutremur care a ridicat coasta cu un metru. A înțeles atunci cum se formează munții.",
       "tags": [
         "beagle",
@@ -44,6 +60,10 @@
     {
       "id": "darwin-originea-speciilor-f-0005",
       "text": "În Insulele Galápagos, în 1835, Darwin a observat că păsările din genul Mimus (mockingbirds) și țestoasele diferă de la o insulă la alta. Abia acasă, cu ajutorul specialiștilor, a înțeles ce însemna asta.",
+      "hide": [
+        "Galápagos",
+        "țestoasele"
+      ],
       "detail": "Ornitologul John Gould i-a arătat că păsările aduse de pe insule erau specii distincte, între care mai multe specii de cintezoi.",
       "tags": [
         "beagle"
@@ -54,6 +74,10 @@
     {
       "id": "darwin-originea-speciilor-f-0006",
       "text": "În 1837, într-un carnet, Darwin a desenat primul arbore al vieții: ramuri care pornesc dintr-un trunchi comun. Deasupra schiței a scris doar „I think”.",
+      "hide": [
+        "1837",
+        "I think"
+      ],
       "detail": "Carnetul e numit „Notebook B”. Schița e acum una dintre cele mai cunoscute imagini din istoria științei.",
       "tags": [
         "idei"
@@ -64,6 +88,10 @@
     {
       "id": "darwin-originea-speciilor-f-0007",
       "text": "În 1838, Darwin l-a citit pe Malthus: populațiile cresc mai repede decât hrana. A înțeles brusc că, în lupta care urmează, variațiile favorabile se păstrează și cele nefavorabile dispar.",
+      "hide": [
+        "Malthus",
+        "hrana"
+      ],
       "detail": "Eseul lui Thomas Malthus despre populație era din 1798. Darwin l-a citit „pentru amuzament”, cum scrie în autobiografie.",
       "tags": [
         "idei"
@@ -74,6 +102,10 @@
     {
       "id": "darwin-originea-speciilor-f-0008",
       "text": "Darwin a ținut teoria aproape secretă peste 20 de ani. A scris o schiță în 1842 și un eseu lung în 1844, a studiat opt ani cirripedele și a strâns dovezi din toate domeniile.",
+      "hide": [
+        "20",
+        "cirripedele"
+      ],
       "detail": "Se temea de reacția publică și voia o teorie imposibil de respins ușor.",
       "tags": [
         "autor"
@@ -84,6 +116,10 @@
     {
       "id": "darwin-originea-speciilor-f-0009",
       "text": "În 1858, Darwin a primit de la Alfred Russel Wallace, aflat în arhipelagul malaiez, un eseu care descria aceeași idee. Prietenii lui au aranjat o prezentare comună la Linnean Society, la 1 iulie 1858.",
+      "hide": [
+        "Alfred Russel Wallace",
+        "Linnean Society"
+      ],
       "detail": "Niciunul dintre ei n-a fost de față. Reacția a fost slabă: președintele societății a scris că anul nu adusese descoperiri remarcabile.",
       "tags": [
         "publicare"
@@ -94,6 +130,10 @@
     {
       "id": "darwin-originea-speciilor-f-0010",
       "text": "«Originea speciilor» a apărut pe 24 noiembrie 1859, la editura John Murray, în 1.250 de exemplare. Darwin o considera doar un rezumat al cărții mari pe care o pregătea.",
+      "hide": [
+        "24 noiembrie 1859",
+        "1.250"
+      ],
       "detail": "Prețul era de 15 șilingi. Librarii au cumpărat tot tirajul din prima zi, iar o a doua ediție a urmat în ianuarie 1860.",
       "tags": [
         "publicare"
@@ -104,6 +144,10 @@
     {
       "id": "darwin-originea-speciilor-f-0011",
       "text": "Titlul complet: «Despre originea speciilor prin selecție naturală, sau păstrarea raselor favorizate în lupta pentru viață». „Rase” însemna aici varietăți ale oricărui organism, nu rase umane.",
+      "hide": [
+        "selecție naturală",
+        "varietăți"
+      ],
       "detail": "Subtitlul exprimă esența teoriei. „Lupta pentru viață” apare la Malthus și Darwin o preia ca metaforă.",
       "tags": [
         "publicare"
@@ -114,6 +158,10 @@
     {
       "id": "darwin-originea-speciilor-f-0012",
       "text": "Darwin a publicat șase ediții, revizuite mereu, până în 1872. Abia în ultima titlul a devenit «Originea speciilor» și a apărut prima dată cuvântul „evolution” în sensul de azi.",
+      "hide": [
+        "șase",
+        "evolution"
+      ],
       "detail": "Prima ediție se încheia chiar cu cuvântul „evolved”. Ultimele ediții includ răspunsuri la critici, uneori în detrimentul clarității.",
       "tags": [
         "publicare"
@@ -124,6 +172,9 @@
     {
       "id": "darwin-originea-speciilor-f-0013",
       "text": "Cartea începe cu ceva familiar: crescătorii. Prin selecție artificială, oamenii au obținut din câteva forme sălbatice rase foarte diferite de câini, vite, plante și porumbei.",
+      "hide": [
+        "selecție artificială"
+      ],
       "detail": "Darwin pornește de la ce cititorii lui victorieni cunoșteau bine. Analogia îi pregătește pentru ideea de selecție naturală.",
       "tags": [
         "mecanism"
@@ -134,6 +185,9 @@
     {
       "id": "darwin-originea-speciilor-f-0014",
       "text": "Darwin creștea porumbei. A argumentat că toate rasele, oricât de diferite, provin dintr-o singură specie sălbatică: porumbelul de stâncă.",
+      "hide": [
+        "porumbelul de stâncă"
+      ],
       "detail": "Darwin a intrat în cluburi de crescători din Londra. Rasele erau atât de diferite încât un ornitolog le-ar fi socotit specii diferite.",
       "tags": [
         "mecanism"
@@ -144,6 +198,10 @@
     {
       "id": "darwin-originea-speciilor-f-0015",
       "text": "Variația există și în natură: niciun individ nu e identic cu altul, iar multe diferențe se moștenesc. Fără variație ereditară, selecția n-ar avea pe ce să lucreze.",
+      "hide": [
+        "ereditară",
+        "se moștenesc"
+      ],
       "detail": "Darwin nu știa cum se transmit trăsăturile. Teoria lui despre ereditate, „pangeneza” (1868), s-a dovedit greșită.",
       "tags": [
         "mecanism"
@@ -154,6 +212,10 @@
     {
       "id": "darwin-originea-speciilor-f-0016",
       "text": "Orice specie produce mai mulți urmași decât pot supraviețui. Darwin a calculat că și elefantul, care se înmulțește foarte încet, ar umple Pământul în câteva secole fără obstacole.",
+      "hide": [
+        "elefantul",
+        "decât pot supraviețui"
+      ],
       "detail": "Calculul din prima ediție era greșit; Darwin l-a corectat în ediția a șasea: aproape 19 milioane de elefanți după 740–750 de ani.",
       "tags": [
         "mecanism"
@@ -164,6 +226,9 @@
     {
       "id": "darwin-originea-speciilor-f-0017",
       "text": "„Lupta pentru existență” e pentru Darwin o metaforă largă: include dependența de alte ființe, seceta, competiția pentru hrană și succesul în a lăsa urmași, nu doar luptele fizice.",
+      "hide": [
+        "metaforă largă"
+      ],
       "detail": "Exemplul lui: o plantă la marginea deșertului „luptă” cu seceta, deși nu se bate cu nimeni.",
       "tags": [
         "mecanism"
@@ -174,6 +239,11 @@
     {
       "id": "darwin-originea-speciilor-f-0018",
       "text": "Selecția naturală: indivizii cu variații puțin mai avantajoase în mediul lor supraviețuiesc și se înmulțesc mai des, iar urmașii moștenesc aceste variații. Pe durate lungi, schimbările se adună.",
+      "hide": [
+        "puțin mai avantajoase",
+        "supraviețuiesc",
+        "moștenesc"
+      ],
       "detail": "Darwin a ales cuvântul „selecție” prin analogie cu ce fac crescătorii. Critica că natura nu „alege” l-a urmărit toată viața.",
       "tags": [
         "mecanism"
@@ -184,6 +254,10 @@
     {
       "id": "darwin-originea-speciilor-f-0019",
       "text": "Selecția sexuală e o formă aparte: avantajul nu e supraviețuirea, ci partenerul. Coada păunului, costisitoare și periculoasă, se explică prin preferința femelelor.",
+      "hide": [
+        "Selecția sexuală",
+        "păunului"
+      ],
       "detail": "Darwin i-a scris lui Asa Gray în 1860 că vederea unei pene de păun îl face să se simtă rău. Selecția sexuală l-a scos din impas.",
       "tags": [
         "mecanism"
@@ -194,6 +268,9 @@
     {
       "id": "darwin-originea-speciilor-f-0020",
       "text": "Singura ilustrație din carte e o diagramă: un arbore în care speciile se despart treptat din strămoși comuni. Cele mai multe ramuri se sting; câteva se ramifică mai departe.",
+      "hide": [
+        "un arbore"
+      ],
       "detail": "Diagrama e în capitolul al patrulea. Literele și liniile reprezintă specii și mii de generații.",
       "tags": [
         "idei",
@@ -205,6 +282,10 @@
     {
       "id": "darwin-originea-speciilor-f-0021",
       "text": "Principiul divergenței: urmașii unei specii care se diferențiază ocupă locuri diferite în natură și concurează mai puțin între ei. Astfel, variațiile mici devin, în timp, specii distincte.",
+      "hide": [
+        "divergenței",
+        "concurează mai puțin"
+      ],
       "detail": "Principiul explică de ce natura e plină de forme diferite, nu de variații ale aceluiași tip. Ideea i-a venit, spune el, într-o trăsură.",
       "tags": [
         "mecanism"
@@ -215,6 +296,10 @@
     {
       "id": "darwin-originea-speciilor-f-0022",
       "text": "Darwin nu știa cum se moștenesc trăsăturile. Credea, ca majoritatea contemporanilor, într-un fel de amestec al caracterelor părinților, care ar fi trebuit să dilueze variațiile noi.",
+      "hide": [
+        "cum se moștenesc",
+        "amestec"
+      ],
       "detail": "Lucrarea lui Mendel despre ereditate a apărut în 1866, dar a rămas aproape necunoscută până în 1900.",
       "tags": [
         "dificultati"
@@ -225,6 +310,11 @@
     {
       "id": "darwin-originea-speciilor-f-0023",
       "text": "Ochiul pare un argument împotriva lui: cum să apară prin pași mici un organ atât de perfect? Darwin răspunde că în natură există toate gradațiile, de la o pată sensibilă la lumină la ochiul complex.",
+      "hide": [
+        "Ochiul",
+        "ochiul complex",
+        "gradațiile"
+      ],
       "detail": "Fraza în care Darwin recunoaște că ideea pare „absurdă în cel mai înalt grad” e citată des scoasă din context, fără răspunsul care urmează.",
       "tags": [
         "dificultati"
@@ -235,6 +325,11 @@
     {
       "id": "darwin-originea-speciilor-f-0024",
       "text": "Darwin consacră un capitol instinctelor: celulele hexagonale ale albinelor, cucul care-și lasă ouăle în cuiburi străine, furnicile care iau sclavi. Și instinctele, spune el, sunt modelate de selecție.",
+      "hide": [
+        "instinctelor",
+        "instinctele",
+        "cucul"
+      ],
       "detail": "Darwin a studiat cu matematicieni geometria fagurilor. Hexagonul folosește cel mai puțin ceară pentru un volum dat.",
       "tags": [
         "dificultati"
@@ -245,6 +340,10 @@
     {
       "id": "darwin-originea-speciilor-f-0025",
       "text": "Fosilele de tranziție lipseau. Darwin răspunde că registrul geologic e foarte incomplet: doar o mică parte din viețuitoare se fosilizează, iar noi am explorat o mică parte din roci.",
+      "hide": [
+        "Fosilele de tranziție",
+        "incomplet"
+      ],
       "detail": "În 1861, la doi ani după carte, a fost descris Archaeopteryx, o fosilă cu pene și dinți, între reptile și păsări.",
       "tags": [
         "dificultati",
@@ -256,6 +355,9 @@
     {
       "id": "darwin-originea-speciilor-f-0026",
       "text": "Insulele oceanice sunt o dovadă puternică: speciile lor seamănă cel mai mult cu cele de pe continentul cel mai apropiat, nu cu cele din climate asemănătoare. Galápagos seamănă cu America de Sud.",
+      "hide": [
+        "continentul cel mai apropiat"
+      ],
       "detail": "Cintezoii din Galápagos au fost studiați de ornitologul John Gould. Darwin nu-i etichetase pe insule, iar mai târziu i-a părut rău.",
       "tags": [
         "dovezi"
@@ -266,6 +368,10 @@
     {
       "id": "darwin-originea-speciilor-f-0027",
       "text": "Organele rudimentare, ca aripile păsărilor care nu zboară, n-au sens dacă speciile au fost create separat. Au sens dacă sunt urme moștenite de la strămoși care le foloseau.",
+      "hide": [
+        "Organele rudimentare",
+        "strămoși"
+      ],
       "detail": "Un exemplu dat de Darwin: fetușii de balenă au dinți care dispar înainte de naștere.",
       "tags": [
         "dovezi"
@@ -276,6 +382,10 @@
     {
       "id": "darwin-originea-speciilor-f-0028",
       "text": "Embrionii unor animale foarte diferite seamănă între ei mai mult decât adulții. Darwin vede aici urma unei descendențe comune.",
+      "hide": [
+        "Embrionii",
+        "descendențe comune"
+      ],
       "detail": "Darwin povestește că un embriolog n-a mai putut spune, pentru embrioni fără etichetă, dacă erau de șopârlă, pasăre sau mamifer.",
       "tags": [
         "dovezi"
@@ -286,6 +396,10 @@
     {
       "id": "darwin-originea-speciilor-f-0029",
       "text": "Despre om, cartea spune o singură frază: că se va arunca lumină asupra originii lui și a istoriei lui. Darwin a tratat subiectul abia în «Descendența omului», în 1871.",
+      "hide": [
+        "Descendența omului",
+        "1871"
+      ],
       "detail": "Darwin a evitat subiectul ca să nu încarce cartea cu prejudecăți. Totuși, toată lumea a citit-o ca pe o carte despre om.",
       "tags": [
         "omul"
@@ -296,6 +410,9 @@
     {
       "id": "darwin-originea-speciilor-f-0030",
       "text": "„Există măreție în această viziune asupra vieții.”",
+      "hide": [
+        "măreție"
+      ],
       "detail": "Fraza deschide ultimul paragraf al cărții, care descrie cum, din legi simple, au evoluat forme nesfârșite, foarte frumoase și minunate.",
       "tags": [
         "citat"
@@ -306,6 +423,10 @@
     {
       "id": "darwin-originea-speciilor-f-0031",
       "text": "Prima ediție are 14 capitole: patru construiesc mecanismul, unul tratează legile variației, patru răspund obiecțiilor, iar restul aduc dovezi și concluzia. Darwin o descria drept un singur argument lung.",
+      "hide": [
+        "un singur argument lung",
+        "14"
+      ],
       "detail": "Expresia „un singur argument lung” e a lui Darwin, din capitolul final.",
       "tags": [
         "structura"
@@ -316,6 +437,9 @@
     {
       "id": "darwin-originea-speciilor-f-0032",
       "text": "„Supraviețuirea celui mai apt” nu e expresia lui Darwin. A inventat-o filosoful Herbert Spencer în 1864, iar Darwin a preluat-o în ediția a cincea, din 1869.",
+      "hide": [
+        "Herbert Spencer"
+      ],
       "detail": "Alfred Russel Wallace l-a îndemnat să folosească expresia, pentru că „selecție” părea să implice un selector.",
       "tags": [
         "receptare",
@@ -327,6 +451,10 @@
     {
       "id": "darwin-originea-speciilor-f-0033",
       "text": "„Cel mai apt” nu înseamnă cel mai puternic, ci cel mai potrivit unui anumit mediu, adică cel care lasă mai mulți urmași acolo. Un mediu nou poate inversa clasamentul.",
+      "hide": [
+        "potrivit",
+        "puternic"
+      ],
       "detail": "Exemplu clasic: în Anglia industrială, fluturii închiși la culoare erau mai greu de văzut pe trunchiuri înnegrite de funingine.",
       "tags": [
         "mecanism"
@@ -337,6 +465,10 @@
     {
       "id": "darwin-originea-speciilor-f-0034",
       "text": "În iunie 1860, la Oxford, a avut loc o dezbatere celebră între episcopul Samuel Wilberforce și biologul Thomas Huxley. Replicile despre strămoșii maimuțe sunt cunoscute din relatări contradictorii, scrise mai târziu.",
+      "hide": [
+        "Samuel Wilberforce",
+        "Thomas Huxley"
+      ],
       "detail": "Întâlnirea a avut loc la reuniunea Asociației Britanice pentru Progresul Științei. Și botanistul Joseph Hooker a vorbit acolo.",
       "tags": [
         "receptare"
@@ -347,6 +479,10 @@
     {
       "id": "darwin-originea-speciilor-f-0035",
       "text": "Thomas Huxley a devenit cel mai vehement apărător public al teoriei, de unde porecla „buldogul lui Darwin”. În America, botanistul Asa Gray a jucat un rol asemănător.",
+      "hide": [
+        "buldogul lui Darwin",
+        "Asa Gray"
+      ],
       "detail": "Huxley a inventat și cuvântul „agnostic”, în 1869. Era un orator excelent, iar Darwin evita disputele publice.",
       "tags": [
         "receptare"
@@ -357,6 +493,9 @@
     {
       "id": "darwin-originea-speciilor-f-0036",
       "text": "Ideea de evoluție a fost acceptată de majoritatea oamenilor de știință în câțiva ani. Selecția naturală ca mecanism principal a fost contestată mult mai mult, până în anii 1930–1940.",
+      "hide": [
+        "Selecția naturală"
+      ],
       "detail": "Perioada de îndoială a fost numită mai târziu „eclipsa darwinismului”. Concurau teorii ca neolamarckismul și mutaționismul.",
       "tags": [
         "receptare"
@@ -367,6 +506,10 @@
     {
       "id": "darwin-originea-speciilor-f-0037",
       "text": "Sinteza modernă, din anii 1930–1940, a unit selecția naturală a lui Darwin cu genetica lui Mendel și cu matematica populațiilor. Astfel s-a rezolvat problema eredității pe care Darwin n-o putuse explica.",
+      "hide": [
+        "Mendel",
+        "Sinteza modernă"
+      ],
       "detail": "Numele vine de la cartea lui Julian Huxley, «Evoluția: sinteza modernă» (1942). Printre arhitecți au fost Fisher, Haldane, Wright și Dobzhansky.",
       "tags": [
         "receptare"
@@ -377,6 +520,10 @@
     {
       "id": "darwin-originea-speciilor-f-0038",
       "text": "Darwin nu a fost primul evoluționist. Lamarck propusese în 1809 o teorie a transformării speciilor. Noutatea lui Darwin a fost mecanismul, selecția naturală, și masa uriașă de dovezi.",
+      "hide": [
+        "Lamarck",
+        "mecanismul"
+      ],
       "detail": "Din ediția a treia, Darwin a adăugat o «Schiță istorică» despre predecesorii lui.",
       "tags": [
         "idei",
@@ -388,6 +535,10 @@
     {
       "id": "darwin-originea-speciilor-f-0039",
       "text": "Darwin a trăit retras la Down House, în Kent, bolnav adesea. A murit în 1882 și a fost înmormântat în Westminster Abbey, aproape de Isaac Newton.",
+      "hide": [
+        "Westminster Abbey",
+        "1882"
+      ],
       "detail": "Down House e azi muzeu. Printre cei care i-au purtat sicriul au fost Huxley, Hooker și Wallace.",
       "tags": [
         "autor"
@@ -398,6 +549,10 @@
     {
       "id": "darwin-originea-speciilor-f-0040",
       "text": "Darwin a simțit ideea transformării speciilor ca pe o mărturisire grea: într-o scrisoare din 1844, o compara cu mărturisirea unei crime. Credința lui religioasă a slăbit treptat; s-a declarat mai târziu agnostic.",
+      "hide": [
+        "crime",
+        "agnostic"
+      ],
       "detail": "Scrisoarea era către Joseph Hooker. Moartea fiicei lui, Annie, în 1851, i-a zdruncinat definitiv credința.",
       "tags": [
         "autor"
@@ -408,6 +563,10 @@
     {
       "id": "darwin-originea-speciilor-f-0041",
       "text": "„Darwinismul social”, aplicarea luptei pentru existență la societăți și rase, nu vine din carte. Mulți istorici îl leagă mai mult de Spencer și de alții decât de Darwin, deși ideile lui au fost folosite așa.",
+      "hide": [
+        "Darwinismul social",
+        "Spencer"
+      ],
       "detail": "Vărul lui, Francis Galton, a fondat eugenia. Darwin însuși a fost ambiguu: a scris despre compasiune ca trăsătură umană prețioasă.",
       "tags": [
         "receptare"
@@ -418,6 +577,9 @@
     {
       "id": "darwin-originea-speciilor-f-0042",
       "text": "Din cei aproape cinci ani ai călătoriei, Beagle a stat în Galápagos doar vreo cinci săptămâni.",
+      "hide": [
+        "cinci săptămâni"
+      ],
       "detail": "Cea mai mare parte a timpului a mers pe coastele Americii de Sud. Galápagos a devenit celebru mai ales privind înapoi.",
       "tags": [
         "beagle"
@@ -450,6 +612,9 @@
     {
       "id": "darwin-originea-speciilor-f-0043",
       "text": "Darwin a socotit că o singură pereche de elefanți ar ajunge, în circa 750 de ani fără obstacole, la aproape 19 milioane.",
+      "hide": [
+        "19 milioane"
+      ],
       "detail": "Cifra e din ediția a șasea. Prima ediție spunea 15 milioane în 500 de ani, un calcul pe care l-a corectat după ce a fost contestat.",
       "tags": [
         "mecanism"
@@ -465,6 +630,9 @@
     {
       "id": "darwin-originea-speciilor-f-0044",
       "text": "Selecția naturală e o buclă: fiecare generație pornește de la ce a lăsat cea dinainte.",
+      "hide": [
+        "o buclă"
+      ],
       "detail": "Niciun pas nu are un scop. Bucla nu caută perfecțiunea, ci păstrează ce a mers puțin mai bine în mediul de atunci.",
       "tags": [
         "mecanism"
@@ -490,6 +658,9 @@
     {
       "id": "darwin-originea-speciilor-f-0045",
       "text": "Mâna omului, aripa liliacului, înotătoarea delfinului și piciorul calului au aceleași oase, așezate în aceeași ordine.",
+      "hide": [
+        "aceleași oase"
+      ],
       "detail": "Pentru Darwin, un plan comun la organe cu folosințe atât de diferite se explică simplu: un strămoș comun, modificat treptat.",
       "tags": [
         "dovezi"
@@ -518,6 +689,9 @@
     {
       "id": "darwin-originea-speciilor-f-0046",
       "text": "Ochiul se poate forma în pași mici, fiecare util: chiar și o simplă adâncitură arată din ce parte vine lumina.",
+      "hide": [
+        "vine lumina"
+      ],
       "detail": "În 1994, Nilsson și Pelger au estimat, cu ipoteze prudente, că drumul de la o pată plată la un ochi cu cristalin cere sub 400.000 de generații.",
       "tags": [
         "dificultati"
@@ -546,6 +720,9 @@
     {
       "id": "darwin-originea-speciilor-f-0047",
       "text": "Cartea celebră a fost scrisă repede. Studiul despre cirripede, rude ale crabilor, i-a luat lui Darwin opt ani.",
+      "hide": [
+        "opt"
+      ],
       "detail": "«Originea speciilor» i-a cerut 13 luni de scris, dar după două decenii de notițe. Cirripedele l-au învățat cât de mult variază o specie.",
       "tags": [
         "autor"
@@ -577,6 +754,10 @@
     {
       "id": "darwin-originea-speciilor-f-0048",
       "text": "Cu cât sapi mai jos, cu atât fosilele seamănă mai puțin cu viețuitoarele de azi. Ordinea straturilor e o cronologie.",
+      "hide": [
+        "fosilele",
+        "cronologie"
+      ],
       "detail": "Darwin observa că formele din straturi vecine sunt mai înrudite între ele decât cele din straturi îndepărtate, cum te aștepți la o descendență.",
       "tags": [
         "dovezi"
@@ -605,6 +786,10 @@
     {
       "id": "darwin-originea-speciilor-f-0049",
       "text": "Cum ajung plantele pe insule? Darwin a ținut semințe în apă sărată: după 28 de zile, 64 din 87 de feluri au încolțit.",
+      "hide": [
+        "apă sărată",
+        "28"
+      ],
       "detail": "Concluzia: curenții pot duce semințe sute de kilometri. Insulele se pot popula fără ca fiecare specie să fi fost creată acolo.",
       "tags": [
         "dovezi"
