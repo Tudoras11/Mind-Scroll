@@ -282,7 +282,7 @@
     {
       "id": "bgp-f-0028",
       "text": "Pe Cisco, distanța administrativă e 20 pentru rutele eBGP și 200 pentru cele iBGP. O rută OSPF (110) bate deci o rută iBGP spre același prefix.",
-      "detail": "Comanda „network ... backdoor” scade distanța unei rute eBGP la 200. Așa, un drum intern IGP poate fi preferat.",
+      "detail": "Comanda „network ... backdoor” crește distanța unei rute eBGP de la 20 la 200. Așa, un drum intern IGP poate fi preferat.",
       "tags": [
         "selecție"
       ],
