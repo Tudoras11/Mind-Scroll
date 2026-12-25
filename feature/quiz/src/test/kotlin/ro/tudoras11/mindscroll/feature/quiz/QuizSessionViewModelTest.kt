@@ -2,6 +2,7 @@ package ro.tudoras11.mindscroll.feature.quiz
 
 import android.content.Context
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.lifecycle.viewModelScope
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import kotlinx.coroutines.CoroutineScope
@@ -79,6 +80,8 @@ class QuizSessionViewModelTest {
     }
 
     @After fun tearDown() = runBlocking {
+        // Întâi se oprește ViewModel-ul: o scriere prinsă de închiderea bazei ar pica testul următor.
+        vm.viewModelScope.coroutineContext.job.cancelAndJoin()
         Dispatchers.resetMain()
         scope.coroutineContext.job.cancelAndJoin()
         db.close()

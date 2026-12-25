@@ -2,12 +2,15 @@ package ro.tudoras11.mindscroll.feature.quiz
 
 import android.content.Context
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.viewModelScope
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
@@ -81,9 +84,19 @@ class ExamViewModelTest {
         vm = newViewModel()
     }
 
-    @After fun tearDown() {
+    @After fun tearDown() = runBlocking {
+        // Întâi se oprește ViewModel-ul: o scriere prinsă de închiderea bazei ar pica testul următor.
+        stopViewModel()
         Dispatchers.resetMain()
         db.close()
+    }
+
+    private suspend fun stopViewModel() = vm.viewModelScope.coroutineContext.job.cancelAndJoin()
+
+    /** Android a închis aplicația și a pornit-o din nou, cu aceeași stare salvată. */
+    private fun restartApp() {
+        runBlocking { stopViewModel() }
+        vm = newViewModel()
     }
 
     private fun newViewModel() = ExamViewModel(saved, StudyRepository(db, Sm2Scheduler(), clock), clock)
@@ -187,7 +200,7 @@ class ExamViewModelTest {
         val before = started(20)
         val first = answerCurrent(correct = true)
         clock.now = start.plus(Duration.ofMinutes(4))
-        vm = newViewModel()
+        restartApp()
         val s = vm.state.await { it.questions.isNotEmpty() }
         assertEquals(before.questions.map { it.question.id }, s.questions.map { it.question.id })
         assertEquals(mapOf(first to true), s.answers)
@@ -201,7 +214,7 @@ class ExamViewModelTest {
         clock.now = start.plusSeconds(90)
         vm.finish()
         clock.now = start.plus(Duration.ofHours(1))
-        vm = newViewModel()
+        restartApp()
         val s = vm.state.await { it.review.isNotEmpty() }
         assertEquals(Duration.ofSeconds(90), s.took)
         assertEquals(20, s.questions.size)
