@@ -137,6 +137,19 @@ class QuizSessionViewModelTest {
         assertEquals(listOf("b-q-0"), vm.state.await { !it.loading && it.answers.isEmpty() }.questions.map { it.question.id })
     }
 
+    @Test fun pick_prefers_new_questions_about_facts_already_seen() {
+        val seen = SrsState("f2", 1.0, 2.5, now.plusSeconds(99), 1, 0, null)
+        val c = listOf(
+            Candidate("f1", "t", ItemKind.FACT, null),
+            Candidate("f2", "t", ItemKind.FACT, seen),
+            Candidate("q1", "t", ItemKind.QUESTION, null, listOf("f1")),
+            Candidate("q2", "t", ItemKind.QUESTION, null, listOf("f2")),
+            Candidate("q3", "t", ItemKind.QUESTION, null),
+            Candidate("q4", "t", ItemKind.QUESTION, null, listOf("f1", "f2")),
+        )
+        assertEquals(listOf("q2", "q4", "q1", "q3"), pickQuestions(now, c, 10).map { it.itemId })
+    }
+
     @Test fun pick_orders_due_then_new_then_weakest() {
         fun state(id: String, due: Instant, ease: Double) = SrsState(id, 1.0, ease, due, 1, 0, null)
         val c = listOf(

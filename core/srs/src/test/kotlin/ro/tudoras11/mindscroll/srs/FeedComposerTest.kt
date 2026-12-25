@@ -21,8 +21,8 @@ class FeedComposerTest {
     private val composer = FeedComposer(FeedConfig(), Random(42))
 
     /** Ia [n] carduri; fiecare e înregistrat ca văzut. */
-    private fun run(n: Int, candidates: List<Candidate>, session: FeedSession = FeedSession(), wrong: (FeedItem) -> Boolean = { false }) =
-        List(n) { composer.next(now, candidates, session).also { composer.record(session, it, wrong(it), hasDiagram = it.isDiagram(candidates)) } }
+    private fun run(n: Int, candidates: List<Candidate>, session: FeedSession = FeedSession(), maxDue: Int = Int.MAX_VALUE, wrong: (FeedItem) -> Boolean = { false }) =
+        List(n) { composer.next(now, candidates, session, maxDue).also { composer.record(session, it, wrong(it), hasDiagram = it.isDiagram(candidates)) } }
 
     private val FeedItem.topic get() = when (this) {
         is FeedItem.Fact -> topicId
@@ -118,6 +118,62 @@ class FeedComposerTest {
             question("q-linked", dueInHours = -24, linked = listOf("f0"))
         val quiz = run(6, candidates).first { it is FeedItem.Quiz }
         assertEquals("q-linked", (quiz as FeedItem.Quiz).itemId)
+    }
+
+    private val FeedItem.id get() = when (this) {
+        is FeedItem.Fact -> itemId
+        is FeedItem.Quiz -> itemId
+        else -> null
+    }
+
+    /** 30 de scadente și carduri noi, toate din același topic. */
+    private val backlog = List(20) { fact("d$it", dueInHours = -1L - it) } + List(10) { question("dq$it", dueInHours = -1L - it) } +
+        List(40) { fact("n$it") } + List(20) { question("nq$it") }
+
+    @Test fun new_items_stop_while_due_exceed_the_limit() {
+        val ids = run(25, backlog, maxDue = 20).map { it.id!! }
+        assertTrue(ids.none { it.startsWith("n") }, "$ids")
+    }
+
+    @Test fun new_items_come_when_due_are_within_the_limit() {
+        val ids = run(25, backlog, maxDue = 30).map { it.id!! }
+        assertTrue(ids.any { it.startsWith("n") }, "$ids")
+    }
+
+    @Test fun new_items_return_when_all_due_were_shown() {
+        val items = run(40, backlog, maxDue = 20)
+        assertTrue(items.take(30).none { it.id!!.startsWith("n") }, "$items")
+        assertTrue(items.drop(30).all { it.id!!.startsWith("n") }, "$items")
+    }
+
+    /** Altfel ar reveni bugul de mai jos: doar topicurile cu recapitulări în feed. */
+    @Test fun topics_never_started_are_not_paused() {
+        val started = List(60) { fact("a-d$it", "a", dueInHours = -1L - it) } + List(20) { fact("a-n$it", "a") }
+        val untouched = listOf("b", "c").flatMap { t -> List(20) { fact("$t-n$it", t) } }
+        val items = run(30, started + untouched, maxDue = 20)
+        assertEquals(setOf("a", "b", "c"), items.map { it.topic }.toSet())
+        assertTrue(items.none { it.id!!.startsWith("a-n") }, "$items")
+    }
+
+    @Test fun forgotten_fact_returns_after_gap() {
+        val candidates = List(100) { fact("f$it") } + fact("forgot", dueInHours = 1)
+        val session = FeedSession()
+        run(3, candidates, session)
+        composer.recordWrong(session, "forgot")
+        val items = run(20, candidates, session)
+        assertEquals(listOf(6), items.indices.filter { items[it].id == "forgot" })
+    }
+
+    @Test fun new_question_prefers_facts_already_seen() {
+        val candidates = List(20) { fact("f$it") } + fact("seen", dueInHours = 48) +
+            List(20) { question("other$it", linked = listOf("f$it")) } + question("q-seen", linked = listOf("seen"))
+        repeat(20) { seed ->
+            val composer = FeedComposer(FeedConfig(), Random(seed))
+            val session = FeedSession()
+            val quiz = generateSequence { composer.next(now, candidates, session).also { composer.record(session, it) } }.first { it is FeedItem.Quiz }
+            val linked = candidates.single { it.itemId == quiz.id }.linkedFactIds.single()
+            assertTrue(linked == "seen" || linked in session.shownFacts, "seed $seed: $quiz")
+        }
     }
 
     /** Bug raportat: cu toate topicurile selectate apăreau doar cele două care aveau carduri de recapitulat. */

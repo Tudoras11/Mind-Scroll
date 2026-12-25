@@ -54,6 +54,8 @@ data class Fact(
     val quote: Boolean = false,
     /** Schema, brută: un tip necunoscut azi apare după actualizare, fără resincronizare. Vezi [parseDiagram]. */
     val diagram: JsonElement? = null,
+    /** Fragmente din [text], acoperite la revedere până ceri răspunsul. Vezi [hiddenRanges]. */
+    val hide: List<String> = emptyList(),
 )
 
 @Serializable

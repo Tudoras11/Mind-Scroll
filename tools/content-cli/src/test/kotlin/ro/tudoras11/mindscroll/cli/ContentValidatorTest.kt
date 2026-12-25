@@ -70,6 +70,12 @@ class ContentValidatorTest {
 
     @Test fun course_unknown_fact_id() = singleError({ course(okCourse.replace("bgp-f-0002", "bgp-f-0099")) }, "bgp-f-0099")
 
+    private fun File.hide(json: String) = edit(facts, "\"Al doilea fapt.\"", "\"Al doilea fapt.\", \"hide\": $json")
+
+    @Test fun hide_is_valid() = assertEquals(emptyList(), ContentValidator().validate(okContent().apply { hide("[\"doilea\"]") }))
+
+    @Test fun hide_must_be_in_the_text() = singleError({ hide("[\"treilea\"]") }, "bgp-f-0002: hide")
+
     private fun File.diagram(json: String, text: String = "Al doilea fapt.") =
         edit(facts, "\"Al doilea fapt.\"", "\"$text\", \"diagram\": $json")
     private val okDiagram = """{"type":"steps","items":[{"label":"a"},{"label":"b"}]}"""

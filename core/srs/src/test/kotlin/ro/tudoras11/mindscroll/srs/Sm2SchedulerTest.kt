@@ -60,10 +60,30 @@ class Sm2SchedulerTest {
         assertEquals(days(14.0, now), r.dueAt)
     }
 
-    @Test fun knew_fact_later_multiplies_by_2_5() {
+    @Test fun remembered_fact_multiplies_by_ease_like_a_correct_answer() {
         val r = s.next(fresh.copy(intervalDays = 4.0, reps = 2, ease = 1.8), Grade.KNEW_FACT, later)
-        assertEquals(10.0, r.intervalDays, 1e-9)
+        assertEquals(7.2, r.intervalDays, 1e-9)
+        assertEquals(1.85, r.ease, 1e-9)
         assertEquals(3, r.reps)
+        assertEquals(days(7.2, later), r.dueAt)
+    }
+
+    @Test fun forgotten_fact_resets_and_is_due_in_10_minutes() {
+        val r = s.next(fresh.copy(intervalDays = 35.0, reps = 2, lapses = 1), Grade.FORGOT_FACT, later)
+        assertEquals(0.0, r.intervalDays)
+        assertEquals(0, r.reps)
+        assertEquals(2, r.lapses)
+        assertEquals(2.3, r.ease, 1e-9)
+        assertEquals(later.plus(Duration.ofMinutes(10)), r.dueAt)
+    }
+
+    /** Nu 14 zile, ca la un fapt știut din prima. */
+    @Test fun fact_remembered_after_forgetting_starts_again_at_1_day() {
+        val forgotten = s.next(s.next(fresh, Grade.KNEW_FACT, now), Grade.FORGOT_FACT, later)
+        val r = s.next(forgotten, Grade.KNEW_FACT, later)
+        assertEquals(1.0, r.intervalDays)
+        assertEquals(1, r.reps)
+        assertEquals(days(1.0, later), r.dueAt)
     }
 
     @Test fun new_fact_first_is_1_day() {

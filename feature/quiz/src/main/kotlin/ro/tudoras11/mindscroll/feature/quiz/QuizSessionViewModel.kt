@@ -20,6 +20,7 @@ import ro.tudoras11.mindscroll.model.resolve
 import ro.tudoras11.mindscroll.srs.Candidate
 import ro.tudoras11.mindscroll.srs.Grade
 import ro.tudoras11.mindscroll.srs.ItemKind
+import ro.tudoras11.mindscroll.srs.seenFactIds
 import java.time.Clock
 import java.time.Instant
 import javax.inject.Inject
@@ -51,11 +52,12 @@ data class QuizSessionState(
     val celebrate: Boolean get() = questions.isNotEmpty() && correct * 5 >= questions.size * 4
 }
 
-/** Întâi cele scadente (cele mai întârziate primele), apoi cele noi (în ordinea primită), apoi cele mai slabe (ease mic). */
+/** Întâi cele scadente (cele mai întârziate primele), apoi cele noi (întâi cele despre fapte văzute, în ordinea primită), apoi cele mai slabe (ease mic). */
 internal fun pickQuestions(now: Instant, candidates: List<Candidate>, n: Int): List<Candidate> {
     val qs = candidates.filter { it.kind == ItemKind.QUESTION }
     val due = qs.filter { it.state?.dueAt?.let { d -> d <= now } == true }.sortedBy { it.state!!.dueAt }
-    val new = qs.filter { it.state == null }
+    val seen = candidates.seenFactIds()
+    val new = qs.filter { it.state == null }.sortedBy { q -> q.linkedFactIds.none { it in seen } }
     val rest = (qs - due.toSet() - new.toSet()).sortedWith(compareBy({ it.state!!.ease }, { -it.state!!.lapses }))
     return (due + new + rest).take(n)
 }

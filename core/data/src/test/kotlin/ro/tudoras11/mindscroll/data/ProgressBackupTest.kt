@@ -30,6 +30,7 @@ import java.time.Instant
 import java.time.ZoneOffset
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.test.assertTrue
 
 @RunWith(RobolectricTestRunner::class)
 class ProgressBackupTest {
@@ -81,11 +82,29 @@ class ProgressBackupTest {
 
     @Test fun newer_version_is_rejected_and_changes_nothing() = runTest {
         seed()
-        val result = backup.import("""{"version":2,"exportedAt":"x","srs":[],"reviewLog":[],"flags":[],"selection":{},"settings":{}}""".byteInputStream())
+        val result = backup.import("""{"version":3,"exportedAt":"x","srs":[],"reviewLog":[],"flags":[],"selection":{},"settings":{}}""".byteInputStream())
         assertIs<ImportResult.Error>(result)
         assertEquals(2, db.srsDao().observeAll().first().size)
         assertEquals(2, db.reviewLogDao().all().first().size)
         assertEquals(30, settings.settings.first().dailyGoal)
+    }
+
+    /** O aplicație cu backup v1 nu știe `FORGOT_FACT`: versiunea îi spune să se actualizeze, nu că fișierul e stricat. */
+    @Test fun forgotten_facts_are_exported_as_version_2() = runTest {
+        db.reviewLogDao().insert(ReviewLogEntity(itemId = "bgp-f-0001", topicId = "bgp", at = now, grade = Grade.FORGOT_FACT, latencyMs = null))
+        val out = ByteArrayOutputStream()
+        backup.export(out)
+        assertTrue("\"version\":2" in out.toString(), out.toString())
+        assertIs<ImportResult.Ok>(backup.import(out.toByteArray().inputStream()))
+        assertEquals(listOf(Grade.FORGOT_FACT), db.reviewLogDao().all().first().map { it.grade })
+    }
+
+    @Test fun version_1_is_still_imported() = runTest {
+        val result = backup.import(
+            """{"version":1,"exportedAt":"x","srs":[{"itemId":"a","intervalDays":14.0,"ease":2.5,"dueAt":5,"reps":1,"lapses":0,"lastReviewedAt":4}],
+            "reviewLog":[{"id":1,"itemId":"a","topicId":"t","at":4,"grade":"KNEW_FACT","latencyMs":null}],"flags":[],"selection":{},"settings":{}}""".byteInputStream(),
+        )
+        assertEquals(ImportResult.Ok(1, 1, 0), result)
     }
 
     @Test fun garbage_is_rejected() = runTest {

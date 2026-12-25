@@ -13,7 +13,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -37,26 +39,41 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.collectLatest
 import ro.tudoras11.mindscroll.designsystem.MotionIntensity
 import ro.tudoras11.mindscroll.designsystem.diagram.TopicDiagram
 import ro.tudoras11.mindscroll.model.Fact
+import ro.tudoras11.mindscroll.model.hiddenRanges
 import ro.tudoras11.mindscroll.model.parseDiagram
 import kotlin.math.roundToInt
 
+/**
+ * La prima vedere, faptul întreg. La revedere ([seen]), fragmentele din [Fact.hide] sunt acoperite până ceri răspunsul;
+ * schema și detaliul așteaptă și ele, fiindcă îl pot conține.
+ */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun FactCard(
     fact: Fact,
     topic: TopicUi?,
+    seen: Boolean,
     onKnew: () -> Unit,
     onNew: () -> Unit,
+    onForgot: () -> Unit,
     onLongPress: () -> Unit,
     active: Boolean,
     intensity: MotionIntensity,
@@ -65,14 +82,17 @@ fun FactCard(
     var showDetail by rememberSaveable(fact.id) { mutableStateOf(false) }
     // `null` și la un tip pe care versiunea asta nu-l știe: rămâne textul.
     val diagram = remember(fact.diagram) { parseDiagram(fact.diagram) }
+    val hidden = remember(fact, seen) { if (seen) hiddenRanges(fact.text, fact.hide) else emptyList() }
+    var revealed by rememberSaveable(fact.id) { mutableStateOf(false) }
+    val covered = hidden.isNotEmpty() && !revealed
     val colors = MaterialTheme.colorScheme
     Column(modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 12.dp)) {
         CardSurface(
             Modifier.weight(1f).combinedClickable(
-                onClickLabel = stringResource(R.string.show_detail),
+                onClickLabel = stringResource(if (covered) R.string.show_answer else R.string.show_detail),
                 onLongClickLabel = stringResource(R.string.flag_card),
                 onLongClick = onLongPress,
-                onClick = { showDetail = !showDetail },
+                onClick = { if (covered) revealed = true else showDetail = !showDetail },
             ),
         ) {
             ScrollableIfNeeded(
@@ -80,14 +100,17 @@ fun FactCard(
                 animateScroll = intensity != MotionIntensity.OFF,
                 top = { TopicLabel(topic) },
                 bottom = {
-                    if (fact.detail != null && !showDetail) {
+                    if (fact.detail != null && !showDetail && !covered) {
                         Text(stringResource(R.string.tap_for_detail), style = MaterialTheme.typography.labelMedium, color = colors.onSurface.copy(alpha = 0.6f))
                     }
                 },
             ) { detailModifier ->
-                if (diagram != null) TopicDiagram(diagram, active, intensity, Modifier.padding(vertical = 20.dp))
+                if (diagram != null && !covered) TopicDiagram(diagram, active, intensity, Modifier.padding(vertical = 20.dp))
+                val spoken = if (covered) fact.text.replaceRanges(hidden, stringResource(R.string.hidden_answer)) else null
                 Text(
-                    fact.text,
+                    remember(fact.text, hidden, covered, colors.primary) { factText(fact.text, hidden, covered, colors.primary) },
+                    // TalkBack ar citi spațiile benzii, nu că acolo e un răspuns.
+                    modifier = if (spoken != null) Modifier.clearAndSetSemantics { contentDescription = spoken } else Modifier,
                     // Sub o schemă textul e puțin mai mic, ca ambele să încapă pe un telefon obișnuit.
                     style = if (diagram != null) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineSmall,
                     fontStyle = if (fact.quote) FontStyle.Italic else null,
@@ -104,11 +127,35 @@ fun FactCard(
             }
         }
         Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            PressableButton(stringResource(R.string.knew), onKnew, filled = false, Modifier.weight(1f))
-            PressableButton(stringResource(R.string.new_for_me), onNew, filled = true, Modifier.weight(1f))
+            if (covered) {
+                PressableButton(stringResource(R.string.show_answer), { revealed = true }, filled = true, Modifier.weight(1f))
+            } else {
+                // Același loc pentru „da” și „nu” la prima vedere și la revedere.
+                PressableButton(stringResource(if (seen) R.string.remembered else R.string.knew), onKnew, filled = false, Modifier.weight(1f))
+                PressableButton(stringResource(if (seen) R.string.forgot else R.string.new_for_me), if (seen) onForgot else onNew, filled = true, Modifier.weight(1f))
+            }
         }
     }
 }
+
+/** Banda are mereu aceeași lungime, ca să nu trădeze răspunsul. */
+private val BAND = "\u00A0".repeat(8)
+
+/** Fragmentele [hidden] sunt o bandă cât sunt acoperite, apoi ies în evidență, ca să te verifici dintr-o privire. */
+private fun factText(text: String, hidden: List<IntRange>, covered: Boolean, accent: Color) = buildAnnotatedString {
+    var at = 0
+    hidden.forEach { r ->
+        append(text.substring(at, r.first))
+        withStyle(if (covered) SpanStyle(background = accent.copy(alpha = 0.45f)) else SpanStyle(color = accent, fontWeight = FontWeight.Bold)) {
+            append(if (covered) BAND else text.substring(r))
+        }
+        at = r.last + 1
+    }
+    append(text.substring(at))
+}
+
+private fun String.replaceRanges(ranges: List<IntRange>, with: String) =
+    ranges.asReversed().fold(this) { s, r -> s.replaceRange(r, with) }
 
 /**
  * Conținutul stă centrat între [top] și [bottom], iar când nu încape (ecran mic, font mare, detaliu deschis) se derulează.
@@ -177,9 +224,12 @@ private fun PressableButton(text: String, onClick: () -> Unit, filled: Boolean, 
         scaleX = scale.value
         scaleY = scale.value
     }
+    // Marginile implicite (24 dp) rup „mi-am amintit” pe două rânduri cu fontul mono.
+    val padding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
+    val label: @Composable RowScope.() -> Unit = { Text(text, textAlign = TextAlign.Center) }
     if (filled) {
-        Button(onClick, m, interactionSource = interaction) { Text(text) }
+        Button(onClick, m, contentPadding = padding, interactionSource = interaction, content = label)
     } else {
-        OutlinedButton(onClick, m, interactionSource = interaction) { Text(text) }
+        OutlinedButton(onClick, m, contentPadding = padding, interactionSource = interaction, content = label)
     }
 }

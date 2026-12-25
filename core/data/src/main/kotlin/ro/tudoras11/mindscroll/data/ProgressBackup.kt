@@ -80,5 +80,8 @@ class ProgressBackup @Inject constructor(
         return ImportResult.Ok(file.srs.size, file.reviewLog.size, file.flags.size)
     }
 
-    companion object { const val VERSION = 1 }
+    companion object {
+        /** 2: istoricul poate conține `FORGOT_FACT`, necunoscut aplicațiilor cu versiunea 1. */
+        const val VERSION = 2
+    }
 }

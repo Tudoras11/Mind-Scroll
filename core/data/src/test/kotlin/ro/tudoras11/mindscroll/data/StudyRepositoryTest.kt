@@ -80,6 +80,14 @@ class StudyRepositoryTest {
         assertEquals(now.plus(Duration.ofMinutes(10)), fact.dueAt)
     }
 
+    @Test fun hidden_fragments_are_read_back() = runTest {
+        TopicImporter(db).import(
+            TopicBundle(1, meta("a", 1), listOf(Fact("a-f-1", "Portul e 179.", hide = listOf("179")), Fact("a-f-2", "A2")), emptyList()), "ha",
+        )
+        assertEquals(listOf("179"), repo.fact("a-f-1").hide)
+        assertEquals(emptyList(), repo.fact("a-f-2").hide)
+    }
+
     @Test fun flag_is_stored_and_items_load() = runTest {
         seed()
         repo.flag("a-f-1", "text greșit")

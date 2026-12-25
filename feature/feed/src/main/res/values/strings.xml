@@ -2,6 +2,10 @@
 <resources>
     <string name="knew">știam</string>
     <string name="new_for_me">nou pentru mine</string>
+    <string name="remembered">mi-am amintit</string>
+    <string name="forgot">am uitat</string>
+    <string name="show_answer">arată răspunsul</string>
+    <string name="hidden_answer">răspuns ascuns</string>
     <string name="tap_for_detail">Atinge pentru detalii</string>
     <string name="show_detail">Arată detaliile</string>
     <string name="flag_card">Semnalează cardul</string>

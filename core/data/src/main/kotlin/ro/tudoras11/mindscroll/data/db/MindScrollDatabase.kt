@@ -10,7 +10,7 @@ import androidx.room.TypeConverters
         DomainEntity::class, TopicEntity::class, FactEntity::class, QuestionEntity::class,
         SrsStateEntity::class, ReviewLogEntity::class, FlagEntity::class, CourseEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = true,
 )
 @TypeConverters(Converters::class)
