@@ -3,6 +3,10 @@
     {
       "id": "imperiul-persan-f-0001",
       "text": "Numele „Persia” vine de la Pars (Persis), o provincie din sud-vestul Iranului, azi Fars. Grecii au extins numele la tot imperiul. Iranienii și-au spus țării Iran, iar în 1935 statul a cerut străinilor să folosească acest nume.",
+      "hide": [
+        "Pars",
+        "1935"
+      ],
       "detail": "Tot de la Pars vine și numele limbii, farsi. „Iran” înseamnă, în sens larg, „țara arienilor” și apare deja la sasanizi, ca Eranșahr.",
       "tags": [
         "identitate"
@@ -13,6 +17,10 @@
     {
       "id": "imperiul-persan-f-0002",
       "text": "Pe la 550 î.Hr., Cirus al II-lea, un rege persan supus mezilor, l-a învins pe Astyages, regele mezilor. Herodot spune că Astyages îi era bunic. Astfel a început Imperiul Ahemenid, după numele strămoșului dinastiei, Ahemene.",
+      "hide": [
+        "Cirus al II-lea",
+        "Astyages"
+      ],
       "detail": "Cronica babiloniană a lui Nabonid spune că armata lui Astyages s-a răsculat și l-a predat lui Cirus. Herodot adaugă o poveste romanțată a copilăriei lui Cirus.",
       "tags": [
         "cirus"
@@ -23,6 +31,10 @@
     {
       "id": "imperiul-persan-f-0003",
       "text": "Pe la 547–546 î.Hr., Cirus a cucerit Lidia și capitala ei, Sardes. Regele Cresus, celebru pentru bogăția lui, pierduse după ce interpretase greșit un oracol: atacând Persia, avea să distrugă un mare imperiu – dar imperiul a fost al lui.",
+      "hide": [
+        "Sardes",
+        "Cresus"
+      ],
       "detail": "Herodot povestește că Cresus a fost urcat pe rug și salvat în ultima clipă. Alte surse antice dau alt final, așa că nu știm sigur ce s-a întâmplat.",
       "tags": [
         "cirus"
@@ -33,6 +45,11 @@
     {
       "id": "imperiul-persan-f-0004",
       "text": "În 539 î.Hr., Cirus a intrat în Babilon aproape fără luptă. Preoții orașului îl detestau pe propriul rege, Nabonid, iar Cirus s-a prezentat drept ales al zeului Marduk.",
+      "hide": [
+        "539",
+        "Babilon",
+        "Marduk"
+      ],
       "detail": "Cilindrul lui Cirus, găsit în 1879 la Babilon, e azi la British Museum. Textul e propaganda lui Cirus, scrisă după tiparele babiloniene.",
       "tags": [
         "cirus"
@@ -43,6 +60,10 @@
     {
       "id": "imperiul-persan-f-0005",
       "text": "Cilindrul lui Cirus, găsit la Babilon în 1879, descrie cum regele a lăsat popoarele deportate să se întoarcă acasă cu statuile zeilor lor. E numit uneori „prima cartă a drepturilor omului”, dar istoricii văd în el propagandă regală tipică.",
+      "hide": [
+        "popoarele deportate",
+        "propagandă"
+      ],
       "detail": "Textul urmează modelul inscripțiilor mesopotamiene, în care un rege nou se laudă că a restabilit ordinea.",
       "tags": [
         "cirus",
@@ -54,6 +75,10 @@
     {
       "id": "imperiul-persan-f-0006",
       "text": "Cirus a permis evreilor exilați la Babilon să se întoarcă la Ierusalim și să-și reconstruiască Templul, terminat în 516 î.Hr. Cartea lui Isaia îl numește „unsul” Domnului – singurul străin numit astfel în Biblie.",
+      "hide": [
+        "Ierusalim",
+        "Templul"
+      ],
       "detail": "Edictul e reprodus în cartea lui Ezra. Templul refăcut e numit de istorici „al Doilea Templu”.",
       "tags": [
         "cirus",
@@ -65,6 +90,10 @@
     {
       "id": "imperiul-persan-f-0007",
       "text": "Cirus a murit în 530 î.Hr., într-o campanie împotriva masageților, în Asia Centrală. Herodot spune că l-a învins regina Tomiris. A fost îngropat la Pasargade, capitala lui, într-un mormânt de piatră care stă și azi în picioare.",
+      "hide": [
+        "Tomiris",
+        "Pasargade"
+      ],
       "detail": "Herodot spune că Tomiris i-a pus capul într-un burduf cu sânge. Alexandru cel Mare a vizitat mormântul și l-a găsit jefuit.",
       "tags": [
         "cirus"
@@ -75,6 +104,11 @@
     {
       "id": "imperiul-persan-f-0008",
       "text": "Grădinile de la Pasargade sunt cel mai vechi exemplu cunoscut de grădină persană împărțită în patru de canale. Cuvântul vechi-iranian pentru grădina împrejmuită a dat grecescul paradeisos – de unde vine „paradis”.",
+      "hide": [
+        "patru",
+        "paradeisos",
+        "paradis"
+      ],
       "detail": "Modelul se numește chahar bagh, „patru grădini”. L-au preluat Alhambra, grădinile mogule și Taj Mahal.",
       "tags": [
         "cultura"
@@ -85,6 +119,10 @@
     {
       "id": "imperiul-persan-f-0009",
       "text": "Fiul lui Cirus, Cambise al II-lea, a cucerit Egiptul în 525 î.Hr., după bătălia de la Pelusium. Herodot îl descrie ca nebun și sacrileg; documentele egiptene arată un rege care a respectat în bună măsură cultele locale.",
+      "hide": [
+        "Cambise al II-lea",
+        "Pelusium"
+      ],
       "detail": "O statuie a demnitarului egiptean Udjahorresnet descrie colaborarea cu Cambise. Povestea uciderii taurului sacru Apis pare inventată.",
       "tags": [
         "cambise",
@@ -96,6 +134,10 @@
     {
       "id": "imperiul-persan-f-0010",
       "text": "În 522 î.Hr., Darius I a luat tronul ucigând un rege pe care l-a numit uzurpator: magul Gaumata, care s-ar fi dat drept Bardiya, fratele lui Cambise. Mulți istorici bănuiesc că omul ucis era chiar Bardiya.",
+      "hide": [
+        "Gaumata",
+        "Bardiya"
+      ],
       "detail": "Darius a fost unul dintre cei șapte nobili care au condus complotul. Herodot spune că a câștigat tronul printr-un șiretlic cu nechezatul unui cal.",
       "tags": [
         "darius",
@@ -107,6 +149,10 @@
     {
       "id": "imperiul-persan-f-0011",
       "text": "Inscripția de la Behistun, săpată de Darius într-o stâncă din vestul Iranului, spune povestea venirii lui la putere în trei limbi: persana veche, elamita și babiloniana. Copiată de Henry Rawlinson în anii 1830–1840, a fost cheia descifrării cuneiformei.",
+      "hide": [
+        "Behistun",
+        "Henry Rawlinson"
+      ],
       "detail": "Inscripția e la aproape 100 m înălțime, pe stâncă. Rawlinson a copiat-o atârnat pe scări și frânghii.",
       "tags": [
         "darius",
@@ -118,6 +164,11 @@
     {
       "id": "imperiul-persan-f-0012",
       "text": "Darius a organizat imperiul în satrapii, provincii conduse de un satrap. Herodot numără 20 și lista tributului fiecăreia. Comandanții militari și strângătorii de taxe răspundeau adesea direct regelui, ca satrapul să nu adune toată puterea.",
+      "hide": [
+        "satrapii",
+        "satrap",
+        "satrapul"
+      ],
       "detail": "Numărul satrapiilor s-a schimbat de-a lungul timpului. Inscripțiile persane dau liste diferite de cea a lui Herodot.",
       "tags": [
         "administratie"
@@ -128,6 +179,9 @@
     {
       "id": "imperiul-persan-f-0013",
       "text": "Grecii vorbeau de „ochii și urechile regelui”: oameni de încredere care raportau direct suveranului ce se întâmplă în provincii. Cât de organizat era acest sistem de informatori e discutat.",
+      "hide": [
+        "ochii și urechile regelui"
+      ],
       "detail": "Expresia apare și la Xenofon, în «Ciropedia». Imaginea unui rege care vede tot servea și propagandei.",
       "tags": [
         "administratie"
@@ -138,6 +192,11 @@
     {
       "id": "imperiul-persan-f-0014",
       "text": "Drumul Regal lega Sardes de Susa. Herodot numără 111 stații și 90 de zile de mers pe jos, pe o distanță estimată azi la circa 2.500 de km. Curierii schimbau caii la fiecare stație și parcurgeau drumul în circa o săptămână.",
+      "hide": [
+        "Sardes",
+        "Susa",
+        "111"
+      ],
       "detail": "Comparat cu viteza epocii, sistemul era uluitor. Stațiile erau păzite și aprovizionate de stat.",
       "tags": [
         "administratie",
@@ -149,6 +208,10 @@
     {
       "id": "imperiul-persan-f-0015",
       "text": "Herodot a admirat curierii regali: nici zăpada, nici ploaia, nici căldura, nici noaptea nu-i opreau. Fraza lui, tradusă liber, e gravată azi pe clădirea poștei centrale din New York.",
+      "hide": [
+        "curierii",
+        "New York"
+      ],
       "detail": "Fraza nu e motto-ul oficial al poștei americane, dar a ajuns să fie privită ca atare.",
       "tags": [
         "drum"
@@ -159,6 +222,9 @@
     {
       "id": "imperiul-persan-f-0016",
       "text": "Administrația imperiului folosea aramaica, limba Orientului Apropiat, ca limbă comună de lucru. Un scrib din Egipt și unul din Bactria puteau citi aceleași ordine.",
+      "hide": [
+        "aramaica"
+      ],
       "detail": "Papirusurile de la Elefantina, din Egipt, arată aramaica administrativă la lucru. Mai târziu, din aramaică a derivat scrierea ebraică pătrată.",
       "tags": [
         "administratie"
@@ -169,6 +235,10 @@
     {
       "id": "imperiul-persan-f-0017",
       "text": "Darius a introdus dareicul, o monedă de aur cu regele arcaș pe ea, și siclul de argint. Tributul a fost fixat pentru fiecare satrapie, în argint sau în produse.",
+      "hide": [
+        "dareicul",
+        "siclul"
+      ],
       "detail": "Dareicul cântărea circa 8,4 g de aur. Grecii le spuneau monedelor „arcași”, după imaginea regelui.",
       "tags": [
         "economie"
@@ -179,6 +249,10 @@
     {
       "id": "imperiul-persan-f-0018",
       "text": "Darius a terminat un canal între Nil și Marea Roșie, început de faraonul Necao al II-lea. Inscripțiile lui spun că pe el au plecat corăbii din Egipt spre Persia.",
+      "hide": [
+        "Nil",
+        "Marea Roșie"
+      ],
       "detail": "Darius a ridicat stele în patru limbi de-a lungul canalului. Una dintre ele a fost găsită lângă Suezul de azi.",
       "tags": [
         "economie"
@@ -189,6 +263,10 @@
     {
       "id": "imperiul-persan-f-0019",
       "text": "Persepolis (Parsa) a fost început de Darius pe la 518 î.Hr. și continuat de Xerxes. Pe scările Apadanei, reliefurile arată delegații din tot imperiul, fiecare cu portul și darurile ei.",
+      "hide": [
+        "Persepolis",
+        "delegații"
+      ],
       "detail": "Unii cercetători leagă ceremonia de la Persepolis de Anul Nou, Nowruz. Ipoteza e plauzibilă, dar nedovedită.",
       "tags": [
         "persepolis"
@@ -199,6 +277,10 @@
     {
       "id": "imperiul-persan-f-0020",
       "text": "În 1933, arheologii au găsit la Persepolis zeci de mii de tăblițe de lut, mai ales în elamită: socotelile administrației. Ele arată rații de grâne, vin și bere pentru muncitori, călători și funcționari.",
+      "hide": [
+        "tăblițe de lut",
+        "elamită"
+      ],
       "detail": "Arhiva a fost împrumutată Institutului Oriental din Chicago și e încă în curs de citire. Conține și tăblițe în aramaică.",
       "tags": [
         "persepolis",
@@ -210,6 +292,10 @@
     {
       "id": "imperiul-persan-f-0021",
       "text": "Tăblițele de la Persepolis arată femei muncitoare plătite cu rații, unele conducând echipe, și rații suplimentare pentru mamele care tocmai născuseră. Imaginea unui palat construit numai de sclavi nu se potrivește cu documentele.",
+      "hide": [
+        "femei",
+        "mamele"
+      ],
       "detail": "Tăblițele arată că unele femei primeau aceleași rații ca bărbații pentru aceeași muncă. Era o forță de muncă organizată, plătită în natură.",
       "tags": [
         "persepolis",
@@ -221,6 +307,10 @@
     {
       "id": "imperiul-persan-f-0022",
       "text": "Qanaturile sunt canale subterane care aduc apa din pânza freatică a munților pe distanțe de kilometri, fără pompe. Polibiu spune că perșii dădeau celor care aduceau astfel apă pe pământ uscat dreptul de folosință pe cinci generații.",
+      "hide": [
+        "Qanaturile",
+        "cinci"
+      ],
       "detail": "Multe qanaturi din Iran funcționează și azi; din 2016 sunt în patrimoniul UNESCO.",
       "tags": [
         "economie"
@@ -231,6 +321,10 @@
     {
       "id": "imperiul-persan-f-0023",
       "text": "Inscripțiile lui Darius și Xerxes îl invocă pe Ahura Mazda, zeul suprem al tradiției zoroastriene, și opun adevărul (arta) minciunii (drauga). Cât de „zoroastrieni” erau ahemenizii, în sens strict, e discutat.",
+      "hide": [
+        "Ahura Mazda",
+        "adevărul"
+      ],
       "detail": "Simbolul cu un om încadrat în aripi, faravahar, apare pe monumentele ahemenide. Sensul lui exact e dezbătut.",
       "tags": [
         "religie",
@@ -242,6 +336,10 @@
     {
       "id": "imperiul-persan-f-0024",
       "text": "Perșii nu-și impuneau zeii. Regii finanțau temple locale, în Egipt, la Babilon și la Ierusalim, și luau titluri locale: în Egipt, Cambise și Darius apăreau ca faraoni.",
+      "hide": [
+        "faraoni",
+        "temple locale"
+      ],
       "detail": "La Elefantina, o garnizoană evreiască avea propriul templu, finanțat cu acordul satrapului. Toleranța era și o strategie politică.",
       "tags": [
         "religie",
@@ -253,6 +351,11 @@
     {
       "id": "imperiul-persan-f-0025",
       "text": "Herodot spune că băieții perși învățau, de la 5 la 20 de ani, trei lucruri: să călărească, să tragă cu arcul și să spună adevărul. Pentru perși, minciuna era cea mai rușinoasă faptă, iar datoria a doua.",
+      "hide": [
+        "să călărească",
+        "să tragă cu arcul",
+        "să spună adevărul"
+      ],
       "detail": "Herodot adaugă că perșii nu vorbeau despre ce le era interzis să facă. Și nu urinau în râuri, din respect pentru apă.",
       "tags": [
         "societate"
@@ -263,6 +366,9 @@
     {
       "id": "imperiul-persan-f-0026",
       "text": "Regele se numea „regele regilor”. Titlul arăta că domnea peste alți regi și popoare, nu peste un singur neam. Titlul a fost reluat de parți, de sasanizi și, mult mai târziu, de șahii Iranului.",
+      "hide": [
+        "regele regilor"
+      ],
       "detail": "Forma persană era „xšāyaθiya xšāyaθiyānām”. Din ea vine titlul de „șahanșah”.",
       "tags": [
         "identitate"
@@ -273,6 +379,10 @@
     {
       "id": "imperiul-persan-f-0027",
       "text": "La apogeu, pe vremea lui Darius, imperiul se întindea de la Indus până la Marea Egee și Egipt, pe circa 5,5 milioane de km². Estimările populației variază foarte mult.",
+      "hide": [
+        "Indus",
+        "Egipt"
+      ],
       "detail": "Unii istorici îl consideră cel mai mare imperiu al lumii raportat la populația globală de atunci.",
       "tags": [
         "geografie"
@@ -283,6 +393,10 @@
     {
       "id": "imperiul-persan-f-0028",
       "text": "Pe la 513 î.Hr., Darius a trecut Bosforul pe un pod de vase și Dunărea, într-o campanie contra sciților. Herodot spune că geții au fost singurii traci care i s-au împotrivit, „cei mai viteji și mai drepți dintre traci”.",
+      "hide": [
+        "geții",
+        "sciților"
+      ],
       "detail": "Sciții s-au retras, arzând pământul în urma lor, și Darius a trebuit să se întoarcă. Geții trăiau la Dunărea de Jos.",
       "tags": [
         "greci",
@@ -294,6 +408,10 @@
     {
       "id": "imperiul-persan-f-0029",
       "text": "În 499 î.Hr., cetățile grecești din Ionia, supuse perșilor, s-au răsculat, cu ajutor din Atena. Răscoala a fost înăbușită în 494, iar Miletul a fost distrus. Ajutorul atenian i-a dat lui Darius motivul unei expediții în Grecia.",
+      "hide": [
+        "Ionia",
+        "Miletul"
+      ],
       "detail": "Răsculații au ars orașul Sardes în 498 î.Hr. Herodot spune că Darius cerea să i se amintească zilnic de atenieni.",
       "tags": [
         "greci"
@@ -304,6 +422,11 @@
     {
       "id": "imperiul-persan-f-0030",
       "text": "În 490 î.Hr., la Maraton, atenienii conduși de Miltiade au învins debarcarea persană a lui Datis și Artafernes. Pentru perși a fost o expediție punitivă eșuată; pentru atenieni, momentul fondator al orgoliului lor.",
+      "hide": [
+        "490",
+        "Maraton",
+        "Miltiade"
+      ],
       "detail": "Povestea alergătorului de la Maraton la Atena e o legendă târzie. Ea a inspirat proba olimpică din 1896.",
       "tags": [
         "greci"
@@ -314,6 +437,11 @@
     {
       "id": "imperiul-persan-f-0031",
       "text": "În 480 î.Hr., Xerxes a invadat Grecia cu cea mai mare armată văzută până atunci. A trecut Hellespontul pe poduri de vase și a săpat un canal prin peninsula Athos, ca flota să nu ocolească promontoriul.",
+      "hide": [
+        "Xerxes",
+        "poduri de vase",
+        "Athos"
+      ],
       "detail": "Herodot spune că, după ce o furtună a distrus primul pod, Xerxes a pus să fie biciuită marea. Urme ale canalului de la Athos s-au găsit.",
       "tags": [
         "greci",
@@ -325,6 +453,9 @@
     {
       "id": "imperiul-persan-f-0032",
       "text": "Herodot dă armatei lui Xerxes peste 1,7 milioane de luptători. Istoricii moderni o estimează mult mai mică, de obicei între 100.000 și 300.000 de oameni – tot uriașă pentru epocă.",
+      "hide": [
+        "1,7 milioane"
+      ],
       "detail": "Estimările moderne țin cont de cât apă și hrană putea furniza Grecia. Cifrele antice sunt adesea propagandă.",
       "tags": [
         "greci",
@@ -337,6 +468,11 @@
     {
       "id": "imperiul-persan-f-0033",
       "text": "La Termopile, în 480 î.Hr., câteva mii de greci, între care 300 de spartani conduși de Leonida, au ținut trecătoarea trei zile. Perșii au ocolit-o pe o potecă de munte arătată de un localnic, Efialte.",
+      "hide": [
+        "Termopile",
+        "Leonida",
+        "Efialte"
+      ],
       "detail": "Epitaful spartanilor, atribuit lui Simonide, cerea trecătorului să spună la Sparta că ei zac acolo, ascultând de legi.",
       "tags": [
         "greci",
@@ -348,6 +484,10 @@
     {
       "id": "imperiul-persan-f-0034",
       "text": "Atena a fost ocupată și Acropola arsă în 480 î.Hr. În același an, flota greacă a lui Temistocle a învins flota persană în strâmtoarea Salamina, unde numărul mare de corăbii devenea un dezavantaj.",
+      "hide": [
+        "Temistocle",
+        "Salamina"
+      ],
       "detail": "În 479 î.Hr., la Plateea, armata persană rămasă în Grecia a fost învinsă, iar invazia s-a încheiat.",
       "tags": [
         "greci",
@@ -359,6 +499,9 @@
     {
       "id": "imperiul-persan-f-0035",
       "text": "La Salamina a luptat de partea lui Xerxes regina Artemisia din Halicarnas, comandantă a propriilor corăbii. Herodot, născut tot în Halicarnas, o descrie ca pe cel mai bun sfătuitor al regelui.",
+      "hide": [
+        "Artemisia"
+      ],
       "detail": "Herodot spune că Xerxes, văzând-o luptând, ar fi exclamat că bărbații lui au devenit femei, iar femeile, bărbați.",
       "tags": [
         "greci",
@@ -370,6 +513,9 @@
     {
       "id": "imperiul-persan-f-0036",
       "text": "Războaiele medice le știm aproape numai din surse grecești. Pentru perși, Grecia era o frontieră îndepărtată; inscripțiile regale nu povestesc înfrângerile, iar o armată pierdută acolo nu zguduia imperiul.",
+      "hide": [
+        "grecești"
+      ],
       "detail": "Pentru Atena, victoriile au fost mitul fondator al democrației. Pentru Persia, un episod de margine.",
       "tags": [
         "greci",
@@ -381,6 +527,10 @@
     {
       "id": "imperiul-persan-f-0037",
       "text": "„Nemuritorii” erau garda de elită de 10.000 de infanteriști: Herodot spune că orice om căzut era înlocuit imediat, ca numărul să rămână mereu același. Unii cercetători cred că numele grecesc vine dintr-o confuzie de traducere.",
+      "hide": [
+        "Nemuritorii",
+        "10.000"
+      ],
       "detail": "O ipoteză e că grecii au confundat cuvântul persan pentru „însoțitori” cu unul care sună ca „nemuritori”.",
       "tags": [
         "armata",
@@ -392,6 +542,10 @@
     {
       "id": "imperiul-persan-f-0038",
       "text": "După 479 î.Hr., Persia a învins Grecia cu aur în locul armelor. Prin Pacea Regelui (387/386 î.Hr.), negociată după ce perșii finanțaseră pe rând Sparta și Atena, cetățile din Asia Mică au revenit regelui.",
+      "hide": [
+        "aur",
+        "Pacea Regelui"
+      ],
       "detail": "Pacea e numită și „a lui Antalcidas”, după diplomatul spartan care a negociat-o. Regele a devenit arbitrul Greciei.",
       "tags": [
         "greci",
@@ -403,6 +557,10 @@
     {
       "id": "imperiul-persan-f-0039",
       "text": "Mausolus, satrap al Cariei sub suveranitate persană, a avut la Halicarnas un mormânt atât de faimos încât numele lui a dat cuvântul „mausoleu”.",
+      "hide": [
+        "Mausolus",
+        "mausoleu"
+      ],
       "detail": "Mormântul a fost terminat de soția lui, Artemisia a II-a. A fost socotit una dintre cele șapte minuni ale lumii antice.",
       "tags": [
         "cultura"
@@ -413,6 +571,10 @@
     {
       "id": "imperiul-persan-f-0040",
       "text": "În 401 î.Hr., Cirus cel Tânăr s-a răsculat împotriva fratelui său, regele Artaxerxes al II-lea, cu mercenari greci. Cirus a murit la Cunaxa, iar retragerea celor „Zece Mii” prin munții Armeniei e povestită de Xenofon în «Anabasis».",
+      "hide": [
+        "Cunaxa",
+        "Xenofon"
+      ],
       "detail": "Celebrul strigăt al mercenarilor ajunși la Marea Neagră, „Thalatta! Thalatta!” („Marea! Marea!”), vine din această carte.",
       "tags": [
         "greci",
@@ -424,6 +586,11 @@
     {
       "id": "imperiul-persan-f-0041",
       "text": "Alexandru cel Mare l-a învins pe Darius al III-lea la Granic (334), Issos (333) și Gaugamela (331 î.Hr.). În 330, Darius a fost ucis de propriul satrap, Bessos, în timp ce fugea. Cu el s-a încheiat dinastia ahemenidă.",
+      "hide": [
+        "Issos",
+        "Gaugamela",
+        "Bessos"
+      ],
       "detail": "Alexandru l-a înmormântat pe Darius cu onoruri regale. Bessos a fost prins și executat ca uzurpator.",
       "tags": [
         "alexandru"
@@ -434,6 +601,9 @@
     {
       "id": "imperiul-persan-f-0042",
       "text": "În 330 î.Hr., Alexandru a incendiat palatele de la Persepolis. Sursele antice dau două motive: răzbunarea pentru Atena arsă în 480 sau un ospăț la care s-a dat foc din beție. Istoricii încă discută.",
+      "hide": [
+        "Persepolis"
+      ],
       "detail": "Plutarh și Diodor spun că incendiul a fost propus de Thais, o curtezană ateniană, la un ospăț.",
       "tags": [
         "alexandru",
@@ -445,6 +615,10 @@
     {
       "id": "imperiul-persan-f-0043",
       "text": "Alexandru a preluat mult din curtea persană: veșminte, ceremonial, satrapii. La Susa, în 324 î.Hr., el și ofițerii lui s-au căsătorit în masă cu femei din nobilimea persană. A cerut și să fie restaurat mormântul lui Cirus.",
+      "hide": [
+        "Susa",
+        "nobilimea persană"
+      ],
       "detail": "Alexandru s-a căsătorit atunci cu Stateira, fiica lui Darius al III-lea. Mulți macedoneni au privit cu ostilitate aceste gesturi.",
       "tags": [
         "alexandru"
@@ -455,6 +629,10 @@
     {
       "id": "imperiul-persan-f-0044",
       "text": "Parții (dinastia arsacidă) au stăpânit Iranul aproape 500 de ani, din secolul al III-lea î.Hr. până în 224 d.Hr. În 53 î.Hr., la Carrhae, arcașii lor călare au nimicit armata romană a lui Crassus, care a murit acolo.",
+      "hide": [
+        "Carrhae",
+        "Crassus"
+      ],
       "detail": "„Lovitura partă” era săgeata trasă de călăreț peste umăr, în timp ce se retrăgea.",
       "tags": [
         "parti"
@@ -465,6 +643,11 @@
     {
       "id": "imperiul-persan-f-0045",
       "text": "În 224 d.Hr., Ardașir I l-a învins pe ultimul rege part și a fondat dinastia sasanidă. În 260, fiul lui, Șapur I, l-a capturat pe împăratul roman Valerian – scena e sculptată în stâncă la Naqsh-e Rostam.",
+      "hide": [
+        "Ardașir I",
+        "Șapur I",
+        "Valerian"
+      ],
       "detail": "Valerian a murit în captivitate. Tot la Naqsh-e Rostam sunt săpate în stâncă mormintele regilor ahemenizi, inclusiv al lui Darius I.",
       "tags": [
         "sasanizi"
@@ -475,6 +658,10 @@
     {
       "id": "imperiul-persan-f-0046",
       "text": "Sasanizii au făcut din zoroastrism religia statului, cu un cler puternic. Profetul Mani, fondatorul maniheismului, a murit în închisoarea lor pe la 274–277 d.Hr.",
+      "hide": [
+        "zoroastrism",
+        "Mani"
+      ],
       "detail": "Marele preot Kartir a lăsat inscripții în care se laudă cu persecuția altor religii. Statul și clerul erau strâns legate.",
       "tags": [
         "sasanizi",
@@ -486,6 +673,11 @@
     {
       "id": "imperiul-persan-f-0047",
       "text": "Între 602 și 628, Khosrau al II-lea și bizantinii lui Heraclius au purtat ultimul mare război al Antichității. Perșii au luat Ierusalimul în 614 și Egiptul; Heraclius a câștigat la Ninive în 627. Ambele imperii au ieșit sleite.",
+      "hide": [
+        "Heraclius",
+        "Ninive",
+        "Ierusalimul"
+      ],
       "detail": "Perșii au luat din Ierusalim relicva Crucii, iar Heraclius a adus-o înapoi în 630. Câțiva ani mai târziu au venit arabii.",
       "tags": [
         "sasanizi"
@@ -496,6 +688,10 @@
     {
       "id": "imperiul-persan-f-0048",
       "text": "Slăbiți de războiul cu Bizanțul, sasanizii au fost cuceriți de arabi: la Qadisiyya (cca. 636) și la Nahavand (642). Ultimul rege, Yazdegerd al III-lea, a fost ucis la Merv în 651.",
+      "hide": [
+        "arabi",
+        "Yazdegerd al III-lea"
+      ],
       "detail": "Fiul lui Yazdegerd, Peroz, s-a refugiat în China dinastiei Tang. Comunitatea zoroastriană s-a micșorat treptat.",
       "tags": [
         "sasanizi"
@@ -506,6 +702,11 @@
     {
       "id": "imperiul-persan-f-0049",
       "text": "Iranul a fost islamizat, dar n-a fost arabizat lingvistic. Pe la 1010, Ferdowsi a terminat «Șahnameh», epopeea regilor Iranului, scrisă aproape fără cuvinte arabe. Nowruz, Anul Nou de la echinocțiul de primăvară, e sărbătorit și azi.",
+      "hide": [
+        "Ferdowsi",
+        "Șahnameh",
+        "Nowruz"
+      ],
       "detail": "Ferdowsi a lucrat la «Șahnameh» peste 30 de ani. Nowruz e pe lista patrimoniului UNESCO din 2009.",
       "tags": [
         "mostenire"
@@ -516,6 +717,10 @@
     {
       "id": "imperiul-persan-f-0050",
       "text": "Trei mari dinastii iraniene au stăpânit Persia înainte de islam. Între prima și a doua au venit Alexandru și urmașii lui.",
+      "hide": [
+        "Trei",
+        "Alexandru"
+      ],
       "detail": "Începutul parților e pus de obicei în 247 î.Hr. Împreună, parții și sasanizii au stat în fața Romei și a Bizanțului peste șapte secole.",
       "tags": [
         "identitate"
@@ -547,6 +752,9 @@
     {
       "id": "imperiul-persan-f-0051",
       "text": "După Herodot, Babilonul plătea cel mai mare tribut în argint dintre provinciile imperiului.",
+      "hide": [
+        "Babilonul"
+      ],
       "detail": "India dădea separat 360 de talanți de praf de aur. Un talant avea în jur de 26–30 kg. Istoricii discută cât de exactă e lista.",
       "tags": [
         "economie"
@@ -578,6 +786,9 @@
     {
       "id": "imperiul-persan-f-0052",
       "text": "Darius s-a lăudat că palatul lui din Susa e făcut din materiale aduse din tot imperiul.",
+      "hide": [
+        "Susa"
+      ],
       "detail": "Inscripția numește și meșterii: ionieni, lidieni, egipteni, mezi, babilonieni. Clădirea însăși era o hartă a puterii lui.",
       "tags": [
         "darius"
@@ -606,6 +817,9 @@
     {
       "id": "imperiul-persan-f-0053",
       "text": "Behistun a fost pentru cuneiforme ce a fost Piatra din Rosetta pentru hieroglife: o limbă descifrată le-a deschis pe celelalte.",
+      "hide": [
+        "Behistun"
+      ],
       "detail": "Grotefend ghicise primele semne persane în 1802, pornind de la numele regilor. Textul lung de la Behistun a permis verificarea.",
       "tags": [
         "surse"
@@ -631,6 +845,9 @@
     {
       "id": "imperiul-persan-f-0054",
       "text": "Aurul persan ținea Grecia dezbinată: regele plătea mereu tabăra mai slabă, până devenea prea puternică.",
+      "hide": [
+        "mai slabă"
+      ],
       "detail": "În ultimii ani ai Războiului Peloponesiac a plătit flota Spartei. Când Sparta a atacat Asia Mică, banii au mers la dușmanii ei.",
       "tags": [
         "diplomatie"
@@ -659,6 +876,9 @@
     {
       "id": "imperiul-persan-f-0055",
       "text": "Un oraș cucerit își putea păstra regele sau legile. Deasupra lui stătea satrapul, iar deasupra tuturor, marele rege.",
+      "hide": [
+        "satrapul"
+      ],
       "detail": "Cetățile feniciene, de pildă, și-au păstrat regii și au dat flotei persane cele mai bune corăbii.",
       "tags": [
         "administratie"
@@ -684,6 +904,10 @@
     {
       "id": "imperiul-persan-f-0056",
       "text": "În Biblie, Cartea Esterei dă imperiului 127 de provincii. Herodot numără doar 20 de satrapii.",
+      "hide": [
+        "127",
+        "20"
+      ],
       "detail": "Cifrele nu se bat neapărat cap în cap: o satrapie putea cuprinde mai multe ținuturi. Cartea Esterei e însă o povestire, nu un document.",
       "tags": [
         "surse"
@@ -699,6 +923,9 @@
     {
       "id": "imperiul-persan-f-0057",
       "text": "Invazia lui Xerxes n-a fost oprită definitiv la Salamina, ci un an mai târziu, pe uscat, la Plateea.",
+      "hide": [
+        "Plateea"
+      ],
       "detail": "După Salamina, Xerxes s-a întors în Asia, dar a lăsat o armată sub Mardonios. Acesta a murit la Plateea.",
       "tags": [
         "greci"

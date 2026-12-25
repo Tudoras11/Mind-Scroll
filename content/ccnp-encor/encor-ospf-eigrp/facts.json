@@ -3,6 +3,10 @@
     {
       "id": "encor-ospf-eigrp-f-0001",
       "text": "Modulul acoperă obiectivele 3.2.a și 3.2.b: compari EIGRP cu OSPF (distance vector avansat față de link-state, load balancing, alegerea căii, metrici, tipuri de zone) și configurezi OSPFv2/v3.",
+      "hide": [
+        "distance vector",
+        "link-state"
+      ],
       "detail": "La configurare intră: mai multe zone normale, sumarizare, filtrare, adiacențe, tipurile point-to-point și broadcast, passive-interface.",
       "tags": [
         "examen"
@@ -13,6 +17,10 @@
     {
       "id": "encor-ospf-eigrp-f-0002",
       "text": "EIGRP e un protocol distance vector avansat: știe doar ce îi spun vecinii, dar păstrează într-o tabelă de topologie rutele tuturor vecinilor și trimite doar schimbările.",
+      "hide": [
+        "distance vector avansat",
+        "doar schimbările"
+      ],
       "detail": "Cisco l-a creat în anii '90 și l-a publicat în 2016 ca RFC 7868, informațional.",
       "tags": [
         "eigrp"
@@ -23,6 +31,11 @@
     {
       "id": "encor-ospf-eigrp-f-0003",
       "text": "EIGRP rulează direct peste IP, protocolul 88. Hello-urile pleacă la 224.0.0.10 (FF02::A în IPv6). RTP asigură livrarea sigură pentru Update, Query și Reply.",
+      "hide": [
+        "88",
+        "224.0.0.10",
+        "RTP"
+      ],
       "detail": "Hello și Ack nu cer confirmare. Celelalte trei tipuri sunt confirmate cu Ack, iar fără Ack se retrimit unicast.",
       "tags": [
         "eigrp"
@@ -33,6 +46,11 @@
     {
       "id": "encor-ospf-eigrp-f-0004",
       "text": "Timerele EIGRP: hello 5 s și hold 15 s pe majoritatea legăturilor; 60 s și 180 s pe legături NBMA lente. Timerele nu trebuie să fie egale la vecini.",
+      "hide": [
+        "5 s",
+        "15 s",
+        "180 s"
+      ],
       "detail": "Fiecare router își anunță hold time-ul în hello, iar vecinul îl folosește pe acela. De aceea o nepotrivire nu strică adiacența.",
       "tags": [
         "eigrp"
@@ -43,6 +61,11 @@
     {
       "id": "encor-ospf-eigrp-f-0005",
       "text": "Două routere devin vecini EIGRP doar dacă au același număr de AS, aceleași valori K, adrese din același subnet primar și aceeași autentificare.",
+      "hide": [
+        "număr de AS",
+        "valori K",
+        "autentificare"
+      ],
       "detail": "Valorile K diferite apar în log ca „K-value mismatch”, iar adiacența nu se formează.",
       "tags": [
         "eigrp",
@@ -54,6 +77,11 @@
     {
       "id": "encor-ospf-eigrp-f-0006",
       "text": "Distanța administrativă EIGRP: 90 pentru rute interne, 170 pentru externe, 5 pentru o rută sumară. În tabela de rutare apar cu D și D EX.",
+      "hide": [
+        "90",
+        "170",
+        "5"
+      ],
       "detail": "AD-ul 5 al sumarului face ruta spre Null0 mai bună decât orice rută dinamică pentru același prefix.",
       "tags": [
         "eigrp"
@@ -64,6 +92,11 @@
     {
       "id": "encor-ospf-eigrp-f-0007",
       "text": "Metrica EIGRP clasică: 256 × (10^7 / lățimea de bandă minimă în kb/s + suma întârzierilor în µs / 10). Implicit K1 = K3 = 1, restul 0, deci contează doar banda și întârzierea.",
+      "hide": [
+        "256",
+        "10^7",
+        "K1 = K3 = 1"
+      ],
       "detail": "Load și reliability intră în formulă doar dacă schimbi K-urile, ceea ce nu se recomandă. MTU-ul nu intră niciodată în metrică.",
       "tags": [
         "eigrp",
@@ -75,6 +108,10 @@
     {
       "id": "encor-ospf-eigrp-f-0008",
       "text": "Lățimea de bandă din metrica EIGRP e cea mai mică de pe tot drumul, iar întârzierea e suma întârzierilor. O singură legătură lentă scade toată ruta.",
+      "hide": [
+        "cea mai mică",
+        "suma"
+      ],
       "detail": "De aceea comanda bandwidth pe o interfață schimbă și metrica, nu doar QoS-ul. Pentru a influența drumul se schimbă de obicei delay.",
       "tags": [
         "eigrp",
@@ -86,6 +123,10 @@
     {
       "id": "encor-ospf-eigrp-f-0009",
       "text": "EIGRP în named mode (router eigrp NUME) folosește metrici wide, pe 64 de biți, care deosebesc legăturile mai rapide de 1 Gb/s. Metrica clasică le confundă.",
+      "hide": [
+        "named mode",
+        "64"
+      ],
       "detail": "Ca să încapă în tabela de rutare, metrica wide se împarte la rib-scale, implicit 128.",
       "tags": [
         "eigrp",
@@ -97,6 +138,10 @@
     {
       "id": "encor-ospf-eigrp-f-0010",
       "text": "Feasible distance (FD) e cea mai bună metrică a routerului spre o destinație. Reported distance (RD) e metrica pe care o anunță un vecin spre aceeași destinație.",
+      "hide": [
+        "Feasible distance",
+        "Reported distance"
+      ],
       "detail": "În show ip eigrp topology, perechea din paranteze, de forma (3072/2816), înseamnă metrica prin acel vecin și RD-ul vecinului.",
       "tags": [
         "eigrp",
@@ -108,6 +153,10 @@
     {
       "id": "encor-ospf-eigrp-f-0011",
       "text": "Successor e vecinul prin care trece drumul cu FD minim; ruta lui intră în tabela de rutare. Feasible successor e o rezervă al cărei RD e mai mic decât FD-ul actual.",
+      "hide": [
+        "Successor",
+        "Feasible successor"
+      ],
       "detail": "Condiția RD < FD se numește feasibility condition. Un vecin care o îndeplinește nu poate trimite traficul înapoi prin tine.",
       "tags": [
         "eigrp",
@@ -119,6 +168,10 @@
     {
       "id": "encor-ospf-eigrp-f-0012",
       "text": "Feasibility condition garantează lipsa buclelor: dacă vecinul e mai aproape de destinație decât tine, drumul lui nu trece prin tine. Un feasible successor preia instant.",
+      "hide": [
+        "Feasibility condition",
+        "mai aproape"
+      ],
       "detail": "Când successor-ul cade, routerul trece pe feasible successor fără să întrebe pe nimeni. E cel mai rapid caz de convergență EIGRP.",
       "tags": [
         "eigrp",
@@ -130,6 +183,11 @@
     {
       "id": "encor-ospf-eigrp-f-0013",
       "text": "Fără feasible successor, ruta trece din Passive în Active: routerul trimite Query tuturor vecinilor și așteaptă Reply de la fiecare înainte să aleagă alt drum.",
+      "hide": [
+        "Active",
+        "Query",
+        "Reply"
+      ],
       "detail": "În show ip eigrp topology, P înseamnă stabil, iar A înseamnă că routerul încă așteaptă răspunsuri.",
       "tags": [
         "eigrp",
@@ -141,6 +199,10 @@
     {
       "id": "encor-ospf-eigrp-f-0014",
       "text": "Dacă un Reply nu vine în 3 minute (active timer), ruta e stuck in active și vecinul care nu răspunde e resetat. La jumătate, EIGRP trimite SIA-Query ca să vadă dacă vecinul trăiește.",
+      "hide": [
+        "3 minute",
+        "stuck in active"
+      ],
       "detail": "SIA-urile apar de obicei în rețele mari fără sumarizare, unde un Query se plimbă departe și se blochează pe o legătură proastă.",
       "tags": [
         "eigrp",
@@ -152,6 +214,9 @@
     {
       "id": "encor-ospf-eigrp-f-0015",
       "text": "eigrp stub pe un router de filială spune hub-ului să nu-i trimită Query-uri. Stub-urile și sumarizarea limitează cât de departe ajunge un Query.",
+      "hide": [
+        "Query"
+      ],
       "detail": "Un router stub anunță implicit doar rutele conectate și sumarele. Nu servește ca tranzit între alți vecini.",
       "tags": [
         "eigrp"
@@ -162,6 +227,10 @@
     {
       "id": "encor-ospf-eigrp-f-0016",
       "text": "EIGRP face load balancing pe căi egale (maximum-paths, implicit 4) și, cu variance n, pe căi inegale: folosește feasible successors cu metrica mai mică decât n × FD.",
+      "hide": [
+        "variance",
+        "inegale"
+      ],
       "detail": "Doar rutele care îndeplinesc feasibility condition pot intra prin variance. Traficul se împarte invers proporțional cu metrica.",
       "tags": [
         "eigrp",
@@ -173,6 +242,10 @@
     {
       "id": "encor-ospf-eigrp-f-0017",
       "text": "Auto-summary e oprit implicit în EIGRP de la IOS 15.0. Sumarizarea manuală se face pe interfață, oriunde în rețea, și instalează local o rută spre Null0.",
+      "hide": [
+        "15.0",
+        "Null0"
+      ],
       "detail": "Spre deosebire de OSPF, EIGRP nu are zone, așa că poți sumariza pe orice interfață, nu doar la granițe.",
       "tags": [
         "eigrp",
@@ -184,6 +257,11 @@
     {
       "id": "encor-ospf-eigrp-f-0018",
       "text": "show ip eigrp neighbors arată pentru fiecare vecin: adresa, interfața, hold time-ul rămas, uptime, SRTT, RTO, Q Cnt și numărul de secvență.",
+      "hide": [
+        "hold time-ul rămas",
+        "SRTT",
+        "Q Cnt"
+      ],
       "detail": "Un Q Cnt care rămâne peste 0 arată pachete neconfirmate: vecinul nu primește sau nu răspunde.",
       "tags": [
         "eigrp",
@@ -195,6 +273,10 @@
     {
       "id": "encor-ospf-eigrp-f-0019",
       "text": "show ip eigrp topology arată implicit doar successors și feasible successors. Un vecin care nu îndeplinește feasibility condition lipsește; îl vezi cu all-links.",
+      "hide": [
+        "feasible successors",
+        "all-links"
+      ],
       "detail": "Rândul arată: P 10.1.1.0/24, 1 successors, FD is 3072, apoi fiecare drum cu (metrică/RD).",
       "tags": [
         "eigrp",
@@ -206,6 +288,11 @@
     {
       "id": "encor-ospf-eigrp-f-0020",
       "text": "passive-interface oprește hello-urile pe o interfață, deci acolo nu se formează vecini. Subnetul interfeței e anunțat în continuare. Funcționează la fel în EIGRP și OSPF.",
+      "hide": [
+        "hello-urile",
+        "vecini",
+        "anunțat"
+      ],
       "detail": "E practica obișnuită pe interfețele spre utilizatori: nimeni de acolo nu poate deveni vecin și injecta rute.",
       "tags": [
         "eigrp",
@@ -217,6 +304,11 @@
     {
       "id": "encor-ospf-eigrp-f-0021",
       "text": "OSPF e un protocol link-state: toate routerele dintr-o zonă au aceeași hartă (LSDB), iar fiecare rulează algoritmul SPF al lui Dijkstra, cu el însuși ca rădăcină.",
+      "hide": [
+        "link-state",
+        "LSDB",
+        "Dijkstra"
+      ],
       "detail": "OSPFv2 e descris în RFC 2328 (1998), iar OSPFv3, pentru IPv6, în RFC 5340 (2008).",
       "tags": [
         "ospf"
@@ -227,6 +319,11 @@
     {
       "id": "encor-ospf-eigrp-f-0022",
       "text": "OSPF rulează direct peste IP, protocolul 89. Folosește 224.0.0.5 pentru toate routerele OSPF și 224.0.0.6 pentru DR și BDR; în IPv6, FF02::5 și FF02::6.",
+      "hide": [
+        "89",
+        "224.0.0.5",
+        "224.0.0.6"
+      ],
       "detail": "OSPF nu stă peste TCP, așa că are propriile confirmări: fiecare LSU primește un LSAck.",
       "tags": [
         "ospf"
@@ -237,6 +334,9 @@
     {
       "id": "encor-ospf-eigrp-f-0023",
       "text": "Distanța administrativă OSPF e 110. În tabela de rutare apar codurile O (în zonă), O IA (inter-area), O E1, O E2 (externe), O N1, O N2 (externe din NSSA).",
+      "hide": [
+        "110"
+      ],
       "detail": "Cu aceeași rută din EIGRP intern (90) și OSPF (110), routerul instalează varianta EIGRP.",
       "tags": [
         "ospf"
@@ -247,6 +347,10 @@
     {
       "id": "encor-ospf-eigrp-f-0024",
       "text": "Costul OSPF = lățimea de bandă de referință / lățimea de bandă a interfeței. Referința implicită e 100 Mb/s, deci 100 Mb/s, 1 Gb/s și 10 Gb/s au toate costul 1.",
+      "hide": [
+        "100 Mb/s",
+        "costul 1"
+      ],
       "detail": "auto-cost reference-bandwidth (în Mb/s) urcă referința. Se pune identic pe toate routerele, altfel costurile nu mai sunt comparabile.",
       "tags": [
         "ospf",
@@ -258,6 +362,10 @@
     {
       "id": "encor-ospf-eigrp-f-0025",
       "text": "Costul unui drum OSPF e suma costurilor interfețelor de ieșire de pe drum. ip ospf cost fixează direct costul unei interfețe, peste calculul din bandă.",
+      "hide": [
+        "ieșire",
+        "ip ospf cost"
+      ],
       "detail": "Costul se adună doar la ieșire, deci o legătură poate avea costuri diferite în cele două direcții.",
       "tags": [
         "ospf",
@@ -269,6 +377,11 @@
     {
       "id": "encor-ospf-eigrp-f-0026",
       "text": "Router ID-ul OSPF vine din router-id, altfel din cea mai mare adresă de loopback, altfel din cea mai mare adresă activă. Se schimbă doar după clear ip ospf process.",
+      "hide": [
+        "router-id",
+        "loopback",
+        "clear ip ospf process"
+      ],
       "detail": "Două routere cu același router ID strică LSDB-ul: fiecare îi suprascrie celuilalt LSA-urile.",
       "tags": [
         "ospf"
@@ -279,6 +392,11 @@
     {
       "id": "encor-ospf-eigrp-f-0027",
       "text": "OSPF are cinci tipuri de pachete: Hello, DBD (descrierea bazei), LSR (cerere de LSA), LSU (actualizare, poartă LSA-urile) și LSAck.",
+      "hide": [
+        "DBD",
+        "LSR",
+        "LSU"
+      ],
       "detail": "DBD-urile conțin doar antetele LSA-urilor. Vecinul cere cu LSR doar ce îi lipsește.",
       "tags": [
         "ospf"
@@ -289,6 +407,11 @@
     {
       "id": "encor-ospf-eigrp-f-0028",
       "text": "Stările unui vecin OSPF: Down, Init, 2-Way, ExStart, Exchange, Loading, Full. Rutele se calculează din LSDB-ul sincronizat abia după Full.",
+      "hide": [
+        "2-Way",
+        "ExStart",
+        "Loading"
+      ],
       "detail": "Init înseamnă că a primit un hello în care nu se vede pe sine. 2-Way: fiecare apare în hello-ul celuilalt.",
       "tags": [
         "ospf",
@@ -300,6 +423,11 @@
     {
       "id": "encor-ospf-eigrp-f-0029",
       "text": "Hello și dead: 10 s și 40 s pe rețele broadcast și point-to-point, 30 s și 120 s pe NBMA. Valorile trebuie să fie identice la vecini.",
+      "hide": [
+        "10 s",
+        "40 s",
+        "120 s"
+      ],
       "detail": "Dead interval e implicit de 4 ori hello-ul. Dacă schimbi doar hello-ul pe IOS, dead se ajustează automat la 4 ×.",
       "tags": [
         "ospf",
@@ -311,6 +439,11 @@
     {
       "id": "encor-ospf-eigrp-f-0030",
       "text": "Adiacența OSPF cere: aceeași zonă, același subnet și aceeași mască (pe broadcast), aceleași hello/dead, aceeași autentificare, același tip de zonă și router ID-uri unice.",
+      "hide": [
+        "aceeași zonă",
+        "aceleași hello/dead",
+        "unice"
+      ],
       "detail": "Tipuri de rețea incompatibile, de exemplu broadcast la un capăt și point-to-point la celălalt, pot forma Full fără să instaleze rute.",
       "tags": [
         "ospf",
@@ -323,6 +456,10 @@
     {
       "id": "encor-ospf-eigrp-f-0031",
       "text": "Un MTU diferit blochează vecinii în ExStart sau Exchange: DBD-ul poartă MTU-ul interfeței, iar routerul cu MTU mai mic îl refuză.",
+      "hide": [
+        "MTU",
+        "ExStart"
+      ],
       "detail": "Remedierea corectă e același MTU. ip ospf mtu-ignore ascunde problema, dar pachetele mari tot se pot pierde.",
       "tags": [
         "ospf",
@@ -335,6 +472,10 @@
     {
       "id": "encor-ospf-eigrp-f-0032",
       "text": "Tipurile de rețea OSPF: broadcast (implicit pe Ethernet, cu DR și BDR), point-to-point (fără DR), NBMA și point-to-multipoint. Tipul decide alegerea DR și timerele.",
+      "hide": [
+        "broadcast",
+        "point-to-point"
+      ],
       "detail": "Pe interfețele seriale și pe tunelurile GRE tipul implicit e point-to-point.",
       "tags": [
         "ospf",
@@ -346,6 +487,10 @@
     {
       "id": "encor-ospf-eigrp-f-0033",
       "text": "Pe un segment broadcast, fiecare router formează Full doar cu DR și BDR. Celelalte routere, DROther, rămân în 2-Way între ele.",
+      "hide": [
+        "DR și BDR",
+        "2-Way"
+      ],
       "detail": "DR-ul primește LSA-urile la 224.0.0.6 și le retrimite tuturor la 224.0.0.5. Așa scade numărul de adiacențe și de LSA-uri duplicate.",
       "tags": [
         "ospf",
@@ -357,6 +502,11 @@
     {
       "id": "encor-ospf-eigrp-f-0034",
       "text": "DR-ul se alege după prioritatea interfeței (implicit 1; 0 = niciodată DR), apoi după router ID-ul mai mare. Alegerea nu e preemptivă: un router nou nu ia locul DR-ului.",
+      "hide": [
+        "prioritatea interfeței",
+        "0",
+        "nu e preemptivă"
+      ],
       "detail": "Ca să schimbi DR-ul după alegere, resetezi procesul OSPF sau interfața pe DR-ul actual.",
       "tags": [
         "ospf",
@@ -368,6 +518,10 @@
     {
       "id": "encor-ospf-eigrp-f-0035",
       "text": "Pe o legătură Ethernet cu doar două routere, ip ospf network point-to-point elimină alegerea DR, LSA-ul de tip 2 și cele 40 s de wait timer.",
+      "hide": [
+        "point-to-point",
+        "40 s"
+      ],
       "detail": "Pe broadcast, routerul așteaptă un dead interval înainte să aleagă DR-ul. Pe point-to-point trece direct la schimbul de baze.",
       "tags": [
         "ospf",
@@ -379,6 +533,9 @@
     {
       "id": "encor-ospf-eigrp-f-0036",
       "text": "În show ip ospf neighbor, FULL/DR și FULL/BDR sunt normale, iar 2WAY/DROTHER e normal între două DROther. Pe point-to-point apare FULL/ -.",
+      "hide": [
+        "2WAY/DROTHER"
+      ],
       "detail": "Un vecin blocat în EXSTART sau EXCHANGE trimite la MTU. Unul blocat în INIT arată că hello-urile merg doar într-o direcție.",
       "tags": [
         "ospf",
@@ -390,6 +547,10 @@
     {
       "id": "encor-ospf-eigrp-f-0037",
       "text": "passive-interface default plus no passive-interface pe uplink-uri e practica sigură: OSPF anunță toate subnet-urile, dar formează vecini doar unde vrei.",
+      "hide": [
+        "passive-interface default",
+        "no passive-interface"
+      ],
       "detail": "Pe o interfață pasivă OSPF nu trimite hello-uri. Subnetul ei apare în LSA-ul routerului ca rețea stub.",
       "tags": [
         "ospf"
@@ -400,6 +561,11 @@
     {
       "id": "encor-ospf-eigrp-f-0038",
       "text": "Zona 0 e backbone-ul. Orice altă zonă trebuie să atingă zona 0, iar traficul dintre două zone trece prin ea. ABR-ul stă în zona 0 și în altă zonă; ASBR-ul injectează rute externe.",
+      "hide": [
+        "backbone-ul",
+        "ABR-ul",
+        "ASBR-ul"
+      ],
       "detail": "Când o zonă nu poate atinge fizic zona 0, un virtual link printr-o zonă de tranzit o leagă logic. E o soluție de avarie, nu de design.",
       "tags": [
         "ospf",
@@ -411,6 +577,10 @@
     {
       "id": "encor-ospf-eigrp-f-0039",
       "text": "Zonele limitează efectul unei schimbări: un link care cade într-o zonă declanșează SPF complet doar acolo. Celelalte zone văd doar un LSA de tip 3 schimbat.",
+      "hide": [
+        "SPF complet",
+        "tip 3"
+      ],
       "detail": "LSDB-ul fiecărui router conține doar zonele lui, plus sumarele celorlalte. Memoria și CPU-ul scad odată cu dimensiunea zonei.",
       "tags": [
         "ospf",
@@ -422,6 +592,10 @@
     {
       "id": "encor-ospf-eigrp-f-0040",
       "text": "LSA tip 1 (Router): fiecare router îl generează în zona lui, cu legăturile și costurile proprii. LSA tip 2 (Network): îl generează DR-ul pentru segmentul lui broadcast.",
+      "hide": [
+        "fiecare router",
+        "DR-ul"
+      ],
       "detail": "Tipurile 1 și 2 nu ies din zonă. Ele sunt harta detaliată pe care rulează SPF.",
       "tags": [
         "ospf",
@@ -433,6 +607,11 @@
     {
       "id": "encor-ospf-eigrp-f-0041",
       "text": "LSA tip 3 (Summary): ABR-ul anunță rețelele unei zone în celelalte. Tip 4 (ASBR Summary): ABR-ul spune cum se ajunge la ASBR. Tip 5 (External): rutele externe ale ASBR-ului.",
+      "hide": [
+        "tip 3",
+        "Tip 4",
+        "Tip 5"
+      ],
       "detail": "Tipul 5 se inundă în tot domeniul OSPF, cu excepția zonelor stub. De aceea e primul pe care îl opresc zonele speciale.",
       "tags": [
         "ospf",
@@ -444,6 +623,11 @@
     {
       "id": "encor-ospf-eigrp-f-0042",
       "text": "LSA tip 7 apare doar într-o zonă NSSA: un ASBR din interiorul ei anunță rute externe, iar ABR-ul le transformă în LSA de tip 5 pentru restul domeniului.",
+      "hide": [
+        "tip 7",
+        "NSSA",
+        "tip 5"
+      ],
       "detail": "NSSA vine de la Not-So-Stubby Area și e descrisă în RFC 3101.",
       "tags": [
         "ospf",
@@ -456,6 +640,11 @@
     {
       "id": "encor-ospf-eigrp-f-0043",
       "text": "O zonă stub nu primește LSA de tip 5 (nici 4); ABR-ul îi trimite în loc o rută implicită, de tip 3. Totally stubby, varianta Cisco, oprește și tipul 3, cu excepția rutei implicite.",
+      "hide": [
+        "tip 5",
+        "rută implicită",
+        "Totally stubby"
+      ],
       "detail": "Totally stubby se configurează cu area 1 stub no-summary, doar pe ABR. Celelalte routere din zonă au area 1 stub.",
       "tags": [
         "ospf",
@@ -467,6 +656,11 @@
     {
       "id": "encor-ospf-eigrp-f-0044",
       "text": "NSSA e o zonă stub care permite totuși un ASBR local, prin LSA de tip 7. Totally NSSA, cu area 1 nssa no-summary, oprește în plus LSA-urile de tip 3.",
+      "hide": [
+        "tip 7",
+        "no-summary",
+        "tip 3"
+      ],
       "detail": "Pe Cisco, ABR-ul unei NSSA nu trimite implicit o rută default. O ceri cu area 1 nssa default-information-originate.",
       "tags": [
         "ospf",
@@ -478,6 +672,9 @@
     {
       "id": "encor-ospf-eigrp-f-0045",
       "text": "Toate routerele unei zone stub sau NSSA trebuie configurate la fel: tipul zonei e un flag în hello, iar o nepotrivire împiedică adiacența.",
+      "hide": [
+        "flag în hello"
+      ],
       "detail": "Simptomul: vecinul nici nu apare, iar debug ip ospf hello arată „mismatched stub/transit area option bit”.",
       "tags": [
         "ospf",
@@ -490,6 +687,10 @@
     {
       "id": "encor-ospf-eigrp-f-0046",
       "text": "OSPF alege întâi tipul rutei, apoi costul: intra-area (O) bate inter-area (O IA), care bate externele E1/N1, care bat E2/N2. O rută O IA cu cost 5 pierde în fața uneia O cu cost 50.",
+      "hide": [
+        "tipul rutei",
+        "intra-area"
+      ],
       "detail": "Costul decide doar între rute de același tip. De aceea, la examen, citește întâi codul rutei.",
       "tags": [
         "ospf",
@@ -501,6 +702,11 @@
     {
       "id": "encor-ospf-eigrp-f-0047",
       "text": "Rutele externe E2, implicite la redistribuire, au metrică fixă (implicit 20), fără costul intern. E1 adună costul intern până la ASBR, deci e mai bună când ai mai mulți ASBR.",
+      "hide": [
+        "E2",
+        "20",
+        "E1"
+      ],
       "detail": "Între două rute E2 cu aceeași metrică, decide costul intern până la ASBR (forward metric).",
       "tags": [
         "ospf",
@@ -512,6 +718,10 @@
     {
       "id": "encor-ospf-eigrp-f-0048",
       "text": "În OSPF se sumarizează doar la granițe: pe ABR, cu area 1 range, pentru rutele inter-area, și pe ASBR, cu summary-address, pentru cele externe. În interiorul unei zone, nu.",
+      "hide": [
+        "ABR",
+        "ASBR"
+      ],
       "detail": "Toate routerele dintr-o zonă trebuie să aibă aceeași LSDB, deci nimeni din interior nu poate ascunde detalii.",
       "tags": [
         "ospf",
@@ -523,6 +733,9 @@
     {
       "id": "encor-ospf-eigrp-f-0049",
       "text": "Un sumar OSPF instalează pe routerul care îl face o rută spre Null0. Pachetele spre o parte inexistentă din sumar sunt aruncate local, nu trimise în buclă.",
+      "hide": [
+        "Null0"
+      ],
       "detail": "area 1 range … not-advertise face invers: ascunde complet prefixele din range față de celelalte zone.",
       "tags": [
         "ospf",
@@ -534,6 +747,10 @@
     {
       "id": "encor-ospf-eigrp-f-0050",
       "text": "area 1 filter-list prefix NUME in pe ABR filtrează LSA-urile de tip 3 care intră în zona 1. distribute-list in scoate rute doar din tabela de rutare locală; LSDB-ul rămâne.",
+      "hide": [
+        "tip 3",
+        "distribute-list in"
+      ],
       "detail": "distribute-list in nu oprește inundarea LSA-urilor. Vecinii văd și folosesc ruta în continuare.",
       "tags": [
         "ospf",
@@ -545,6 +762,10 @@
     {
       "id": "encor-ospf-eigrp-f-0051",
       "text": "OSPFv3 păstrează SPF-ul, zonele și logica LSA-urilor, dar rulează pe legătură, nu pe subnet. Vecinii vorbesc între ei de pe adresele link-local.",
+      "hide": [
+        "pe legătură",
+        "link-local"
+      ],
       "detail": "Router ID-ul rămâne un număr pe 32 de biți scris ca IPv4. Pe un router doar cu IPv6, router-id trebuie dat manual.",
       "tags": [
         "ospfv3"
@@ -555,6 +776,10 @@
     {
       "id": "encor-ospf-eigrp-f-0052",
       "text": "OSPFv3 se activează pe interfață (ipv6 ospf 1 area 0 sau ospfv3 1 ipv6 area 0), nu cu network. Înainte de toate, ipv6 unicast-routing.",
+      "hide": [
+        "pe interfață",
+        "ipv6 unicast-routing"
+      ],
       "detail": "Fără ipv6 unicast-routing, routerul nu trimite pachete IPv6, chiar dacă interfețele au adrese.",
       "tags": [
         "ospfv3"
@@ -565,6 +790,10 @@
     {
       "id": "encor-ospf-eigrp-f-0053",
       "text": "În OSPFv3, LSA-urile de tip 1 și 2 nu mai poartă prefixe, doar topologia. Prefixele stau în LSA-uri noi: Link (tip 8) și Intra-Area-Prefix (tip 9).",
+      "hide": [
+        "tip 8",
+        "tip 9"
+      ],
       "detail": "Tipul 3 se numește Inter-Area-Prefix, iar tipul 4 Inter-Area-Router. Rolul lor e același ca în OSPFv2.",
       "tags": [
         "ospfv3",
@@ -576,6 +805,10 @@
     {
       "id": "encor-ospf-eigrp-f-0054",
       "text": "OSPFv3 nu are câmpuri de autentificare proprii, ca OSPFv2. Se bazează pe IPsec (AH sau ESP) sau pe authentication trailer-ul din RFC 7166.",
+      "hide": [
+        "IPsec",
+        "authentication trailer-ul"
+      ],
       "detail": "Pe Cisco: ipv6 ospf authentication ipsec spi … pe interfață sau pe zonă.",
       "tags": [
         "ospfv3",
@@ -587,6 +820,10 @@
     {
       "id": "encor-ospf-eigrp-f-0055",
       "text": "Prin address families, OSPFv3 poate transporta și rute IPv4 (RFC 5838): ospfv3 1 ipv4 area 0. Un singur protocol pentru ambele familii.",
+      "hide": [
+        "address families",
+        "IPv4"
+      ],
       "detail": "Fiecare familie are instanța ei de OSPFv3, cu LSDB separat, chiar dacă împart aceleași legături.",
       "tags": [
         "ospfv3"
@@ -597,6 +834,10 @@
     {
       "id": "encor-ospf-eigrp-f-0056",
       "text": "OSPF face load balancing doar pe căi cu cost egal (maximum-paths, implicit 4 pe IOS). Nu are echivalent pentru variance din EIGRP.",
+      "hide": [
+        "cost egal",
+        "variance"
+      ],
       "detail": "Ca să echilibrezi două drumuri diferite, le egalizezi costul cu ip ospf cost.",
       "tags": [
         "ospf",
@@ -608,6 +849,10 @@
     {
       "id": "encor-ospf-eigrp-f-0057",
       "text": "La o pană, EIGRP cu feasible successor converge local și imediat. OSPF inundă un LSA și recalculează SPF; cu timerele implicite durează de la sub o secundă la câteva secunde.",
+      "hide": [
+        "feasible successor",
+        "SPF"
+      ],
       "detail": "Fără feasible successor, EIGRP trebuie să trimită Query-uri, iar convergența depinde de cât de departe merg ele.",
       "tags": [
         "comparatie"
@@ -618,6 +863,10 @@
     {
       "id": "encor-ospf-eigrp-f-0058",
       "text": "EIGRP și OSPF diferă în design: OSPF cere o ierarhie de zone în jurul zonei 0 și sumarizează doar la granițe. EIGRP n-are zone și poate sumariza pe orice interfață.",
+      "hide": [
+        "doar la granițe",
+        "pe orice interfață"
+      ],
       "detail": "OSPF e standard deschis, suportat de orice producător. EIGRP e mai simplu de configurat, dar există aproape doar pe echipamente Cisco.",
       "tags": [
         "comparatie"
@@ -628,6 +877,10 @@
     {
       "id": "encor-ospf-eigrp-f-0059",
       "text": "network 10.1.0.0 0.0.255.255 area 0 activează OSPF pe interfețele ale căror adrese se potrivesc cu wildcard-ul. ip ospf 1 area 0 pe interfață face același lucru, mai explicit.",
+      "hide": [
+        "wildcard-ul",
+        "ip ospf 1 area 0"
+      ],
       "detail": "Comanda de pe interfață are prioritate față de network. Cu ea vezi direct, pe interfață, în ce zonă e.",
       "tags": [
         "ospf"
@@ -638,6 +891,10 @@
     {
       "id": "encor-ospf-eigrp-f-0060",
       "text": "show ip ospf interface brief arată pentru fiecare interfață zona, costul, starea (DR, BDR, DROTH, P2P) și numărul de vecini Full din total (F/C).",
+      "hide": [
+        "costul",
+        "vecini Full"
+      ],
       "detail": "E cea mai rapidă comandă ca să vezi tipul de rețea, costul și dacă o interfață e pasivă.",
       "tags": [
         "ospf",
@@ -649,6 +906,10 @@
     {
       "id": "encor-ospf-eigrp-f-0061",
       "text": "show ip ospf database arată LSA-urile grupate pe tip și pe zonă. Pe un ABR vezi cum rețelele dintr-o zonă devin LSA-uri de tip 3 în cealaltă.",
+      "hide": [
+        "show ip ospf database",
+        "tip 3"
+      ],
       "detail": "show ip ospf database summary sau external filtrează un singur tip.",
       "tags": [
         "ospf",
@@ -660,6 +921,10 @@
     {
       "id": "encor-ospf-eigrp-f-0062",
       "text": "Fiecare LSA e reîmprospătat de cel care l-a creat la 30 de minute și expiră după 60 (MaxAge). Numărul de secvență arată care copie e mai nouă.",
+      "hide": [
+        "30",
+        "60"
+      ],
       "detail": "Un LSA retras e reinundat cu vârsta MaxAge, ca toate routerele să-l șteargă în același timp.",
       "tags": [
         "ospf",
@@ -671,6 +936,9 @@
     {
       "id": "encor-ospf-eigrp-f-0063",
       "text": "Din 2-Way, vecinii OSPF ajung în Full în patru pași.",
+      "hide": [
+        "patru"
+      ],
       "detail": "ExStart alege cine conduce schimbul (master/slave), Exchange trimite DBD-uri, iar Loading cere ce lipsește.",
       "tags": [
         "ospf",
@@ -703,6 +971,9 @@
     {
       "id": "encor-ospf-eigrp-f-0064",
       "text": "Cu referința implicită de 100 Mb/s, OSPF dă costul 1 și la 100 Mb/s, și la 10 Gb/s.",
+      "hide": [
+        "1"
+      ],
       "detail": "Costul nu coboară sub 1. Orice legătură mai rapidă decât referința arată la fel pentru SPF.",
       "tags": [
         "ospf",
@@ -740,6 +1011,10 @@
     {
       "id": "encor-ospf-eigrp-f-0065",
       "text": "Cu aceeași rută din mai multe protocoale, routerul alege AD-ul cel mai mic: EIGRP intern bate OSPF.",
+      "hide": [
+        "AD-ul cel mai mic",
+        "EIGRP intern"
+      ],
       "detail": "AD-ul compară protocoale între ele. Metrica compară rute din același protocol.",
       "tags": [
         "comparatie"
@@ -771,6 +1046,9 @@
     {
       "id": "encor-ospf-eigrp-f-0066",
       "text": "O rețea conectată direct pe GigabitEthernet are metrica EIGRP clasică 2816.",
+      "hide": [
+        "2816"
+      ],
       "detail": "10^7 / 1.000.000 kb/s = 10, întârzierea 10 µs / 10 = 1, iar (10 + 1) × 256 = 2816.",
       "tags": [
         "eigrp",
@@ -787,6 +1065,10 @@
     {
       "id": "encor-ospf-eigrp-f-0067",
       "text": "OSPF alege întâi tipul rutei, abia apoi costul: intra-area bate orice inter-area.",
+      "hide": [
+        "tipul rutei",
+        "costul"
+      ],
       "detail": "N1 se compară cu E1, iar N2 cu E2. Diferența dintre ele e doar zona din care vin.",
       "tags": [
         "ospf",
@@ -816,6 +1098,9 @@
     {
       "id": "encor-ospf-eigrp-f-0068",
       "text": "OSPF are patru tipuri de zone care opresc LSA-urile externe.",
+      "hide": [
+        "patru"
+      ],
       "detail": "Variantele totally sunt extensii Cisco. Standardul definește doar stub și NSSA.",
       "tags": [
         "ospf",
@@ -846,6 +1131,9 @@
     {
       "id": "encor-ospf-eigrp-f-0069",
       "text": "Patru condiții fac din două routere vecini EIGRP.",
+      "hide": [
+        "Patru"
+      ],
       "detail": "Timerele hello și hold nu sunt pe listă: pot fi diferite la cei doi vecini.",
       "tags": [
         "eigrp",
@@ -875,6 +1163,9 @@
     {
       "id": "encor-ospf-eigrp-f-0070",
       "text": "Fără feasible successor, o rută EIGRP trece din Passive în Active, întreabă vecinii și revine.",
+      "hide": [
+        "Active"
+      ],
       "detail": "Cât timp ruta e Active, routerul nu poate alege alt drum, chiar dacă vede unul în tabela de topologie.",
       "tags": [
         "eigrp",
@@ -900,6 +1191,9 @@
     {
       "id": "encor-ospf-eigrp-f-0071",
       "text": "Pe Ethernet, un vecin OSPF e declarat mort după 40 s fără hello.",
+      "hide": [
+        "40 s"
+      ],
       "detail": "Pentru detecție mai rapidă se folosește BFD, nu timere OSPF foarte mici, care încarcă CPU-ul.",
       "tags": [
         "ospf",
@@ -916,6 +1210,10 @@
     {
       "id": "encor-ospf-eigrp-f-0072",
       "text": "Un Query EIGRP fără răspuns: la 90 s pleacă SIA-Query, la 180 s vecinul e resetat.",
+      "hide": [
+        "90 s",
+        "180 s"
+      ],
       "detail": "Dacă vecinul răspunde la SIA-Query, routerul mai așteaptă și nu-l resetează.",
       "tags": [
         "eigrp",
@@ -945,6 +1243,10 @@
     {
       "id": "encor-ospf-eigrp-f-0073",
       "text": "Cu 10 routere pe un segment, DR și BDR reduc adiacențele Full de la 45 la 17.",
+      "hide": [
+        "45",
+        "17"
+      ],
       "detail": "Fără DR ar fi n(n−1)/2 adiacențe. Cu DR și BDR, fiecare DROther are doar două, plus una între DR și BDR.",
       "tags": [
         "ospf",
@@ -972,6 +1274,9 @@
     {
       "id": "encor-ospf-eigrp-f-0074",
       "text": "OSPFv3 păstrează SPF-ul și zonele, dar schimbă trei lucruri față de OSPFv2.",
+      "hide": [
+        "trei"
+      ],
       "detail": "Logica de bază rămâne: aceleași stări ale vecinilor, aceleași tipuri de zone, aceeași alegere a DR-ului.",
       "tags": [
         "ospfv3"
