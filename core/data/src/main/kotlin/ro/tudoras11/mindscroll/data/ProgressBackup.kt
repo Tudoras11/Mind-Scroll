@@ -76,7 +76,8 @@ class ProgressBackup @Inject constructor(
             db.flagDao().insertAll(file.flags)
         }
         selection.update { file.selection }
-        settings.update { file.settings }
+        // Mementoul ține de telefon: permisiunea și programarea lui nu vin cu backup-ul.
+        settings.update { phone -> file.settings.copy(reminder = phone.reminder, reminderMinute = phone.reminderMinute) }
         return ImportResult.Ok(file.srs.size, file.reviewLog.size, file.flags.size)
     }
 

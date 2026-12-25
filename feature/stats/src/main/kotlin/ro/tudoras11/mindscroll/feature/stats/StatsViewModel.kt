@@ -18,6 +18,8 @@ import ro.tudoras11.mindscroll.data.StatsPrefs
 import ro.tudoras11.mindscroll.data.StudyRepository
 import ro.tudoras11.mindscroll.srs.ItemKind
 import ro.tudoras11.mindscroll.srs.MasteryLevel
+import ro.tudoras11.mindscroll.srs.Retention
+import ro.tudoras11.mindscroll.srs.RetentionTrend
 import ro.tudoras11.mindscroll.srs.ReviewEvent
 import ro.tudoras11.mindscroll.srs.StatsCalculator
 import java.time.Clock
@@ -50,6 +52,7 @@ data class StatsUiState(
     val heatmap: List<Int>,
     val topics: List<TopicStatsUi>,
     val mistakes: List<MistakeUi>,
+    val retention: RetentionTrend = RetentionTrend(Retention(0, 0), Retention(0, 0)),
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -98,6 +101,7 @@ class StatsViewModel @Inject constructor(
                     heatmap = (HEATMAP_DAYS - 1 downTo 0).map { daily[today.minusDays(it.toLong())] ?: 0 },
                     topics = topicStats,
                     mistakes = mistakes,
+                    retention = StatsCalculator.retention(events, clock.instant()),
                 )
             },
         )

@@ -28,10 +28,10 @@ import kotlin.test.assertEquals
 class TopicsScreenTest {
     @get:Rule val rule = createComposeRule()
 
-    private val domains = listOf(DomainEntity("net", "Networking", "🌐", 1), DomainEntity("ist", "Istorie", "🏛️", 2), DomainEntity("fil", "Filosofie", "🤔", 3))
+    private val domains = listOf(DomainEntity("net", "Networking", "🌐", 1), DomainEntity("ist", "Istorie", "🏛️", 2), DomainEntity("fil", "Filosofie", "🤔", 3), DomainEntity("ccnp-encor", "CCNP ENCOR", "🎓", 4))
     private fun topic(id: String, domain: String, title: String, order: Int) =
         TopicEntity(id, domain, title, "despre $title", "📘", order, "{}", "[]", "h", 1)
-    private val topics = listOf(topic("bgp", "net", "BGP", 1), topic("mpls", "net", "MPLS", 2), topic("byz", "ist", "Bizanț", 3))
+    private val topics = listOf(topic("bgp", "net", "BGP", 1), topic("mpls", "net", "MPLS", 2), topic("byz", "ist", "Bizanț", 3), topic("l2", "ccnp-encor", "Layer 2", 4))
 
     private val opened = mutableListOf<String>()
 
@@ -43,6 +43,7 @@ class TopicsScreenTest {
                 onChange = { f -> sel = f(sel) },
                 intensity = MotionIntensity.OFF,
                 onOpenCourse = { opened += it },
+                onOpenExam = { opened += "examen" },
             )
         }
     }
@@ -87,6 +88,14 @@ class TopicsScreenTest {
         rule.onNodeWithText("nou").assertExists()
         rule.onNodeWithText("Actualizează aplicația pentru topicul persia").assertExists()
         rule.onNodeWithText("Filosofie").assertDoesNotExist() // domeniu fără topicuri
+    }
+
+    @Test fun exam_button_only_on_the_encor_domain() {
+        show(Selection())
+        rule.onAllNodesWithText("Examen").assertCountEquals(1)
+        rule.onNodeWithText("Examen").performClick()
+        assertEquals(listOf("examen"), opened)
+        rule.onNodeWithText("Layer 2").assertIsOn() // butonul nu schimbă selecția
     }
 
     @Test fun course_button_only_on_topics_with_course() {

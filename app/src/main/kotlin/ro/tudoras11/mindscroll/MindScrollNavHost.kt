@@ -29,7 +29,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
+import ro.tudoras11.mindscroll.data.LessonRef
 import ro.tudoras11.mindscroll.feature.feed.FeedScreen
+import ro.tudoras11.mindscroll.feature.quiz.ExamScreen
 import ro.tudoras11.mindscroll.feature.quiz.QuizSessionScreen
 import ro.tudoras11.mindscroll.feature.quiz.QuizSource
 import ro.tudoras11.mindscroll.feature.settings.AboutScreen
@@ -50,11 +52,20 @@ private enum class Tab(val route: String, val label: String, val icon: ImageVect
     Settings("settings-graph", "Setări", Icons.Filled.Settings),
 }
 
-/** Tab-urile își păstrează starea când treci de la unul la altul. */
-private fun NavController.openTab(route: String) = navigate(route) {
-    popUpTo(graph.findStartDestination().id) { saveState = true }
-    launchSingleTop = true
-    restoreState = true
+private const val COURSE = "course/{id}"
+private const val LESSON = "lesson/{id}?chapter={chapter}"
+
+/** „Vezi în curs”: peste ecranul curent, ca Înapoi să ducă la întrebarea de la care ai plecat. */
+private fun NavController.openLesson(lesson: LessonRef) = navigate("lesson/${lesson.topicId}?chapter=${lesson.chapter}")
+
+/** Tab-urile își păstrează starea când treci de la unul la altul; o lecție deschisă se închide, ca tab-ul să revină la întrebare. */
+private fun NavController.openTab(route: String) {
+    while (popBackStack(LESSON, inclusive = true)) Unit
+    navigate(route) {
+        popUpTo(graph.findStartDestination().id) { saveState = true }
+        launchSingleTop = true
+        restoreState = true
+    }
 }
 
 /** ViewModel-ul graf-ului părinte, ca ecranele din același graf să-l împartă. */
@@ -68,12 +79,14 @@ private inline fun <reified VM : androidx.lifecycle.ViewModel> NavController.gra
 fun MindScrollNavHost() {
     val nav = rememberNavController()
     val current by nav.currentBackStackEntryAsState()
+    // Lecția nu are tab propriu: rămâne marcat cel din care a fost deschisă.
+    val tabEntry = if (current?.destination?.route == LESSON) nav.previousBackStackEntry else current
     Scaffold(
         bottomBar = {
             NavigationBar {
                 Tab.entries.forEach { tab ->
                     NavigationBarItem(
-                        selected = current?.destination?.hierarchy?.any { it.route == tab.route } == true,
+                        selected = tabEntry?.destination?.hierarchy?.any { it.route == tab.route } == true,
                         onClick = { nav.openTab(tab.route) },
                         icon = { Icon(tab.icon, contentDescription = null) },
                         label = { Text(tab.label) },
@@ -83,16 +96,24 @@ fun MindScrollNavHost() {
         },
     ) { padding ->
         NavHost(nav, startDestination = Tab.Feed.route, modifier = Modifier.padding(padding).consumeWindowInsets(padding)) {
-            composable(Tab.Feed.route) { FeedScreen(onOpenSelector = { nav.openTab(Tab.Topics.route) }) }
-            composable(Tab.Quiz.route) { QuizSessionScreen(QuizSource.Selection, onClose = { nav.popBackStack() }) }
+            composable(Tab.Feed.route) { FeedScreen(onOpenSelector = { nav.openTab(Tab.Topics.route) }, onOpenLesson = nav::openLesson) }
+            composable(Tab.Quiz.route) { QuizSessionScreen(QuizSource.Selection, onClose = { nav.popBackStack() }, onOpenLesson = nav::openLesson) }
+            composable(LESSON) {
+                CourseScreen(onBack = { nav.popBackStack() }, onOpenQuiz = { nav.navigate("topic-quiz/$it") })
+            }
             navigation(startDestination = "topics", route = Tab.Topics.route) {
-                composable("topics") { TopicsScreen(onOpenCourse = { nav.navigate("course/$it") }) }
-                composable("course/{id}") {
+                composable("topics") { TopicsScreen(onOpenCourse = { nav.navigate("course/$it") }, onOpenExam = { nav.navigate("exam") }) }
+                composable("exam") { ExamScreen(onClose = { nav.popBackStack() }, onOpenLesson = nav::openLesson) }
+                composable(COURSE) {
                     CourseScreen(onBack = { nav.popBackStack() }, onOpenQuiz = { nav.navigate("topic-quiz/$it") })
                 }
                 composable("topic-quiz/{id}") { entry ->
-                    // shortcut: întoarcerea din quiz sare peste curs (s-ar reîncărca de la început), înapoi la Topicuri.
-                    QuizSessionScreen(QuizSource.Topic(entry.arguments?.getString("id").orEmpty()), onClose = { nav.popBackStack("topics", inclusive = false) })
+                    QuizSessionScreen(
+                        QuizSource.Topic(entry.arguments?.getString("id").orEmpty()),
+                        // shortcut: întoarcerea din quiz sare peste curs (s-ar reîncărca de la început), înapoi la Topicuri; dintr-o lecție duce la capitolul ei.
+                        onClose = { if (nav.previousBackStackEntry?.destination?.route == COURSE) nav.popBackStack("topics", inclusive = false) else nav.popBackStack() },
+                        onOpenLesson = nav::openLesson,
+                    )
                 }
             }
             navigation(startDestination = "stats", route = Tab.Stats.route) {
@@ -108,7 +129,7 @@ fun MindScrollNavHost() {
                 }
                 composable("retry?ids={ids}") { entry ->
                     val ids = entry.arguments?.getString("ids").orEmpty().split(',').filter(String::isNotEmpty)
-                    QuizSessionScreen(QuizSource.Mistakes(ids), onClose = { nav.popBackStack() })
+                    QuizSessionScreen(QuizSource.Mistakes(ids), onClose = { nav.popBackStack() }, onOpenLesson = nav::openLesson)
                 }
             }
             navigation(startDestination = "settings", route = Tab.Settings.route) {

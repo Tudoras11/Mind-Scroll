@@ -24,6 +24,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -61,10 +62,10 @@ internal fun <T> List<T>.move(from: Int, to: Int): List<T> = toMutableList().app
 
 /** Drag după long-press (sau acțiunile de accesibilitate); „Verifică” marchează rândurile ✓/✗ și apoi le așază în ordinea corectă. */
 @Composable
-internal fun OrderContent(q: Question.Order, report: (Boolean) -> Unit, intensity: MotionIntensity) {
+internal fun OrderContent(q: Question.Order, intensity: MotionIntensity, exam: Boolean = false, report: (Boolean) -> Unit) {
     // order[poziție] = indexul elementului în q.items
-    var order by remember(q.id) { mutableStateOf(shuffledIndices(q.items.size)) }
-    var marks by remember(q.id) { mutableStateOf<Map<Int, Boolean>?>(null) }
+    var order by rememberSaveable(q.id) { mutableStateOf(shuffledIndices(q.items.size)) }
+    var marks by rememberSaveable(q.id) { mutableStateOf<Map<Int, Boolean>?>(null) }
     var dragging by remember(q.id) { mutableStateOf<Int?>(null) }
     var settling by remember(q.id) { mutableStateOf<Int?>(null) }
     var dragOffset by remember(q.id) { mutableFloatStateOf(0f) }
@@ -173,9 +174,9 @@ internal fun OrderContent(q: Question.Order, report: (Boolean) -> Unit, intensit
         if (marks == null) {
             Button({
                 val r = AnswerChecker.checkOrder(order.map { q.items[it] }, q.items)
-                marks = order.mapIndexed { p, item -> item to r.perItem[p] }.toMap()
+                if (!exam) marks = order.mapIndexed { p, item -> item to r.perItem[p] }.toMap()
                 report(r.correct)
-            }) { Text(stringResource(R.string.check)) }
+            }) { Text(stringResource(if (exam) R.string.answer else R.string.check)) }
         }
         AnswerFeedback(
             verdict = marks?.let { m -> stringResource(if (m.values.all { it }) R.string.correct else R.string.order_wrong) },

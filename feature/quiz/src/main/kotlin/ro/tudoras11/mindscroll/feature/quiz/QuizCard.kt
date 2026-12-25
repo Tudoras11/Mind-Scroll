@@ -12,6 +12,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,7 +33,11 @@ import ro.tudoras11.mindscroll.designsystem.ParticleBurst
 import ro.tudoras11.mindscroll.designsystem.TopicTheme
 import ro.tudoras11.mindscroll.model.Question
 
-/** Un quiz din feed. Se răspunde o singură dată; explicația apare după răspuns, iar feed-ul continuă la scroll. */
+/**
+ * Un quiz din feed. Se răspunde o singură dată; explicația apare după răspuns, iar feed-ul continuă la scroll.
+ * [onOpenLesson] vine după un răspuns greșit, când cursul are un capitol despre el; răspunsul rămâne la întoarcere.
+ * Cu [exam] nu arată nimic despre răspuns: nici verdict, nici vibrație, nici explicație.
+ */
 @Composable
 fun QuizCard(
     question: Question,
@@ -41,6 +46,8 @@ fun QuizCard(
     modifier: Modifier = Modifier,
     label: String? = null,
     intensity: MotionIntensity = MotionIntensity.FULL,
+    onOpenLesson: (() -> Unit)? = null,
+    exam: Boolean = false,
 ) {
     val haptics = rememberHaptics()
     // shortcut: latența se măsoară de la prima compunere (pager-ul poate compune pagina vecină mai devreme); de precizat dacă statisticile o cer.
@@ -50,7 +57,9 @@ fun QuizCard(
     val scope = rememberCoroutineScope()
     val report: (Boolean) -> Unit = { correct ->
         onAnswered(correct, SystemClock.uptimeMillis() - shownAt)
-        if (correct) {
+        if (exam) {
+            // Verdictul vine abia în raport.
+        } else if (correct) {
             haptics.correct()
             burst++
         } else {
@@ -69,10 +78,11 @@ fun QuizCard(
                 Text(label ?: stringResource(R.string.quiz), style = MaterialTheme.typography.labelLarge, color = colors.primary)
                 Text(question.prompt, style = MaterialTheme.typography.headlineSmall, color = colors.onSurface)
                 when (question) {
-                    is Question.Mcq -> McqContent(question, report)
-                    is Question.Fill -> FillContent(question, report)
-                    is Question.Order -> OrderContent(question, report, intensity)
+                    is Question.Mcq -> McqContent(question, exam, report)
+                    is Question.Fill -> FillContent(question, exam, report)
+                    is Question.Order -> OrderContent(question, intensity, exam, report)
                 }
+                onOpenLesson?.let { OutlinedButton(it) { Text(stringResource(R.string.open_lesson)) } }
             }
         }
         ParticleBurst(burst, theme.particle, theme.colors.primary, Modifier.matchParentSize(), intensity)

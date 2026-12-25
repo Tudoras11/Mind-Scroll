@@ -2,6 +2,7 @@ package ro.tudoras11.mindscroll.feature.feed
 
 import android.content.Context
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.lifecycle.viewModelScope
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import kotlinx.coroutines.CoroutineScope
@@ -25,6 +26,7 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import ro.tudoras11.mindscroll.data.LessonRef
 import ro.tudoras11.mindscroll.data.SelectionRepository
 import ro.tudoras11.mindscroll.data.StatsPrefs
 import ro.tudoras11.mindscroll.data.StudyRepository
@@ -34,6 +36,7 @@ import ro.tudoras11.mindscroll.data.db.SrsStateEntity
 import ro.tudoras11.mindscroll.model.BackgroundSpec
 import ro.tudoras11.mindscroll.model.Fact
 import ro.tudoras11.mindscroll.model.Palette
+import ro.tudoras11.mindscroll.model.Question
 import ro.tudoras11.mindscroll.model.Selection
 import ro.tudoras11.mindscroll.model.ThemeSpec
 import ro.tudoras11.mindscroll.model.TopicBundle
@@ -49,6 +52,7 @@ import java.time.Clock
 import java.time.Instant
 import java.time.ZoneOffset
 import kotlin.test.assertEquals
+import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
 @RunWith(RobolectricTestRunner::class)
@@ -91,6 +95,8 @@ class FeedViewModelTest {
     }
 
     @After fun tearDown() = runBlocking {
+        // Întâi se oprește ViewModel-ul: o scriere prinsă de închiderea bazei ar pica testul următor.
+        vm.viewModelScope.coroutineContext.job.cancelAndJoin()
         Dispatchers.resetMain()
         scope.coroutineContext.job.cancelAndJoin()
         db.close()
@@ -193,6 +199,29 @@ class FeedViewModelTest {
         runBlocking { selection.update { Selection(all = false) } }
         val s = vm.state.await { it.emptySelection }
         assertTrue(s.items.isEmpty())
+    }
+
+    @Test fun a_wrong_answer_brings_the_chapter_that_explains_it() {
+        val before = vm.state.await { it.items.isNotEmpty() }
+        val course = """<section class="ch"><h2>Unu</h2><p data-fact-ids="q-f-1"></p></section>"""
+        val questions = List(2) { Question.Mcq("q-q-$it", "?", listOf("x", "y"), listOf(0), "e", factIds = listOf("q-f-1")) }
+        runBlocking {
+            TopicImporter(db).import(TopicBundle(1, meta("q", 5), listOf(Fact("q-f-1", "Q1")), questions, course), "hq")
+            questions.forEach { db.srsDao().upsert(SrsStateEntity(it.id, 1.0, 2.5, now.minusSeconds(60), 1, 0, now.minusSeconds(90_000))) }
+            selection.update { Selection(all = false, topics = setOf("q")) }
+        }
+        val (right, wrong) = vm.state.await { s -> s.generation > before.generation && s.items.mapNotNull { it.question?.id }.toSet().size == 2 }
+            .items.mapNotNull { it.question?.id }.distinct()
+        vm.onAnswered(right, correct = true, latencyMs = 1000)
+        vm.onAnswered(wrong, correct = false, latencyMs = 1000)
+        val lessons = vm.state.await { s -> s.items.any { it.lesson != null } }.items.filter { it.lesson != null }
+        assertEquals(setOf(wrong to LessonRef("q", 0, "Unu")), lessons.map { it.question!!.id to it.lesson!! }.toSet())
+    }
+
+    /** Cheile sunt și locul unde ecranul ține răspunsurile: repornită, aplicația nu trebuie să le lege de alte carduri. */
+    @Test fun card_keys_do_not_repeat_after_a_restart() {
+        val first = vm.state.await { it.items.isNotEmpty() }.items.first().key
+        assertNotEquals(0, first)
     }
 
     @Test fun flag_is_stored() {

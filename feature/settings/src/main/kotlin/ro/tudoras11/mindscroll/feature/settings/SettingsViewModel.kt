@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -21,6 +22,7 @@ import ro.tudoras11.mindscroll.data.ProgressBackup
 import ro.tudoras11.mindscroll.data.Settings
 import ro.tudoras11.mindscroll.data.SettingsRepository
 import ro.tudoras11.mindscroll.data.StudyRepository
+import ro.tudoras11.mindscroll.sync.ReminderScheduler
 import ro.tudoras11.mindscroll.sync.SyncPrefs
 import ro.tudoras11.mindscroll.sync.SyncScheduler
 import java.time.Instant
@@ -57,6 +59,14 @@ class SettingsViewModel @Inject constructor(
     val message: StateFlow<String?> = _message.asStateFlow()
 
     fun update(f: (Settings) -> Settings) { viewModelScope.launch { repo.update(f) } }
+
+    /** Mementoul se programează din nou la fiecare schimbare. */
+    fun updateReminder(f: (Settings) -> Settings) {
+        viewModelScope.launch {
+            repo.update(f)
+            ReminderScheduler.apply(context, repo.settings.first())
+        }
+    }
 
     fun syncNow() = SyncScheduler.syncNow(context)
 

@@ -1,9 +1,11 @@
 package ro.tudoras11.mindscroll.data
 
 import androidx.room.withTransaction
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import ro.tudoras11.mindscroll.data.db.DomainEntity
 import ro.tudoras11.mindscroll.data.db.FlagEntity
@@ -16,6 +18,7 @@ import ro.tudoras11.mindscroll.data.db.toState
 import ro.tudoras11.mindscroll.model.Fact
 import ro.tudoras11.mindscroll.model.Question
 import ro.tudoras11.mindscroll.model.ThemeSpec
+import ro.tudoras11.mindscroll.model.courseChapters
 import ro.tudoras11.mindscroll.srs.Candidate
 import ro.tudoras11.mindscroll.srs.Grade
 import ro.tudoras11.mindscroll.srs.ItemKind
@@ -25,6 +28,9 @@ import java.time.Instant
 import javax.inject.Inject
 
 data class FlaggedCard(val id: String, val topic: String, val text: String, val note: String?)
+
+/** Un capitol din cursul topicului; [chapter] e poziția lui în pagină, de la 0. */
+data class LessonRef(val topicId: String, val chapter: Int, val title: String)
 
 /** Legătura dintre conținut, starea SRS, istoric și semnalări, pentru feed și quiz. */
 class StudyRepository @Inject constructor(
@@ -55,6 +61,15 @@ class StudyRepository @Inject constructor(
     val courseTopicIds: Flow<Set<String>> = content.courseTopicIds().map { it.toSet() }
 
     suspend fun course(topicId: String): String? = content.course(topicId)
+
+    /** Capitolul primului fapt din [factIds] explicat în curs; `null` dacă niciunul nu are capitol. */
+    suspend fun lesson(topicId: String, factIds: List<String>): LessonRef? {
+        val html = course(topicId) ?: return null
+        val chapters = withContext(Dispatchers.Default) { courseChapters(html) }
+        return factIds.firstNotNullOfOrNull { id ->
+            chapters.indexOfFirst { id in it.factIds }.takeIf { it >= 0 }?.let { LessonRef(topicId, it, chapters[it].title) }
+        }
+    }
 
     /** Un `WRONG` la o întrebare aduce înainte și faptele legate de ea. */
     suspend fun grade(itemId: String, topicId: String, grade: Grade, latencyMs: Long?, now: Instant) = db.withTransaction {

@@ -12,7 +12,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -24,14 +23,14 @@ import ro.tudoras11.mindscroll.model.FillResult
 import ro.tudoras11.mindscroll.model.Question
 
 @Composable
-internal fun FillContent(q: Question.Fill, report: (Boolean) -> Unit) {
+internal fun FillContent(q: Question.Fill, exam: Boolean = false, report: (Boolean) -> Unit) {
     var input by rememberSaveable(q.id) { mutableStateOf("") }
-    var result by remember(q.id) { mutableStateOf<FillResult?>(null) }
+    var submitted by rememberSaveable(q.id) { mutableStateOf(false) }
+    val result = if (submitted) AnswerChecker.checkFill(input, q.answers) else null
     val submit = {
-        if (result == null && input.isNotBlank()) {
-            val r = AnswerChecker.checkFill(input, q.answers)
-            result = r
-            report(r != FillResult.Wrong)
+        if (!submitted && input.isNotBlank()) {
+            if (!exam) submitted = true
+            report(AnswerChecker.checkFill(input, q.answers) != FillResult.Wrong)
         }
     }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -47,12 +46,12 @@ internal fun FillContent(q: Question.Fill, report: (Boolean) -> Unit) {
             keyboardActions = KeyboardActions(onDone = { submit() }),
             modifier = Modifier.fillMaxWidth(),
         )
-        if (result == null) Button(submit, enabled = input.isNotBlank()) { Text(stringResource(R.string.check)) }
+        if (result == null) Button(submit, enabled = input.isNotBlank()) { Text(stringResource(if (exam) R.string.answer else R.string.check)) }
         AnswerFeedback(
-            verdict = when (val r = result) {
+            verdict = when (result) {
                 null -> null
                 FillResult.Exact -> stringResource(R.string.correct)
-                is FillResult.Tolerated -> stringResource(R.string.tolerated, r.canonical)
+                is FillResult.Tolerated -> stringResource(R.string.tolerated, result.canonical)
                 FillResult.Wrong -> stringResource(R.string.correct_answer, q.answers.first())
             },
             correct = result != FillResult.Wrong,

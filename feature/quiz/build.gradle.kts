@@ -30,6 +30,7 @@ androidComponents {
 dependencies {
     api(project(":core:designsystem"))
     implementation(project(":core:data"))
+    implementation(libs.androidx.activity.compose)
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.lifecycle.runtime.compose)
     implementation(libs.hilt.android)

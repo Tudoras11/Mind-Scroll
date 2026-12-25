@@ -22,13 +22,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import ro.tudoras11.mindscroll.data.LessonRef
 import ro.tudoras11.mindscroll.designsystem.AnimatedTopicTheme
 import ro.tudoras11.mindscroll.designsystem.DefaultTopicTheme
 import ro.tudoras11.mindscroll.designsystem.MotionIntensity
 import ro.tudoras11.mindscroll.designsystem.rememberMotionIntensity
 
 @Composable
-fun QuizSessionScreen(source: QuizSource, onClose: () -> Unit, viewModel: QuizSessionViewModel = hiltViewModel()) {
+fun QuizSessionScreen(source: QuizSource, onClose: () -> Unit, onOpenLesson: (LessonRef) -> Unit, viewModel: QuizSessionViewModel = hiltViewModel()) {
     LaunchedEffect(source) { viewModel.open(source) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     QuizSessionContent(
@@ -38,6 +39,7 @@ fun QuizSessionScreen(source: QuizSource, onClose: () -> Unit, viewModel: QuizSe
         onRetry = viewModel::retryMistakes,
         onClose = onClose,
         intensity = rememberMotionIntensity(),
+        onOpenLesson = onOpenLesson,
     )
 }
 
@@ -49,6 +51,7 @@ fun QuizSessionContent(
     onRetry: () -> Unit,
     onClose: () -> Unit,
     intensity: MotionIntensity,
+    onOpenLesson: (LessonRef) -> Unit = {},
 ) {
     val current = state.current
     AnimatedTopicTheme(current?.theme ?: DefaultTopicTheme, intensity) {
@@ -74,10 +77,11 @@ fun QuizSessionContent(
                         LinearProgressIndicator(progress = { state.index.toFloat() / state.questions.size }, modifier = Modifier.fillMaxWidth())
                     }
                     val id = current.question.id
-                    key(id) {
+                    key(state.session, id) {
                         QuizCard(
                             current.question, current.theme, { correct, ms -> onAnswered(id, correct, ms) },
                             Modifier.weight(1f), label = current.topicLabel, intensity = intensity,
+                            onOpenLesson = state.lessons[id]?.let { { onOpenLesson(it) } },
                         )
                     }
                     Box(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), contentAlignment = Alignment.CenterEnd) {

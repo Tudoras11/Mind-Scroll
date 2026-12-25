@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -37,6 +38,7 @@ import ro.tudoras11.mindscroll.designsystem.AnimatedTopicTheme
 import ro.tudoras11.mindscroll.designsystem.DefaultTopicTheme
 import ro.tudoras11.mindscroll.designsystem.MotionIntensity
 import ro.tudoras11.mindscroll.designsystem.rememberMotionIntensity
+import ro.tudoras11.mindscroll.model.EXAM_DOMAIN
 import ro.tudoras11.mindscroll.model.Selection
 import ro.tudoras11.mindscroll.model.TriState
 import ro.tudoras11.mindscroll.model.toggleAll
@@ -44,9 +46,9 @@ import ro.tudoras11.mindscroll.model.toggleDomain
 import ro.tudoras11.mindscroll.model.toggleTopic
 
 @Composable
-fun TopicsScreen(onOpenCourse: (String) -> Unit, viewModel: TopicsViewModel = hiltViewModel()) {
+fun TopicsScreen(onOpenCourse: (String) -> Unit, onOpenExam: () -> Unit, viewModel: TopicsViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    state?.let { TopicsContent(it, viewModel::update, rememberMotionIntensity(), onOpenCourse) }
+    state?.let { TopicsContent(it, viewModel::update, rememberMotionIntensity(), onOpenCourse, onOpenExam) }
 }
 
 /** [onChange] primește transformarea selecției; ecranul nu ține stare proprie. */
@@ -56,6 +58,7 @@ fun TopicsContent(
     onChange: ((Selection) -> Selection) -> Unit,
     intensity: MotionIntensity,
     onOpenCourse: (String) -> Unit = {},
+    onOpenExam: () -> Unit = {},
 ) {
     AnimatedTopicTheme(DefaultTopicTheme, intensity) {
         val colors = MaterialTheme.colorScheme
@@ -74,7 +77,8 @@ fun TopicsContent(
                 val ids = d.topics.map { it.id }
                 CheckRow(d.state.toToggleable(), onClick = { onChange { it.toggleDomain(d.id, ids, state.allDomains) } }) {
                     Text(d.emoji, style = MaterialTheme.typography.titleMedium)
-                    Text(d.name, style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+                    Text(d.name, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+                    if (d.id == EXAM_DOMAIN) OutlinedButton(onOpenExam) { Text(stringResource(R.string.exam)) }
                 }
                 d.topics.forEach { t ->
                     CheckRow(
@@ -119,7 +123,7 @@ private fun TriState.toToggleable() = when (this) {
 
 /** Tot rândul e ținta de atingere; bifa e doar vizuală. Topicurile folosesc `toggleable`, ca să fie citite On/Off. */
 @Composable
-private fun CheckRow(state: ToggleableState, onClick: () -> Unit, indent: Boolean = false, content: @Composable () -> Unit) {
+private fun CheckRow(state: ToggleableState, onClick: () -> Unit, indent: Boolean = false, content: @Composable RowScope.() -> Unit) {
     val toggle = if (indent) {
         Modifier.toggleable(state == ToggleableState.On, role = Role.Checkbox) { onClick() }
     } else {

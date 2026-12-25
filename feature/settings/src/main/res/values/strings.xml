@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_title">Setări</string>
-    <string name="daily_goal">Obiectiv zilnic (carduri)</string>
+    <string name="goal_setting">Obiectiv zilnic (carduri)</string>
+    <string name="reminder">Memento zilnic</string>
+    <string name="reminder_about">O notificare cu ce ai de recapitulat, doar în zilele în care n-ai atins obiectivul. Merge și offline.</string>
+    <string name="reminder_blocked">Android blochează notificările Mind-Scroll, deci mementoul nu apare.</string>
+    <string name="reminder_open_settings">Deschide setările telefonului</string>
     <string name="haptics">Vibrații</string>
     <string name="motion">Animații</string>
     <string name="motion_full">Complet</string>

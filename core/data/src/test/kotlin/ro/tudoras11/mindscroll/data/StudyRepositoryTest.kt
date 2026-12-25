@@ -88,6 +88,19 @@ class StudyRepositoryTest {
         assertEquals(emptyList(), repo.fact("a-f-2").hide)
     }
 
+    @Test fun lesson_is_the_chapter_of_the_first_fact_that_has_one() = runTest {
+        val course = """<section class="ch"><h2>Unu</h2><p data-fact-ids="a-f-1"></p></section><section class="ch"><h2>Doi</h2><p data-fact-ids="a-f-2"></p></section>"""
+        TopicImporter(db).import(TopicBundle(1, meta("a", 1), listOf(Fact("a-f-1", "A1"), Fact("a-f-2", "A2")), emptyList(), course), "ha")
+        assertEquals(LessonRef("a", 1, "Doi"), repo.lesson("a", listOf("a-f-9", "a-f-2", "a-f-1")))
+        assertNull(repo.lesson("a", listOf("a-f-9")))
+        assertNull(repo.lesson("a", emptyList()))
+    }
+
+    @Test fun a_topic_without_a_course_has_no_lesson() = runTest {
+        seed()
+        assertNull(repo.lesson("b", listOf("b-f-1")))
+    }
+
     @Test fun flag_is_stored_and_items_load() = runTest {
         seed()
         repo.flag("a-f-1", "text greșit")

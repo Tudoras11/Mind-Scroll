@@ -30,5 +30,13 @@ class CourseDocumentTest {
         assertTrue("data-motion=\"full\"" in doc, doc)
     }
 
+    /** `instant`: cursurile au `scroll-behavior: smooth`, iar drumul până la capitolul 12 ar trece prin toată pagina. */
+    @Test fun chapter_script_jumps_to_that_chapter_and_again_after_fonts() {
+        val js = chapterScrollScript(3)
+        assertTrue("document.querySelectorAll('section.ch')[3]" in js, js)
+        assertTrue("scrollIntoView({behavior:'instant'})" in js, js)
+        assertTrue("document.fonts.ready" in js, js)
+    }
+
     @Test fun font_url_maps_to_key() = assertEquals("serif-classic", fontKeyOf("${COURSE_BASE_URL}font/serif-classic"))
 }
