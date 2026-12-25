@@ -1,30 +1,26 @@
 package ro.tudoras11.mindscroll.feature.quiz
 
 import android.content.Context
+import android.os.Looper
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
-import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import ro.tudoras11.mindscroll.data.LessonRef
 import ro.tudoras11.mindscroll.data.StudyRepository
 import ro.tudoras11.mindscroll.data.TopicImporter
 import ro.tudoras11.mindscroll.data.db.MindScrollDatabase
+import ro.tudoras11.mindscroll.data.db.ReviewLogEntity
 import ro.tudoras11.mindscroll.model.BackgroundSpec
 import ro.tudoras11.mindscroll.model.Fact
 import ro.tudoras11.mindscroll.model.Palette
@@ -47,7 +43,10 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-@OptIn(ExperimentalCoroutinesApi::class)
+/**
+ * ViewModel-ul rulează pe firul principal, ca în aplicație. Cu `Dispatchers.Unconfined` ar rula pe mai multe fire
+ * odată, iar cronometrul s-ar putea ciocni cu `reset()`, ceea ce pe telefon nu se poate întâmpla.
+ */
 @RunWith(RobolectricTestRunner::class)
 class ExamViewModelTest {
     private class MovingClock(@Volatile var now: Instant) : Clock() {
@@ -76,7 +75,6 @@ class ExamViewModelTest {
     )
 
     @Before fun setUp() = runBlocking {
-        Dispatchers.setMain(Dispatchers.Unconfined)
         val importer = TopicImporter(db)
         importer.import(bundle("e1", "ccnp-encor", 1, 15), "h1")
         importer.import(bundle("e2", "ccnp-encor", 2, 15), "h2")
@@ -84,25 +82,40 @@ class ExamViewModelTest {
         vm = newViewModel()
     }
 
-    @After fun tearDown() = runBlocking {
+    @After fun tearDown() {
         // Întâi se oprește ViewModel-ul: o scriere prinsă de închiderea bazei ar pica testul următor.
         stopViewModel()
-        Dispatchers.resetMain()
         db.close()
     }
 
-    private suspend fun stopViewModel() = vm.viewModelScope.coroutineContext.job.cancelAndJoin()
+    /** Testul stă chiar pe firul principal, deci îl lasă el să lucreze cât așteaptă; ceasul firului merge mai repede decât cel real. */
+    private fun waitFor(done: () -> Boolean) {
+        val deadline = System.nanoTime() + 10_000_000_000
+        while (!done()) {
+            check(System.nanoTime() < deadline) { "10 secunde fără rezultat: ${vm.state.value}" }
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50))
+            Thread.sleep(1)
+        }
+    }
+
+    private fun stopViewModel() {
+        val job = vm.viewModelScope.coroutineContext.job
+        job.cancel()
+        waitFor { job.isCompleted }
+    }
 
     /** Android a închis aplicația și a pornit-o din nou, cu aceeași stare salvată. */
     private fun restartApp() {
-        runBlocking { stopViewModel() }
+        stopViewModel()
         vm = newViewModel()
     }
 
     private fun newViewModel() = ExamViewModel(saved, StudyRepository(db, Sm2Scheduler(), clock), clock)
 
-    private fun <T> StateFlow<T>.await(p: (T) -> Boolean): T =
-        runBlocking { withContext(Dispatchers.Default) { withTimeout(10_000) { first(p) } } }
+    private fun <T> StateFlow<T>.await(p: (T) -> Boolean): T {
+        waitFor { p(value) }
+        return value
+    }
 
     private fun started(length: Int): ExamState {
         vm.state.await { !it.loading }
@@ -116,7 +129,11 @@ class ExamViewModelTest {
         return id
     }
 
-    private fun log(size: Int) = runBlocking { withTimeout(10_000) { db.reviewLogDao().all().first { it.size >= size } } }
+    private fun log(size: Int): List<ReviewLogEntity> {
+        var rows = emptyList<ReviewLogEntity>()
+        waitFor { rows = runBlocking { db.reviewLogDao().all().first() }; rows.size >= size }
+        return rows
+    }
 
     @Test fun questions_are_shared_equally_and_small_modules_are_topped_up() {
         val c = listOf("a" to 30, "b" to 30, "c" to 4).flatMap { (t, n) -> List(n) { Candidate("$t-$it", t, ItemKind.QUESTION, null) } } +

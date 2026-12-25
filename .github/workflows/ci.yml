@@ -29,5 +29,12 @@ jobs:
           # Diagnostic pentru agățarea intermitentă din testele feed: thread dump + memorie la 8 min.
           ( sleep 480; free -m; for p in $(jps -q); do echo "=== $p $(jps -l | grep "^$p ")"; jcmd "$p" Thread.print; done ) &
           ./gradlew test lint
+      # Fără raport, un test care pică uneori arată doar numele excepției, nu și cauza ei.
+      - name: Raportul testelor
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapoarte-teste-${{ github.run_attempt }}
+          path: '**/build/test-results/**/*.xml'
       - if: hashFiles('content/domains.json') != ''
         run: ./gradlew :tools:content-cli:run --args="validate content"
