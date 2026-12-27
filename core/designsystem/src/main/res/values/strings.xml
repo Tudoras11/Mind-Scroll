@@ -6,4 +6,10 @@
     <string name="diagram_cycle">Ciclu: %1$s</string>
     <string name="diagram_layers">Straturi, de sus în jos: %1$s</string>
     <string name="diagram_tree">%1$s, cu ramurile: %2$s</string>
+    <string name="diagram_network">Rețea, legături: %1$s</string>
+    <string name="diagram_network_blocked">Blocate: %1$s</string>
+    <string name="diagram_network_path">Drumul pachetului: %1$s</string>
+    <string name="diagram_sequence">Mesaje: %1$s</string>
+    <string name="diagram_packet">Câmpuri, în ordine: %1$s</string>
+    <string name="diagram_compare">%1$s față de %2$s. %3$s</string>
 </resources>

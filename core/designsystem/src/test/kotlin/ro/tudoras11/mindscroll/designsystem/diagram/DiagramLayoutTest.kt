@@ -6,9 +6,14 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.GraphicsMode
 import ro.tudoras11.mindscroll.model.Bar
+import ro.tudoras11.mindscroll.model.CompareRow
 import ro.tudoras11.mindscroll.model.Diagram
 import ro.tudoras11.mindscroll.model.Event
 import ro.tudoras11.mindscroll.model.Label
+import ro.tudoras11.mindscroll.model.NetworkLink
+import ro.tudoras11.mindscroll.model.NetworkNode
+import ro.tudoras11.mindscroll.model.PacketField
+import ro.tudoras11.mindscroll.model.SequenceMessage
 import ro.tudoras11.mindscroll.model.diagramErrors
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -29,6 +34,17 @@ class DiagramLayoutTest {
             Diagram.Layers(labels(5), 1),
             Diagram.Tree(label, labels(4), 1),
             Diagram.Number("1.234.5678", "patruzeci de caractere pentru o legendă!"),
+            Diagram.Network(
+                List(6) { NetworkNode(label.take(8).trim(), it % 3, it / 3) },
+                listOf(NetworkLink(0, 1), NetworkLink(1, 2), NetworkLink(2, 5), NetworkLink(3, 4, blocked = true), NetworkLink(0, 4)), listOf(0, 1, 2, 5), 1,
+            ),
+            Diagram.Sequence(
+                List(3) { label.take(12).trim() },
+                listOf(0 to 1, 1 to 2, 2 to 0, 0 to 2, 2 to 1).map { (a, b) -> SequenceMessage(a, b, label) }, 1,
+            ),
+            Diagram.Sequence(List(2) { label.take(12).trim() }, List(5) { SequenceMessage(it % 2, 1 - it % 2, label) }),
+            Diagram.Packet(List(6) { PacketField(label, if (it == 0) 1000.0 else 1.0, "1.234.567 km") }, 1),
+            Diagram.Compare(label.take(12).trim(), label.take(12).trim(), List(4) { CompareRow(label.take(20).trim(), label.take(16).trim(), label.take(16).trim()) }, 1),
         ).onEach { assertEquals(emptyList(), diagramErrors(it)) }
     }
 
@@ -78,8 +94,16 @@ class DiagramLayoutTest {
     }
 
     @Test fun every_label_is_drawn() = everyWorstCase { case, layout, _ ->
-        val expected = if (case.startsWith("Number")) 2 else if (case.startsWith("Timeline") || case.startsWith("Bars")) 10 else 5
-        assertEquals(expected, layout.texts().size, case)
+        val expected = when (case.substringBefore(' ')) {
+            "Number" -> setOf(2)
+            "Timeline", "Bars" -> setOf(10)
+            "Network" -> setOf(6)
+            "Sequence" -> setOf(7, 8) // 2–3 participanți și 5 mesaje
+            "Packet" -> setOf(12)
+            "Compare" -> setOf(14)
+            else -> setOf(5)
+        }
+        assertTrue(layout.texts().size in expected, "$case: ${layout.texts().size}")
     }
 
     @Test fun normal_labels_take_at_most_two_lines() {
@@ -128,6 +152,59 @@ class DiagramLayoutTest {
     @Test fun highlight_marks_only_its_item() {
         val marked = testLayout(Diagram.Layers(List(3) { Label("L$it") }, highlight = 1)).parts.filterIsInstance<DiagramPart.Box>().map { it.highlight }
         assertEquals(listOf(false, true, false), marked)
+    }
+
+    private fun lines(d: Diagram, tone: Tone) = testLayout(d).parts.filterIsInstance<DiagramPart.Line>().filter { it.tone == tone }
+
+    private val triangle = Diagram.Network(
+        listOf(NetworkNode("SW1", 1, 0), NetworkNode("SW2", 0, 1), NetworkNode("SW3", 2, 1)),
+        listOf(NetworkLink(0, 1), NetworkLink(0, 2), NetworkLink(1, 2, blocked = true)), listOf(1, 0, 2),
+    )
+
+    @Test fun links_stop_at_the_nodes() = everyWorstCase { case, layout, _ ->
+        if (!case.startsWith("Network")) return@everyWorstCase
+        val boxes = layout.parts.filterIsInstance<DiagramPart.Box>().map { it.rect }
+        layout.parts.filterIsInstance<DiagramPart.Line>().forEach { l ->
+            for (k in 0..20) {
+                val p = l.points.first() + (l.points.last() - l.points.first()) * (k / 20f)
+                assertTrue(boxes.none { p in it }, "$case: linia trece peste un nod")
+            }
+        }
+    }
+
+    @Test fun packet_follows_the_path_and_avoids_blocked_links() {
+        assertEquals(1, lines(triangle, Tone.BLOCKED).size)
+        val path = lines(triangle, Tone.STRONG)
+        assertEquals(2, path.size)
+        val mover = testLayout(triangle).parts.filterIsInstance<DiagramPart.Mover>().single()
+        assertEquals(path.map { it.points.first() to it.points.last() }, mover.hops)
+    }
+
+    @Test fun lifelines_leave_room_for_the_text() = everyWorstCase { case, layout, _ ->
+        if (!case.startsWith("Sequence")) return@everyWorstCase
+        layout.parts.filterIsInstance<DiagramPart.Line>().forEach { l ->
+            layout.texts().forEach { t -> assertTrue(l.points.none { it in t.bounds.deflate(0.5f) } && !crosses(l, t.bounds.deflate(0.5f)), "$case: linie peste text") }
+        }
+    }
+
+    /** Liniile unui schimb de mesaje sunt doar verticale sau orizontale. */
+    private fun crosses(l: DiagramPart.Line, r: Rect): Boolean {
+        val b = l.bounds
+        return b.left < r.right && b.right > r.left && b.top < r.bottom && b.bottom > r.top
+    }
+
+    @Test fun sequence_arrows_point_to_the_receiver() {
+        val d = Diagram.Sequence(listOf("A", "B"), listOf(SequenceMessage(0, 1, "cerere"), SequenceMessage(1, 0, "răspuns")), highlight = 0)
+        val (there, back) = testLayout(d).parts.filterIsInstance<DiagramPart.Line>().filter { it.arrow }
+        assertTrue(there.points.first().x < there.points.last().x && back.points.first().x > back.points.last().x)
+        assertEquals(Tone.STRONG, there.tone)
+    }
+
+    @Test fun packet_fields_fill_the_width_and_never_disappear() {
+        val d = Diagram.Packet(listOf(PacketField("date", 1500.0, "1500"), PacketField("tag", 4.0, "4"), PacketField("FCS", 4.0, "4")))
+        val strip = testLayout(d).parts.filterIsInstance<DiagramPart.Bar>().take(3).map { it.rect }
+        assertTrue(strip.all { it.width >= 6 * TEST_DENSITY - 0.01f }, "$strip")
+        assertEquals(272 * TEST_DENSITY, strip.last().right, 0.5f)
     }
 
     @Test fun part_progress_ends_at_one() {

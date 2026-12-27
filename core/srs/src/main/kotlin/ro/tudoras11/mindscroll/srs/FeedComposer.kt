@@ -32,7 +32,7 @@ data class FeedConfig(
     val quizEveryMin: Int = 3,
     val quizEveryMax: Int = 5,
     val wrongRetryGap: Int = 5,
-    /** Câte fapte text între două fapte cu schemă. */
+    /** Câte fapte text între două fapte cu schemă; mai puține unde schemele sunt dese. */
     val diagramEveryMin: Int = 4,
     val diagramEveryMax: Int = 6,
 )
@@ -78,7 +78,7 @@ class FeedComposer(private val config: FeedConfig, private val random: Random) {
             pickQuestion(questions, candidates, now, session).let { FeedItem.Quiz(it.itemId, it.topicId) }
         } else {
             // Un fapt uitat revine înaintea ritmului schemelor.
-            val fact = facts.firstOrNull { session.retryReady(it) } ?: pickFact(withDiagramRhythm(facts, now, session), now)
+            val fact = facts.firstOrNull { session.retryReady(it) } ?: pickFact(withDiagramRhythm(facts, candidates, now, session), now)
             fact.let { FeedItem.Fact(it.itemId, it.topicId) }
         }
     }
@@ -123,13 +123,18 @@ class FeedComposer(private val config: FeedConfig, private val random: Random) {
     private fun FeedSession.target() =
         quizTarget ?: random.nextInt(config.quizEveryMin, config.quizEveryMax + 1).also { quizTarget = it }
 
-    private fun FeedSession.diagramTarget() =
-        diagramTarget ?: random.nextInt(config.diagramEveryMin, config.diagramEveryMax + 1).also { diagramTarget = it }
+    /** Topicurile bogate în scheme le arată mai des: altfel textele s-ar termina primele și ar rămâne o coadă doar de scheme. */
+    private fun FeedSession.diagramTarget(candidates: List<Candidate>) = diagramTarget ?: run {
+        val (diagrams, texts) = candidates.filter { it.kind == ItemKind.FACT }.partition { it.hasDiagram }
+        val ratio = texts.size / diagrams.size.coerceAtLeast(1)
+        if (ratio >= config.diagramEveryMin) random.nextInt(config.diagramEveryMin, config.diagramEveryMax + 1)
+        else ratio.coerceAtLeast(1).let { random.nextInt(it, it + 2) }
+    }.also { diagramTarget = it }
 
     /** Ritmul schemelor. Doar între faptele noi sau scadente: o schemă știută nu revine mai devreme ca să umple golul. */
-    private fun withDiagramRhythm(facts: List<Candidate>, now: Instant, session: FeedSession): List<Candidate> {
+    private fun withDiagramRhythm(facts: List<Candidate>, candidates: List<Candidate>, now: Instant, session: FeedSession): List<Candidate> {
         if (facts.none { it.hasDiagram } || facts.none { it.isNewOrDue(now) }) return facts
-        val wantDiagram = session.textSinceDiagram >= session.diagramTarget()
+        val wantDiagram = session.textSinceDiagram >= session.diagramTarget(candidates)
         return facts.filter { it.hasDiagram == wantDiagram }.ifEmpty { facts }
     }
 

@@ -46,6 +46,8 @@ Câmp opțional `diagram` pe fapt. Aplicațiile vechi îl ignoră și arată doa
 | `tree` | o rădăcină și ramurile ei, un singur nivel | `root`, `items`: 2–4 × `{label}` |
 | `number` | un număr mare | `value` (text), `caption` |
 
+Patru forme pentru rețelistică, adăugate în `2026-12-27-scheme-retea-design.md`: `network`, `sequence`, `packet`, `compare`.
+
 La formele cu `items`, `highlight` (opțional) e indexul elementului scos în evidență.
 
 ```json

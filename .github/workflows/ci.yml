@@ -36,5 +36,13 @@ jobs:
         with:
           name: rapoarte-teste-${{ github.run_attempt }}
           path: '**/build/test-results/**/*.xml'
+      # Toate formele de scheme, ca imagini: se verifică din ochi la orice schimbare de desen.
+      - name: Galeria schemelor
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scheme-${{ github.run_attempt }}
+          path: core/designsystem/build/diagrams/*.png
+          retention-days: 7
       - if: hashFiles('content/domains.json') != ''
         run: ./gradlew :tools:content-cli:run --args="validate content"

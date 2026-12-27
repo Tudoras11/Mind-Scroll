@@ -1,6 +1,7 @@
 package ro.tudoras11.mindscroll.designsystem.diagram
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -29,13 +30,22 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 import ro.tudoras11.mindscroll.designsystem.MotionIntensity
 import ro.tudoras11.mindscroll.designsystem.R
 import ro.tudoras11.mindscroll.model.Diagram
+import ro.tudoras11.mindscroll.model.NetworkLink
 import kotlin.math.ceil
 
 private const val FULL_MS = 1_100
 private const val REDUCED_MS = 200
+
+/** Un schimb de mesaje se citește pe rând, deci are nevoie de timp pentru fiecare. */
+private const val MESSAGE_MS = 700
+
+/** Pachetul parcurge drumul de câteva ori, apoi schema stă pe loc: nu se bate cu fundalul animat. */
+private const val HOP_MS = 700
+internal const val PACKET_PASSES = 4
 
 /** Schema unui fapt. Animația pornește când [active] devine adevărat și reia la fiecare revenire; apoi schema stă pe loc. */
 @Composable
@@ -45,7 +55,8 @@ fun TopicDiagram(diagram: Diagram, active: Boolean, intensity: MotionIntensity, 
     val density = LocalDensity.current
     val measurer = rememberTextMeasurer(cacheSize = 0) // rezultatele rămân în așezare
     val description = diagramDescription(diagram)
-    val progress = rememberDiagramProgress(diagram, active, intensity)
+    val progress = rememberDiagramProgress(diagram, active, intensity, buildMs(diagram))
+    val flow = rememberPacketFlow(diagram, active, intensity)
     val fade = intensity == MotionIntensity.REDUCED
     // Așezarea se face la măsurare, când se știe lățimea, și se refolosește la desenare.
     val cache = remember(diagram, measurer, style, density) {
@@ -56,7 +67,7 @@ fun TopicDiagram(diagram: Diagram, active: Boolean, intensity: MotionIntensity, 
             .fillMaxWidth()
             .semantics { contentDescription = description }
             .graphicsLayer { alpha = if (fade) progress.value else 1f }
-            .drawBehind { cache.layout?.let { drawDiagram(it, if (fade) 1f else progress.value, colors) } },
+            .drawBehind { cache.layout?.let { drawDiagram(it, if (fade) 1f else progress.value, colors, flow.value) } },
     ) { _, constraints ->
         val size = cache.forWidth(constraints.maxWidth).size
         layout(constraints.maxWidth, ceil(size.height).toInt().coerceIn(constraints.minHeight, constraints.maxHeight)) {}
@@ -74,9 +85,29 @@ private class LayoutCache(private val compute: (Float) -> DiagramLayout) {
     }
 }
 
+private fun buildMs(d: Diagram) = if (d is Diagram.Sequence) MESSAGE_MS * (d.items.size + 1) else FULL_MS
+
+/** Poziția pachetului, 0..1 pe drum; negativ cât nu circulă nimic. Doar cu animații complete, după ce schema s-a desenat. */
+@Composable
+internal fun rememberPacketFlow(diagram: Diagram, active: Boolean, intensity: MotionIntensity): State<Float> {
+    val flow = remember(diagram) { Animatable(-1f) }
+    LaunchedEffect(diagram, active, intensity) {
+        flow.snapTo(-1f)
+        val hops = (diagram as? Diagram.Network)?.path?.let { it.size - 1 } ?: 0
+        if (!active || intensity != MotionIntensity.FULL || hops < 1) return@LaunchedEffect
+        delay(buildMs(diagram).toLong())
+        repeat(PACKET_PASSES) {
+            flow.snapTo(0f)
+            flow.animateTo(1f, tween(hops * HOP_MS, easing = LinearEasing))
+        }
+        flow.snapTo(-1f)
+    }
+    return flow.asState()
+}
+
 /** 0..1. La plecarea de pe card valoarea rămâne cum e: schema nu se golește cât încă se vede. */
 @Composable
-internal fun rememberDiagramProgress(key: Any, active: Boolean, intensity: MotionIntensity): State<Float> {
+internal fun rememberDiagramProgress(key: Any, active: Boolean, intensity: MotionIntensity, fullMs: Int = FULL_MS): State<Float> {
     val progress = remember(key) { Animatable(if (intensity == MotionIntensity.OFF) 1f else 0f) }
     LaunchedEffect(key, active, intensity) {
         when {
@@ -84,7 +115,7 @@ internal fun rememberDiagramProgress(key: Any, active: Boolean, intensity: Motio
             active -> {
                 progress.snapTo(0f)
                 // Liniar: decelerarea o face fiecare parte, în partProgress.
-                progress.animateTo(1f, tween(if (intensity == MotionIntensity.FULL) FULL_MS else REDUCED_MS, easing = LinearEasing))
+                progress.animateTo(1f, tween(if (intensity == MotionIntensity.FULL) fullMs else REDUCED_MS, easing = LinearEasing))
             }
         }
     }
@@ -101,7 +132,7 @@ internal fun partProgress(step: Int, steps: Int, progress: Float): Float {
     return 1f - rest * rest * rest
 }
 
-internal fun DrawScope.drawDiagram(layout: DiagramLayout, progress: Float, colors: ColorScheme) {
+internal fun DrawScope.drawDiagram(layout: DiagramLayout, progress: Float, colors: ColorScheme, flow: Float = -1f) {
     val outline = Stroke(1.5.dp.toPx())
     val corner = CornerRadius(12.dp.toPx())
     val thin = 2.dp.toPx()
@@ -125,9 +156,39 @@ internal fun DrawScope.drawDiagram(layout: DiagramLayout, progress: Float, color
                 drawRoundRect(color, part.rect.topLeft, Size(part.rect.width * p, part.rect.height), CornerRadius(4.dp.toPx()))
             }
             is DiagramPart.Dot -> drawCircle(if (part.highlight) colors.primary else lineColor, part.radius * p, part.center)
-            is DiagramPart.Line -> drawPartialLine(part, p, lineColor, thin)
+            is DiagramPart.Line -> when (part.tone) {
+                Tone.NORMAL -> drawPartialLine(part, p, lineColor, thin)
+                Tone.STRONG -> drawPartialLine(part, p, colors.primary, thin * 1.5f)
+                Tone.FAINT -> drawPartialLine(part, p, lerp(colors.surface, colors.onSurface, 0.25f), thin)
+                Tone.BLOCKED -> drawBlockedLine(part, p, lineColor, colors.error, thin)
+            }
+            is DiagramPart.Mover -> if (flow in 0f..1f) {
+                val at = flow * part.hops.size
+                val hop = at.toInt().coerceAtMost(part.hops.lastIndex)
+                val (from, to) = part.hops[hop]
+                val center = from + (to - from) * FastOutSlowInEasing.transform(at - hop)
+                drawCircle(colors.primary.copy(alpha = 0.3f), 9.dp.toPx(), center)
+                drawCircle(colors.primary, 5.dp.toPx(), center)
+            }
         }
     }
+}
+
+/** Linie întreruptă; ✕-ul apare odată cu ultima bucată. */
+private fun DrawScope.drawBlockedLine(line: DiagramPart.Line, fraction: Float, color: Color, cross: Color, width: Float) {
+    val from = line.points.first()
+    val delta = line.points.last() - from
+    val dash = 5.dp.toPx()
+    val direction = delta / line.length.coerceAtLeast(1f)
+    var at = 0f
+    while (at < line.length * fraction) {
+        drawLine(color, from + direction * at, from + direction * minOf(at + dash, line.length * fraction), width, StrokeCap.Round)
+        at += 2 * dash
+    }
+    val center = from + delta / 2f
+    val arm = 5.dp.toPx() * fraction
+    drawLine(cross, center + Offset(-arm, -arm), center + Offset(arm, arm), width * 1.5f, StrokeCap.Round)
+    drawLine(cross, center + Offset(-arm, arm), center + Offset(arm, -arm), width * 1.5f, StrokeCap.Round)
 }
 
 /** Primii [fraction] din linie; vârful săgeții merge cu capătul. */
@@ -164,4 +225,21 @@ fun diagramDescription(diagram: Diagram): String = when (diagram) {
     is Diagram.Layers -> stringResource(R.string.diagram_layers, diagram.items.joinToString("; ") { it.label })
     is Diagram.Tree -> stringResource(R.string.diagram_tree, diagram.root, diagram.items.joinToString("; ") { it.label })
     is Diagram.Number -> "${diagram.value}, ${diagram.caption}"
+    is Diagram.Network -> {
+        fun link(l: NetworkLink) = "${diagram.nodes[l.from].label} – ${diagram.nodes[l.to].label}"
+        listOfNotNull(
+            stringResource(R.string.diagram_network, diagram.links.filter { !it.blocked }.joinToString("; ", transform = ::link)),
+            diagram.links.filter { it.blocked }.takeIf { it.isNotEmpty() }
+                ?.let { stringResource(R.string.diagram_network_blocked, it.joinToString("; ", transform = ::link)) },
+            diagram.path.takeIf { it.isNotEmpty() }
+                ?.let { p -> stringResource(R.string.diagram_network_path, p.joinToString(", ") { diagram.nodes[it].label }) },
+        ).joinToString(". ")
+    }
+    is Diagram.Sequence -> stringResource(
+        R.string.diagram_sequence, diagram.items.joinToString("; ") { "${diagram.actors[it.from]} către ${diagram.actors[it.to]}, ${it.label}" },
+    )
+    is Diagram.Packet -> stringResource(R.string.diagram_packet, diagram.items.joinToString("; ") { "${it.label}, ${it.display}" })
+    is Diagram.Compare -> stringResource(
+        R.string.diagram_compare, diagram.left, diagram.right, diagram.items.joinToString("; ") { "${it.label}: ${it.left}, ${it.right}" },
+    )
 }

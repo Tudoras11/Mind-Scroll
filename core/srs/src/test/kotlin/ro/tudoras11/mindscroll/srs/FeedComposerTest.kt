@@ -200,6 +200,11 @@ class FeedComposerTest {
         assertEquals(setOf(4, 5, 6), gaps.toSet())
     }
 
+    @Test fun topics_rich_in_diagrams_show_them_more_often() {
+        val candidates = List(200) { fact("f$it") } + List(100) { diagram("d$it") }
+        assertEquals(setOf(2, 3), diagramGaps(run(100, candidates), candidates).toSet())
+    }
+
     @Test fun quizzes_do_not_count_toward_diagram_gap() {
         val candidates = List(500) { fact("f$it") } + List(100) { diagram("d$it") } + List(500) { question("q$it") }
         val items = run(200, candidates)

@@ -30,6 +30,48 @@ class DiagramRulesTest {
         check(2..4) { Diagram.Tree("r", labels(it)) }
     }
 
+    private fun net(
+        nodes: List<NetworkNode> = listOf(NetworkNode("A", 0, 0), NetworkNode("B", 2, 0), NetworkNode("C", 1, 1)),
+        links: List<NetworkLink> = listOf(NetworkLink(0, 1), NetworkLink(1, 2), NetworkLink(0, 2, blocked = true)),
+        path: List<Int> = listOf(0, 1, 2),
+        highlight: Int? = null,
+    ) = Diagram.Network(nodes, links, path, highlight)
+
+    @Test fun network_rules() {
+        ok(net()); ok(net(path = emptyList(), highlight = 2))
+        val (a, b, c) = net().nodes
+        bad(net(nodes = listOf(a, b, c.copy(label = s(9)))), "max 8")
+        bad(net(nodes = listOf(a, b, c.copy(y = 3))), "grilei")
+        bad(net(nodes = listOf(a, b, c.copy(x = 0, y = 0))), "același loc")
+        bad(net(nodes = listOf(a, b, NetworkNode("C", 1, 0)), path = listOf(1, 2)), "peste alt nod")
+        bad(net(links = net().links + NetworkLink(1, 0)), "dublă")
+        bad(net(links = net().links + NetworkLink(1, 7)), "inexistent")
+        bad(net(path = listOf(0, 2)), "fără o legătură liberă")
+        bad(net(path = listOf(0)), "un singur nod")
+        bad(net(highlight = 3), "highlight")
+        bad(net(nodes = List(3) { NetworkNode("n$it", 0, it) }, links = listOf(NetworkLink(0, 1)), path = emptyList()), "o singură coloană")
+    }
+
+    @Test fun sequence_rules() {
+        fun seq(actors: Int = 2, n: Int = 2, to: Int = 1, label: String = "x") =
+            Diagram.Sequence(List(actors) { "A$it" }, List(n) { SequenceMessage(0, if (it == 0) to else 1, label) })
+        ok(seq()); ok(seq(3, 5, 2, s(24)))
+        bad(seq(n = 6), "elemente"); bad(seq(actors = 4), "participanți"); bad(seq(to = 2), "capete"); bad(seq(to = 0), "capete")
+        bad(Diagram.Sequence(listOf("A", s(13)), seq().items), "12")
+    }
+
+    @Test fun packet_rules() {
+        fun packet(n: Int, size: Double = 1.0, display: String = "1") = Diagram.Packet(List(n - 1) { PacketField("e$it", 8.0, "8") } + PacketField("z", size, display))
+        ok(packet(2)); ok(packet(6)); bad(packet(7), "elemente")
+        bad(packet(3, size = 0.0), "mărime"); bad(packet(3, size = Double.NaN), "mărime"); bad(packet(3, display = s(13)), "12")
+    }
+
+    @Test fun compare_rules() {
+        fun compare(n: Int, cell: String = "x", head: String = "HSRP") = Diagram.Compare(head, "VRRP", List(n) { CompareRow("c$it", if (it == 0) cell else "a", "b") })
+        ok(compare(2, s(16), s(12))); ok(compare(4)); bad(compare(5), "criterii"); bad(compare(1), "criterii")
+        bad(compare(2, s(17)), "16"); bad(compare(2, head = s(13)), "12"); bad(compare(2).copy(highlight = 2), "highlight")
+    }
+
     @Test fun text_lengths() {
         ok(Diagram.Steps(labels(1) + Label(s(24)))); bad(Diagram.Steps(labels(1) + Label(s(25))), "24")
         ok(Diagram.Timeline(events(1) + Event(s(12), s(24))))
