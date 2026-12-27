@@ -1,0 +1,1132 @@
+{
+  "questions": [
+    {
+      "id": "encor-multicast-q-0001",
+      "type": "mcq",
+      "prompt": "500 de angajați urmăresc același flux video de 4 Mb/s. Cât trimite serverul cu multicast?",
+      "options": [
+        "4 Mb/s",
+        "8 Mb/s",
+        "2000 Mb/s",
+        "4 Mb/s pentru fiecare VLAN"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Sursa trimite o singură copie. Rețeaua o multiplică unde drumurile se despart.",
+      "factIds": [
+        "encor-multicast-f-0002"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-multicast-q-0002",
+      "type": "mcq",
+      "prompt": "O captură arată un pachet cu sursa 239.1.1.1. Ce concluzie tragi?",
+      "options": [
+        "E trafic SSM",
+        "Pachetul e greșit: un grup nu poate fi sursă",
+        "E un raport IGMP",
+        "E un pachet de la RP"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Adresele 224.0.0.0/4 apar doar ca destinație.",
+      "factIds": [
+        "encor-multicast-f-0004"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0003",
+      "type": "mcq",
+      "prompt": "De ce nu poate fi rutat un flux trimis la 224.0.0.50?",
+      "options": [
+        "Îi lipsește un RP",
+        "E în spațiul privat",
+        "Intervalul 224.0.0.0/24 rămâne în segment",
+        "E rezervat pentru SSM"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Routerele nu trimit mai departe adresele locale segmentului, oricare ar fi TTL-ul.",
+      "factIds": [
+        "encor-multicast-f-0005",
+        "encor-multicast-f-0058"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0004",
+      "type": "fill",
+      "prompt": "Ce interval folosești pentru multicast privat, în interiorul firmei? (prefixul)",
+      "answers": [
+        "239.0.0.0/8",
+        "239/8"
+      ],
+      "explanation": "E spațiul cu acoperire administrativă.",
+      "factIds": [
+        "encor-multicast-f-0006",
+        "encor-multicast-f-0058"
+      ]
+    },
+    {
+      "id": "encor-multicast-q-0005",
+      "type": "mcq",
+      "prompt": "Ce MAC corespunde grupului 239.10.10.10?",
+      "options": [
+        "ff:ff:ff:0a:0a:0a",
+        "00:00:5e:0a:0a:0a",
+        "01:00:5e:0a:0a:0a",
+        "01:00:5e:ef:0a:0a"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Prefixul 01:00:5e, apoi ultimii 23 de biți ai adresei.",
+      "factIds": [
+        "encor-multicast-f-0007"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0006",
+      "type": "mcq",
+      "prompt": "Care grup are același MAC ca 239.10.10.10?",
+      "options": [
+        "239.10.11.10",
+        "239.10.10.11",
+        "239.11.10.10",
+        "239.138.10.10"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "138 = 128 + 10. Primul bit din al doilea octet nu ajunge în MAC.",
+      "factIds": [
+        "encor-multicast-f-0007",
+        "encor-multicast-f-0008"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-multicast-q-0007",
+      "type": "fill",
+      "prompt": "Câte grupuri IPv4 împart același MAC multicast? (numărul)",
+      "answers": [
+        "32"
+      ],
+      "explanation": "5 biți se pierd, deci 2^5.",
+      "factIds": [
+        "encor-multicast-f-0008",
+        "encor-multicast-f-0059"
+      ]
+    },
+    {
+      "id": "encor-multicast-q-0008",
+      "type": "mcq",
+      "prompt": "Între cine se vorbește IGMP?",
+      "options": [
+        "Între gazde și routerul din segmentul lor",
+        "Între routere vecine",
+        "Între RP-uri",
+        "Între sursă și RP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Între routere e PIM, iar între RP-uri e MSDP.",
+      "factIds": [
+        "encor-multicast-f-0009"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-multicast-q-0009",
+      "type": "mcq",
+      "prompt": "O gazdă IGMPv2 părăsește grupul, dar în VLAN mai e un client. Ce face routerul?",
+      "options": [
+        "Trimite un Prune chiar la primirea Leave-ului",
+        "Așteaptă 260 de secunde fără să întrebe",
+        "Trimite o întrebare pentru grup, primește un raport și continuă fluxul",
+        "Oprește fluxul imediat"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Group-specific query verifică dacă a mai rămas cineva.",
+      "factIds": [
+        "encor-multicast-f-0011",
+        "encor-multicast-f-0010"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0010",
+      "type": "order",
+      "prompt": "Pune în ordine ce se întâmplă când ultimul client IGMPv2 pleacă:",
+      "items": [
+        "Clientul trimite Leave la 224.0.0.2",
+        "Querier-ul întreabă grupul",
+        "Nu răspunde nimeni",
+        "Routerul scoate interfața din OIL"
+      ],
+      "explanation": "Cu valorile implicite, durează circa 2 secunde.",
+      "factIds": [
+        "encor-multicast-f-0011",
+        "encor-multicast-f-0060"
+      ]
+    },
+    {
+      "id": "encor-multicast-q-0011",
+      "type": "mcq",
+      "prompt": "Ce aduce IGMPv3 față de v2?",
+      "options": [
+        "Alegerea unui querier",
+        "Autentificarea gazdelor",
+        "Mesajul Leave",
+        "Gazda poate cere fluxul doar de la anumite surse"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Leave și querier-ul ales după IP există deja la v2.",
+      "factIds": [
+        "encor-multicast-f-0012"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-multicast-q-0012",
+      "type": "mcq",
+      "prompt": "R1 are 10.0.10.2, R2 are 10.0.10.3, ambele cu valori implicite. Cine e querier IGMP și cine e DR PIM?",
+      "options": [
+        "R2 pentru ambele",
+        "R2 e querier, R1 e DR",
+        "R1 pentru ambele",
+        "R1 e querier, R2 e DR"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Querier: IP mai mic. DR: prioritate, apoi IP mai mare.",
+      "factIds": [
+        "encor-multicast-f-0013",
+        "encor-multicast-f-0019"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-multicast-q-0013",
+      "type": "mcq",
+      "prompt": "Într-un VLAN fără router, un flux multicast pornește bine, apoi se oprește după câteva minute. Ce lipsește?",
+      "options": [
+        "ip pim sparse-mode pe porturile de acces",
+        "MSDP",
+        "Un RP",
+        "Un IGMP snooping querier"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Fără interogări, gazdele nu mai raportează, iar intrările snooping expiră.",
+      "factIds": [
+        "encor-multicast-f-0016",
+        "encor-multicast-f-0015"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-multicast-q-0014",
+      "type": "mcq",
+      "prompt": "IGMP snooping e oprit pe un switch. Unde ajunge un flux multicast din VLAN?",
+      "options": [
+        "Pe toate porturile din VLAN",
+        "Doar la router",
+        "Nicăieri",
+        "Doar la clienții care l-au cerut"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Fără snooping, switch-ul îl tratează ca pe un broadcast.",
+      "factIds": [
+        "encor-multicast-f-0015"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-multicast-q-0015",
+      "type": "mcq",
+      "prompt": "De unde știe PIM drumurile din rețea?",
+      "options": [
+        "Din tabela de rutare unicast, oricare ar fi protocolul",
+        "Din propriile actualizări de rute",
+        "Din mesajele IGMP",
+        "De la RP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "PIM nu face schimb de rute. De aceea se numește „protocol independent”.",
+      "factIds": [
+        "encor-multicast-f-0017"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-multicast-q-0016",
+      "type": "fill",
+      "prompt": "La ce adresă își trimit routerele PIM mesajele Hello? (adresa IPv4)",
+      "answers": [
+        "224.0.0.13"
+      ],
+      "explanation": "Toate routerele PIM ascultă acolo, la 30 de secunde.",
+      "factIds": [
+        "encor-multicast-f-0017",
+        "encor-multicast-f-0018"
+      ]
+    },
+    {
+      "id": "encor-multicast-q-0017",
+      "type": "mcq",
+      "prompt": "Un vecin PIM dispare brusc. După cât timp e scos din listă, cu valorile implicite?",
+      "options": [
+        "180 de secunde",
+        "105 secunde",
+        "40 de secunde",
+        "30 de secunde"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Hold time = 3,5 × 30.",
+      "factIds": [
+        "encor-multicast-f-0018",
+        "encor-multicast-f-0065"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0018",
+      "type": "mcq",
+      "prompt": "Ce verifică RPF?",
+      "options": [
+        "Dacă grupul are un RP",
+        "Dacă TTL-ul e mai mare de 1",
+        "Dacă pachetul a venit pe interfața folosită spre sursă",
+        "Dacă destinația are o rută"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Întrebarea e „de unde vine?”, nu „unde merge?”.",
+      "factIds": [
+        "encor-multicast-f-0021",
+        "encor-multicast-f-0061"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-multicast-q-0019",
+      "type": "mcq",
+      "prompt": "R3 are ruta spre sursă prin Gi0/1, dar fluxul (S,G) îi vine pe Gi0/2. Ce face?",
+      "options": [
+        "Le acceptă doar dacă are receptori",
+        "Le acceptă și corectează ruta",
+        "Aruncă pachetele",
+        "Le trimite la RP"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Interfața nu e cea RPF. show ip rpf ar arăta Gi0/1.",
+      "factIds": [
+        "encor-multicast-f-0022",
+        "encor-multicast-f-0021"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0020",
+      "type": "mcq",
+      "prompt": "Pe (*,G), spre ce se face verificarea RPF?",
+      "options": [
+        "Spre receptor",
+        "Spre querier",
+        "Spre sursă",
+        "Spre RP"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "(*,G) nu știe sursa. Rădăcina arborelui comun e RP-ul.",
+      "factIds": [
+        "encor-multicast-f-0023",
+        "encor-multicast-f-0026"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0021",
+      "type": "mcq",
+      "prompt": "show ip rpf 10.0.30.5 arată „RPF information … failed, no route exists” pe R3. Ce urmează?",
+      "options": [
+        "Activezi IGMPv3",
+        "Verifici ruta unicast de pe R3 spre 10.0.30.5",
+        "Schimbi RP-ul",
+        "Mărești TTL-ul aplicației"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Fără rută spre sursă nu există interfață RPF, deci totul se aruncă.",
+      "factIds": [
+        "encor-multicast-f-0025"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0022",
+      "type": "mcq",
+      "prompt": "Unicast merge între R1 și R3, iar rutarea alege Gi0/2 spre sursă. PIM e activ doar pe Gi0/1. Ce se întâmplă cu fluxul?",
+      "options": [
+        "Merge pe Gi0/1",
+        "Se trimite prin RP",
+        "Merge pe Gi0/2 fără PIM",
+        "RPF pică, pentru că interfața aleasă de rutare nu are PIM"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "PIM trebuie să fie pe drumul ales de rutare. Altfel repari ruta sau adaugi ip mroute.",
+      "factIds": [
+        "encor-multicast-f-0025",
+        "encor-multicast-f-0054"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-multicast-q-0023",
+      "type": "mcq",
+      "prompt": "Ce diferență e între dense și sparse mode?",
+      "options": [
+        "Dense merge doar cu IGMPv3",
+        "Dense trimite peste tot și oprește unde nu e nevoie; sparse trimite doar la cerere",
+        "Sparse inundă periodic",
+        "Dense folosește RP, sparse nu"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Dense: flood and prune. Sparse: Join explicit.",
+      "factIds": [
+        "encor-multicast-f-0020"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-multicast-q-0024",
+      "type": "order",
+      "prompt": "Pune în ordine pornirea unui flux PIM-SM, când receptorul e primul:",
+      "items": [
+        "Join (*,G) de la receptor spre RP",
+        "Sursa trimite; DR-ul trimite Register",
+        "RP trimite Join (S,G) spre sursă",
+        "RP trimite Register-Stop",
+        "Routerul receptorului trece pe arborele scurt"
+      ],
+      "explanation": "Drumul prin RP folosește doar ca receptorii să afle sursa.",
+      "factIds": [
+        "encor-multicast-f-0029",
+        "encor-multicast-f-0030",
+        "encor-multicast-f-0031",
+        "encor-multicast-f-0032",
+        "encor-multicast-f-0062"
+      ]
+    },
+    {
+      "id": "encor-multicast-q-0025",
+      "type": "mcq",
+      "prompt": "Cine trimite mesajele Register?",
+      "options": [
+        "Mapping agent-ul",
+        "DR-ul din segmentul receptorului",
+        "Sursa",
+        "DR-ul din segmentul sursei"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Sursa trimite doar date. DR-ul le împachetează unicast spre RP.",
+      "factIds": [
+        "encor-multicast-f-0030",
+        "encor-multicast-f-0019"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0026",
+      "type": "mcq",
+      "prompt": "RP-ul primește Register pentru un grup fără niciun receptor. Ce răspunde?",
+      "options": [
+        "Nimic",
+        "Assert",
+        "Join (S,G)",
+        "Register-Stop"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Nu are cui trimite fluxul, deci oprește împachetarea.",
+      "factIds": [
+        "encor-multicast-f-0031"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-multicast-q-0027",
+      "type": "mcq",
+      "prompt": "Pe un router Cisco cu setări implicite, când trece ultimul router pe arborele cel mai scurt?",
+      "options": [
+        "După 210 secunde",
+        "La primul pachet primit prin arborele comun",
+        "După ce traficul depășește 4 kb/s",
+        "Niciodată"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "spt-threshold implicit e 0.",
+      "factIds": [
+        "encor-multicast-f-0032"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0028",
+      "type": "mcq",
+      "prompt": "Vrei ca receptorii să rămână pe arborele comun. Ce comandă pui și unde?",
+      "options": [
+        "ip pim ssm default, peste tot",
+        "ip pim spt-threshold 0, pe RP",
+        "ip pim spt-threshold infinity, pe routerele de lângă receptori",
+        "ip pim bidir-enable, pe surse"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Decizia de trecere o ia ultimul router, deci acolo se pune pragul.",
+      "factIds": [
+        "encor-multicast-f-0033"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-multicast-q-0029",
+      "type": "mcq",
+      "prompt": "Două routere trimit același flux pe un LAN. R1 are ruta spre sursă prin OSPF (110), R2 prin EIGRP (90). Cine câștigă Assert?",
+      "options": [
+        "R2, cu distanța administrativă mai mică",
+        "Amândouă, pe rând",
+        "Cel cu IP-ul mai mare",
+        "R1, cu metrica mai mare"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ordinea: distanța administrativă, metrica, apoi IP-ul mai mare.",
+      "factIds": [
+        "encor-multicast-f-0035"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-multicast-q-0030",
+      "type": "mcq",
+      "prompt": "Ce înseamnă (*,G)?",
+      "options": [
+        "O intrare SSM",
+        "Arborele comun, valabil pentru orice sursă, cu rădăcina în RP",
+        "Arborele cel mai scurt",
+        "Un grup fără receptori"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "(S,G) e arborele cu rădăcina într-o sursă anume.",
+      "factIds": [
+        "encor-multicast-f-0026"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-multicast-q-0031",
+      "type": "mcq",
+      "prompt": "O aplicație are 2000 de surse care trimit în același grup. Ce limitează numărul de stări din routere?",
+      "options": [
+        "Să rămâi pe arborele comun, ideal cu bidir-PIM",
+        "SSM",
+        "Dense mode",
+        "Să treci toți receptorii pe arborele scurt"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Arborele scurt cere câte o intrare (S,G) pentru fiecare sursă. Bidir ține una singură.",
+      "factIds": [
+        "encor-multicast-f-0027",
+        "encor-multicast-f-0042"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-multicast-q-0032",
+      "type": "mcq",
+      "prompt": "Pe 9 din 10 routere RP-ul static e 10.0.0.2, iar pe unul e 10.0.0.9. Ce efect are?",
+      "options": [
+        "PIM alege automat valoarea majoritară",
+        "Toată rețeaua se oprește",
+        "Niciunul, contează doar RP-ul",
+        "Receptorii din spatele acelui router nu primesc fluxul"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Join-ul lor pleacă spre alt RP, care nu cunoaște sursele.",
+      "factIds": [
+        "encor-multicast-f-0036",
+        "encor-multicast-f-0028"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0033",
+      "type": "mcq",
+      "prompt": "Ce rol are mapping agent-ul din Auto-RP?",
+      "options": [
+        "Leagă RP-uri din domenii diferite",
+        "Se anunță candidat la 224.0.1.39",
+        "Trimite Register pentru surse",
+        "Alege RP-ul pentru fiecare grup și îl anunță la 224.0.1.40"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Candidații vorbesc la .39, mapping agent-ul la .40.",
+      "factIds": [
+        "encor-multicast-f-0037"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0034",
+      "type": "mcq",
+      "prompt": "Rețeaua are doar ip pim sparse-mode, iar Auto-RP nu ajunge la toate routerele. Ce adaugi?",
+      "options": [
+        "ip msdp peer",
+        "ip igmp version 3",
+        "ip pim autorp listener",
+        "ip pim spt-threshold infinity"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Grupurile .39 și .40 au nevoie de dense mode; comanda îl permite doar pentru ele.",
+      "factIds": [
+        "encor-multicast-f-0037"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-multicast-q-0035",
+      "type": "mcq",
+      "prompt": "Ai echipamente de la mai mulți producători și vrei RP dinamic. Ce alegi?",
+      "options": [
+        "Auto-RP",
+        "HSRP",
+        "BSR",
+        "MSDP"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "BSR e standard. Auto-RP e protocol Cisco.",
+      "factIds": [
+        "encor-multicast-f-0038",
+        "encor-multicast-f-0064"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-multicast-q-0036",
+      "type": "mcq",
+      "prompt": "La BSR, doi candidați la RP au prioritățile 0 și 100, pentru același grup. Cine câștigă?",
+      "options": [
+        "Cel cu 100",
+        "Cel cu IP-ul mai mic",
+        "Amândoi, câte jumătate din trafic",
+        "Cel cu 0"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "La candidații RP, valoarea mai mică e mai bună. La alegerea BSR-ului e invers.",
+      "factIds": [
+        "encor-multicast-f-0038"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-multicast-q-0037",
+      "type": "mcq",
+      "prompt": "De ce nu are SSM nevoie de RP?",
+      "options": [
+        "Sursa se anunță prin MSDP",
+        "Folosește dense mode",
+        "Clientul spune din start ce sursă vrea",
+        "Switch-ul alege sursa"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "RP-ul există ca receptorii să descopere sursele. La SSM, sursa e cunoscută.",
+      "factIds": [
+        "encor-multicast-f-0039"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0038",
+      "type": "fill",
+      "prompt": "Ce interval e rezervat pentru SSM în IPv4? (prefixul)",
+      "answers": [
+        "232.0.0.0/8",
+        "232/8"
+      ],
+      "explanation": "ip pim ssm default folosește exact acest interval.",
+      "factIds": [
+        "encor-multicast-f-0039",
+        "encor-multicast-f-0041",
+        "encor-multicast-f-0058"
+      ]
+    },
+    {
+      "id": "encor-multicast-q-0039",
+      "type": "mcq",
+      "prompt": "Ai pus ip pim ssm default peste tot, dar clienții nu primesc 232.1.1.1. Pe interfața lor vezi IGMP version 2. Cauza?",
+      "options": [
+        "Lipsește RP-ul",
+        "SSM cere IGMPv3, ca să poată fi indicată sursa",
+        "232.1.1.1 nu e un grup valid",
+        "Lipsește MSDP"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "ip igmp version 3 pe interfața spre clienți. Și aplicația trebuie să ceară sursa.",
+      "factIds": [
+        "encor-multicast-f-0041",
+        "encor-multicast-f-0012"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-multicast-q-0040",
+      "type": "mcq",
+      "prompt": "Două posturi trimit la 232.1.1.1 din surse diferite. Un client cere doar sursa A. Ce primește?",
+      "options": [
+        "Ambele fluxuri",
+        "Doar fluxul de la A",
+        "Nimic, grupul e în conflict",
+        "Fluxul care pornește primul"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "La SSM, canalul e perechea (S,G).",
+      "factIds": [
+        "encor-multicast-f-0040"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0041",
+      "type": "mcq",
+      "prompt": "Ce lipsește la bidir-PIM față de PIM-SM? (alege două)",
+      "options": [
+        "Intrările (S,G)",
+        "RP-ul",
+        "Mesajele Register",
+        "Join-urile (*,G)"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Datele urcă nativ spre RP, pe arborele comun.",
+      "factIds": [
+        "encor-multicast-f-0042",
+        "encor-multicast-f-0057"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-multicast-q-0042",
+      "type": "mcq",
+      "prompt": "Cum evită bidir buclele, dacă nu face RPF spre sursă?",
+      "options": [
+        "Un singur Designated Forwarder pe segment trimite spre RP",
+        "Cu MSDP mesh group",
+        "Cu STP",
+        "Cu TTL mic"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "DF-ul e routerul cu cea mai bună metrică spre RP.",
+      "factIds": [
+        "encor-multicast-f-0043"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0043",
+      "type": "fill",
+      "prompt": "Ce comandă globală pornește bidir-PIM pe un router IOS XE?",
+      "answers": [
+        "ip pim bidir-enable"
+      ],
+      "explanation": "RP-ul se declară apoi cu ip pim rp-address … bidir.",
+      "factIds": [
+        "encor-multicast-f-0044"
+      ]
+    },
+    {
+      "id": "encor-multicast-q-0044",
+      "type": "mcq",
+      "prompt": "O sală de conferințe are 200 de participanți, fiecare trimite și primește. Ce mod se potrivește?",
+      "options": [
+        "Dense mode",
+        "SSM",
+        "Bidir-PIM",
+        "PIM-SM cu trecere pe arborele scurt"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Mulți la mulți: o singură intrare (*,G), oricâte surse apar.",
+      "factIds": [
+        "encor-multicast-f-0042",
+        "encor-multicast-f-0057",
+        "encor-multicast-f-0063"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0045",
+      "type": "mcq",
+      "prompt": "Ce transportă MSDP între RP-uri?",
+      "options": [
+        "Fluxul video, permanent",
+        "Informații despre sursele active",
+        "Lista receptorilor",
+        "Tabela de rutare unicast"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Mesajul Source-Active: sursă, grup, RP.",
+      "factIds": [
+        "encor-multicast-f-0045",
+        "encor-multicast-f-0066"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-multicast-q-0046",
+      "type": "fill",
+      "prompt": "Ce port TCP folosește MSDP? (numărul)",
+      "answers": [
+        "639"
+      ],
+      "explanation": "Capătul cu IP-ul mai mic deschide conexiunea.",
+      "factIds": [
+        "encor-multicast-f-0046",
+        "encor-multicast-f-0067"
+      ]
+    },
+    {
+      "id": "encor-multicast-q-0047",
+      "type": "mcq",
+      "prompt": "Ce câștigi cu Anycast RP?",
+      "options": [
+        "Renunți la RP",
+        "Trecerea automată la SSM",
+        "Criptarea mesajelor Register",
+        "Redundanță și împărțirea sarcinii între RP-uri cu aceeași adresă"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Fiecare router folosește RP-ul cel mai apropiat. MSDP le ține la curent.",
+      "factIds": [
+        "encor-multicast-f-0048"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0048",
+      "type": "mcq",
+      "prompt": "Două RP-uri Anycast au aceeași adresă, dar fără MSDP. Receptorul e la RP1, sursa la RP2. Ce se întâmplă?",
+      "options": [
+        "Fluxul merge prin ambele",
+        "Receptorul nu primește fluxul",
+        "RP2 cedează automat",
+        "RP1 cere sursa prin IGMP"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "RP1 nu află de sursă. MSDP există tocmai ca să i-o spună.",
+      "factIds": [
+        "encor-multicast-f-0048",
+        "encor-multicast-f-0045"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-multicast-q-0049",
+      "type": "mcq",
+      "prompt": "De ce pui ip msdp originator-id Loopback0 la Anycast RP?",
+      "options": [
+        "Ca să devii mapping agent",
+        "Ca SA-urile să poarte adresa unică, nu cea comună",
+        "Ca să activezi bidir",
+        "Ca să schimbi portul TCP"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Cu adresa comună, fiecare RP ar respinge SA-urile, crezând că sunt ale lui.",
+      "factIds": [
+        "encor-multicast-f-0049"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-multicast-q-0050",
+      "type": "mcq",
+      "prompt": "Un RP primește un SA de la un vecin MSDP care nu e pe drumul spre RP-ul de origine. Ce face?",
+      "options": [
+        "Îl acceptă și îl trimite mai departe",
+        "Trimite Register-Stop",
+        "Îl respinge, prin regula peer-RPF",
+        "Închide sesiunea TCP"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "E aceeași idee ca RPF, aplicată mesajelor de control.",
+      "factIds": [
+        "encor-multicast-f-0047"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-multicast-q-0051",
+      "type": "mcq",
+      "prompt": "Pe RP, show ip mroute arată (*, 239.10.10.10) cu Incoming interface: Null. E o problemă?",
+      "options": [
+        "Da, lipsește ruta spre sursă",
+        "Da, grupul e pruned",
+        "Da, PIM e oprit",
+        "Nu, RP-ul e rădăcina arborelui comun"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Pe alt router, Null ar arăta că nu știe drumul spre RP.",
+      "factIds": [
+        "encor-multicast-f-0052"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0052",
+      "type": "mcq",
+      "prompt": "O intrare (S,G) are litera P și Outgoing interface list: Null. Ce înseamnă?",
+      "options": [
+        "Sursa a dispărut",
+        "Fluxul e protejat",
+        "Routerul nu are cui trimite fluxul",
+        "RPF a picat"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "P = pruned: niciun receptor și niciun router din aval.",
+      "factIds": [
+        "encor-multicast-f-0051",
+        "encor-multicast-f-0050"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0053",
+      "type": "mcq",
+      "prompt": "Ce spune litera T la o intrare (S,G)?",
+      "options": [
+        "Traficul curge pe arborele cel mai scurt",
+        "TTL-ul e 1",
+        "E un tunel",
+        "Intrarea a expirat"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "T vine de la SPT-bit set.",
+      "factIds": [
+        "encor-multicast-f-0051"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0054",
+      "type": "mcq",
+      "prompt": "Un flux ajunge la clienții din VLAN-ul sursei, dar la niciunul din alte VLAN-uri. RP și PIM sunt corecte. Ce verifici la sursă?",
+      "options": [
+        "Versiunea IGMP a sursei",
+        "MAC-ul sursei",
+        "Portul UDP",
+        "TTL-ul pachetelor"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Cu TTL 1, primul router aruncă pachetul.",
+      "factIds": [
+        "encor-multicast-f-0055"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-multicast-q-0055",
+      "type": "mcq",
+      "prompt": "Care comenzi formează minimul pentru PIM-SM pe un router de tranzit? (alege două)",
+      "options": [
+        "ip msdp peer",
+        "ip pim sparse-mode pe interfețe",
+        "ip igmp join-group pe interfețe",
+        "ip multicast-routing"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "La ele se adaugă cunoașterea RP-ului.",
+      "factIds": [
+        "encor-multicast-f-0053"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-multicast-q-0056",
+      "type": "mcq",
+      "prompt": "Vrei să testezi un grup cu ping, fără niciun client real. Ce pui pe interfața ultimului router?",
+      "options": [
+        "ip multicast boundary",
+        "ip pim dr-priority 0",
+        "ip igmp static-group",
+        "ip igmp join-group"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "join-group face routerul membru, deci răspunde la ping. static-group doar trimite fluxul mai departe.",
+      "factIds": [
+        "encor-multicast-f-0056"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0057",
+      "type": "mcq",
+      "prompt": "Un pachet dintr-un flux video multicast se pierde pe drum. Cine îl retrimite?",
+      "options": [
+        "Sursa, prin TCP",
+        "Nimeni, dacă aplicația nu are propriul mecanism",
+        "RP-ul",
+        "Ultimul router"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Multicastul merge peste UDP, fără confirmări.",
+      "factIds": [
+        "encor-multicast-f-0003"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-multicast-q-0058",
+      "type": "mcq",
+      "prompt": "Un client se oprește brusc, fără să trimită Leave. Cum află routerul că nu mai e nimeni?",
+      "options": [
+        "Interogările generale periodice rămân fără raport, iar intrarea expiră",
+        "RP-ul verifică receptorii",
+        "Clientul trimite Prune",
+        "Switch-ul trimite Leave după o secundă"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Interogările vin la 125 s în standard și de obicei la 60 s pe Cisco IOS.",
+      "factIds": [
+        "encor-multicast-f-0014",
+        "encor-multicast-f-0010"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0059",
+      "type": "mcq",
+      "prompt": "Un router are două drumuri egale spre sursă, prin vecinii 10.1.1.2 și 10.2.2.2. Pe care îl alege implicit pentru RPF?",
+      "options": [
+        "Pe cel cu interfața mai mică",
+        "10.2.2.2",
+        "10.1.1.2",
+        "Pe ambele, pachet cu pachet"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "La egalitate, vecinul cu IP-ul mai mare. ip multicast multipath schimbă comportamentul.",
+      "factIds": [
+        "encor-multicast-f-0024"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-multicast-q-0060",
+      "type": "mcq",
+      "prompt": "Legătura spre un router din aval cade fără Prune. Cât mai rămâne, cel mult, starea creată de Join-ul lui?",
+      "options": [
+        "105 secunde",
+        "24 de ore",
+        "210 secunde",
+        "60 de secunde"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Join-ul se repetă la 60 s, iar starea expiră după 3,5 intervale.",
+      "factIds": [
+        "encor-multicast-f-0034"
+      ],
+      "difficulty": 2
+    }
+  ]
+}
