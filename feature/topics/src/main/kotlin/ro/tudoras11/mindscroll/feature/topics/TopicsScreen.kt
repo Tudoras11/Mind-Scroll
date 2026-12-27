@@ -33,6 +33,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ro.tudoras11.mindscroll.designsystem.AnimatedTopicTheme
 import ro.tudoras11.mindscroll.designsystem.DefaultTopicTheme
@@ -48,6 +49,10 @@ import ro.tudoras11.mindscroll.model.toggleTopic
 @Composable
 fun TopicsScreen(onOpenCourse: (String) -> Unit, onOpenExam: () -> Unit, viewModel: TopicsViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    // La plecare, nu la deschidere: altfel insigna ar dispărea sub ochi.
+    LifecycleResumeEffect(viewModel) {
+        onPauseOrDispose { viewModel.markNewSeen() }
+    }
     state?.let { TopicsContent(it, viewModel::update, rememberMotionIntensity(), onOpenCourse, onOpenExam) }
 }
 

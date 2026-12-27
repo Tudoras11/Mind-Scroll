@@ -94,6 +94,12 @@ class ContentSyncerTest {
         assertEquals(listOf("b"), prefs.newTopics.first())
     }
 
+    @Test fun a_seen_topic_is_no_longer_new() = runTest {
+        prefs.addNew(listOf("a", "b"))
+        prefs.markSeen(listOf("a"))
+        assertEquals(listOf("b"), prefs.newTopics.first())
+    }
+
     @Test fun unsupported_schema_is_skipped() = runTest {
         serve(mapOf("/index.json" to ok(index(b.entry(schemaVersion = 2)))))
         prefs.setBaseUrl(server.url("/").toString())
