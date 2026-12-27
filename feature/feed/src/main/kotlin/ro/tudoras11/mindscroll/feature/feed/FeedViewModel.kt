@@ -29,6 +29,7 @@ import ro.tudoras11.mindscroll.designsystem.TopicTheme
 import ro.tudoras11.mindscroll.designsystem.toTopicTheme
 import ro.tudoras11.mindscroll.model.Fact
 import ro.tudoras11.mindscroll.model.Question
+import ro.tudoras11.mindscroll.model.Selection
 import ro.tudoras11.mindscroll.model.resolve
 import ro.tudoras11.mindscroll.srs.Candidate
 import ro.tudoras11.mindscroll.srs.FeedComposer
@@ -92,7 +93,8 @@ class FeedViewModel @Inject constructor(
     private var session = FeedSession()
     private var candidates = emptyList<Candidate>()
     private var topics = emptyMap<String, TopicUi>()
-    private var selected: Set<String>? = null
+    private var selected = emptySet<String>()
+    private var shownSelection: Selection? = null
     private var page = 0
     /** Pornește mereu din alt loc: cu aceleași chei, un card nou ar primi răspunsul salvat înainte de repornire. */
     private var nextKey = System.nanoTime()
@@ -105,8 +107,8 @@ class FeedViewModel @Inject constructor(
             combine(selection.selection, study.topics, ::Pair).flatMapLatest { (sel, entities) ->
                 topics = entities.associate { it.id to it.toUi() }
                 val ids = sel.resolve(entities.map { it.id to it.domainId })
-                if (ids.isEmpty()) flowOf(ids to emptyList()) else study.candidates(ids).map { ids to it }
-            }.collect { (ids, list) -> mutex.withLock { onCandidates(ids, list) } }
+                if (ids.isEmpty()) flowOf(Triple(sel, ids, emptyList())) else study.candidates(ids).map { Triple(sel, ids, it) }
+            }.collect { (sel, ids, list) -> mutex.withLock { onCandidates(sel, ids, list) } }
         }
         viewModelScope.launch { syncPrefs.lastSyncAt.collect { t -> _state.update { it.copy(lastSyncAt = t) } } }
         viewModelScope.launch {
@@ -189,10 +191,14 @@ class FeedViewModel @Inject constructor(
         viewModelScope.launch { study.grade(itemId, topicId, grade, latencyMs, clock.instant()) }
     }
 
-    private suspend fun onCandidates(ids: Set<String>, list: List<Candidate>) {
+    private suspend fun onCandidates(selection: Selection, ids: Set<String>, list: List<Candidate>) {
         candidates = list
-        if (ids != selected) {
-            selected = ids
+        // Aceeași alegere, cu un topic adus între timp de sync: intră în feed din mers, fără să-l ia de la capăt.
+        val joined = selection == shownSelection && selected.isNotEmpty() && ids.containsAll(selected)
+        val changed = shownSelection == null || ids != selected
+        shownSelection = selection
+        selected = ids
+        if (changed && !joined) {
             session = FeedSession()
             page = 0
             _state.update {

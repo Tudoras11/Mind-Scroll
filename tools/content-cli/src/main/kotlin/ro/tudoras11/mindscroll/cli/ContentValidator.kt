@@ -76,6 +76,7 @@ class ContentValidator {
         val p = theme.palette
         if (!Contrast.passesAA(p.onBackground, p.background)) err("topic.json", "contrast sub AA: onBackground/background")
         if (!Contrast.passesAA(p.onSurface, p.surface)) err("topic.json", "contrast sub AA: onSurface/surface")
+        if (listOf(p.surface, p.background).any { !Contrast.passesAA(p.primary, it) }) err("topic.json", "contrast sub AA: primary/surface sau primary/background")
 
         val ids = mutableSetOf<String>()
         fun checkId(file: String, itemId: String, kind: Char) {

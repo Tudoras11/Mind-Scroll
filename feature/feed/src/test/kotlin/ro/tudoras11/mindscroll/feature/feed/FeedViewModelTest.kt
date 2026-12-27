@@ -82,7 +82,7 @@ class FeedViewModelTest {
         val importer = TopicImporter(db)
         importer.import(TopicBundle(1, meta("a", 1), List(10) { Fact("a-f-$it", "A$it") }, emptyList()), "ha")
         importer.import(TopicBundle(1, meta("b", 2), List(10) { Fact("b-f-$it", "B$it") }, emptyList()), "hb")
-        // Toate topicurile intră înainte de ViewModel: un import ulterior schimbă selecția efectivă și reconstruiește feed-ul.
+        // Toate topicurile intră înainte de ViewModel: unul importat ulterior apare abia după cardurile pregătite deja.
         importer.import(TopicBundle(1, meta("c", 3), List(10) { Fact("c-f-$it", "C$it") }, emptyList()), "hc")
         importer.import(TopicBundle(1, meta("d", 4), List(10) { Fact("d-f-$it", "D$it", diagram = if (it < 3) diagram else null) }, emptyList()), "hd")
         val store = PreferenceDataStoreFactory.create(scope = scope) { File(tmp.root, "settings.preferences_pb") }
@@ -192,6 +192,21 @@ class FeedViewModelTest {
         runBlocking { selection.update { Selection(all = false, topics = setOf("b")) } }
         val after = vm.state.await { it.generation > before.generation && it.items.isNotEmpty() }
         assertTrue(after.facts().all { it.topicId == "b" })
+    }
+
+    /** Bug: cu „Toate” ales, un topic adus de sync arunca feed-ul la început în timp ce citeai. */
+    @Test fun a_topic_brought_by_sync_joins_without_restarting_the_feed() {
+        val before = vm.state.await { it.items.size >= 4 }
+        runBlocking { TopicImporter(db).import(TopicBundle(1, meta("e", 5), List(10) { Fact("e-f-$it", "E$it") }, emptyList()), "he") }
+        var page = 1
+        while (vm.state.value.facts().none { it.topicId == "e" }) {
+            check(page < 500) { "topicul nou nu apare în feed" }
+            vm.onPageChanged(page++)
+            Thread.sleep(10)
+        }
+        val after = vm.state.value
+        assertEquals(before.generation, after.generation)
+        assertEquals(before.items.map { it.key }, after.items.take(before.items.size).map { it.key })
     }
 
     @Test fun empty_selection_is_reported() {

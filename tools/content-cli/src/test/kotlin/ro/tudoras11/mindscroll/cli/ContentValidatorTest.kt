@@ -35,6 +35,10 @@ class ContentValidatorTest {
     @Test fun low_contrast() =
         singleError({ edit(topic, "\"onBackground\": \"#E2E8F0\"", "\"onBackground\": \"#1A2233\"") }, "contrast")
 
+    /** Titlul topicului și răspunsul descoperit se scriu cu `primary`. */
+    @Test fun low_primary_contrast() =
+        singleError({ edit(topic, "\"primary\": \"#4FD1C5\"", "\"primary\": \"#1F4A6A\"") }, "contrast sub AA: primary")
+
     @Test fun fact_too_long() =
         singleError({ edit(facts, "Al doilea fapt.", "a".repeat(281)) }, "280")
 
