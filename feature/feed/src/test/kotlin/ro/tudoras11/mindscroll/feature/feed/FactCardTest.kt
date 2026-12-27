@@ -5,9 +5,11 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
 import kotlinx.serialization.json.Json
 import org.junit.Rule
 import org.junit.Test
@@ -46,6 +48,19 @@ class FactCardTest {
         rule.waitForIdle()
         assertEquals(listOf("f0"), knew)
         rule.onNodeWithText("Faptul 1").assertIsDisplayed()
+    }
+
+    /** Bug: întors la un card, un al doilea „știam” se nota și se număra din nou. */
+    @Test fun a_graded_fact_cannot_be_graded_again() {
+        show(FeedUiState(items = List(4, ::factCard), loading = false))
+        rule.onNodeWithText("știam").performClick()
+        rule.waitForIdle()
+        rule.onRoot().performTouchInput { swipeDown(startY = centerY - 75f, endY = centerY + 75f, durationMillis = 80) }
+        rule.waitForIdle()
+        rule.onNodeWithText("Faptul 0").assertIsDisplayed()
+        rule.onNodeWithText("știam").performClick()
+        rule.waitForIdle()
+        assertEquals(listOf("f0"), knew)
     }
 
     @Test fun tap_shows_detail() {
