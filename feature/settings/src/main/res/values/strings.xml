@@ -17,6 +17,10 @@
     <string name="progress">Progres</string>
     <string name="export">Exportă</string>
     <string name="import_">Importă</string>
+    <string name="import_title">Înlocuiești progresul?</string>
+    <string name="import_warning">Progresul de pe telefon (repetiția, istoricul, semnalările, topicurile alese și setările) e înlocuit cu cel din fișier. Nu se poate anula. Dacă vrei să-l păstrezi, exportă-l întâi.</string>
+    <string name="import_pick">Alege fișierul</string>
+    <string name="import_cancel">Renunță</string>
     <string name="flags_title">Carduri semnalate</string>
     <string name="about_title">Despre</string>
     <string name="back">Înapoi</string>

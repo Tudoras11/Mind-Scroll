@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -122,6 +123,7 @@ fun SettingsContent(
     AnimatedTopicTheme(DefaultTopicTheme, intensity) {
         val colors = MaterialTheme.colorScheme
         val s = state.settings
+        var confirmImport by rememberSaveable { mutableStateOf(false) }
         Column(
             Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -169,12 +171,21 @@ fun SettingsContent(
             Label(stringResource(R.string.progress))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onExport) { Text(stringResource(R.string.export)) }
-                OutlinedButton(onImport) { Text(stringResource(R.string.import_)) }
+                OutlinedButton({ confirmImport = true }) { Text(stringResource(R.string.import_)) }
             }
             message?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = colors.onBackground) }
 
             TextButton(onOpenFlags) { Text(stringResource(R.string.flags_title)) }
             TextButton(onOpenAbout) { Text(stringResource(R.string.about_title)) }
+        }
+        if (confirmImport) {
+            AlertDialog(
+                onDismissRequest = { confirmImport = false },
+                title = { Text(stringResource(R.string.import_title)) },
+                text = { Text(stringResource(R.string.import_warning)) },
+                confirmButton = { TextButton({ confirmImport = false; onImport() }) { Text(stringResource(R.string.import_pick)) } },
+                dismissButton = { TextButton({ confirmImport = false }) { Text(stringResource(R.string.import_cancel)) } },
+            )
         }
     }
 }
