@@ -185,7 +185,7 @@ ol.src a{display:block;min-height:48px;padding:12px 0}
  <pre id="ses-out"></pre>
  <div class="panel" id="ses-diag" aria-live="polite"></div>
 </div>
-<div class="note retine" data-fact-ids="encor-pbr-ebgp-f-0002 encor-pbr-ebgp-f-0003 encor-pbr-ebgp-f-0007 encor-pbr-ebgp-f-0008 encor-pbr-ebgp-f-0009 encor-pbr-ebgp-f-0010 encor-pbr-ebgp-f-0011 encor-pbr-ebgp-f-0012"><b>Reține</b><ul>
+<div class="note retine" data-fact-ids="encor-pbr-ebgp-f-0002 encor-pbr-ebgp-f-0003 encor-pbr-ebgp-f-0007 encor-pbr-ebgp-f-0008 encor-pbr-ebgp-f-0009 encor-pbr-ebgp-f-0010 encor-pbr-ebgp-f-0011 encor-pbr-ebgp-f-0012 encor-pbr-ebgp-f-0058 encor-pbr-ebgp-f-0059 encor-pbr-ebgp-f-0060"><b>Reține</b><ul>
  <li>remote-as diferit = eBGP; adresa din neighbor trebuie să fie exact a vecinului.</li>
  <li>State/PfxRcd: număr = Established; cuvânt = jos.</li>
  <li>2/2 = AS greșit; Active = TCP nu se deschide; BADAUTH = parolă.</li>
@@ -206,7 +206,7 @@ ol.src a{display:block;min-height:48px;padding:12px 0}
 </div>
 <p>Ruta statică spre <b>Null0</b> e trucul obișnuit: nu cade niciodată, deci prefixul rămâne anunțat stabil. Iar dacă un pachet vine spre o parte nefolosită din bloc, Null0 îl aruncă în loc să-l trimită înapoi spre ISP.</p>
 <p>Un prefix intrat cu <code>network</code> are ORIGIN <b>i</b>. Unul intrat prin <code>redistribute</code> are <b>?</b>, care pierde la egalitate. Pentru blocuri mai mari, <code>aggregate-address … summary-only</code> anunță agregatul și suprimă componentele.</p>
-<div class="note retine" data-fact-ids="encor-pbr-ebgp-f-0004 encor-pbr-ebgp-f-0005 encor-pbr-ebgp-f-0006 encor-pbr-ebgp-f-0020 encor-pbr-ebgp-f-0052"><b>Reține</b><ul>
+<div class="note retine" data-fact-ids="encor-pbr-ebgp-f-0004 encor-pbr-ebgp-f-0005 encor-pbr-ebgp-f-0006 encor-pbr-ebgp-f-0020 encor-pbr-ebgp-f-0052 encor-pbr-ebgp-f-0067"><b>Reține</b><ul>
  <li>network = potrivire exactă cu tabela de rutare.</li>
  <li>Fără mask: masca clasială.</li>
  <li>Statică spre Null0 pentru blocul anunțat.</li>
@@ -238,7 +238,7 @@ ol.src a{display:block;min-height:48px;padding:12px 0}
  <div class="panel" id="col-out" aria-live="polite"></div>
 </div>
 <p>Trei comenzi completează imaginea pentru un vecin: <code>advertised-routes</code> (ce trimiți), <code>received-routes</code> (ce ai primit, înainte de filtre, cu <code>soft-reconfiguration inbound</code>) și <code>routes</code> (ce ai acceptat). Diferența dintre ultimele două e efectul exact al politicii tale de intrare.</p>
-<div class="note retine" data-fact-ids="encor-pbr-ebgp-f-0014 encor-pbr-ebgp-f-0015 encor-pbr-ebgp-f-0016 encor-pbr-ebgp-f-0017 encor-pbr-ebgp-f-0051 encor-pbr-ebgp-f-0055"><b>Reține</b><ul>
+<div class="note retine" data-fact-ids="encor-pbr-ebgp-f-0014 encor-pbr-ebgp-f-0015 encor-pbr-ebgp-f-0016 encor-pbr-ebgp-f-0017 encor-pbr-ebgp-f-0051 encor-pbr-ebgp-f-0055 encor-pbr-ebgp-f-0064"><b>Reține</b><ul>
  <li>* validă, &gt; cea mai bună, r RIB-failure, s suprimată.</li>
  <li>Next hop 0.0.0.0 și weight 32768 = originat local.</li>
  <li>advertised / received / routes pentru fiecare vecin.</li>
@@ -255,7 +255,7 @@ ol.src a{display:block;min-height:48px;padding:12px 0}
  <div class="verdict" id="bp-out" aria-live="polite"></div>
 </div>
 <p>Dacă vrei să folosești ambii furnizori deodată, <code>maximum-paths 2</code> face load balancing, dar doar pentru rute egale la toți pașii, inclusiv cu AS_PATH identic. Cu doi furnizori diferiți ai nevoie și de <code>bgp bestpath as-path multipath-relax</code>.</p>
-<div class="note retine" data-fact-ids="encor-pbr-ebgp-f-0022 encor-pbr-ebgp-f-0023 encor-pbr-ebgp-f-0033 encor-pbr-ebgp-f-0048"><b>Reține</b><ul>
+<div class="note retine" data-fact-ids="encor-pbr-ebgp-f-0022 encor-pbr-ebgp-f-0023 encor-pbr-ebgp-f-0033 encor-pbr-ebgp-f-0048 encor-pbr-ebgp-f-0063"><b>Reține</b><ul>
  <li>Weight, LOCAL_PREF, local, AS_PATH, ORIGIN, MED, eBGP &gt; iBGP, cea mai veche, router ID.</li>
  <li>maximum-paths cere rute egale; multipath-relax pentru AS_PATH-uri diferite.</li>
 </ul></div>
@@ -275,7 +275,7 @@ ol.src a{display:block;min-height:48px;padding:12px 0}
  <pre id="inf-out"></pre>
  <div class="panel" id="inf-diag" aria-live="polite"></div>
 </div>
-<div class="note retine" data-fact-ids="encor-pbr-ebgp-f-0024 encor-pbr-ebgp-f-0025 encor-pbr-ebgp-f-0026 encor-pbr-ebgp-f-0027 encor-pbr-ebgp-f-0028 encor-pbr-ebgp-f-0049 encor-pbr-ebgp-f-0056"><b>Reține</b><ul>
+<div class="note retine" data-fact-ids="encor-pbr-ebgp-f-0024 encor-pbr-ebgp-f-0025 encor-pbr-ebgp-f-0026 encor-pbr-ebgp-f-0027 encor-pbr-ebgp-f-0028 encor-pbr-ebgp-f-0049 encor-pbr-ebgp-f-0056 encor-pbr-ebgp-f-0061 encor-pbr-ebgp-f-0062 encor-pbr-ebgp-f-0065 encor-pbr-ebgp-f-0066"><b>Reține</b><ul>
  <li>Ieșire: Weight (un router) sau LOCAL_PREF (tot AS-ul), pe intrarea rutelor.</li>
  <li>Intrare: prepend cu propriul AS sau MED, pe ieșirea rutelor.</li>
  <li>MED e doar o sugestie, pentru același AS vecin.</li>
@@ -371,7 +371,7 @@ ipv6 route 2001:db8:64::/48 Null0</pre>
  <div class="verdict" id="pbr-out" aria-live="polite"></div>
 </div>
 <p>Două lucruri surprind des. În PBR, un pachet care nu se potrivește cu nicio clauză permit e <b>rutat normal</b>, nu aruncat; același route-map ar fi filtrat ruta în BGP. Iar ACL-ul din <code>match</code> doar alege: deny înseamnă „nu intră în politică”.</p>
-<div class="note retine" data-fact-ids="encor-pbr-ebgp-f-0034 encor-pbr-ebgp-f-0035 encor-pbr-ebgp-f-0037 encor-pbr-ebgp-f-0038 encor-pbr-ebgp-f-0039 encor-pbr-ebgp-f-0045 encor-pbr-ebgp-f-0050 encor-pbr-ebgp-f-0054"><b>Reține</b><ul>
+<div class="note retine" data-fact-ids="encor-pbr-ebgp-f-0034 encor-pbr-ebgp-f-0035 encor-pbr-ebgp-f-0037 encor-pbr-ebgp-f-0038 encor-pbr-ebgp-f-0039 encor-pbr-ebgp-f-0045 encor-pbr-ebgp-f-0050 encor-pbr-ebgp-f-0054 encor-pbr-ebgp-f-0070"><b>Reține</b><ul>
  <li>ip policy route-map pe interfața de intrare.</li>
  <li>next-hop → tabelă → default next-hop.</li>
  <li>Fără potrivire = rutare normală; ACL-ul nu filtrează.</li>
@@ -394,7 +394,7 @@ ipv6 route 2001:db8:64::/48 Null0</pre>
  <div class="panel" id="pv-diag" aria-live="polite"></div>
 </div>
 <p>Alte detalii: <code>set interface</code> merge doar pe legături punct la punct, iar pe Ethernet se folosește <code>set ip next-hop</code>. Pentru IPv6, politica e separată: <code>ipv6 policy route-map</code>, cu <code>match ipv6 address</code> și <code>set ipv6 next-hop</code>. Pe platformele moderne PBR rulează în hardware, prin CEF.</p>
-<div class="note retine" data-fact-ids="encor-pbr-ebgp-f-0036 encor-pbr-ebgp-f-0040 encor-pbr-ebgp-f-0041 encor-pbr-ebgp-f-0042 encor-pbr-ebgp-f-0043 encor-pbr-ebgp-f-0044 encor-pbr-ebgp-f-0046 encor-pbr-ebgp-f-0047 encor-pbr-ebgp-f-0057"><b>Reține</b><ul>
+<div class="note retine" data-fact-ids="encor-pbr-ebgp-f-0036 encor-pbr-ebgp-f-0040 encor-pbr-ebgp-f-0041 encor-pbr-ebgp-f-0042 encor-pbr-ebgp-f-0043 encor-pbr-ebgp-f-0044 encor-pbr-ebgp-f-0046 encor-pbr-ebgp-f-0047 encor-pbr-ebgp-f-0057 encor-pbr-ebgp-f-0068 encor-pbr-ebgp-f-0069 encor-pbr-ebgp-f-0071"><b>Reține</b><ul>
  <li>show route-map: contoare; show ip policy: interfețe.</li>
  <li>Next hop-ul trebuie conectat; verify-availability + track pentru căderi mai departe.</li>
  <li>ip local policy pentru traficul routerului.</li>

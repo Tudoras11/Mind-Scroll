@@ -1298,6 +1298,686 @@
           }
         ]
       }
+    },
+    {
+      "id": "encor-ospf-eigrp-f-0075",
+      "text": "R1 cere doar LSA-urile care îi lipsesc: le află din DBD și le primește în LSU.",
+      "hide": [
+        "DBD",
+        "LSU"
+      ],
+      "detail": "DBD-ul e un cuprins, cu antetele LSA-urilor. LSR cere paginile lipsă, LSU le aduce, iar LSAck confirmă.",
+      "tags": [
+        "ospf"
+      ],
+      "source": "RFC 2328",
+      "quote": false,
+      "diagram": {
+        "type": "sequence",
+        "actors": [
+          "R1",
+          "R2"
+        ],
+        "items": [
+          {
+            "from": 1,
+            "to": 0,
+            "label": "DBD: ce am eu"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "LSR: îmi lipsesc astea"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "LSU: LSA-urile"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "LSAck: le-am primit"
+          }
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-ospf-eigrp-f-0076",
+      "text": "Un DROther anunță schimbarea la 224.0.0.6, iar DR-ul o împarte tuturor la 224.0.0.5.",
+      "hide": [
+        "224.0.0.6",
+        "224.0.0.5"
+      ],
+      "detail": "La 224.0.0.6 ascultă doar DR și BDR. Fără ei, fiecare router ar trimite aceeași schimbare tuturor celorlalți.",
+      "tags": [
+        "ospf"
+      ],
+      "source": "RFC 2328",
+      "quote": false,
+      "diagram": {
+        "type": "network",
+        "nodes": [
+          {
+            "label": "DR",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "label": "BDR",
+            "x": 2,
+            "y": 0
+          },
+          {
+            "label": "R3",
+            "x": 0,
+            "y": 1
+          },
+          {
+            "label": "R4",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "links": [
+          {
+            "from": 0,
+            "to": 1
+          },
+          {
+            "from": 0,
+            "to": 2
+          },
+          {
+            "from": 0,
+            "to": 3
+          },
+          {
+            "from": 1,
+            "to": 2
+          },
+          {
+            "from": 1,
+            "to": 3
+          }
+        ],
+        "path": [
+          2,
+          0,
+          3
+        ],
+        "highlight": 0
+      }
+    },
+    {
+      "id": "encor-ospf-eigrp-f-0077",
+      "text": "Traficul dintre zona 1 și zona 2 trece prin zona 0, chiar dacă ar exista o legătură directă între ele.",
+      "hide": [
+        "zona 0"
+      ],
+      "detail": "Un ABR ia rutele altor zone doar din backbone. Regula ține zonele într-o stea, deci fără bucle între ele.",
+      "tags": [
+        "ospf",
+        "zone"
+      ],
+      "source": "RFC 2328",
+      "quote": false,
+      "diagram": {
+        "type": "network",
+        "nodes": [
+          {
+            "label": "zona 1",
+            "x": 0,
+            "y": 1
+          },
+          {
+            "label": "zona 0",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "label": "zona 2",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "links": [
+          {
+            "from": 0,
+            "to": 1
+          },
+          {
+            "from": 1,
+            "to": 2
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "blocked": true
+          }
+        ],
+        "path": [
+          0,
+          1,
+          2
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-ospf-eigrp-f-0078",
+      "text": "O zonă care nu atinge zona 0 se leagă de ea printr-un virtual link, peste zona de tranzit.",
+      "hide": [
+        "virtual link"
+      ],
+      "detail": "Pe ambele ABR-uri: area 1 virtual-link, cu router ID-ul celuilalt. Zona de tranzit nu poate fi stub. E o soluție temporară, nu un design.",
+      "tags": [
+        "ospf",
+        "zone"
+      ],
+      "source": "RFC 2328",
+      "quote": false,
+      "diagram": {
+        "type": "network",
+        "nodes": [
+          {
+            "label": "zona 2",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "label": "zona 1",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "label": "zona 0",
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "links": [
+          {
+            "from": 0,
+            "to": 1
+          },
+          {
+            "from": 1,
+            "to": 2
+          }
+        ],
+        "path": [
+          0,
+          1,
+          2
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-ospf-eigrp-f-0079",
+      "text": "ABR-ul transformă harta detaliată a zonei 1 într-o listă de rețele: LSA-uri de tip 3.",
+      "hide": [
+        "tip 3"
+      ],
+      "detail": "Routerele din zona 0 văd rețelele și costul până la ele, nu și legăturile din zona 1. De aceea o pană de acolo nu le pornește SPF-ul complet.",
+      "tags": [
+        "ospf",
+        "lsa"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "sequence",
+        "actors": [
+          "zona 1",
+          "ABR",
+          "zona 0"
+        ],
+        "items": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "LSA 1 și 2: topologia"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label": "LSA 3: doar rețele"
+          }
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-ospf-eigrp-f-0080",
+      "text": "Într-o zonă NSSA, ruta externă pleacă din ASBR ca tip 7 și iese prin ABR ca tip 5.",
+      "hide": [
+        "tip 7",
+        "tip 5"
+      ],
+      "detail": "Dacă zona are mai multe ABR-uri, traducerea o face unul singur, cel cu router ID-ul mai mare.",
+      "tags": [
+        "ospf",
+        "lsa"
+      ],
+      "source": "RFC 3101",
+      "quote": false,
+      "diagram": {
+        "type": "sequence",
+        "actors": [
+          "ASBR",
+          "ABR",
+          "zona 0"
+        ],
+        "items": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "LSA 7"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label": "LSA 5"
+          }
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-ospf-eigrp-f-0081",
+      "text": "Cu referința de 100 Gb/s, OSPF alege două legături de 10 Gb/s în locul uneia de 1 Gb/s.",
+      "hide": [
+        "10 Gb/s"
+      ],
+      "detail": "10 + 10 = 20, față de 100. Cu referința implicită, toate au costul 1 și ar câștiga legătura directă, cea lentă.",
+      "tags": [
+        "ospf"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "network",
+        "nodes": [
+          {
+            "label": "R1",
+            "x": 0,
+            "y": 1
+          },
+          {
+            "label": "R2",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "label": "R3",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "links": [
+          {
+            "from": 0,
+            "to": 1
+          },
+          {
+            "from": 1,
+            "to": 2
+          },
+          {
+            "from": 0,
+            "to": 2
+          }
+        ],
+        "path": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "encor-ospf-eigrp-f-0082",
+      "text": "Antetul OSPFv2 are 24 de octeți și spune cine vorbește (Router ID) și din ce zonă (Area ID).",
+      "hide": [
+        "24",
+        "Area ID"
+      ],
+      "detail": "Un Area ID diferit la celălalt capăt înseamnă hello refuzat. OSPFv3 are doar 16 octeți: a scos autentificarea.",
+      "tags": [
+        "ospf"
+      ],
+      "source": "RFC 2328",
+      "quote": false,
+      "diagram": {
+        "type": "packet",
+        "items": [
+          {
+            "label": "versiune și tip",
+            "size": 2,
+            "display": "2 octeți"
+          },
+          {
+            "label": "lungime",
+            "size": 2,
+            "display": "2 octeți"
+          },
+          {
+            "label": "Router ID",
+            "size": 4,
+            "display": "4 octeți"
+          },
+          {
+            "label": "Area ID",
+            "size": 4,
+            "display": "4 octeți"
+          },
+          {
+            "label": "checksum",
+            "size": 2,
+            "display": "2 octeți"
+          },
+          {
+            "label": "autentificare",
+            "size": 10,
+            "display": "10 octeți"
+          }
+        ],
+        "highlight": 3
+      }
+    },
+    {
+      "id": "encor-ospf-eigrp-f-0083",
+      "text": "Metrica E2 rămâne aceeași în tot domeniul; la E1 se adaugă costul până la ASBR.",
+      "hide": [
+        "E2",
+        "E1"
+      ],
+      "detail": "Cu doi ASBR, E1 trimite fiecare router spre cel mai apropiat. La metrici E2 egale decide costul până la ASBR.",
+      "tags": [
+        "ospf"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "compare",
+        "left": "E1",
+        "right": "E2",
+        "items": [
+          {
+            "label": "metrica",
+            "left": "crește pe drum",
+            "right": "fixă"
+          },
+          {
+            "label": "implicit",
+            "left": "nu",
+            "right": "da"
+          },
+          {
+            "label": "între ele",
+            "left": "câștigă",
+            "right": "pierde"
+          }
+        ],
+        "highlight": 0
+      }
+    },
+    {
+      "id": "encor-ospf-eigrp-f-0084",
+      "text": "Vecinii OSPFv3 vorbesc pe adrese link-local, nu pe adresele IPv6 globale.",
+      "hide": [
+        "link-local"
+      ],
+      "detail": "De aceea doi vecini OSPFv3 pot avea prefixe globale diferite pe aceeași legătură. Router ID-ul rămâne pe 32 de biți.",
+      "tags": [
+        "ospfv3"
+      ],
+      "source": "RFC 5340",
+      "quote": false,
+      "diagram": {
+        "type": "compare",
+        "left": "OSPFv2",
+        "right": "OSPFv3",
+        "items": [
+          {
+            "label": "vecini pe",
+            "left": "adresa IPv4",
+            "right": "link-local"
+          },
+          {
+            "label": "grupul",
+            "left": "224.0.0.5",
+            "right": "FF02::5"
+          },
+          {
+            "label": "autentificare",
+            "left": "în antet",
+            "right": "IPsec, trailer"
+          }
+        ],
+        "highlight": 0
+      }
+    },
+    {
+      "id": "encor-ospf-eigrp-f-0085",
+      "text": "R3 e o rezervă validă pentru R1 doar dacă RD-ul lui R3 e mai mic decât FD-ul lui R1.",
+      "hide": [
+        "RD-ul",
+        "FD-ul"
+      ],
+      "detail": "Atunci R3 e feasible successor. Condiția e strictă: un RD egal cu FD-ul nu ajunge.",
+      "tags": [
+        "eigrp",
+        "dual"
+      ],
+      "source": "RFC 7868",
+      "quote": false,
+      "diagram": {
+        "type": "network",
+        "nodes": [
+          {
+            "label": "R1",
+            "x": 0,
+            "y": 1
+          },
+          {
+            "label": "R2",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "label": "R3",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "label": "Rețea",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "links": [
+          {
+            "from": 0,
+            "to": 1
+          },
+          {
+            "from": 0,
+            "to": 2
+          },
+          {
+            "from": 1,
+            "to": 3
+          },
+          {
+            "from": 2,
+            "to": 3
+          }
+        ],
+        "path": [
+          0,
+          1,
+          3
+        ],
+        "highlight": 2
+      }
+    },
+    {
+      "id": "encor-ospf-eigrp-f-0086",
+      "text": "Successor-ul R2 cade: R1 trece imediat pe feasible successor-ul R3, fără niciun Query.",
+      "hide": [
+        "feasible successor-ul",
+        "Query"
+      ],
+      "detail": "Decizia e locală, din tabela de topologie. Fără rezervă, ruta ar fi trecut în Active și R1 ar fi întrebat toți vecinii.",
+      "tags": [
+        "eigrp",
+        "dual"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "network",
+        "nodes": [
+          {
+            "label": "R1",
+            "x": 0,
+            "y": 1
+          },
+          {
+            "label": "R2",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "label": "R3",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "label": "Rețea",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "links": [
+          {
+            "from": 0,
+            "to": 1,
+            "blocked": true
+          },
+          {
+            "from": 0,
+            "to": 2
+          },
+          {
+            "from": 1,
+            "to": 3
+          },
+          {
+            "from": 2,
+            "to": 3
+          }
+        ],
+        "path": [
+          0,
+          2,
+          3
+        ],
+        "highlight": 2
+      }
+    },
+    {
+      "id": "encor-ospf-eigrp-f-0087",
+      "text": "R2 îi răspunde lui R1 abia după ce primește Reply de la R3: așa se adună întârzierile SIA.",
+      "hide": [
+        "Reply",
+        "SIA"
+      ],
+      "detail": "Un Query se oprește la un router care are o rezervă sau care nu cunoaște ruta exactă, de exemplu după un sumar.",
+      "tags": [
+        "eigrp",
+        "dual"
+      ],
+      "source": "RFC 7868",
+      "quote": false,
+      "diagram": {
+        "type": "sequence",
+        "actors": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "items": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "Query"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label": "Query"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "Reply"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "Reply"
+          }
+        ],
+        "highlight": 2
+      }
+    },
+    {
+      "id": "encor-ospf-eigrp-f-0088",
+      "text": "EIGRP poate împărți traficul pe căi inegale; OSPF doar pe căi cu cost egal.",
+      "hide": [
+        "inegale",
+        "egal"
+      ],
+      "detail": "variance alege feasible successors cu metrica sub n × FD. În OSPF singura cale e să egalezi costurile.",
+      "tags": [
+        "eigrp",
+        "ospf"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "compare",
+        "left": "EIGRP",
+        "right": "OSPF",
+        "items": [
+          {
+            "label": "tipul",
+            "left": "distance vector",
+            "right": "link-state"
+          },
+          {
+            "label": "AD",
+            "left": "90",
+            "right": "110"
+          },
+          {
+            "label": "căi inegale",
+            "left": "da, cu variance",
+            "right": "nu"
+          },
+          {
+            "label": "ierarhie",
+            "left": "fără zone",
+            "right": "zona 0"
+          }
+        ],
+        "highlight": 2
+      }
     }
   ]
 }

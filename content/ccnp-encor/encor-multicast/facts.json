@@ -1116,6 +1116,656 @@
         "value": "639",
         "caption": "portul TCP al MSDP"
       }
+    },
+    {
+      "id": "encor-multicast-f-0068",
+      "text": "La 100 de clienți și un flux de 5 Mb/s, sursa trimite 500 Mb/s cu unicast și doar 5 Mb/s cu multicast.",
+      "hide": [
+        "500 Mb/s"
+      ],
+      "detail": "Diferența crește cu fiecare client: la unicast sursa face câte o copie, la multicast copiile le face rețeaua.",
+      "tags": [
+        "bazele"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "compare",
+        "left": "unicast",
+        "right": "multicast",
+        "items": [
+          {
+            "label": "copii la sursă",
+            "left": "100",
+            "right": "1"
+          },
+          {
+            "label": "trafic la sursă",
+            "left": "500 Mb/s",
+            "right": "5 Mb/s"
+          },
+          {
+            "label": "copiază",
+            "left": "sursa",
+            "right": "routerele"
+          }
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-multicast-f-0069",
+      "text": "MAC-ul multicast are 25 de biți ficși, iar ultimii 23 vin din adresa grupului.",
+      "hide": [
+        "25",
+        "23"
+      ],
+      "detail": "Bitul de după 01:00:5e e mereu 0. De aceea al patrulea octet din MAC nu depășește niciodată 7f.",
+      "tags": [
+        "adrese"
+      ],
+      "source": "RFC 1112",
+      "quote": false,
+      "diagram": {
+        "type": "packet",
+        "items": [
+          {
+            "label": "01:00:5e",
+            "size": 24,
+            "display": "24 de biți"
+          },
+          {
+            "label": "mereu 0",
+            "size": 1,
+            "display": "1 bit"
+          },
+          {
+            "label": "din adresa grupului",
+            "size": 23,
+            "display": "23 de biți"
+          }
+        ],
+        "highlight": 2
+      }
+    },
+    {
+      "id": "encor-multicast-f-0070",
+      "text": "Din cei 32 de biți ai grupului, 5 nu ajung în MAC: 32 de grupuri împart aceeași adresă MAC.",
+      "hide": [
+        "5"
+      ],
+      "detail": "2^5 = 32. Primii 4 biți, 1110, sunt aceiași la orice grup, deci lipsa lor nu contează.",
+      "tags": [
+        "adrese"
+      ],
+      "source": "RFC 1112",
+      "quote": false,
+      "diagram": {
+        "type": "packet",
+        "items": [
+          {
+            "label": "mereu 1110",
+            "size": 4,
+            "display": "4 biți"
+          },
+          {
+            "label": "se pierd",
+            "size": 5,
+            "display": "5 biți"
+          },
+          {
+            "label": "ajung în MAC",
+            "size": 23,
+            "display": "23 de biți"
+          }
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-multicast-f-0071",
+      "text": "Clientul vorbește IGMP cu routerul lui; de acolo mai departe, cererea devine PIM Join.",
+      "hide": [
+        "IGMP",
+        "PIM Join"
+      ],
+      "detail": "Join-ul urcă spre RP, iar fluxul coboară pe același drum, în sens invers.",
+      "tags": [
+        "igmp",
+        "pim"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "sequence",
+        "actors": [
+          "client",
+          "R2",
+          "RP"
+        ],
+        "items": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "IGMP: vreau grupul"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label": "PIM Join (*,G)"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "fluxul"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "fluxul"
+          }
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-multicast-f-0072",
+      "text": "RP-ul trimite Register-Stop abia după ce primește fluxul nativ, pe arborele (S,G).",
+      "hide": [
+        "Register-Stop"
+      ],
+      "detail": "Până atunci, primele pachete ajung deja, împachetate în Register, deci nu se pierde începutul.",
+      "tags": [
+        "pim"
+      ],
+      "source": "RFC 7761",
+      "quote": false,
+      "diagram": {
+        "type": "sequence",
+        "actors": [
+          "DR",
+          "RP"
+        ],
+        "items": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "Register, prin unicast"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "Join (S,G)"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "fluxul nativ"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "Register-Stop"
+          }
+        ],
+        "highlight": 3
+      }
+    },
+    {
+      "id": "encor-multicast-f-0073",
+      "text": "Pe arborele comun, fluxul urcă la RP și abia apoi coboară la client.",
+      "hide": [
+        "arborele comun",
+        "RP"
+      ],
+      "detail": "E ocolul plătit ca sursa și clientul să se găsească. RP-ul nu trebuie să fie pe drumul cel mai scurt.",
+      "tags": [
+        "pim",
+        "arbori"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "network",
+        "nodes": [
+          {
+            "label": "Sursă",
+            "x": 0,
+            "y": 2
+          },
+          {
+            "label": "R1",
+            "x": 0,
+            "y": 1
+          },
+          {
+            "label": "RP",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "label": "R2",
+            "x": 2,
+            "y": 1
+          },
+          {
+            "label": "Client",
+            "x": 2,
+            "y": 2
+          }
+        ],
+        "links": [
+          {
+            "from": 0,
+            "to": 1
+          },
+          {
+            "from": 1,
+            "to": 2
+          },
+          {
+            "from": 2,
+            "to": 3
+          },
+          {
+            "from": 1,
+            "to": 3
+          },
+          {
+            "from": 3,
+            "to": 4
+          }
+        ],
+        "path": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "highlight": 2
+      }
+    },
+    {
+      "id": "encor-multicast-f-0074",
+      "text": "După trecerea pe arborele scurt, fluxul ocolește RP-ul.",
+      "hide": [
+        "arborele scurt"
+      ],
+      "detail": "R2 trimite Join (S,G) direct spre sursă, apoi îi cere RP-ului, cu un Prune, să nu-i mai trimită fluxul ei.",
+      "tags": [
+        "pim",
+        "arbori"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "network",
+        "nodes": [
+          {
+            "label": "Sursă",
+            "x": 0,
+            "y": 2
+          },
+          {
+            "label": "R1",
+            "x": 0,
+            "y": 1
+          },
+          {
+            "label": "RP",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "label": "R2",
+            "x": 2,
+            "y": 1
+          },
+          {
+            "label": "Client",
+            "x": 2,
+            "y": 2
+          }
+        ],
+        "links": [
+          {
+            "from": 0,
+            "to": 1
+          },
+          {
+            "from": 1,
+            "to": 2
+          },
+          {
+            "from": 2,
+            "to": 3
+          },
+          {
+            "from": 1,
+            "to": 3
+          },
+          {
+            "from": 3,
+            "to": 4
+          }
+        ],
+        "path": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "highlight": 3
+      }
+    },
+    {
+      "id": "encor-multicast-f-0075",
+      "text": "R3 primește fluxul doar de la R1, vecinul lui RPF; copia venită prin R2 e aruncată.",
+      "hide": [
+        "vecinul lui RPF",
+        "aruncată"
+      ],
+      "detail": "R1 e vecinul prin care R3 ar ajunge la sursă, după tabela unicast. Verifici cu show ip rpf și adresa sursei.",
+      "tags": [
+        "rpf"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "network",
+        "nodes": [
+          {
+            "label": "Sursă",
+            "x": 0,
+            "y": 1
+          },
+          {
+            "label": "R1",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "label": "R2",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "label": "R3",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "links": [
+          {
+            "from": 0,
+            "to": 1
+          },
+          {
+            "from": 0,
+            "to": 2
+          },
+          {
+            "from": 1,
+            "to": 3
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "blocked": true
+          }
+        ],
+        "path": [
+          0,
+          1,
+          3
+        ],
+        "highlight": 3
+      }
+    },
+    {
+      "id": "encor-multicast-f-0076",
+      "text": "Arborele (*,G) are rădăcina în RP, iar (S,G) în sursă.",
+      "hide": [
+        "RP",
+        "sursă"
+      ],
+      "detail": "Pe un router cu 50 de surse în același grup vezi o singură intrare (*,G) și până la 50 de intrări (S,G).",
+      "tags": [
+        "arbori"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "compare",
+        "left": "(*,G)",
+        "right": "(S,G)",
+        "items": [
+          {
+            "label": "rădăcina",
+            "left": "RP",
+            "right": "sursa"
+          },
+          {
+            "label": "intrări",
+            "left": "una pe grup",
+            "right": "una pe sursă"
+          },
+          {
+            "label": "drumul",
+            "left": "poate ocoli",
+            "right": "cel mai scurt"
+          }
+        ],
+        "highlight": 0
+      }
+    },
+    {
+      "id": "encor-multicast-f-0077",
+      "text": "IGMPv3 trimite rapoartele la 224.0.0.22 și poate cere o anumită sursă.",
+      "hide": [
+        "224.0.0.22",
+        "sursă"
+      ],
+      "detail": "La IGMPv2 raportul merge chiar la adresa grupului. Fără v3 pe interfața clientului, SSM nu are de unde afla sursa.",
+      "tags": [
+        "igmp"
+      ],
+      "source": "RFC 3376",
+      "quote": false,
+      "diagram": {
+        "type": "compare",
+        "left": "IGMPv2",
+        "right": "IGMPv3",
+        "items": [
+          {
+            "label": "raport trimis la",
+            "left": "adresa grupului",
+            "right": "224.0.0.22"
+          },
+          {
+            "label": "alege sursa",
+            "left": "nu",
+            "right": "da"
+          },
+          {
+            "label": "ieșirea",
+            "left": "mesaj Leave",
+            "right": "tot un raport"
+          }
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-multicast-f-0078",
+      "text": "Fără IGMP snooping, un flux video ajunge pe toate porturile VLAN-ului.",
+      "hide": [
+        "IGMP snooping"
+      ],
+      "detail": "Snooping se bazează pe rapoarte, iar rapoartele vin la interogări. Fără router multicast în VLAN, ai nevoie de un querier.",
+      "tags": [
+        "igmp"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "compare",
+        "left": "fără",
+        "right": "cu snooping",
+        "items": [
+          {
+            "label": "primește fluxul",
+            "left": "tot VLAN-ul",
+            "right": "cine l-a cerut"
+          },
+          {
+            "label": "are nevoie de",
+            "left": "nimic",
+            "right": "un querier"
+          }
+        ],
+        "highlight": 0
+      }
+    },
+    {
+      "id": "encor-multicast-f-0079",
+      "text": "La SSM, Join-ul pleacă direct spre sursă: nu există niciun RP pe drum.",
+      "hide": [
+        "spre sursă",
+        "RP"
+      ],
+      "detail": "Clientul află sursa din aplicație, de exemplu dintr-o pagină web, și o cere prin IGMPv3.",
+      "tags": [
+        "ssm"
+      ],
+      "source": "RFC 4607",
+      "quote": false,
+      "diagram": {
+        "type": "sequence",
+        "actors": [
+          "client",
+          "R2",
+          "sursă"
+        ],
+        "items": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "IGMPv3: S și G"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label": "Join (S,G)"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "fluxul"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "fluxul"
+          }
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-multicast-f-0080",
+      "text": "RP-2 află de sursă dintr-un mesaj SA, apoi trimite singur Join (S,G) spre ea.",
+      "hide": [
+        "SA",
+        "Join (S,G)"
+      ],
+      "detail": "Trimite Join doar dacă are clienți interesați de grup. Fluxul nu trece prin sesiunea MSDP, ci pe arborele nou.",
+      "tags": [
+        "msdp"
+      ],
+      "source": "RFC 3618",
+      "quote": false,
+      "diagram": {
+        "type": "sequence",
+        "actors": [
+          "DR",
+          "RP-1",
+          "RP-2"
+        ],
+        "items": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "Register"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label": "SA: sursa S, grupul G"
+          },
+          {
+            "from": 2,
+            "to": 0,
+            "label": "Join (S,G)"
+          }
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-multicast-f-0081",
+      "text": "La Anycast RP, dacă RP-1 cade, aceeași adresă de RP duce la RP-2.",
+      "hide": [
+        "aceeași adresă"
+      ],
+      "detail": "Nimic nu se reconfigurează: e de ajuns să conveargă rutarea unicast. Clienții reintră prin următorul Join.",
+      "tags": [
+        "rp"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "network",
+        "nodes": [
+          {
+            "label": "R1",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "label": "RP-1",
+            "x": 2,
+            "y": 0
+          },
+          {
+            "label": "RP-2",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "links": [
+          {
+            "from": 0,
+            "to": 1,
+            "blocked": true
+          },
+          {
+            "from": 0,
+            "to": 2
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "blocked": true
+          }
+        ],
+        "path": [
+          0,
+          2
+        ],
+        "highlight": 2
+      }
     }
   ]
 }
