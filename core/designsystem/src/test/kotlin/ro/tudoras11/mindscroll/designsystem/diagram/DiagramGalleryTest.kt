@@ -19,16 +19,21 @@ import org.robolectric.annotation.GraphicsMode
 import ro.tudoras11.mindscroll.designsystem.toTopicTheme
 import ro.tudoras11.mindscroll.model.BackgroundSpec
 import ro.tudoras11.mindscroll.model.Bar
+import ro.tudoras11.mindscroll.model.CompareRow
 import ro.tudoras11.mindscroll.model.Diagram
 import ro.tudoras11.mindscroll.model.Event
 import ro.tudoras11.mindscroll.model.Label
+import ro.tudoras11.mindscroll.model.NetworkLink
+import ro.tudoras11.mindscroll.model.NetworkNode
+import ro.tudoras11.mindscroll.model.PacketField
 import ro.tudoras11.mindscroll.model.Palette
+import ro.tudoras11.mindscroll.model.SequenceMessage
 import ro.tudoras11.mindscroll.model.ThemeSpec
 import java.io.File
 import kotlin.math.ceil
 import kotlin.test.assertTrue
 
-/** Scrie cele 7 forme ca PNG în `build/diagrams`, pentru ochi. Testul verifică doar că imaginile nu sunt goale. */
+/** Scrie toate formele ca PNG în `build/diagrams`, pentru ochi. Testul verifică doar că imaginile nu sunt goale. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class DiagramGalleryTest {
@@ -49,6 +54,28 @@ class DiagramGalleryTest {
         "tree" to Diagram.Tree("virtutea", labels("curaj", "dreptate", "cumpătare"), 1),
         "tree-lung" to Diagram.Tree("amenințări", labels("phishing prin e-mail", "programe de răscumpărare", "parole refolosite"), 0),
         "number" to Diagram.Number("179", "portul TCP pe care vorbesc doi vecini BGP"),
+        "network-stp" to Diagram.Network(
+            listOf(NetworkNode("SW1", 1, 0), NetworkNode("SW2", 0, 1), NetworkNode("SW3", 2, 1), NetworkNode("PC", 0, 2), NetworkNode("Server", 2, 2)),
+            listOf(NetworkLink(0, 1), NetworkLink(0, 2), NetworkLink(1, 2, blocked = true), NetworkLink(1, 3), NetworkLink(2, 4)), listOf(3, 1, 0, 2, 4), 0,
+        ),
+        "network-hsrp" to Diagram.Network(
+            listOf(NetworkNode("PC", 0, 1), NetworkNode("D1", 1, 0), NetworkNode("D2", 1, 2), NetworkNode("R1", 2, 1)),
+            listOf(NetworkLink(0, 1), NetworkLink(0, 2), NetworkLink(1, 3), NetworkLink(2, 3)), listOf(0, 1, 3), 1,
+        ),
+        "sequence-2" to Diagram.Sequence(
+            listOf("master", "slave"),
+            listOf(SequenceMessage(0, 1, "Sync"), SequenceMessage(0, 1, "Follow_Up, cu t1"), SequenceMessage(1, 0, "Delay_Req"), SequenceMessage(0, 1, "Delay_Resp, cu t4")), 2,
+        ),
+        "sequence-3" to Diagram.Sequence(
+            listOf("client", "R3", "RP"),
+            listOf(SequenceMessage(0, 1, "raport IGMP"), SequenceMessage(1, 2, "Join (*,G)"), SequenceMessage(2, 0, "fluxul, pe arbore comun")), 1,
+        ),
+        "packet" to Diagram.Packet(
+            listOf(PacketField("TPID 0x8100", 16.0, "16 biți"), PacketField("prioritate (PCP)", 3.0, "3 biți"), PacketField("DEI", 1.0, "1 bit"), PacketField("VLAN ID", 12.0, "12 biți")), 3,
+        ),
+        "compare" to Diagram.Compare(
+            "HSRP", "VRRP", listOf(CompareRow("standard", "Cisco", "deschis"), CompareRow("preempt implicit", "oprit", "pornit"), CompareRow("preluare", "10 s", "3,6 s")), 1,
+        ),
     )
 
     private fun theme(p: Palette, font: String) = ThemeSpec(p, font, BackgroundSpec("default")).toTopicTheme()
@@ -57,7 +84,7 @@ class DiagramGalleryTest {
         "deschis" to (theme(Palette("#7A3B22", "#B08A4A", "#F2ECE1", "#FAF7F1", "#26221D", "#26221D"), "serif-renaissance") to "serif-renaissance"),
     )
 
-    private fun render(name: String, d: Diagram, themeName: String, scale: Float, progress: Float = 1f): ImageBitmap {
+    private fun render(name: String, d: Diagram, themeName: String, scale: Float, progress: Float = 1f, flow: Float = -1f): ImageBitmap {
         val (theme, font) = themes.getValue(themeName)
         val layout = testLayout(d, 272, scale, font)
         val pad = 24 * TEST_DENSITY
@@ -65,7 +92,7 @@ class DiagramGalleryTest {
         val bitmap = ImageBitmap(size.width.toInt(), size.height.toInt())
         CanvasDrawScope().draw(Density(TEST_DENSITY, scale), LayoutDirection.Ltr, Canvas(bitmap), size) {
             drawRect(theme.colors.surface)
-            translate(pad, pad) { drawDiagram(layout, progress, theme.colors) }
+            translate(pad, pad) { drawDiagram(layout, progress, theme.colors, flow) }
         }
         val android = bitmap.asAndroidBitmap()
         val pixels = IntArray(android.width * android.height).also { android.getPixels(it, 0, android.width, 0, 0, android.width, android.height) }
@@ -95,5 +122,6 @@ class DiagramGalleryTest {
             sheet("$theme-font-$scale", samples.map { (name, d) -> render(name, d, theme, scale) })
         }
         sheet("intunecat-la-jumatatea-animatiei", samples.map { (name, d) -> render(name, d, "intunecat", 1f, progress = 0.5f) })
+        sheet("intunecat-pachet-pe-drum", samples.filterValues { it is Diagram.Network }.map { (name, d) -> render(name, d, "intunecat", 1f, flow = 0.4f) })
     }
 }

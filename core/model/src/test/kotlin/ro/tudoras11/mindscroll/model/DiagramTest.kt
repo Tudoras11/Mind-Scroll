@@ -43,6 +43,29 @@ class DiagramTest {
         assertEquals(Diagram.Number("42", "c"), parseDiagram(json("""{"type":"number","value":"42","caption":"c"}""")))
     }
 
+    @Test fun parses_the_network_types() {
+        assertEquals(
+            Diagram.Network(
+                listOf(NetworkNode("A", 0, 0), NetworkNode("B", 1, 0), NetworkNode("C", 1, 1)),
+                listOf(NetworkLink(0, 1), NetworkLink(1, 2), NetworkLink(0, 2, blocked = true)), path = listOf(0, 1, 2),
+            ),
+            parseDiagram(json("""{"type":"network","nodes":[{"label":"A","x":0,"y":0},{"label":"B","x":1,"y":0},{"label":"C","x":1,"y":1}],
+                "links":[{"from":0,"to":1},{"from":1,"to":2},{"from":0,"to":2,"blocked":true}],"path":[0,1,2]}""")),
+        )
+        assertEquals(
+            Diagram.Sequence(listOf("A", "B"), listOf(SequenceMessage(0, 1, "x"), SequenceMessage(1, 0, "y")), highlight = 1),
+            parseDiagram(json("""{"type":"sequence","actors":["A","B"],"items":[{"from":0,"to":1,"label":"x"},{"from":1,"to":0,"label":"y"}],"highlight":1}""")),
+        )
+        assertEquals(
+            Diagram.Packet(listOf(PacketField("TPID", 16.0, "16 biți"), PacketField("PCP", 3.0, "3 biți"))),
+            parseDiagram(json("""{"type":"packet","items":[{"label":"TPID","size":16,"display":"16 biți"},{"label":"PCP","size":3,"display":"3 biți"}]}""")),
+        )
+        assertEquals(
+            Diagram.Compare("HSRP", "VRRP", listOf(CompareRow("hello", "3 s", "1 s"), CompareRow("preempt", "oprit", "pornit"))),
+            parseDiagram(json("""{"type":"compare","left":"HSRP","right":"VRRP","items":[{"label":"hello","left":"3 s","right":"1 s"},{"label":"preempt","left":"oprit","right":"pornit"}]}""")),
+        )
+    }
+
     @Test fun unknown_fields_are_ignored() =
         assertEquals(Diagram.Number("42", "c"), parseDiagram(json("""{"type":"number","value":"42","caption":"c","nou":1}""")))
 

@@ -37,7 +37,46 @@ sealed interface Diagram {
     @Serializable
     @SerialName("number")
     data class Number(val value: String, val caption: String) : Diagram
+
+    /** Echipamente pe o grilă de 3 × 3, legate între ele; [path] = nodurile prin care trece pachetul animat, în ordine. */
+    @Serializable
+    @SerialName("network")
+    data class Network(val nodes: List<NetworkNode>, val links: List<NetworkLink>, val path: List<Int> = emptyList(), val highlight: Int? = null) : Diagram
+
+    /** Mesaje între 2–3 participanți, de sus în jos. */
+    @Serializable
+    @SerialName("sequence")
+    data class Sequence(val actors: List<String>, val items: List<SequenceMessage>, val highlight: Int? = null) : Diagram
+
+    /** Câmpurile unui antet, în ordinea de pe fir. */
+    @Serializable
+    @SerialName("packet")
+    data class Packet(val items: List<PacketField>, val highlight: Int? = null) : Diagram
+
+    /** Două lucruri puse alături, criteriu cu criteriu. */
+    @Serializable
+    @SerialName("compare")
+    data class Compare(val left: String, val right: String, val items: List<CompareRow>, val highlight: Int? = null) : Diagram
 }
+
+/** [x] = coloana 0–2, [y] = rândul 0–2. */
+@Serializable
+data class NetworkNode(val label: String, val x: Int, val y: Int)
+
+/** Indici în `nodes`. [blocked] = legătură pe care traficul nu trece. */
+@Serializable
+data class NetworkLink(val from: Int, val to: Int, val blocked: Boolean = false)
+
+/** Indici în `actors`. */
+@Serializable
+data class SequenceMessage(val from: Int, val to: Int, val label: String)
+
+/** [size] dă lungimea câmpului în desen, [display] e textul de lângă el. */
+@Serializable
+data class PacketField(val label: String, val size: Double, val display: String)
+
+@Serializable
+data class CompareRow(val label: String, val left: String, val right: String)
 
 @Serializable
 data class Label(val label: String)
@@ -50,7 +89,7 @@ data class Event(@SerialName("when") val at: String, val label: String)
 data class Bar(val label: String, val value: Double, val display: String)
 
 private val json = Json { ignoreUnknownKeys = true }
-private val diagramTypes = setOf("steps", "timeline", "bars", "cycle", "layers", "tree", "number")
+private val diagramTypes = setOf("steps", "timeline", "bars", "cycle", "layers", "tree", "number", "network", "sequence", "packet", "compare")
 
 /** `null` la tip necunoscut, date stricate sau peste limite: cardul arată atunci doar textul. */
 fun parseDiagram(raw: JsonElement?): Diagram? = raw?.let {
