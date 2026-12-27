@@ -32,7 +32,8 @@ import javax.inject.Inject
 
 data class SettingsUiState(val settings: Settings, val lastSyncAt: Instant?)
 
-internal fun ContentResolver.openForExport(uri: Uri): OutputStream = openOutputStream(uri)!!
+/** `wt`: modul implicit nu golește un fișier existent, iar coada lui ar strica backup-ul. */
+internal fun ContentResolver.openForExport(uri: Uri): OutputStream = openOutputStream(uri, "wt")!!
 
 /** Topicul și sursele lui, pentru „Despre”. */
 data class Attribution(val topic: String, val sources: List<String>)
