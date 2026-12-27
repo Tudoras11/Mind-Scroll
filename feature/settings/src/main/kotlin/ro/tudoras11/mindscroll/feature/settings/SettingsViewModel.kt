@@ -1,5 +1,6 @@
 package ro.tudoras11.mindscroll.feature.settings
 
+import android.content.ContentResolver
 import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.ViewModel
@@ -25,10 +26,13 @@ import ro.tudoras11.mindscroll.data.StudyRepository
 import ro.tudoras11.mindscroll.sync.ReminderScheduler
 import ro.tudoras11.mindscroll.sync.SyncPrefs
 import ro.tudoras11.mindscroll.sync.SyncScheduler
+import java.io.OutputStream
 import java.time.Instant
 import javax.inject.Inject
 
 data class SettingsUiState(val settings: Settings, val lastSyncAt: Instant?)
+
+internal fun ContentResolver.openForExport(uri: Uri): OutputStream = openOutputStream(uri)!!
 
 /** Topicul și sursele lui, pentru „Despre”. */
 data class Attribution(val topic: String, val sources: List<String>)
@@ -72,7 +76,7 @@ class SettingsViewModel @Inject constructor(
 
     fun export(uri: Uri) {
         viewModelScope.launch {
-            _message.value = runCatching { context.contentResolver.openOutputStream(uri)!!.use { backup.export(it) } }
+            _message.value = runCatching { context.contentResolver.openForExport(uri).use { backup.export(it) } }
                 .fold({ "Progresul a fost exportat." }, { "Exportul nu a reușit." })
         }
     }
