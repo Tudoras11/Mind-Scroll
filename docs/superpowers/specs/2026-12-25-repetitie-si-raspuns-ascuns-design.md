@@ -41,6 +41,7 @@ La revederea unui fapt, ambele butoane („știam”, „nou pentru mine”) mă
 | revedere, „mi-am amintit” | × ease | +0,05 (max. 3,0) |
 | revedere, „am uitat” | 0, scadent în 10 minute | −0,2 (min. 1,3) |
 | „mi-am amintit” după ce ai uitat | 1 zi | +0,05 |
+| orice răspuns bun, înainte de scadență | crește doar cu partea din interval care a trecut; dacă n-ar depăși intervalul actual, planul rămâne neschimbat | +0,05, doar dacă intervalul crește |
 
 „Am uitat” = răspuns greșit la o întrebare, „mi-am amintit” = răspuns corect **(decizia mea)**. Până acum „știam” înmulțea mereu cu 2,5; faptele salvate au ease 2,5, deci ritmul lor nu sare.
 
