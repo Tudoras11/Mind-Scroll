@@ -1104,6 +1104,231 @@
         "encor-layer2-f-0042"
       ],
       "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0061",
+      "type": "mcq",
+      "prompt": "SW1 (root), SW2 și SW3 formează un triunghi, toate legăturile egale. Un PC de pe SW2 vorbește cu un server de pe SW3, iar legătura SW2–SW3 e blocată. Pe unde trece traficul?",
+      "options": [
+        "Prin SW1",
+        "Nu trece deloc",
+        "Direct, pe legătura SW2–SW3",
+        "Pe ambele drumuri, pe rând"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Legătura blocată nu duce date. Drumul rămas trece prin root.",
+      "factIds": [
+        "encor-layer2-f-0072"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0062",
+      "type": "mcq",
+      "prompt": "SW3 are o legătură directă de 100 Mb/s spre root și un drum prin SW2, cu două legături de 1 Gb/s. Metoda de cost e short. Ce port devine root port?",
+      "options": [
+        "Cel direct, pentru că are un singur pas",
+        "Amândouă",
+        "Cel direct, cu costul 4",
+        "Cel spre SW2, cu costul total 8"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "4 + 4 = 8, față de 19 pe legătura directă.",
+      "factIds": [
+        "encor-layer2-f-0074"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0063",
+      "type": "mcq",
+      "prompt": "Portul alternate al unui switch RSTP preia rolul de root port. Cât așteaptă?",
+      "options": [
+        "15 s",
+        "50 s",
+        "30 s",
+        "Practic deloc"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Drumul de rezervă era deja calculat. Timerele aparțin lui 802.1D.",
+      "factIds": [
+        "encor-layer2-f-0073",
+        "encor-layer2-f-0081"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-layer2-q-0064",
+      "type": "mcq",
+      "prompt": "Câți biți din tag-ul 802.1Q identifică VLAN-ul?",
+      "options": [
+        "3",
+        "32",
+        "12",
+        "16"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "12 biți dau 4096 de valori, din care 1–4094 se pot folosi.",
+      "factIds": [
+        "encor-layer2-f-0075"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-layer2-q-0065",
+      "type": "order",
+      "prompt": "Pune în ordine câmpurile unui cadru cu tag 802.1Q.",
+      "items": [
+        "MAC destinație",
+        "MAC sursă",
+        "tag 802.1Q",
+        "EtherType"
+      ],
+      "explanation": "Tag-ul intră între MAC-ul sursă și EtherType.",
+      "factIds": [
+        "encor-layer2-f-0076"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-layer2-q-0066",
+      "type": "mcq",
+      "prompt": "Ce condiție trebuie îndeplinită ca un atac double tagging să meargă?",
+      "options": [
+        "VLAN-ul atacatorului e native VLAN pe trunk",
+        "Victima e în același VLAN",
+        "Portul atacatorului e în err-disabled",
+        "Trunk-ul folosește ISL"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Primul switch scoate tag-ul exterior doar pentru native VLAN. Un native VLAN nefolosit oprește atacul.",
+      "factIds": [
+        "encor-layer2-f-0077"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-layer2-q-0067",
+      "type": "mcq",
+      "prompt": "PC10 (VLAN 10) și PC20 (VLAN 20) sunt pe SW1, iar rutarea o face R1, legat printr-un singur trunk. De câte ori trece un pachet pe trunk?",
+      "options": [
+        "De două ori",
+        "O dată",
+        "Deloc, SW1 îl comută direct",
+        "De patru ori"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Urcă la R1 în VLAN 10 și coboară în VLAN 20. Un switch L3 ar ruta intern.",
+      "factIds": [
+        "encor-layer2-f-0078"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0068",
+      "type": "order",
+      "prompt": "Pune în ordine negocierea RSTP dintre SW1 (designated) și SW2.",
+      "items": [
+        "SW1 trimite Proposal",
+        "SW2 își blochează porturile non-edge",
+        "SW2 răspunde cu Agreement",
+        "SW1 trece portul în forwarding"
+      ],
+      "explanation": "Blocarea porturilor non-edge ale lui SW2 (sync) garantează că nu apare o buclă.",
+      "factIds": [
+        "encor-layer2-f-0079"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0069",
+      "type": "mcq",
+      "prompt": "O fibră transmite doar într-un sens, iar portul rămâne up. Ce protocol detectează asta prin ecouri?",
+      "options": [
+        "VTP",
+        "DTP",
+        "UDLD",
+        "CDP"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Dacă numele tău nu apare în mesajele vecinului, el nu te aude.",
+      "factIds": [
+        "encor-layer2-f-0080"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0070",
+      "type": "mcq",
+      "prompt": "Un capăt al canalului e passive. Ce trebuie să fie celălalt ca EtherChannel să se formeze?",
+      "options": [
+        "passive",
+        "on",
+        "active",
+        "auto"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "passive doar răspunde, deci cineva trebuie să ceară. auto e PAgP, iar on nu negociază.",
+      "factIds": [
+        "encor-layer2-f-0082"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-layer2-q-0071",
+      "type": "mcq",
+      "prompt": "Un switch străin, legat la un port spre distribuție, trimite BPDU-uri superioare. Vrei ca portul să se blocheze și să revină singur. Ce folosești?",
+      "options": [
+        "Root guard",
+        "BPDU guard",
+        "PortFast",
+        "BPDU filter"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "BPDU guard ar opri portul până la o intervenție manuală sau la errdisable recovery.",
+      "factIds": [
+        "encor-layer2-f-0083"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-layer2-q-0072",
+      "type": "mcq",
+      "prompt": "Ai 1000 de VLAN-uri și două topologii dorite: jumătate prin Dist-1, jumătate prin Dist-2. Ce e mai ușor pentru switch-uri? (alege două afirmații corecte)",
+      "options": [
+        "MST, cu două instanțe pentru VLAN-uri",
+        "Root diferit pentru fiecare jumătate",
+        "Rapid PVST+, cu o singură instanță",
+        "Un singur root pentru toate"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "MST reduce numărul de instanțe, iar root-urile diferite folosesc ambele uplink-uri.",
+      "factIds": [
+        "encor-layer2-f-0085",
+        "encor-layer2-f-0084"
+      ],
+      "difficulty": 3
     }
   ]
 }

@@ -176,7 +176,7 @@ pre[id$="-out"]{white-space:pre;overflow-x:auto;overflow-wrap:normal}
  <div class="verdict" id="cost-out" aria-live="polite"></div>
 </div>
 <p>Prețul: multicastul merge peste <b>UDP</b>, deci nimeni nu confirmă și nimeni nu retrimite.</p>
-<div class="note retine" data-fact-ids="encor-multicast-f-0002 encor-multicast-f-0003"><b>Reține</b><ul>
+<div class="note retine" data-fact-ids="encor-multicast-f-0002 encor-multicast-f-0003 encor-multicast-f-0068"><b>Reține</b><ul>
  <li>O copie de la sursă, multiplicată de rețea.</li>
  <li>UDP: fără confirmări, fără retransmitere.</li>
 </ul></div>
@@ -197,7 +197,7 @@ pre[id$="-out"]{white-space:pre;overflow-x:auto;overflow-wrap:normal}
  <div class="row"><button type="button" data-g="239.10.10.10">239.10.10.10</button><button type="button" data-g="239.138.10.10">239.138.10.10</button><button type="button" data-g="224.0.0.13">224.0.0.13</button><button type="button" data-g="232.1.1.1">232.1.1.1</button></div>
  <div class="verdict" id="mc-out" aria-live="polite"></div>
 </div>
-<div class="note retine" data-fact-ids="encor-multicast-f-0004 encor-multicast-f-0005 encor-multicast-f-0006 encor-multicast-f-0007 encor-multicast-f-0008 encor-multicast-f-0058 encor-multicast-f-0059"><b>Reține</b><ul>
+<div class="note retine" data-fact-ids="encor-multicast-f-0004 encor-multicast-f-0005 encor-multicast-f-0006 encor-multicast-f-0007 encor-multicast-f-0008 encor-multicast-f-0058 encor-multicast-f-0059 encor-multicast-f-0069 encor-multicast-f-0070"><b>Reține</b><ul>
  <li>224.0.0.0/4, doar ca destinație.</li>
  <li>/24 local, 232/8 SSM, 239/8 privat.</li>
  <li>01:00:5e + 23 de biți; 32 de grupuri pe același MAC.</li>
@@ -219,7 +219,7 @@ pre[id$="-out"]{white-space:pre;overflow-x:auto;overflow-wrap:normal}
  <div class="panel" id="ig-diag" aria-live="polite"></div>
 </div>
 <p>Diferența care contează la examen: la <b>v2</b>, clientul spune doar grupul. La <b>v3</b>, poate spune și sursa: <code>INCLUDE</code> doar anumite surse sau <code>EXCLUDE</code> anumite surse. De aici se naște SSM.</p>
-<div class="note retine" data-fact-ids="encor-multicast-f-0009 encor-multicast-f-0010 encor-multicast-f-0011 encor-multicast-f-0012 encor-multicast-f-0013 encor-multicast-f-0014 encor-multicast-f-0060"><b>Reține</b><ul>
+<div class="note retine" data-fact-ids="encor-multicast-f-0009 encor-multicast-f-0010 encor-multicast-f-0011 encor-multicast-f-0012 encor-multicast-f-0013 encor-multicast-f-0014 encor-multicast-f-0060 encor-multicast-f-0077"><b>Reține</b><ul>
  <li>IGMP: gazdă ↔ router. PIM: router ↔ router.</li>
  <li>v2: Report la adresa grupului, Leave la 224.0.0.2. v3: rapoarte la 224.0.0.22, cu surse.</li>
  <li>Querier: IP-ul cel mai mic. După Leave, circa 2 secunde.</li>
@@ -241,7 +241,7 @@ pre[id$="-out"]{white-space:pre;overflow-x:auto;overflow-wrap:normal}
  <div class="verdict" id="sn-out" aria-live="polite"></div>
 </div>
 <p>Tabela se menține doar dacă cineva întreabă regulat. Într-un VLAN fără router multicast nu există querier, iar intrările expiră. Soluția e <code>ip igmp snooping querier</code>.</p>
-<div class="note retine" data-fact-ids="encor-multicast-f-0015 encor-multicast-f-0016"><b>Reține</b><ul>
+<div class="note retine" data-fact-ids="encor-multicast-f-0015 encor-multicast-f-0016 encor-multicast-f-0078"><b>Reține</b><ul>
  <li>Snooping: fluxul merge doar pe porturile care l-au cerut.</li>
  <li>Fără querier, fluxul se oprește după câteva minute.</li>
 </ul></div>
@@ -259,7 +259,7 @@ pre[id$="-out"]{white-space:pre;overflow-x:auto;overflow-wrap:normal}
  <div class="verdict" id="rp-v" aria-live="polite"></div>
 </div>
 <p>Pentru <b>(S,G)</b>, RPF se face spre sursă. Pentru <b>(*,G)</b>, spre RP. La drumuri egale, câștigă vecinul cu IP-ul mai mare. Dacă rutarea nu poate fi schimbată, <code>ip mroute</code> adaugă o rută folosită doar pentru RPF.</p>
-<div class="note retine" data-fact-ids="encor-multicast-f-0021 encor-multicast-f-0022 encor-multicast-f-0023 encor-multicast-f-0024 encor-multicast-f-0025 encor-multicast-f-0061"><b>Reține</b><ul>
+<div class="note retine" data-fact-ids="encor-multicast-f-0021 encor-multicast-f-0022 encor-multicast-f-0023 encor-multicast-f-0024 encor-multicast-f-0025 encor-multicast-f-0061 encor-multicast-f-0075"><b>Reține</b><ul>
  <li>Acceptat doar pe interfața spre sursă (sau spre RP, la *,G).</li>
  <li>Cauze de eșec: rutare asimetrică, PIM lipsă pe drum.</li>
  <li>show ip rpf arată interfața așteptată; ip mroute o corectează.</li>
@@ -280,7 +280,7 @@ pre[id$="-out"]{white-space:pre;overflow-x:auto;overflow-wrap:normal}
  <div class="panel" id="tr-out" aria-live="polite"></div>
 </div>
 <p><b>Dense mode</b> trimite peste tot și oprește unde nu e nevoie. <b>Sparse mode</b> trimite doar la cerere și e cel folosit azi. Dacă două routere ajung să trimită același flux pe un LAN, un <b>Assert</b> păstrează unul: distanța administrativă mai mică, metrica mai mică, apoi IP-ul mai mare.</p>
-<div class="note retine" data-fact-ids="encor-multicast-f-0017 encor-multicast-f-0018 encor-multicast-f-0019 encor-multicast-f-0020 encor-multicast-f-0026 encor-multicast-f-0027 encor-multicast-f-0034 encor-multicast-f-0035 encor-multicast-f-0065"><b>Reține</b><ul>
+<div class="note retine" data-fact-ids="encor-multicast-f-0017 encor-multicast-f-0018 encor-multicast-f-0019 encor-multicast-f-0020 encor-multicast-f-0026 encor-multicast-f-0027 encor-multicast-f-0034 encor-multicast-f-0035 encor-multicast-f-0065 encor-multicast-f-0073 encor-multicast-f-0076"><b>Reține</b><ul>
  <li>PIM = IP 103, 224.0.0.13, Hello 30 s, hold 105 s.</li>
  <li>DR: prioritate, apoi IP mai mare (querier-ul IGMP: IP mai mic).</li>
  <li>(*,G) cu rădăcina în RP; (S,G) cu rădăcina în sursă.</li>
@@ -306,7 +306,7 @@ pre[id$="-out"]{white-space:pre;overflow-x:auto;overflow-wrap:normal}
   <button type="button" data-x="Nu. Leave e un mesaj IGMP, trimis de gazde.">Trimite un Leave</button>
  </div>
  <div class="panel" id="smq-out" aria-live="polite">Alege un răspuns.</div>
-</div><div class="note retine" data-fact-ids="encor-multicast-f-0028 encor-multicast-f-0029 encor-multicast-f-0030 encor-multicast-f-0031 encor-multicast-f-0032 encor-multicast-f-0033 encor-multicast-f-0062"><b>Reține</b><ul>
+</div><div class="note retine" data-fact-ids="encor-multicast-f-0028 encor-multicast-f-0029 encor-multicast-f-0030 encor-multicast-f-0031 encor-multicast-f-0032 encor-multicast-f-0033 encor-multicast-f-0062 encor-multicast-f-0071 encor-multicast-f-0072 encor-multicast-f-0074"><b>Reține</b><ul>
  <li>Receptor: Join (*,G) spre RP. Sursă: Register spre RP.</li>
  <li>RP: Join (S,G) spre sursă, apoi Register-Stop.</li>
  <li>Ultimul router trece pe arborele scurt; infinity îl oprește.</li>
@@ -352,7 +352,7 @@ pre[id$="-out"]{white-space:pre;overflow-x:auto;overflow-wrap:normal}
  <label class="mono" style="font-size:14px;display:block">surse în grup <input type="range" id="st-n" min="1" max="500" value="200" style="width:100%"></label>
  <div class="verdict" id="st-out" aria-live="polite"></div>
 </div>
-<div class="note retine" data-fact-ids="encor-multicast-f-0039 encor-multicast-f-0040 encor-multicast-f-0041 encor-multicast-f-0042 encor-multicast-f-0043 encor-multicast-f-0044 encor-multicast-f-0057 encor-multicast-f-0063"><b>Reține</b><ul>
+<div class="note retine" data-fact-ids="encor-multicast-f-0039 encor-multicast-f-0040 encor-multicast-f-0041 encor-multicast-f-0042 encor-multicast-f-0043 encor-multicast-f-0044 encor-multicast-f-0057 encor-multicast-f-0063 encor-multicast-f-0079"><b>Reține</b><ul>
  <li>SSM: 232/8, IGMPv3, doar (S,G), fără RP.</li>
  <li>Bidir: doar (*,G), fără Register; un DF pe segment, ales după metrica spre RP.</li>
  <li>Una la mulți: SSM. Mulți la mulți: bidir.</li>
@@ -371,7 +371,7 @@ pre[id$="-out"]{white-space:pre;overflow-x:auto;overflow-wrap:normal}
  <div class="verdict" id="ac-out" aria-live="polite"></div>
 </div>
 <p>Buclele de mesaje sunt oprite de regula <b>peer-RPF</b>: un SA e acceptat doar de la vecinul aflat pe drumul spre RP-ul care l-a creat.</p>
-<div class="note retine" data-fact-ids="encor-multicast-f-0045 encor-multicast-f-0046 encor-multicast-f-0047 encor-multicast-f-0048 encor-multicast-f-0049 encor-multicast-f-0066 encor-multicast-f-0067"><b>Reține</b><ul>
+<div class="note retine" data-fact-ids="encor-multicast-f-0045 encor-multicast-f-0046 encor-multicast-f-0047 encor-multicast-f-0048 encor-multicast-f-0049 encor-multicast-f-0066 encor-multicast-f-0067 encor-multicast-f-0080 encor-multicast-f-0081"><b>Reține</b><ul>
  <li>SA = sursă, grup, RP; TCP 639; IP-ul mai mic deschide conexiunea.</li>
  <li>Anycast RP: aceeași adresă, MSDP pe adrese unice, originator-id.</li>
  <li>peer-RPF și mesh group opresc buclele.</li>

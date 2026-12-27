@@ -1247,6 +1247,233 @@
         "encor-servicii-ip-f-0056"
       ],
       "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0068",
+      "type": "mcq",
+      "prompt": "R1 e sincronizat cu un server stratum 1, iar SW1 cu R1. Ce stratum are SW1?",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "16"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Fiecare pas adaugă 1: server 1, R1 2, SW1 3.",
+      "factIds": [
+        "encor-servicii-ip-f-0083"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-servicii-ip-q-0069",
+      "type": "order",
+      "prompt": "Pune momentele NTP în ordine.",
+      "items": [
+        "clientul trimite cererea (t1)",
+        "serverul primește cererea (t2)",
+        "serverul trimite răspunsul (t3)",
+        "clientul primește răspunsul (t4)"
+      ],
+      "explanation": "t1 și t4 sunt citite pe ceasul clientului, t2 și t3 pe al serverului.",
+      "factIds": [
+        "encor-servicii-ip-f-0084"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0070",
+      "type": "mcq",
+      "prompt": "La PTP, t1 = 0, t2 = 12, t3 = 20 și t4 = 28 (µs). Care e decalajul slave-ului față de master?",
+      "options": [
+        "12 µs",
+        "8 µs",
+        "2 µs",
+        "10 µs"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "((12 − 0) − (28 − 20)) / 2 = (12 − 8) / 2 = 2. Întârzierea e (12 + 8) / 2 = 10.",
+      "factIds": [
+        "encor-servicii-ip-f-0085"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-servicii-ip-q-0071",
+      "type": "mcq",
+      "prompt": "De ce e PTP mai precis decât NTP?",
+      "options": [
+        "Are un stratum mai mic",
+        "Marchează timpul în hardware, la port",
+        "Folosește TCP",
+        "Trimite mai puține mesaje"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Marcajul în hardware nu include așteptarea din procesor.",
+      "factIds": [
+        "encor-servicii-ip-f-0086"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-servicii-ip-q-0072",
+      "type": "mcq",
+      "prompt": "Un switch primește mesajele PTP, adaugă în ele timpul petrecut înăuntru și le trimite mai departe. Ce rol are?",
+      "options": [
+        "Ordinary clock",
+        "Boundary clock",
+        "Transparent clock",
+        "Grandmaster"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Boundary clock-ul ar fi terminat mesajele și ar fi trimis unele proprii.",
+      "factIds": [
+        "encor-servicii-ip-f-0087"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0073",
+      "type": "mcq",
+      "prompt": "PC1 și PC2 ies amândouă cu portul sursă 50000 prin același PAT. Ce face R1 pentru PC2?",
+      "options": [
+        "Refuză conexiunea",
+        "Îi dă altă adresă publică",
+        "Îi dă alt port public, pe aceeași adresă",
+        "Îl lasă pe 50000 și le amestecă"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Portul public trebuie să fie unic, altfel răspunsurile nu ar avea destinatar clar.",
+      "factIds": [
+        "encor-servicii-ip-f-0089",
+        "encor-servicii-ip-f-0088"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0074",
+      "type": "mcq",
+      "prompt": "Scrii un ACL de intrare pe interfața outside, pentru un server publicat cu NAT static. Ce adresă de destinație pui?",
+      "options": [
+        "Cea privată (inside local)",
+        "Adresa routerului",
+        "Cea publică (inside global)",
+        "Adresa clientului"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "La intrare, ACL-ul se verifică înainte de traducere.",
+      "factIds": [
+        "encor-servicii-ip-f-0090"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0075",
+      "type": "mcq",
+      "prompt": "D1 cade și D2 devine Active. Ce se schimbă în tabela ARP a stațiilor?",
+      "options": [
+        "Nimic",
+        "Intrarea expiră pe loc",
+        "IP-ul gateway-ului",
+        "MAC-ul gateway-ului devine cel fizic al lui D2"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "IP-ul și MAC-ul virtual se mută la D2 odată cu rolul.",
+      "factIds": [
+        "encor-servicii-ip-f-0092",
+        "encor-servicii-ip-f-0091"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0076",
+      "type": "mcq",
+      "prompt": "D1 își pierde uplink-ul, track îi scade prioritatea sub a lui D2, dar D1 rămâne Active. Ce lipsește?",
+      "options": [
+        "HSRP versiunea 2",
+        "Un IP virtual nou",
+        "preempt pe D1",
+        "preempt pe D2"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Cât D1 e viu, D2 preia doar dacă are voie să-l înlocuiască.",
+      "factIds": [
+        "encor-servicii-ip-f-0093"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-servicii-ip-q-0077",
+      "type": "mcq",
+      "prompt": "D2 devine Active. Cum află switch-urile pe ce port e acum MAC-ul virtual?",
+      "options": [
+        "Întreabă stațiile",
+        "Din STP",
+        "Din ARP-ul gratuit trimis de D2",
+        "După 300 s, din aging"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Cadrul are ca sursă MAC-ul virtual, deci switch-ul îl învață pe portul nou.",
+      "factIds": [
+        "encor-servicii-ip-f-0094"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0078",
+      "type": "mcq",
+      "prompt": "D1, cu prioritate mai mare, repornește. La ce protocol își reia rolul fără configurare în plus?",
+      "options": [
+        "La niciunul",
+        "HSRP",
+        "La ambele",
+        "VRRP"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "La VRRP preempt e pornit implicit.",
+      "factIds": [
+        "encor-servicii-ip-f-0095"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-servicii-ip-q-0079",
+      "type": "mcq",
+      "prompt": "Două stații din același VLAN au același gateway, dar MAC-uri diferite pentru el în ARP. Ce protocol rulează?",
+      "options": [
+        "VRRP",
+        "STP",
+        "HSRP",
+        "GLBP"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "AVG răspunde pe rând cu MAC-urile virtuale ale routerelor.",
+      "factIds": [
+        "encor-servicii-ip-f-0096"
+      ],
+      "difficulty": 2
     }
   ]
 }

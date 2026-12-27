@@ -949,6 +949,646 @@
           }
         ]
       }
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0058",
+      "text": "Rutele BGP pleacă la final: întâi TCP pe portul 179, apoi OPEN, apoi KEEPALIVE.",
+      "hide": [
+        "179",
+        "OPEN",
+        "KEEPALIVE"
+      ],
+      "detail": "Starea din show ip bgp summary arată unde s-a oprit: Active la TCP, OpenSent la OPEN, un număr de prefixe când totul merge.",
+      "tags": [
+        "bgp"
+      ],
+      "source": "RFC 4271",
+      "quote": false,
+      "diagram": {
+        "type": "sequence",
+        "actors": [
+          "R1",
+          "R2"
+        ],
+        "items": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "TCP, portul 179"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "OPEN: AS-ul meu"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "OPEN: AS-ul meu"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "KEEPALIVE"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "UPDATE: rutele"
+          }
+        ],
+        "highlight": 4
+      }
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0059",
+      "text": "Cu remote-as greșit, TCP merge, dar răspunsul la OPEN e NOTIFICATION 2/2.",
+      "hide": [
+        "NOTIFICATION 2/2"
+      ],
+      "detail": "Codul 2/2 înseamnă bad peer AS. Dacă nici TCP nu s-ar deschide, problema ar fi adresa, ruta sau un ACL.",
+      "tags": [
+        "bgp",
+        "depanare"
+      ],
+      "source": "RFC 4271",
+      "quote": false,
+      "diagram": {
+        "type": "sequence",
+        "actors": [
+          "R1",
+          "R2"
+        ],
+        "items": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "TCP, portul 179"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "OPEN: AS 64496"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "NOTIFICATION 2/2"
+          }
+        ],
+        "highlight": 2
+      }
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0060",
+      "text": "Antetul BGP are 19 octeți, din care 16 sunt marker-ul, plin de biți 1.",
+      "hide": [
+        "19",
+        "16"
+      ],
+      "detail": "Un KEEPALIVE e doar acest antet. Tipul: 1 OPEN, 2 UPDATE, 3 NOTIFICATION, 4 KEEPALIVE.",
+      "tags": [
+        "bgp"
+      ],
+      "source": "RFC 4271",
+      "quote": false,
+      "diagram": {
+        "type": "packet",
+        "items": [
+          {
+            "label": "marker",
+            "size": 16,
+            "display": "16 octeți"
+          },
+          {
+            "label": "lungime",
+            "size": 2,
+            "display": "2 octeți"
+          },
+          {
+            "label": "tip",
+            "size": 1,
+            "display": "1 octet"
+          }
+        ],
+        "highlight": 0
+      }
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0061",
+      "text": "LOCAL_PREF 200 pe rutele de la ISP-A scoate tot traficul pe acolo, chiar și pe cel ajuns la R2.",
+      "hide": [
+        "LOCAL_PREF"
+      ],
+      "detail": "R1 îi spune valoarea lui R2 prin iBGP. Weight l-ar fi convins doar pe routerul pe care e configurat.",
+      "tags": [
+        "bgp",
+        "cale"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "network",
+        "nodes": [
+          {
+            "label": "LAN",
+            "x": 0,
+            "y": 1
+          },
+          {
+            "label": "R1",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "label": "R2",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "label": "ISP-A",
+            "x": 2,
+            "y": 0
+          },
+          {
+            "label": "ISP-B",
+            "x": 2,
+            "y": 2
+          }
+        ],
+        "links": [
+          {
+            "from": 0,
+            "to": 1
+          },
+          {
+            "from": 0,
+            "to": 2
+          },
+          {
+            "from": 1,
+            "to": 2
+          },
+          {
+            "from": 1,
+            "to": 3
+          },
+          {
+            "from": 2,
+            "to": 4
+          }
+        ],
+        "path": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "highlight": 3
+      }
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0062",
+      "text": "Cu AS_PATH prepend spre ISP-B, traficul din internet vine de obicei prin ISP-A.",
+      "hide": [
+        "prepend"
+      ],
+      "detail": "Lucrează pe rutele trimise. Un AS care preferă altceva prin LOCAL_PREF poate ignora lungimea drumului.",
+      "tags": [
+        "bgp",
+        "cale"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "network",
+        "nodes": [
+          {
+            "label": "Internet",
+            "x": 2,
+            "y": 1
+          },
+          {
+            "label": "ISP-A",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "label": "ISP-B",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "label": "R1",
+            "x": 0,
+            "y": 1
+          }
+        ],
+        "links": [
+          {
+            "from": 0,
+            "to": 1
+          },
+          {
+            "from": 0,
+            "to": 2
+          },
+          {
+            "from": 1,
+            "to": 3
+          },
+          {
+            "from": 2,
+            "to": 3
+          }
+        ],
+        "path": [
+          0,
+          1,
+          3
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0063",
+      "text": "Un router refuză ruta în care își vede propriul AS: așa evită eBGP buclele.",
+      "hide": [
+        "propriul AS"
+      ],
+      "detail": "Ruta pleacă din AS 64496, trece prin celelalte două, iar la întoarcere e aruncată. allowas-in relaxează regula.",
+      "tags": [
+        "bgp"
+      ],
+      "source": "RFC 4271",
+      "quote": false,
+      "diagram": {
+        "type": "network",
+        "nodes": [
+          {
+            "label": "AS 64496",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "label": "AS 64497",
+            "x": 0,
+            "y": 1
+          },
+          {
+            "label": "AS 64498",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "links": [
+          {
+            "from": 0,
+            "to": 1
+          },
+          {
+            "from": 1,
+            "to": 2
+          },
+          {
+            "from": 2,
+            "to": 0,
+            "blocked": true
+          }
+        ],
+        "path": [
+          0,
+          1,
+          2
+        ],
+        "highlight": 0
+      }
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0064",
+      "text": "Next hop-ul primit prin eBGP rămâne neschimbat în iBGP; R1 îl înlocuiește doar cu next-hop-self.",
+      "hide": [
+        "next-hop-self"
+      ],
+      "detail": "Fără el, R2 nu știe drumul spre 192.0.2.1 și nu folosește ruta. Alternativa: anunți în IGP subnetul legăturii cu ISP-ul.",
+      "tags": [
+        "bgp"
+      ],
+      "source": "RFC 4271",
+      "quote": false,
+      "diagram": {
+        "type": "sequence",
+        "actors": [
+          "ISP",
+          "R1",
+          "R2"
+        ],
+        "items": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "next hop 192.0.2.1"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label": "tot 192.0.2.1"
+          }
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0065",
+      "text": "Weight contează pe un singur router, LOCAL_PREF în tot AS-ul. La ambele câștigă valoarea mai mare.",
+      "hide": [
+        "un singur router",
+        "tot AS-ul"
+      ],
+      "detail": "Weight se verifică primul, dar nu pleacă nicăieri: e o idee Cisco, nu un atribut BGP.",
+      "tags": [
+        "bgp",
+        "cale"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "compare",
+        "left": "Weight",
+        "right": "LOCAL_PREF",
+        "items": [
+          {
+            "label": "valabil pe",
+            "left": "un router",
+            "right": "tot AS-ul"
+          },
+          {
+            "label": "implicit",
+            "left": "0",
+            "right": "100"
+          },
+          {
+            "label": "definit de",
+            "left": "Cisco",
+            "right": "RFC 4271"
+          }
+        ],
+        "highlight": 0
+      }
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0066",
+      "text": "MED se oprește la AS-ul vecin; AS_PATH ajunge în tot internetul.",
+      "hide": [
+        "MED",
+        "AS_PATH"
+      ],
+      "detail": "De aceea MED ajută doar când ai două legături spre același ISP, iar prepend și când ai doi ISP diferiți.",
+      "tags": [
+        "bgp",
+        "cale"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "compare",
+        "left": "AS_PATH",
+        "right": "MED",
+        "items": [
+          {
+            "label": "îl văd",
+            "left": "toate AS-urile",
+            "right": "AS-ul vecin"
+          },
+          {
+            "label": "unealta",
+            "left": "prepend",
+            "right": "set metric"
+          },
+          {
+            "label": "câștigă",
+            "left": "cel mai scurt",
+            "right": "cel mai mic"
+          }
+        ],
+        "highlight": 0
+      }
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0067",
+      "text": "summary-only trimite doar agregatul; fără el pleacă și prefixele componente.",
+      "hide": [
+        "summary-only"
+      ],
+      "detail": "În ambele cazuri agregatul apare doar dacă măcar o componentă e în tabela BGP.",
+      "tags": [
+        "bgp"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "compare",
+        "left": "fără",
+        "right": "summary-only",
+        "items": [
+          {
+            "label": "10.10.0.0/16",
+            "left": "anunțat",
+            "right": "anunțat"
+          },
+          {
+            "label": "10.10.1.0/24",
+            "left": "anunțat",
+            "right": "suprimat"
+          }
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0068",
+      "text": "PBR trimite traficul stației spre ISP-B, deși tabela de rutare arată ISP-A.",
+      "hide": [
+        "PBR"
+      ],
+      "detail": "show ip route nu se schimbă. Dovada e în show route-map, la contorul de potriviri, sau într-un traceroute de pe stație.",
+      "tags": [
+        "pbr"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "network",
+        "nodes": [
+          {
+            "label": "PC",
+            "x": 0,
+            "y": 1
+          },
+          {
+            "label": "R1",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "label": "ISP-A",
+            "x": 2,
+            "y": 0
+          },
+          {
+            "label": "ISP-B",
+            "x": 2,
+            "y": 2
+          }
+        ],
+        "links": [
+          {
+            "from": 0,
+            "to": 1
+          },
+          {
+            "from": 1,
+            "to": 2
+          },
+          {
+            "from": 1,
+            "to": 3
+          }
+        ],
+        "path": [
+          0,
+          1,
+          3
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0069",
+      "text": "Când testul IP SLA pică, PBR renunță la ISP-B și pachetul urmează tabela de rutare.",
+      "hide": [
+        "IP SLA"
+      ],
+      "detail": "Legătura o face verify-availability, cu un obiect track. Fără el, PBR vede doar dacă next hop-ul direct mai e accesibil.",
+      "tags": [
+        "pbr"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "network",
+        "nodes": [
+          {
+            "label": "PC",
+            "x": 0,
+            "y": 1
+          },
+          {
+            "label": "R1",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "label": "ISP-A",
+            "x": 2,
+            "y": 0
+          },
+          {
+            "label": "ISP-B",
+            "x": 2,
+            "y": 2
+          }
+        ],
+        "links": [
+          {
+            "from": 0,
+            "to": 1
+          },
+          {
+            "from": 1,
+            "to": 2
+          },
+          {
+            "from": 1,
+            "to": 3,
+            "blocked": true
+          }
+        ],
+        "path": [
+          0,
+          1,
+          2
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0070",
+      "text": "set ip default next-hop se aplică doar când tabela nu are o rută specifică.",
+      "hide": [
+        "default",
+        "specifică"
+      ],
+      "detail": "O rută implicită nu contează ca specifică, deci comanda trece peste ea. set ip next-hop trece peste orice rută.",
+      "tags": [
+        "pbr"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "compare",
+        "left": "next-hop",
+        "right": "default",
+        "items": [
+          {
+            "label": "rută specifică",
+            "left": "trece peste ea",
+            "right": "o respectă"
+          },
+          {
+            "label": "rută implicită",
+            "left": "trece peste ea",
+            "right": "trece peste ea"
+          }
+        ],
+        "highlight": 0
+      }
+    },
+    {
+      "id": "encor-pbr-ebgp-f-0071",
+      "text": "ip policy prinde doar pachetele care intră; cele făcute de router cer ip local policy.",
+      "hide": [
+        "ip local policy"
+      ],
+      "detail": "Un ping dat de pe router nu testează deci politica de pe interfață. Testează de pe o stație.",
+      "tags": [
+        "pbr"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "compare",
+        "left": "ip policy",
+        "right": "local policy",
+        "items": [
+          {
+            "label": "traficul",
+            "left": "care intră",
+            "right": "al routerului"
+          },
+          {
+            "label": "se pune",
+            "left": "pe interfață",
+            "right": "global"
+          },
+          {
+            "label": "exemplu",
+            "left": "un client",
+            "right": "ping, syslog"
+          }
+        ],
+        "highlight": 0
+      }
     }
   ]
 }

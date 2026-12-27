@@ -1424,6 +1424,661 @@
           }
         ]
       }
+    },
+    {
+      "id": "encor-servicii-ip-f-0083",
+      "text": "Timpul coboară din ceas în ceas: cu serverul la stratum 1, R1 e stratum 2, iar SW1 stratum 3.",
+      "hide": [
+        "stratum 2",
+        "stratum 3"
+      ],
+      "detail": "Numărul arată distanța de la ceasul de referință, nu precizia. La 16, ceasul e considerat nesincronizat.",
+      "tags": [
+        "ntp"
+      ],
+      "source": "RFC 5905",
+      "quote": false,
+      "diagram": {
+        "type": "network",
+        "nodes": [
+          {
+            "label": "GPS",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "label": "Server",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "label": "R1",
+            "x": 2,
+            "y": 0
+          },
+          {
+            "label": "SW1",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "links": [
+          {
+            "from": 0,
+            "to": 1
+          },
+          {
+            "from": 1,
+            "to": 2
+          },
+          {
+            "from": 2,
+            "to": 3
+          }
+        ],
+        "path": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-servicii-ip-f-0084",
+      "text": "NTP are nevoie de două mesaje: clientul știe t1 și t4, iar serverul îi trimite t2 și t3.",
+      "hide": [
+        "două mesaje"
+      ],
+      "detail": "t1 e plecarea cererii, t2 sosirea ei, t3 plecarea răspunsului, t4 sosirea lui. Din ele ies decalajul și întârzierea.",
+      "tags": [
+        "ntp"
+      ],
+      "source": "RFC 5905",
+      "quote": false,
+      "diagram": {
+        "type": "sequence",
+        "actors": [
+          "client",
+          "server"
+        ],
+        "items": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "cerere, plecată la t1"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "răspuns, cu t2 și t3"
+          }
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-servicii-ip-f-0085",
+      "text": "Din t1, t2, t3 și t4, slave-ul PTP află și decalajul ceasului, și întârzierea drumului.",
+      "hide": [
+        "decalajul",
+        "întârzierea"
+      ],
+      "detail": "Decalajul = ((t2 − t1) − (t4 − t3)) / 2. Formula presupune că drumul durează la fel în ambele sensuri.",
+      "tags": [
+        "ptp"
+      ],
+      "source": "IEEE 1588",
+      "quote": false,
+      "diagram": {
+        "type": "sequence",
+        "actors": [
+          "master",
+          "slave"
+        ],
+        "items": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "Sync, sosit la t2"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "Follow_Up, cu t1"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "Delay_Req, plecat la t3"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "Delay_Resp, cu t4"
+          }
+        ],
+        "highlight": 3
+      }
+    },
+    {
+      "id": "encor-servicii-ip-f-0086",
+      "text": "PTP marchează timpul în hardware, de aceea coboară sub o microsecundă.",
+      "hide": [
+        "hardware"
+      ],
+      "detail": "Marcajul făcut în software include și așteptarea din procesor, care variază. NTP ajunge pentru jurnale; PTP e pentru radio, audio-video și bursă.",
+      "tags": [
+        "ptp",
+        "ntp"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "compare",
+        "left": "NTP",
+        "right": "PTP",
+        "items": [
+          {
+            "label": "precizie",
+            "left": "milisecunde",
+            "right": "sub 1 µs"
+          },
+          {
+            "label": "marcajul",
+            "left": "software",
+            "right": "hardware"
+          },
+          {
+            "label": "standard",
+            "left": "RFC 5905",
+            "right": "IEEE 1588"
+          },
+          {
+            "label": "port UDP",
+            "left": "123",
+            "right": "319 și 320"
+          }
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-servicii-ip-f-0087",
+      "text": "Boundary clock-ul oprește mesajele și trimite altele; transparent clock-ul doar le corectează.",
+      "hide": [
+        "Boundary",
+        "transparent"
+      ],
+      "detail": "Boundary clock-ul scade încărcarea grandmaster-ului: în spatele lui, ceilalți îl întreabă pe el.",
+      "tags": [
+        "ptp"
+      ],
+      "source": "IEEE 1588",
+      "quote": false,
+      "diagram": {
+        "type": "compare",
+        "left": "boundary",
+        "right": "transparent",
+        "items": [
+          {
+            "label": "se sincronizează",
+            "left": "da",
+            "right": "nu e nevoie"
+          },
+          {
+            "label": "mesajele",
+            "left": "le reface",
+            "right": "le corectează"
+          },
+          {
+            "label": "porturile",
+            "left": "slave și master",
+            "right": "fără rol"
+          }
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-servicii-ip-f-0088",
+      "text": "Serverul vede doar adresa publică; R1 ține minte portul și știe cui îi dă răspunsul.",
+      "hide": [
+        "portul"
+      ],
+      "detail": "Perechea stă în show ip nat translations. Dacă intrarea expiră, răspunsul nu mai are cui să ajungă.",
+      "tags": [
+        "nat"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "sequence",
+        "actors": [
+          "PC",
+          "R1",
+          "server"
+        ],
+        "items": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "de la 10.0.10.5"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label": "de la 198.51.100.1"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "spre 198.51.100.1"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "spre 10.0.10.5"
+          }
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-servicii-ip-f-0089",
+      "text": "Două stații cu același port sursă primesc porturi publice diferite, pe aceeași adresă.",
+      "hide": [
+        "porturi publice diferite"
+      ],
+      "detail": "PC1 îl păstrează, fiindcă a venit primul. PC2 primește primul port liber din același interval.",
+      "tags": [
+        "nat"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "compare",
+        "left": "PC1",
+        "right": "PC2",
+        "items": [
+          {
+            "label": "adresa ei",
+            "left": "10.0.10.5",
+            "right": "10.0.10.6"
+          },
+          {
+            "label": "portul ales de ea",
+            "left": "50000",
+            "right": "50000"
+          },
+          {
+            "label": "adresa publică",
+            "left": "198.51.100.1",
+            "right": "198.51.100.1"
+          },
+          {
+            "label": "portul public",
+            "left": "50000",
+            "right": "1024"
+          }
+        ],
+        "highlight": 3
+      }
+    },
+    {
+      "id": "encor-servicii-ip-f-0090",
+      "text": "La ieșire, routerul rutează și apoi traduce; la intrare, traduce și apoi rutează.",
+      "hide": [
+        "apoi traduce",
+        "apoi rutează"
+      ],
+      "detail": "Regula îți spune ce adresă scrii în ACL-ul de pe outside: în ambele sensuri, cea publică.",
+      "tags": [
+        "nat"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "compare",
+        "left": "ieșire",
+        "right": "intrare",
+        "items": [
+          {
+            "label": "întâi",
+            "left": "rutare",
+            "right": "traducere"
+          },
+          {
+            "label": "apoi",
+            "left": "traducere",
+            "right": "rutare"
+          },
+          {
+            "label": "ACL pe outside",
+            "left": "după traducere",
+            "right": "înainte"
+          }
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-servicii-ip-f-0091",
+      "text": "Stațiile trimit la MAC-ul virtual, iar D1, routerul Active, răspunde în numele lui.",
+      "hide": [
+        "MAC-ul virtual",
+        "Active"
+      ],
+      "detail": "Stația are un singur gateway configurat: IP-ul virtual. Nu știe câte routere stau în spate.",
+      "tags": [
+        "hsrp"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "network",
+        "nodes": [
+          {
+            "label": "PC",
+            "x": 0,
+            "y": 1
+          },
+          {
+            "label": "D1",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "label": "D2",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "label": "R1",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "links": [
+          {
+            "from": 0,
+            "to": 1
+          },
+          {
+            "from": 0,
+            "to": 2
+          },
+          {
+            "from": 1,
+            "to": 3
+          },
+          {
+            "from": 2,
+            "to": 3
+          }
+        ],
+        "path": [
+          0,
+          1,
+          3
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-servicii-ip-f-0092",
+      "text": "D1 cade: D2 preia IP-ul și MAC-ul virtual, iar stația nu schimbă nimic.",
+      "hide": [
+        "MAC-ul virtual"
+      ],
+      "detail": "Tabela ARP a stației rămâne valabilă, tocmai pentru că MAC-ul e virtual și se mută odată cu rolul.",
+      "tags": [
+        "hsrp"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "network",
+        "nodes": [
+          {
+            "label": "PC",
+            "x": 0,
+            "y": 1
+          },
+          {
+            "label": "D1",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "label": "D2",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "label": "R1",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "links": [
+          {
+            "from": 0,
+            "to": 1,
+            "blocked": true
+          },
+          {
+            "from": 0,
+            "to": 2
+          },
+          {
+            "from": 1,
+            "to": 3,
+            "blocked": true
+          },
+          {
+            "from": 2,
+            "to": 3
+          }
+        ],
+        "path": [
+          0,
+          2,
+          3
+        ],
+        "highlight": 2
+      }
+    },
+    {
+      "id": "encor-servicii-ip-f-0093",
+      "text": "D1 merge, dar și-a pierdut uplink-ul: cu track, îi cedează rolul lui D2.",
+      "hide": [
+        "track"
+      ],
+      "detail": "track scade prioritatea lui D1 sub a lui D2. D2 are nevoie de preempt ca să preia cât timp D1 e încă viu.",
+      "tags": [
+        "hsrp"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "network",
+        "nodes": [
+          {
+            "label": "PC",
+            "x": 0,
+            "y": 1
+          },
+          {
+            "label": "D1",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "label": "D2",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "label": "R1",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "links": [
+          {
+            "from": 0,
+            "to": 1
+          },
+          {
+            "from": 0,
+            "to": 2
+          },
+          {
+            "from": 1,
+            "to": 3,
+            "blocked": true
+          },
+          {
+            "from": 2,
+            "to": 3
+          }
+        ],
+        "path": [
+          0,
+          2,
+          3
+        ],
+        "highlight": 2
+      }
+    },
+    {
+      "id": "encor-servicii-ip-f-0094",
+      "text": "După 10 s fără hello, D2 devine Active și trimite un ARP gratuit spre switch-uri.",
+      "hide": [
+        "10 s",
+        "ARP gratuit"
+      ],
+      "detail": "Switch-urile învață astfel că MAC-ul virtual e acum pe alt port. Fără el, cadrele ar merge încă spre D1.",
+      "tags": [
+        "hsrp"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "sequence",
+        "actors": [
+          "D1",
+          "D2",
+          "SW1"
+        ],
+        "items": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "Hello, la 3 s"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "ultimul Hello"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label": "ARP gratuit"
+          }
+        ],
+        "highlight": 2
+      }
+    },
+    {
+      "id": "encor-servicii-ip-f-0095",
+      "text": "VRRP pornește cu preempt activ; la HSRP trebuie cerut explicit.",
+      "hide": [
+        "VRRP",
+        "HSRP"
+      ],
+      "detail": "Dacă D1 revine și nu își reia rolul la HSRP, nu e o defecțiune: lipsește standby 10 preempt.",
+      "tags": [
+        "hsrp",
+        "vrrp"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "compare",
+        "left": "HSRP",
+        "right": "VRRP",
+        "items": [
+          {
+            "label": "standard",
+            "left": "Cisco",
+            "right": "deschis"
+          },
+          {
+            "label": "preempt implicit",
+            "left": "oprit",
+            "right": "pornit"
+          },
+          {
+            "label": "hello",
+            "left": "3 s",
+            "right": "1 s"
+          },
+          {
+            "label": "preluare",
+            "left": "10 s",
+            "right": "circa 3,6 s"
+          }
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-servicii-ip-f-0096",
+      "text": "La GLBP, două stații întreabă de același gateway și primesc MAC-uri diferite.",
+      "hide": [
+        "MAC-uri diferite"
+      ],
+      "detail": "Așa se împart pe două routere fără grupuri separate și fără alt gateway configurat pe stații.",
+      "tags": [
+        "glbp"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "sequence",
+        "actors": [
+          "PC1",
+          "AVG",
+          "PC2"
+        ],
+        "items": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "ARP: gateway?"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "MAC-ul lui R1"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label": "ARP: gateway?"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label": "MAC-ul lui R2"
+          }
+        ],
+        "highlight": 3
+      }
     }
   ]
 }

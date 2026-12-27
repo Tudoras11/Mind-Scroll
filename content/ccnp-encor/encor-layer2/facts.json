@@ -1199,6 +1199,653 @@
           }
         ]
       }
+    },
+    {
+      "id": "encor-layer2-f-0072",
+      "text": "Într-un triunghi de switch-uri, STP blochează o singură legătură, iar traficul ocolește prin root.",
+      "hide": [
+        "o singură legătură",
+        "root"
+      ],
+      "detail": "Legătura SW2–SW3 rămâne sus fizic, ca rezervă. Prețul: PC-ul ajunge la server prin SW1, nu pe drumul direct.",
+      "tags": [
+        "stp"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "network",
+        "nodes": [
+          {
+            "label": "SW1",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "label": "SW2",
+            "x": 0,
+            "y": 1
+          },
+          {
+            "label": "SW3",
+            "x": 2,
+            "y": 1
+          },
+          {
+            "label": "PC",
+            "x": 0,
+            "y": 2
+          },
+          {
+            "label": "Server",
+            "x": 2,
+            "y": 2
+          }
+        ],
+        "links": [
+          {
+            "from": 0,
+            "to": 1
+          },
+          {
+            "from": 0,
+            "to": 2
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "blocked": true
+          },
+          {
+            "from": 1,
+            "to": 3
+          },
+          {
+            "from": 2,
+            "to": 4
+          }
+        ],
+        "path": [
+          3,
+          1,
+          0,
+          2,
+          4
+        ],
+        "highlight": 0
+      }
+    },
+    {
+      "id": "encor-layer2-f-0073",
+      "text": "Când SW3 își pierde drumul direct spre root, portul lui alternate devine imediat root port.",
+      "hide": [
+        "alternate",
+        "root port"
+      ],
+      "detail": "Rezerva era deja calculată, deci RSTP nu așteaptă niciun timer. În 802.1D, același port ar fi stat 30 s în listening și learning.",
+      "tags": [
+        "rstp"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "network",
+        "nodes": [
+          {
+            "label": "SW1",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "label": "SW2",
+            "x": 0,
+            "y": 1
+          },
+          {
+            "label": "SW3",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "links": [
+          {
+            "from": 0,
+            "to": 1
+          },
+          {
+            "from": 1,
+            "to": 2
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "blocked": true
+          }
+        ],
+        "path": [
+          2,
+          1,
+          0
+        ],
+        "highlight": 2
+      }
+    },
+    {
+      "id": "encor-layer2-f-0074",
+      "text": "SW3 ocolește prin SW2, pentru că 4 + 4 e mai puțin decât 19, costul legăturii directe.",
+      "hide": [
+        "4 + 4",
+        "19"
+      ],
+      "detail": "Legătura directă are 100 Mb/s (cost 19), celelalte două câte 1 Gb/s (cost 4). STP adună costuri, nu numără switch-uri.",
+      "tags": [
+        "stp"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "network",
+        "nodes": [
+          {
+            "label": "SW1",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "label": "SW2",
+            "x": 0,
+            "y": 1
+          },
+          {
+            "label": "SW3",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "links": [
+          {
+            "from": 0,
+            "to": 1
+          },
+          {
+            "from": 1,
+            "to": 2
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "blocked": true
+          }
+        ],
+        "path": [
+          2,
+          1,
+          0
+        ],
+        "highlight": 0
+      }
+    },
+    {
+      "id": "encor-layer2-f-0075",
+      "text": "Tag-ul 802.1Q are 32 de biți, dar numai 12 spun VLAN-ul.",
+      "hide": [
+        "32",
+        "12"
+      ],
+      "detail": "TPID 0x8100 anunță că urmează un tag. PCP duce prioritatea QoS, iar DEI spune ce se poate arunca întâi la congestie.",
+      "tags": [
+        "vlan"
+      ],
+      "source": "IEEE 802.1Q",
+      "quote": false,
+      "diagram": {
+        "type": "packet",
+        "items": [
+          {
+            "label": "TPID 0x8100",
+            "size": 16,
+            "display": "16 biți"
+          },
+          {
+            "label": "prioritate (PCP)",
+            "size": 3,
+            "display": "3 biți"
+          },
+          {
+            "label": "DEI",
+            "size": 1,
+            "display": "1 bit"
+          },
+          {
+            "label": "VLAN ID",
+            "size": 12,
+            "display": "12 biți"
+          }
+        ],
+        "highlight": 3
+      }
+    },
+    {
+      "id": "encor-layer2-f-0076",
+      "text": "Tag-ul 802.1Q stă imediat după MAC-ul sursă, înaintea EtherType-ului original.",
+      "hide": [
+        "MAC-ul sursă"
+      ],
+      "detail": "Cadrul crește cu 4 octeți, până la 1522, iar FCS-ul se recalculează la fiecare adăugare sau scoatere de tag.",
+      "tags": [
+        "vlan"
+      ],
+      "source": "IEEE 802.1Q",
+      "quote": false,
+      "diagram": {
+        "type": "packet",
+        "items": [
+          {
+            "label": "MAC destinație",
+            "size": 6,
+            "display": "6 octeți"
+          },
+          {
+            "label": "MAC sursă",
+            "size": 6,
+            "display": "6 octeți"
+          },
+          {
+            "label": "tag 802.1Q",
+            "size": 4,
+            "display": "4 octeți"
+          },
+          {
+            "label": "EtherType",
+            "size": 2,
+            "display": "2 octeți"
+          }
+        ],
+        "highlight": 2
+      }
+    },
+    {
+      "id": "encor-layer2-f-0077",
+      "text": "La double tagging, SW1 scoate tag-ul exterior, iar cel interior duce cadrul în alt VLAN.",
+      "hide": [
+        "exterior",
+        "interior"
+      ],
+      "detail": "Merge doar dacă VLAN-ul atacatorului e native VLAN pe trunk și doar într-un sens, fără răspuns. Protecție: un native VLAN pe care nu stă nimeni.",
+      "tags": [
+        "vlan",
+        "securitate"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "network",
+        "nodes": [
+          {
+            "label": "Atacator",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "label": "SW1",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "label": "SW2",
+            "x": 2,
+            "y": 0
+          },
+          {
+            "label": "Victimă",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "links": [
+          {
+            "from": 0,
+            "to": 1
+          },
+          {
+            "from": 1,
+            "to": 2
+          },
+          {
+            "from": 2,
+            "to": 3
+          }
+        ],
+        "path": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-layer2-f-0078",
+      "text": "Cu router-on-a-stick, pachetul dintre VLAN 10 și VLAN 20 trece de două ori pe același trunk.",
+      "hide": [
+        "de două ori"
+      ],
+      "detail": "R1 are câte o subinterfață pentru fiecare VLAN, cu encapsulation dot1q. Un switch L3 rutează intern, prin SVI, deci scapă de gâtul de sticlă.",
+      "tags": [
+        "vlan"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "network",
+        "nodes": [
+          {
+            "label": "PC10",
+            "x": 0,
+            "y": 1
+          },
+          {
+            "label": "SW1",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "label": "R1",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "label": "PC20",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "links": [
+          {
+            "from": 0,
+            "to": 1
+          },
+          {
+            "from": 1,
+            "to": 2
+          },
+          {
+            "from": 1,
+            "to": 3
+          }
+        ],
+        "path": [
+          0,
+          1,
+          2,
+          1,
+          3
+        ],
+        "highlight": 2
+      }
+    },
+    {
+      "id": "encor-layer2-f-0079",
+      "text": "Două mesaje RSTP țin loc de 30 s de așteptare: Proposal și Agreement.",
+      "hide": [
+        "Proposal",
+        "Agreement"
+      ],
+      "detail": "Între ele, SW2 își blochează porturile non-edge, ca să nu apară nicio buclă. Apoi repetă schimbul cu switch-urile de sub el.",
+      "tags": [
+        "rstp"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "sequence",
+        "actors": [
+          "SW1",
+          "SW2"
+        ],
+        "items": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "Proposal"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "Agreement"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "trafic, imediat"
+          }
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-layer2-f-0080",
+      "text": "UDLD trimite ecouri: dacă vecinul nu te recunoaște în mesaj, fibra merge într-un singur sens.",
+      "hide": [
+        "UDLD",
+        "un singur sens"
+      ],
+      "detail": "O fibră pe jumătate ruptă poate ține portul up și poate păcăli STP. În modul aggressive, portul ajunge err-disabled și când vecinul tace brusc.",
+      "tags": [
+        "stp",
+        "protectii"
+      ],
+      "source": "Catalyst 9300 Layer 2 Configuration Guide",
+      "quote": false,
+      "diagram": {
+        "type": "sequence",
+        "actors": [
+          "SW1",
+          "SW2"
+        ],
+        "items": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "sunt SW1"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "sunt SW2, îl aud pe SW1"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "sunt SW1, îl aud pe SW2"
+          }
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-layer2-f-0081",
+      "text": "RSTP declară vecinul pierdut după 6 s fără hello; STP clasic așteaptă 20 s.",
+      "hide": [
+        "6 s",
+        "20 s"
+      ],
+      "detail": "În RSTP fiecare switch trimite propriile BPDU-uri, deci lipsa lor spune ceva despre vecin, nu doar despre root.",
+      "tags": [
+        "rstp",
+        "stp"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "compare",
+        "left": "STP",
+        "right": "RSTP",
+        "items": [
+          {
+            "label": "stări de port",
+            "left": "5",
+            "right": "3"
+          },
+          {
+            "label": "trimite BPDU",
+            "left": "root-ul",
+            "right": "fiecare switch"
+          },
+          {
+            "label": "fără hello",
+            "left": "20 s",
+            "right": "6 s"
+          },
+          {
+            "label": "revenire",
+            "left": "30–50 s",
+            "right": "adesea sub 1 s"
+          }
+        ],
+        "highlight": 2
+      }
+    },
+    {
+      "id": "encor-layer2-f-0082",
+      "text": "LACP și PAgP au aceeași logică: un mod cere canalul, celălalt doar răspunde.",
+      "hide": [
+        "cere",
+        "răspunde"
+      ],
+      "detail": "Două capete care doar răspund nu formează nimic. Modul on nu negociază și merge doar cu on.",
+      "tags": [
+        "etherchannel"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "compare",
+        "left": "LACP",
+        "right": "PAgP",
+        "items": [
+          {
+            "label": "standard",
+            "left": "IEEE",
+            "right": "Cisco"
+          },
+          {
+            "label": "cere",
+            "left": "active",
+            "right": "desirable"
+          },
+          {
+            "label": "doar răspunde",
+            "left": "passive",
+            "right": "auto"
+          }
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "encor-layer2-f-0083",
+      "text": "BPDU guard apără porturile spre stații; root guard apără locul root-ului.",
+      "hide": [
+        "BPDU guard",
+        "root guard"
+      ],
+      "detail": "BPDU guard oprește portul la orice BPDU. Root guard îl blochează doar cât primește BPDU-uri superioare.",
+      "tags": [
+        "protectii"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "compare",
+        "left": "BPDU guard",
+        "right": "Root guard",
+        "items": [
+          {
+            "label": "reacționează la",
+            "left": "orice BPDU",
+            "right": "BPDU superior"
+          },
+          {
+            "label": "portul devine",
+            "left": "err-disabled",
+            "right": "blocat"
+          },
+          {
+            "label": "revine",
+            "left": "manual",
+            "right": "singur"
+          }
+        ],
+        "highlight": 0
+      }
+    },
+    {
+      "id": "encor-layer2-f-0084",
+      "text": "Cu un root diferit pentru fiecare grup de VLAN-uri, ambele uplink-uri duc trafic.",
+      "hide": [
+        "root diferit"
+      ],
+      "detail": "Dist-1 e root pentru VLAN 10 și rezervă pentru VLAN 20, iar Dist-2 invers. Potrivește și routerul HSRP Active cu root-ul.",
+      "tags": [
+        "stp"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "compare",
+        "left": "Dist-1",
+        "right": "Dist-2",
+        "items": [
+          {
+            "label": "VLAN 10",
+            "left": "root",
+            "right": "rezervă"
+          },
+          {
+            "label": "VLAN 20",
+            "left": "rezervă",
+            "right": "root"
+          }
+        ]
+      }
+    },
+    {
+      "id": "encor-layer2-f-0085",
+      "text": "La 1000 de VLAN-uri, Rapid PVST+ ține câte o instanță STP pentru fiecare; MST doar câteva.",
+      "hide": [
+        "câteva"
+      ],
+      "detail": "Tu alegi maparea VLAN → instanță. Două topologii logice diferite cer două instanțe, plus IST-ul care rulează mereu.",
+      "tags": [
+        "mst"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "compare",
+        "left": "Rapid PVST+",
+        "right": "MST",
+        "items": [
+          {
+            "label": "instanțe",
+            "left": "1000",
+            "right": "2–3"
+          },
+          {
+            "label": "maparea",
+            "left": "automată",
+            "right": "o faci tu"
+          },
+          {
+            "label": "standard",
+            "left": "Cisco",
+            "right": "IEEE"
+          }
+        ],
+        "highlight": 0
+      }
     }
   ]
 }

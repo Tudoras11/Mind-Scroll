@@ -1127,6 +1127,249 @@
         "encor-multicast-f-0034"
       ],
       "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0061",
+      "type": "mcq",
+      "prompt": "Un flux de 5 Mb/s are 100 de clienți. Cât trafic pleacă de la sursă dacă folosești multicast?",
+      "options": [
+        "50 Mb/s",
+        "Depinde de IGMP",
+        "5 Mb/s",
+        "500 Mb/s"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Sursa trimite o singură copie; routerele copiază unde drumurile se despart.",
+      "factIds": [
+        "encor-multicast-f-0068"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-multicast-q-0062",
+      "type": "mcq",
+      "prompt": "Câți biți din adresa grupului ajung în MAC-ul multicast?",
+      "options": [
+        "23",
+        "24",
+        "32",
+        "28"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Primii 4 sunt mereu 1110, iar următorii 5 se pierd.",
+      "factIds": [
+        "encor-multicast-f-0069",
+        "encor-multicast-f-0070"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-multicast-q-0063",
+      "type": "mcq",
+      "prompt": "Care pereche de grupuri folosește același MAC?",
+      "options": [
+        "224.1.1.1 și 224.2.1.1",
+        "239.1.1.1 și 239.2.1.1",
+        "224.1.1.1 și 225.1.1.1",
+        "224.1.1.1 și 224.1.1.2"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Diferă doar în biții care se pierd. Ultimii 23 de biți sunt aceiași: 01:00:5e:01:01:01.",
+      "factIds": [
+        "encor-multicast-f-0070"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-multicast-q-0064",
+      "type": "mcq",
+      "prompt": "Între ce dispozitive circulă PIM Join?",
+      "options": [
+        "Între sursă și client",
+        "Între routere",
+        "Între client și router",
+        "Între client și switch"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Clientul folosește IGMP. Routerul lui traduce cererea în PIM.",
+      "factIds": [
+        "encor-multicast-f-0071"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-multicast-q-0065",
+      "type": "order",
+      "prompt": "Pune în ordine înregistrarea unei surse la RP.",
+      "items": [
+        "DR-ul trimite Register",
+        "RP-ul trimite Join (S,G)",
+        "Fluxul nativ ajunge la RP",
+        "RP-ul trimite Register-Stop"
+      ],
+      "explanation": "Register-Stop vine abia când RP-ul nu mai are nevoie de copia împachetată.",
+      "factIds": [
+        "encor-multicast-f-0072"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0066",
+      "type": "mcq",
+      "prompt": "Un client primește fluxul, dar show ip mroute pe RP nu mai arată trafic spre el. Ce s-a întâmplat, cel mai probabil?",
+      "options": [
+        "A expirat Register",
+        "RP-ul a căzut",
+        "R2 a trecut pe arborele scurt, (S,G)",
+        "Clientul a trimis Leave"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Pe Cisco, trecerea se face implicit de la primul pachet, iar RP-ul iese din drum.",
+      "factIds": [
+        "encor-multicast-f-0074",
+        "encor-multicast-f-0073"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-multicast-q-0067",
+      "type": "mcq",
+      "prompt": "R3 primește același flux de la R1 și de la R2. Tabela unicast spre sursă arată R1. Ce face R3?",
+      "options": [
+        "Acceptă ambele copii",
+        "Acceptă doar copia de la R1",
+        "Alege după TTL",
+        "Acceptă prima sosită"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Asta e verificarea RPF.",
+      "factIds": [
+        "encor-multicast-f-0075"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-multicast-q-0068",
+      "type": "mcq",
+      "prompt": "Un grup are 50 de surse, iar routerul e doar pe arborele comun. Câte intrări îi trebuie ca să trimită fluxul?",
+      "options": [
+        "51",
+        "50, câte una (S,G)",
+        "Una, (*,G)",
+        "Niciuna"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Arborele comun are o intrare pe grup, oricâte surse apar.",
+      "factIds": [
+        "encor-multicast-f-0076"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0069",
+      "type": "mcq",
+      "prompt": "Capturezi rapoarte IGMP trimise la 224.0.0.22. Ce versiune folosește clientul?",
+      "options": [
+        "IGMPv1",
+        "IGMPv2",
+        "MLDv1",
+        "IGMPv3"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "La v2 raportul pleacă la adresa grupului.",
+      "factIds": [
+        "encor-multicast-f-0077"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0070",
+      "type": "mcq",
+      "prompt": "Fluxurile video încarcă toate porturile unui VLAN, deși le privesc doar două stații. Ce verifici întâi?",
+      "options": [
+        "Sesiunea MSDP",
+        "Modul bidir",
+        "IGMP snooping pe switch",
+        "Prioritatea DR"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Fără snooping, switch-ul tratează multicastul ca pe un broadcast.",
+      "factIds": [
+        "encor-multicast-f-0078"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-multicast-q-0071",
+      "type": "order",
+      "prompt": "Pune în ordine pornirea unui flux SSM.",
+      "items": [
+        "Clientul cere (S,G) prin IGMPv3",
+        "Routerul lui trimite Join (S,G) spre sursă",
+        "Sursa trimite pe arborele scurt",
+        "Clientul primește fluxul"
+      ],
+      "explanation": "Lipsește complet RP-ul: nici Register, nici arbore comun.",
+      "factIds": [
+        "encor-multicast-f-0079"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0072",
+      "type": "mcq",
+      "prompt": "Ce transportă sesiunea MSDP dintre RP-1 și RP-2?",
+      "options": [
+        "Tabela de rutare",
+        "Fluxul video",
+        "Anunțuri despre surse active",
+        "Rapoarte IGMP"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Fluxul vine apoi pe un arbore (S,G) construit de RP-2.",
+      "factIds": [
+        "encor-multicast-f-0080"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-multicast-q-0073",
+      "type": "mcq",
+      "prompt": "Două RP-uri au aceeași adresă, 10.0.0.2. RP-1 cade. Ce trebuie reconfigurat pe routere?",
+      "options": [
+        "Adresa grupului",
+        "ip pim rp-address",
+        "IGMP",
+        "Nimic"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Rutarea unicast duce singură adresa la RP-2.",
+      "factIds": [
+        "encor-multicast-f-0081"
+      ],
+      "difficulty": 2
     }
   ]
 }
