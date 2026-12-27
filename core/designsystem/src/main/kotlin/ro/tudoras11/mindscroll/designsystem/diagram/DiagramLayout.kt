@@ -334,7 +334,7 @@ private class DiagramBuilder(
         val columns = d.nodes.maxOf { it.x } + 1
         val pad = px(6.dp)
         val texts = fitOrWrap(d.nodes.map { it.label }, width / columns - px(16.dp) - 2 * pad)
-        val w = texts.maxOf { it.size.width } + 2 * pad
+        val w = (texts.maxOf { it.size.width } + 2 * pad).coerceAtLeast(px(52.dp)) // și „D1” arată a echipament, nu a bilă
         val h = texts.boxHeight()
         val rects = d.nodes.map { n ->
             Rect(Offset(n.x * (width - w) / (columns - 1), n.y * (h + px(44.dp))), Size(w, h))
