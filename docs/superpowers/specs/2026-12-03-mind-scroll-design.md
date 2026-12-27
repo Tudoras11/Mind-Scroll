@@ -196,7 +196,7 @@ Topicurile inițiale cerute de utilizator: Camus – Străinul; Camus – Mitul 
 
 ### 10.1 Tema unui topic (în `topic.json`)
 
-- `palette`: `primary`, `accent`, `background`, `surface`, `onBackground`, `onSurface` (hex). Contrastul textului trebuie să treacă WCAG AA.
+- `palette`: `primary`, `accent`, `background`, `surface`, `onBackground`, `onSurface` (hex). Contrastul textului trebuie să treacă WCAG AA, inclusiv `primary` pe `surface` și pe `background`: cu el se scriu titlul topicului și răspunsul descoperit.
 - `font`: o cheie din catalogul de fonturi
 - `background`: o cheie din catalogul de fundaluri, plus parametri opționali (viteză, densitate, culori)
 - `particle`: opțional, stilul particulelor de la răspuns corect, de exemplu `sparks`, `petals`, `bits` sau `coins`
