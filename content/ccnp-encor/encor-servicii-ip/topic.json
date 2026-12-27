@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "encor-servicii-ip",
+  "domainId": "ccnp-encor",
+  "title": "NTP/PTP, NAT, HSRP/VRRP",
+  "subtitle": "CCNP ENCOR 350-401 · obiectivele 3.3.a, 3.3.b și 3.3.c",
+  "emoji": "⏱️",
+  "order": 8,
+  "theme": {
+    "palette": {
+      "primary": "#56D4DD",
+      "accent": "#FF9BCE",
+      "background": "#0D1117",
+      "surface": "#161B22",
+      "onBackground": "#E6EDF3",
+      "onSurface": "#E6EDF3"
+    },
+    "font": "mono",
+    "background": {
+      "key": "terminal-packets",
+      "speed": 0.9,
+      "density": 1.0
+    },
+    "particle": "bits"
+  },
+  "attribution": [
+    "Cisco 350-401 ENCOR v1.2, exam topics",
+    "RFC 5905 (NTPv4), IEEE 1588 (PTP), RFC 9568 (VRRPv3)",
+    "Cisco IOS XE Configuration Guides: NTP, PTP, NAT, First Hop Redundancy Protocols"
+  ]
+}
