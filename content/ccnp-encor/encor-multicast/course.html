@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multicast pentru ENCOR — cursul</title>
+<style>
+*{box-sizing:border-box}
+html{background:var(--background);color:var(--on-background);font:17px/1.6 var(--font-body,system-ui,sans-serif);-webkit-text-size-adjust:100%}
+html[data-motion="full"]{scroll-behavior:smooth}
+html[data-motion="off"] *{transition:none!important;animation:none!important}
+html[data-motion="reduced"] *{transition-duration:.15s!important}
+body{margin:0;padding:0 16px 24px;overflow-x:hidden}
+main{max-width:840px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display,system-ui,sans-serif);line-height:1.25}
+h1{font-size:30px;margin:24px 0 4px;color:var(--primary)}
+h2{font-size:22px;margin:0 0 12px;color:var(--primary)}
+h3{font-size:18px;margin:20px 0 8px}
+p{margin:0 0 12px}
+.sub{font-size:15px;opacity:.8;margin:0 0 16px}
+a{color:var(--primary)}
+code,.mono{font-family:var(--font-mono,monospace);font-size:15px}
+code{background:color-mix(in srgb,var(--primary) 14%,transparent);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.card{background:var(--surface);color:var(--on-surface);border:1px solid color-mix(in srgb,var(--primary) 25%,transparent);border-radius:12px;padding:16px;margin:16px 0}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.kpi{background:var(--surface);color:var(--on-surface);border-radius:12px;padding:12px;border:1px solid color-mix(in srgb,var(--primary) 20%,transparent)}
+.kpi b{display:block;font-size:26px;color:var(--accent);font-family:var(--font-mono,monospace);line-height:1.2}
+.kpi span{font-size:14px;line-height:1.35;display:block}
+button,select,input{font:inherit;font-size:15px;color:var(--on-surface)}
+button{min-height:48px;min-width:48px;padding:0 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 55%,transparent);background:color-mix(in srgb,var(--primary) 12%,var(--surface));cursor:pointer;transition:background .2s,opacity .2s}
+button[aria-pressed="true"]{background:var(--primary);color:var(--background);border-color:var(--primary)}
+button:disabled{opacity:.4;cursor:default}
+select,input{min-height:48px;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 45%,transparent);background:var(--background);color:var(--on-background);padding:0 10px;max-width:100%}
+input[type=number]{width:84px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.toc a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:24px;background:var(--surface);color:var(--on-surface);text-decoration:none;font-size:15px;border:1px solid color-mix(in srgb,var(--primary) 30%,transparent)}
+section.ch{padding-top:28px;margin-top:12px;border-top:1px solid color-mix(in srgb,var(--on-background) 15%,transparent)}
+.num{font-family:var(--font-mono,monospace);font-size:14px;color:var(--accent);letter-spacing:.05em}
+.note{border-radius:10px;padding:12px 14px;margin:16px 0;font-size:16px}
+.note b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:2px 0}
+.retine{background:color-mix(in srgb,var(--primary) 12%,var(--surface));border-left:4px solid var(--primary);color:var(--on-surface)}
+.retine b{color:var(--primary)}
+.gresit{background:color-mix(in srgb,var(--accent) 12%,var(--surface));border-left:4px solid var(--accent);color:var(--on-surface)}
+.gresit b{color:var(--accent)}
+.legend{min-height:96px;font-size:16px;margin:8px 0}
+.legend .num{display:block}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:var(--font-mono,monospace);font-size:14px;fill:var(--on-surface)}
+.lk{stroke:color-mix(in srgb,var(--on-surface) 25%,transparent);stroke-width:2;fill:none}
+.lk.up{stroke:var(--primary)}
+.lk.down{stroke:var(--accent);stroke-dasharray:6 6}
+.lk.hot{stroke:var(--accent);stroke-width:4}
+.nb{fill:var(--surface);stroke:var(--primary);stroke-width:1.5}
+.nb.hot{stroke:var(--accent);stroke-width:2.5}
+.pk-ctl{fill:var(--primary)}
+.pk-upd{fill:var(--accent)}
+.pk-data{fill:var(--on-surface)}
+.pk-wd{fill:var(--surface);stroke:var(--accent);stroke-width:2.5}
+.arrow{fill:var(--accent)}
+.dim{opacity:.4}
+ul.rib{list-style:none;padding:0;margin:8px 0 0;font-family:var(--font-mono,monospace);font-size:14px}
+ul.rib li{padding:8px 10px;border-radius:8px;margin:4px 0;background:color-mix(in srgb,var(--on-surface) 6%,transparent)}
+ul.rib li.best{background:color-mix(in srgb,var(--primary) 22%,transparent);outline:1px solid var(--primary)}
+ul.rib li.gone{text-decoration:line-through;opacity:.6}
+.states{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.states span{font-family:var(--font-mono,monospace);font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--on-surface) 25%,transparent)}
+.states span.cur{background:var(--accent);color:var(--background);border-color:var(--accent)}
+.states span.was{border-color:var(--primary);color:var(--primary)}
+ol.log{font-family:var(--font-mono,monospace);font-size:14px;padding-left:24px;margin:8px 0}
+ol.log li{margin:6px 0}
+ol.log li:last-child{color:var(--accent)}
+.fields{display:grid;gap:6px}
+.fields button{text-align:left;font-family:var(--font-mono,monospace);font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 12px}
+.fields button small{font-size:14px;opacity:.75}
+.panel{background:color-mix(in srgb,var(--accent) 10%,var(--surface));border-radius:10px;padding:12px;margin-top:10px;font-size:16px;min-height:72px}
+.flow{display:flex;flex-direction:column;gap:4px;align-items:stretch;font-family:var(--font-mono,monospace);font-size:14px;text-align:center}
+.flow div{padding:10px;border-radius:8px;background:color-mix(in srgb,var(--on-surface) 7%,transparent)}
+.flow .pol{background:transparent;border:1px dashed var(--accent);color:var(--on-surface)}
+.flow i{font-style:normal;opacity:.6;line-height:1}
+.crit{display:grid;gap:6px}
+.cr{border-radius:10px;padding:8px 10px;background:color-mix(in srgb,var(--on-surface) 5%,transparent);transition:opacity .2s}
+.cr .h{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.cr .h em{font-style:normal;font-size:14px;opacity:.8;text-align:right}
+.cr .v{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.cr .v label{display:flex;gap:6px;align-items:center;font-size:14px}
+.cr.win{background:color-mix(in srgb,var(--accent) 20%,transparent);outline:2px solid var(--accent)}
+.cr.after{opacity:.4}
+.verdict{font-size:17px;margin-top:12px;padding:12px;border-radius:10px;background:color-mix(in srgb,var(--primary) 18%,transparent)}
+.verdict b{color:var(--accent)}
+.bar{height:14px;border-radius:7px;background:color-mix(in srgb,var(--on-surface) 12%,transparent);position:relative;overflow:hidden;margin:10px 0}
+.bar i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:transform .4s}
+.bar.prim i{background:var(--primary)}
+.marks{position:relative;height:20px;font-size:14px;font-family:var(--font-mono,monospace)}
+.marks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.tl{position:relative;margin:12px 0 0}
+.tl .axis{position:absolute;left:52px;top:0;bottom:0;width:2px;background:color-mix(in srgb,var(--primary) 50%,transparent)}
+.tl button{position:absolute;left:0;right:0;display:flex;align-items:center;gap:12px;background:transparent;border:0;padding:0;min-height:48px;text-align:left;transform:translateY(-50%)}
+.tl button b{width:44px;text-align:right;font-family:var(--font-mono,monospace);font-size:14px;color:var(--primary)}
+.tl button i{width:14px;height:14px;border-radius:50%;background:var(--primary);flex:none;margin-left:1px}
+.tl button span{font-size:15px}
+.tl button[aria-pressed="true"]{background:transparent;color:var(--accent)}
+.tl button[aria-pressed="true"] i{background:var(--accent)}
+.sticky{position:sticky;top:8px;z-index:2}
+pre{background:var(--background);color:var(--on-background);border:1px solid color-mix(in srgb,var(--primary) 30%,transparent);border-radius:10px;padding:12px;margin:8px 0 0;font-family:var(--font-mono,monospace);font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.cfg h3{margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.map{display:grid;gap:8px}
+.map a{display:block;padding:12px;border-radius:10px;background:var(--surface);color:var(--on-surface);text-decoration:none;border:1px solid color-mix(in srgb,var(--primary) 25%,transparent)}
+.map a b{color:var(--primary);display:block}
+.map a span{font-size:15px}
+.map .link{font-size:14px;text-align:center;color:var(--accent);font-family:var(--font-mono,monospace)}
+#quiz{width:100%;min-height:56px;font-size:18px;background:var(--accent);color:var(--background);border-color:var(--accent);margin:16px 0}
+ol.src li{margin:0;overflow-wrap:anywhere}
+ol.src a{display:block;min-height:48px;padding:12px 0}
+@media (min-width:600px){.kpis{grid-template-columns:repeat(4,1fr)}.map{grid-template-columns:1fr 1fr}}
+/* tabelele show se derulează lateral, nu se rup */
+pre[id$="-out"]{white-space:pre;overflow-x:auto;overflow-wrap:normal}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Multicast pentru ENCOR: IGMP, PIM, SSM, bidir, MSDP</h1>
+<p class="sub">CCNP ENCOR 350-401, obiectivul 3.3.d: un server, sute de spectatori și un singur flux.</p>
+<p>Fabrica difuzează un instructaj video pentru sute de angajați. Dacă serverul ar trimite fiecăruia câte o copie, legătura lui s-ar umple. Cu multicast trimite una singură, iar rețeaua o multiplică. Problema e că serverul nu știe cine se uită, iar angajații nu știu de unde vine fluxul. Modulul arată cum se găsesc. La final vei ști ce înseamnă (*,G) și (S,G), de ce un pachet poate fi aruncat pentru că a venit din direcția greșită și când nu ai nevoie deloc de RP.</p>
+<div class="kpis">
+ <div class="kpi"><b>1 flux</b><span>de la server, oricâți spectatori</span></div>
+ <div class="kpi"><b>(*,G)</b><span>arborele comun, cu rădăcina în RP</span></div>
+ <div class="kpi"><b>RPF</b><span>de unde vine, nu unde merge</span></div>
+ <div class="kpi"><b>232/8</b><span>SSM, fără RP</span></div>
+</div>
+</header>
+
+<div class="card" id="hero">
+ <div class="num" id="hero-num"></div>
+ <svg id="hero-svg" height="300" role="img" aria-label="Serverul, routerele R1 și R3, RP-ul și un client: cerere, înregistrare, flux nativ, arbore scurt"></svg>
+ <div class="legend" id="hero-leg" aria-live="polite"></div>
+ <ul class="rib" id="hero-rib"></ul>
+ <div class="row">
+  <button id="hero-play" type="button">Pauză</button>
+  <button id="hero-next" type="button">Pas următor</button>
+  <button id="hero-restart" type="button">De la capăt</button>
+ </div>
+</div>
+
+<nav class="toc" aria-label="Cuprins">
+ <a href="#c1">1 · Obiectivul</a><a href="#c2">2 · De ce multicast</a><a href="#c3">3 · Adresele</a><a href="#c4">4 · IGMP</a><a href="#c5">5 · IGMP snooping</a><a href="#c6">6 · RPF</a><a href="#c7">7 · PIM</a><a href="#c8">8 · Sparse mode</a><a href="#c9">9 · Cine e RP-ul</a><a href="#c10">10 · SSM și bidir</a><a href="#c11">11 · MSDP</a><a href="#c12">12 · Verificare</a><a href="#c13">13 · Depanare</a><a href="#c14">Configurare</a><a href="#c15">Recapitulare</a>
+</nav>
+
+<section class="ch" id="c1">
+<div class="num">CAPITOLUL 1 · OBIECTIVUL 3.3.D</div>
+<h2>La ENCOR, multicastul se descrie: cine cere, cine trimite, cine îi pune în legătură</h2>
+<p>Obiectivul 3.3.d cere să <b>descrii</b> protocoalele multicast: verificarea RPF, PIM sparse mode, IGMP v2 și v3, SSM, bidir și MSDP. Nu ți se cere să construiești de la zero o rețea multicast. Ți se cere să știi ce mesaj pleacă, de la cine și spre cine.</p>
+<h3>Rețeaua care ne însoțește</h3>
+<div class="card"><ul class="rib">
+ <li><b>Serverul video</b>, 10.0.30.5, trimite instructajul Fabricii la grupul 239.10.10.10.</li>
+ <li><b>R1</b> e lângă server, <b>R3</b> e lângă angajați.</li>
+ <li><b>RP</b> (R2), cu adresa 10.0.0.2, e punctul de întâlnire.</li>
+ <li>R1 și R3 au și o legătură directă, mai scurtă decât drumul prin RP.</li>
+</ul></div>
+<div class="note retine" data-fact-ids="encor-multicast-f-0001"><b>Reține</b><ul>
+ <li>3.3.d: RPF, PIM SM, IGMP v2/v3, SSM, bidir, MSDP; verbul e „descrie”.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c2">
+<div class="num">CAPITOLUL 2</div>
+<h2>Serverul trimite o dată, rețeaua copiază doar unde drumurile se despart</h2>
+<p>Cu unicast, fiecare spectator are fluxul lui. Cu broadcast, îl primesc și cei care nu îl vor, dar numai în același VLAN. Multicastul e la mijloc: un singur flux, livrat doar celor care l-au cerut. Mută cursorul.</p>
+<div class="card" id="cost">
+ <label class="mono" style="font-size:14px;display:block">spectatori <input type="range" id="cost-n" min="1" max="1000" value="500" style="width:100%"></label>
+ <div class="mono" style="font-size:14px">unicast, la ieșirea din server</div><div class="bar"><i id="cost-u"></i></div>
+ <div class="mono" style="font-size:14px">multicast, la ieșirea din server</div><div class="bar prim"><i id="cost-m"></i></div>
+ <div class="verdict" id="cost-out" aria-live="polite"></div>
+</div>
+<p>Prețul: multicastul merge peste <b>UDP</b>, deci nimeni nu confirmă și nimeni nu retrimite.</p>
+<div class="note retine" data-fact-ids="encor-multicast-f-0002 encor-multicast-f-0003"><b>Reține</b><ul>
+ <li>O copie de la sursă, multiplicată de rețea.</li>
+ <li>UDP: fără confirmări, fără retransmitere.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c3">
+<div class="num">CAPITOLUL 3</div>
+<h2>Adresa grupului îți spune până unde ajunge, iar MAC-ul ei nu e unic</h2>
+<p>Grupurile sunt 224.0.0.0/4. Un grup apare doar ca destinație. Trei intervale merită știute:</p>
+<ul class="rib">
+ <li><b>224.0.0.0/24</b> · rămâne în segment (OSPF, EIGRP, PIM)</li>
+ <li><b>232.0.0.0/8</b> · SSM</li>
+ <li><b>239.0.0.0/8</b> · privat, ca RFC 1918</li>
+</ul>
+<p style="margin-top:12px">Pe Ethernet, grupul primește un MAC: <b>01:00:5e</b>, apoi ultimii 23 de biți din adresă. Rămân 5 biți pe dinafară, deci 32 de grupuri împart același MAC.</p>
+<div class="card" id="mc">
+ <div class="row"><label class="mono" style="font-size:14px" for="mc-in">grup</label><input id="mc-in" value="239.10.10.10" style="width:170px" inputmode="decimal"></div>
+ <div class="row"><button type="button" data-g="239.10.10.10">239.10.10.10</button><button type="button" data-g="239.138.10.10">239.138.10.10</button><button type="button" data-g="224.0.0.13">224.0.0.13</button><button type="button" data-g="232.1.1.1">232.1.1.1</button></div>
+ <div class="verdict" id="mc-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="encor-multicast-f-0004 encor-multicast-f-0005 encor-multicast-f-0006 encor-multicast-f-0007 encor-multicast-f-0008 encor-multicast-f-0058 encor-multicast-f-0059"><b>Reține</b><ul>
+ <li>224.0.0.0/4, doar ca destinație.</li>
+ <li>/24 local, 232/8 SSM, 239/8 privat.</li>
+ <li>01:00:5e + 23 de biți; 32 de grupuri pe același MAC.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c4">
+<div class="num">CAPITOLUL 4</div>
+<h2>IGMP e felul în care un client ridică mâna</h2>
+<p>Clientul vorbește cu routerul din segmentul lui prin <b>IGMP</b>. Un singur router întreabă, numit <b>querier</b>: cel cu IP-ul cel mai mic. Alege ce se întâmplă.</p>
+<div class="card" id="ig">
+ <div class="row" role="group" aria-label="Eveniment IGMP">
+  <button type="button" data-s="j2" aria-pressed="true">Intrare, v2</button>
+  <button type="button" data-s="l2" aria-pressed="false">Plecare, v2</button>
+  <button type="button" data-s="j3" aria-pressed="false">Intrare, v3</button>
+  <button type="button" data-s="q" aria-pressed="false">Interogare</button>
+ </div>
+ <pre id="ig-out"></pre>
+ <div class="panel" id="ig-diag" aria-live="polite"></div>
+</div>
+<p>Diferența care contează la examen: la <b>v2</b>, clientul spune doar grupul. La <b>v3</b>, poate spune și sursa: <code>INCLUDE</code> doar anumite surse sau <code>EXCLUDE</code> anumite surse. De aici se naște SSM.</p>
+<div class="note retine" data-fact-ids="encor-multicast-f-0009 encor-multicast-f-0010 encor-multicast-f-0011 encor-multicast-f-0012 encor-multicast-f-0013 encor-multicast-f-0014 encor-multicast-f-0060"><b>Reține</b><ul>
+ <li>IGMP: gazdă ↔ router. PIM: router ↔ router.</li>
+ <li>v2: Report la adresa grupului, Leave la 224.0.0.2. v3: rapoarte la 224.0.0.22, cu surse.</li>
+ <li>Querier: IP-ul cel mai mic. După Leave, circa 2 secunde.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c5">
+<div class="num">CAPITOLUL 5</div>
+<h2>Un switch care nu ascultă IGMP tratează multicastul ca pe un broadcast</h2>
+<p>Switch-ul nu vorbește IGMP, dar poate trage cu urechea. Cu <b>IGMP snooping</b>, ține minte pe ce porturi s-a cerut fiecare grup.</p>
+<div class="card" id="sn">
+ <div class="row" role="group" aria-label="Snooping">
+  <button type="button" data-m="1" aria-pressed="true">Snooping pornit</button>
+  <button type="button" data-m="0" aria-pressed="false">Snooping oprit</button>
+ </div>
+ <div class="mono" style="font-size:14px">Atinge un PC ca să ceară sau să renunțe la 239.10.10.10:</div>
+ <div class="row"><button type="button" data-pc="1" aria-pressed="true">PC1</button><button type="button" data-pc="2" aria-pressed="false">PC2</button><button type="button" data-pc="3" aria-pressed="false">PC3</button><button type="button" data-pc="4" aria-pressed="false">PC4</button></div>
+ <ul class="rib" id="sn-tab"></ul>
+ <div class="verdict" id="sn-out" aria-live="polite"></div>
+</div>
+<p>Tabela se menține doar dacă cineva întreabă regulat. Într-un VLAN fără router multicast nu există querier, iar intrările expiră. Soluția e <code>ip igmp snooping querier</code>.</p>
+<div class="note retine" data-fact-ids="encor-multicast-f-0015 encor-multicast-f-0016"><b>Reține</b><ul>
+ <li>Snooping: fluxul merge doar pe porturile care l-au cerut.</li>
+ <li>Fără querier, fluxul se oprește după câteva minute.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c6">
+<div class="num">CAPITOLUL 6</div>
+<h2>Unicastul întreabă unde merge pachetul; multicastul întreabă de unde vine</h2>
+<p>Un pachet multicast are multe destinații, deci o buclă l-ar înmulți rapid. Protecția e verificarea <b>RPF</b> (Reverse Path Forwarding): routerul caută în tabela unicast drumul spre <b>sursă</b>. Dacă pachetul a venit pe acea interfață, îl acceptă. Altfel îl aruncă.</p>
+<div class="card" id="rp">
+ <div class="row"><label class="mono" style="font-size:14px" for="rp-rt">R3 ajunge la 10.0.30.0/24 prin</label><select id="rp-rt"><option value="Gi0/1">Gi0/1 (spre R1)</option><option value="Gi0/2">Gi0/2 (spre RP)</option></select></div>
+ <div class="row"><label class="mono" style="font-size:14px" for="rp-in">pachetul vine pe</label><select id="rp-in"><option>Gi0/1</option><option>Gi0/2</option></select></div>
+ <label class="row" style="font-size:15px"><input type="checkbox" id="rp-pim" checked style="min-height:24px;width:24px"> PIM activ pe drumul ales</label>
+ <pre id="rp-out"></pre>
+ <div class="verdict" id="rp-v" aria-live="polite"></div>
+</div>
+<p>Pentru <b>(S,G)</b>, RPF se face spre sursă. Pentru <b>(*,G)</b>, spre RP. La drumuri egale, câștigă vecinul cu IP-ul mai mare. Dacă rutarea nu poate fi schimbată, <code>ip mroute</code> adaugă o rută folosită doar pentru RPF.</p>
+<div class="note retine" data-fact-ids="encor-multicast-f-0021 encor-multicast-f-0022 encor-multicast-f-0023 encor-multicast-f-0024 encor-multicast-f-0025 encor-multicast-f-0061"><b>Reține</b><ul>
+ <li>Acceptat doar pe interfața spre sursă (sau spre RP, la *,G).</li>
+ <li>Cauze de eșec: rutare asimetrică, PIM lipsă pe drum.</li>
+ <li>show ip rpf arată interfața așteptată; ip mroute o corectează.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c7">
+<div class="num">CAPITOLUL 7</div>
+<h2>PIM nu învață drumuri, ci construiește arbori pe drumurile altora</h2>
+<p><b>PIM</b> folosește tabela unicast, oricine ar fi completat-o. E protocolul IP 103, cu Hello la 224.0.0.13 la fiecare 30 de secunde. Pe fiecare segment alege un <b>DR</b>: prioritatea mai mare, apoi IP-ul mai mare. DR-ul vorbește în numele gazdelor.</p>
+<p>Arborii sunt de două feluri. Alege unul.</p>
+<div class="card" id="tr">
+ <div class="row" role="group" aria-label="Arbore">
+  <button type="button" data-t="s" aria-pressed="true">(*,G) arborele comun</button>
+  <button type="button" data-t="t" aria-pressed="false">(S,G) arborele scurt</button>
+ </div>
+ <svg id="tr-svg" height="230" role="img" aria-label="Arborele comun trece prin RP; arborele scurt merge direct de la sursă la receptor"></svg>
+ <div class="panel" id="tr-out" aria-live="polite"></div>
+</div>
+<p><b>Dense mode</b> trimite peste tot și oprește unde nu e nevoie. <b>Sparse mode</b> trimite doar la cerere și e cel folosit azi. Dacă două routere ajung să trimită același flux pe un LAN, un <b>Assert</b> păstrează unul: distanța administrativă mai mică, metrica mai mică, apoi IP-ul mai mare.</p>
+<div class="note retine" data-fact-ids="encor-multicast-f-0017 encor-multicast-f-0018 encor-multicast-f-0019 encor-multicast-f-0020 encor-multicast-f-0026 encor-multicast-f-0027 encor-multicast-f-0034 encor-multicast-f-0035 encor-multicast-f-0065"><b>Reține</b><ul>
+ <li>PIM = IP 103, 224.0.0.13, Hello 30 s, hold 105 s.</li>
+ <li>DR: prioritate, apoi IP mai mare (querier-ul IGMP: IP mai mic).</li>
+ <li>(*,G) cu rădăcina în RP; (S,G) cu rădăcina în sursă.</li>
+ <li>Join la 60 s, expiră la 210 s.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c8">
+<div class="num">CAPITOLUL 8</div>
+<h2>RP-ul face cunoștință între sursă și receptor, apoi se dă la o parte</h2>
+<p>Receptorul nu știe sursa, sursa nu știe receptorii. Ambii știu însă <b>RP</b>-ul. Animația de la începutul paginii arată drumul întreg. Aici îl poți parcurge mesaj cu mesaj.</p>
+<div class="card" id="sm">
+ <ol class="log" id="sm-log"></ol>
+ <div class="row"><button type="button" id="sm-next">Mesajul următor</button></div>
+</div>
+<p>Pe Cisco, trecerea pe arborele scurt vine la primul pachet. Cu <code>ip pim spt-threshold infinity</code>, pus pe routerele de lângă receptori, fluxul rămâne pe arborele comun.</p>
+<div class="card" id="smq">
+ <p style="margin-top:0"><b>Situația.</b> RP-ul primește un Register pentru 239.10.10.10, dar niciun client nu a cerut grupul. Ce face?</p>
+ <div class="row">
+  <button type="button" data-x="Nu. RP-ul cere fluxul doar dacă are cui să-l dea.">Trimite Join (S,G) spre sursă</button>
+  <button type="button" data-ok="1" data-x="Corect. DR-ul sursei încetează să împacheteze și verifică periodic dacă s-a schimbat ceva.">Trimite Register-Stop</button>
+  <button type="button" data-x="Nu. Asta ar fi dense mode.">Inundă fluxul spre toate interfețele</button>
+  <button type="button" data-x="Nu. Leave e un mesaj IGMP, trimis de gazde.">Trimite un Leave</button>
+ </div>
+ <div class="panel" id="smq-out" aria-live="polite">Alege un răspuns.</div>
+</div><div class="note retine" data-fact-ids="encor-multicast-f-0028 encor-multicast-f-0029 encor-multicast-f-0030 encor-multicast-f-0031 encor-multicast-f-0032 encor-multicast-f-0033 encor-multicast-f-0062"><b>Reține</b><ul>
+ <li>Receptor: Join (*,G) spre RP. Sursă: Register spre RP.</li>
+ <li>RP: Join (S,G) spre sursă, apoi Register-Stop.</li>
+ <li>Ultimul router trece pe arborele scurt; infinity îl oprește.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c9">
+<div class="num">CAPITOLUL 9</div>
+<h2>Toate routerele trebuie să creadă în același RP</h2>
+<p>RP-ul se poate afla în trei feluri. Alege unul.</p>
+<div class="card" id="rpc">
+ <div class="row" role="group" aria-label="Metodă">
+  <button type="button" data-s="s" aria-pressed="true">Static</button>
+  <button type="button" data-s="a" aria-pressed="false">Auto-RP</button>
+  <button type="button" data-s="b" aria-pressed="false">BSR</button>
+ </div>
+ <pre id="rpc-out"></pre>
+ <div class="panel" id="rpc-diag" aria-live="polite"></div>
+</div>
+<p>Atenție la priorități: BSR devine candidatul cu prioritatea <b>mai mare</b>, dar dintre candidații la RP câștigă valoarea <b>mai mică</b>.</p>
+<div class="note retine" data-fact-ids="encor-multicast-f-0036 encor-multicast-f-0037 encor-multicast-f-0038 encor-multicast-f-0064"><b>Reține</b><ul>
+ <li>Static: aceeași comandă peste tot.</li>
+ <li>Auto-RP: Cisco, 224.0.1.39 și .40, cu autorp listener.</li>
+ <li>BSR: standard, fără grupuri dense mode.</li>
+</ul></div><div class="note gresit"><b>Greșeală frecventă</b>Să configurezi RP-ul doar pe RP. Fiecare router trebuie să știe unde să trimită Join și Register.</div>
+</section>
+
+<section class="ch" id="c10">
+<div class="num">CAPITOLUL 10</div>
+<h2>SSM scoate RP-ul, bidir scoate arborele scurt</h2>
+<p>PIM-SM le știe pe toate, dar plătește cu mesaje și stări. Două variante simplifică, fiecare pentru alt caz.</p>
+<div class="card" id="md">
+ <div class="row" role="group" aria-label="Mod">
+  <button type="button" data-k="sm" aria-pressed="true">PIM-SM</button>
+  <button type="button" data-k="ssm" aria-pressed="false">SSM</button>
+  <button type="button" data-k="bd" aria-pressed="false">Bidir</button>
+ </div>
+ <ul class="rib" id="md-tab"></ul>
+ <div class="panel" id="md-out" aria-live="polite"></div>
+</div>
+<p>Cu numere: alege câte surse are grupul și vezi câte stări ține un router de pe drum.</p>
+<div class="card" id="st">
+ <label class="mono" style="font-size:14px;display:block">surse în grup <input type="range" id="st-n" min="1" max="500" value="200" style="width:100%"></label>
+ <div class="verdict" id="st-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="encor-multicast-f-0039 encor-multicast-f-0040 encor-multicast-f-0041 encor-multicast-f-0042 encor-multicast-f-0043 encor-multicast-f-0044 encor-multicast-f-0057 encor-multicast-f-0063"><b>Reține</b><ul>
+ <li>SSM: 232/8, IGMPv3, doar (S,G), fără RP.</li>
+ <li>Bidir: doar (*,G), fără Register; un DF pe segment, ales după metrica spre RP.</li>
+ <li>Una la mulți: SSM. Mulți la mulți: bidir.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c11">
+<div class="num">CAPITOLUL 11</div>
+<h2>MSDP ține RP-urile la curent: „la mine transmite cineva”</h2>
+<p>Un RP cunoaște doar sursele înregistrate la el. Dacă receptorii sunt la alt RP, nimeni nu face legătura. <b>MSDP</b> trimite între RP-uri mesaje <b>Source-Active</b> cu sursa, grupul și RP-ul de origine, peste TCP 639.</p>
+<p>Folosirea cea mai comună e <b>Anycast RP</b>: două RP-uri cu aceeași adresă de loopback. Fiecare router ajunge la cel mai apropiat, iar MSDP le ține la curent.</p>
+<div class="card" id="ac">
+ <label class="row" style="font-size:15px"><input type="checkbox" id="ac-m" checked style="min-height:24px;width:24px"> MSDP între RP1 și RP2</label>
+ <label class="row" style="font-size:15px"><input type="checkbox" id="ac-1" checked style="min-height:24px;width:24px"> RP1 funcționează</label>
+ <ul class="rib"><li>Receptorul e lângă RP1, sursa e lângă RP2.</li></ul>
+ <div class="verdict" id="ac-out" aria-live="polite"></div>
+</div>
+<p>Buclele de mesaje sunt oprite de regula <b>peer-RPF</b>: un SA e acceptat doar de la vecinul aflat pe drumul spre RP-ul care l-a creat.</p>
+<div class="note retine" data-fact-ids="encor-multicast-f-0045 encor-multicast-f-0046 encor-multicast-f-0047 encor-multicast-f-0048 encor-multicast-f-0049 encor-multicast-f-0066 encor-multicast-f-0067"><b>Reține</b><ul>
+ <li>SA = sursă, grup, RP; TCP 639; IP-ul mai mic deschide conexiunea.</li>
+ <li>Anycast RP: aceeași adresă, MSDP pe adrese unice, originator-id.</li>
+ <li>peer-RPF și mesh group opresc buclele.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c12">
+<div class="num">CAPITOLUL 12</div>
+<h2>show ip mroute se citește de sus în jos: de unde vine, apoi unde pleacă</h2>
+<p>Fiecare intrare are o interfață de intrare, cu vecinul RPF, și o listă de ieșire (OIL). Atinge un element.</p>
+<pre id="mr-tab-out">R3# show ip mroute 239.10.10.10
+(*, 239.10.10.10), 00:12:40/stopped, RP 10.0.0.2, flags: SJC
+  Incoming interface: Gi0/2, RPF nbr 10.0.23.2
+  Outgoing interface list:
+    Vlan10, Forward/Sparse, 00:12:40/00:02:15
+
+(10.0.30.5, 239.10.10.10), 00:12:38/00:02:51, flags: JT
+  Incoming interface: Gi0/1, RPF nbr 10.0.13.1
+  Outgoing interface list:
+    Vlan10, Forward/Sparse, 00:12:38/00:02:15</pre>
+<div class="card" id="mr">
+ <div class="fields">
+  <button type="button" data-f="star" aria-pressed="true">(*, 239.10.10.10) <small>arborele comun</small></button>
+  <button type="button" data-f="sg">(10.0.30.5, …) <small>arborele scurt</small></button>
+  <button type="button" data-f="in">Incoming interface <small>RPF</small></button>
+  <button type="button" data-f="oil">Outgoing list <small>OIL</small></button>
+  <button type="button" data-f="c">C <small>client conectat</small></button>
+  <button type="button" data-f="t">T <small>trafic pe SPT</small></button>
+  <button type="button" data-f="p">P <small>fără ieșiri</small></button>
+ </div>
+ <div class="panel" id="mr-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="encor-multicast-f-0050 encor-multicast-f-0051 encor-multicast-f-0052"><b>Reține</b><ul>
+ <li>Intrare greșită = RPF. Ieșire goală = nimeni nu a cerut.</li>
+ <li>S, C, F, T, P; s = SSM, B = bidir.</li>
+ <li>Null la intrare pe (*,G) e normal doar pe RP.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c13">
+<div class="num">CAPITOLUL 13</div>
+<h2>Când fluxul nu ajunge, mergi de la client spre sursă</h2>
+<p>Ordinea care economisește timp: a cerut clientul grupul? știe routerul RP-ul? există intrare în mroute? e bună interfața RPF? Alege o situație.</p>
+<div class="card" id="db">
+ <div class="row" role="group" aria-label="Situație">
+  <button type="button" data-s="ig" aria-pressed="true">Client necunoscut</button>
+  <button type="button" data-s="rp" aria-pressed="false">RP diferit</button>
+  <button type="button" data-s="pim" aria-pressed="false">PIM lipsă</button>
+  <button type="button" data-s="ttl" aria-pressed="false">TTL 1</button>
+ </div>
+ <pre id="db-out"></pre>
+ <div class="panel" id="db-diag" aria-live="polite"></div>
+</div>
+<p>Ca să testezi fără client, <code>ip igmp join-group</code> face routerul membru al grupului, iar un ping spre grup primește răspuns.</p>
+<div class="note retine" data-fact-ids="encor-multicast-f-0053 encor-multicast-f-0054 encor-multicast-f-0055 encor-multicast-f-0056"><b>Reține</b><ul>
+ <li>ip multicast-routing, sparse-mode peste tot, un RP.</li>
+ <li>sparse-mode uitat pe o interfață e greșeala cea mai comună.</li>
+ <li>TTL 1: fluxul moare la primul router.</li>
+ <li>join-group pentru test, static-group pentru trafic.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c14">
+<div class="num">CONFIGURARE</div>
+<h2>Fabrica, de la PIM-SM la Anycast RP</h2>
+<p>Aceeași bază pe toate routerele, apoi rolurile speciale.</p>
+<div class="card cfg">
+ <h3>Pe toate routerele <button type="button" class="copy" data-c="cfg-all">Copiază</button></h3>
+<pre id="cfg-all">ip multicast-routing
+ip pim rp-address 10.0.0.2
+!
+interface range GigabitEthernet0/1 - 2
+ ip pim sparse-mode</pre>
+ <h3>R3, spre angajați <button type="button" class="copy" data-c="cfg-r3">Copiază</button></h3>
+<pre id="cfg-r3">interface Vlan10
+ ip address 10.0.10.1 255.255.255.0
+ ip pim sparse-mode
+ ip igmp version 3</pre>
+ <h3>SSM, în plus <button type="button" class="copy" data-c="cfg-ssm">Copiază</button></h3>
+<pre id="cfg-ssm">ip pim ssm default</pre>
+ <h3>Anycast RP, pe RP1 <button type="button" class="copy" data-c="cfg-any">Copiază</button></h3>
+<pre id="cfg-any">interface Loopback0
+ description adresa unica
+ ip address 10.0.0.21 255.255.255.255
+interface Loopback1
+ description adresa comuna, RP
+ ip address 10.0.0.2 255.255.255.255
+ ip pim sparse-mode
+!
+ip msdp peer 10.0.0.22 connect-source Loopback0
+ip msdp originator-id Loopback0</pre>
+ <h3>Bidir, ca alternativă <button type="button" class="copy" data-c="cfg-bd">Copiază</button></h3>
+<pre id="cfg-bd">ip pim bidir-enable
+ip access-list standard BIDIR
+ permit 239.20.0.0 0.0.255.255
+ip pim rp-address 10.0.0.2 BIDIR bidir</pre>
+ <h3>Verificare <button type="button" class="copy" data-c="cfg-v">Copiază</button></h3>
+<pre id="cfg-v">show ip igmp groups
+show ip pim neighbor
+show ip pim interface
+show ip pim rp mapping
+show ip rpf 10.0.30.5
+show ip mroute 239.10.10.10
+show ip msdp summary</pre>
+</div>
+<p>Pe RP2 se schimbă doar adresa unică (10.0.0.22) și vecinul MSDP. Adresa comună 10.0.0.2 rămâne la fel, deci celelalte routere nu au nimic de modificat.</p>
+</section>
+
+<section class="ch" id="c15">
+<div class="num">RECAPITULARE</div>
+<h2>Cum se leagă totul</h2>
+<p>Fiecare capitol răspunde la o întrebare ridicată de cel dinainte.</p>
+<div class="map">
+ <a href="#c3"><b>Adresele</b><span>224/4, 232/8, 239/8; 32 pe un MAC.</span></a>
+ <div class="link">↓ cum cere cineva grupul?</div>
+ <a href="#c4"><b>IGMP</b><span>v2 grupul, v3 și sursa.</span></a>
+ <div class="link">↓ și switch-ul?</div>
+ <a href="#c5"><b>IGMP snooping</b><span>porturi interesate, querier.</span></a>
+ <div class="link">↓ cum evit buclele?</div>
+ <a href="#c6"><b>RPF</b><span>de unde vine pachetul.</span></a>
+ <div class="link">↓ cine construiește drumul?</div>
+ <a href="#c7"><b>PIM</b><span>(*,G) și (S,G).</span></a>
+ <div class="link">↓ cum se găsesc sursa și receptorul?</div>
+ <a href="#c8"><b>Sparse mode</b><span>Join, Register, Register-Stop, SPT.</span></a>
+ <div class="link">↓ cine e RP?</div>
+ <a href="#c9"><b>RP</b><span>static, Auto-RP, BSR.</span></a>
+ <div class="link">↓ se poate mai simplu?</div>
+ <a href="#c10"><b>SSM și bidir</b><span>fără RP; fără (S,G).</span></a>
+ <div class="link">↓ și cu mai multe RP-uri?</div>
+ <a href="#c11"><b>MSDP</b><span>Source-Active, Anycast RP.</span></a>
+ <div class="link">↓ cum verific?</div>
+ <a href="#c12"><b>show ip mroute</b><span>intrare, apoi ieșire.</span></a>
+</div>
+</section>
+
+<footer>
+<button type="button" id="quiz" hidden>Exersează în Quiz</button>
+<h3>Surse</h3>
+<ol class="src">
+ <li><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf">Cisco – 350-401 ENCOR v1.2, exam topics</a></li>
+ <li><a href="https://www.rfc-editor.org/rfc/rfc7761">RFC 7761 – PIM Sparse Mode</a></li>
+ <li><a href="https://www.rfc-editor.org/rfc/rfc3376">RFC 3376 – IGMP Version 3</a></li>
+ <li><a href="https://www.rfc-editor.org/rfc/rfc4607">RFC 4607 – Source-Specific Multicast for IP</a></li>
+ <li><a href="https://www.rfc-editor.org/rfc/rfc5015">RFC 5015 – Bidirectional PIM</a></li>
+ <li><a href="https://www.rfc-editor.org/rfc/rfc3618">RFC 3618 – Multicast Source Discovery Protocol</a></li>
+ <li><a href="https://www.cisco.com/en/US/docs/ios-xml/ios/ipmulti_pim/configuration/15-2s/imc_basic_cfg.html">Cisco – Configuring Basic IP Multicast</a></li>
+</ol>
+</footer>
+</main>
+<script>
+{
+const D = document, R = D.documentElement;
+const $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
+const motion = () => R.getAttribute('data-motion') || 'full';
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = D.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const label = (parent, x, y, s, attrs = {}) => { const t = el('text', { x, y, 'text-anchor': 'middle', 'dominant-baseline': 'middle', ...attrs }, parent); t.textContent = s; return t; };
+const press = (btns, on) => btns.forEach(b => b.setAttribute('aria-pressed', String(b === on)));
+const onResize = (node, fn) => { let w = 0; new ResizeObserver(() => { const nw = node.clientWidth; if (nw && nw !== w) { w = nw; fn(nw); } }).observe(node); };
+/* un grup de butoane cu aria-pressed: la clic apelează fn(valoare) */
+const toggle = (sel, key, fn) => { const bs = $$(sel); bs.forEach(b => b.addEventListener('click', () => { press(bs, b); fn(b.dataset[key]); })); const on = bs.find(b => b.getAttribute('aria-pressed') === 'true') || bs[0]; press(bs, on); fn(on.dataset[key]); };
+/* situații cu output de show și diagnostic */
+const scen = (id, S) => { const out = $('#' + id + '-out'), diag = $('#' + id + '-diag'); toggle('#' + id + ' [data-s]', 's', k => { out.textContent = S[k][0]; diag.innerHTML = S[k][1]; }); };
+const tester = id => { const out = $('#' + id + '-out'), bs = $$('#' + id + ' [data-x]'); bs.forEach(b => b.addEventListener('click', () => { press(bs, b); out.innerHTML = (b.dataset.ok !== undefined ? '<b>✓</b> ' : '<b>✗</b> ') + b.dataset.x; })); };
+
+/* ---------- puntea cu aplicația ---------- */
+const bridge = window.MindScroll;
+const chs = $$('section.ch');
+if (bridge) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) bridge.chapter(chs.indexOf(e.target), chs.length); }), { rootMargin: '-45% 0px -50% 0px' });
+  chs.forEach(c => io.observe(c));
+  const q = $('#quiz'); q.hidden = false; q.addEventListener('click', () => bridge.openQuiz());
+}
+
+/* ---------- animația principală ---------- */
+{
+  const box = $('#hero'), svg = $('#hero-svg'), leg = $('#hero-leg'), rib = $('#hero-rib'), num = $('#hero-num');
+  const bPlay = $('#hero-play'), bNext = $('#hero-next'), bRe = $('#hero-restart');
+  const N = { s: [.09, .82, 'Server', ''], r1: [.32, .82, 'R1', 'DR'], rp: [.5, .18, 'RP', '10.0.0.2'], r3: [.68, .82, 'R3', 'DR'], c: [.91, .82, 'Client', ''] };
+  const LK = [['s', 'r1'], ['r1', 'rp'], ['rp', 'r3'], ['r3', 'c'], ['r1', 'r3']];
+  const data = (path, o0 = 0) => [0, .33, .66].map(o => ({ p: path, k: 'data', r: 1, o: o + o0 }));
+  const S = [
+    { t: 'Cererea. Clientul trimite un raport IGMP pentru 239.10.10.10. R3 trimite un Join (*,G) spre RP. Arborele comun e gata, dar încă nu curge nimic.', pk: [{ p: ['c', 'r3', 'rp'], k: 'ctl', r: 1 }, { p: ['c', 'r3', 'rp'], k: 'ctl', r: 1, o: .5 }], hot: ['r3', 'rp'], hl: [2, 3], rib: [['RP   (*, 239.10.10.10)  ieșire: spre R3', 'best']] },
+    { t: 'Înregistrarea. Serverul începe să trimită. R1 împachetează datele în mesaje Register și le trimite unicast la RP, care le coboară spre client.', pk: [{ p: ['s', 'r1', 'rp'], k: 'upd', r: 1 }, { p: ['s', 'r1', 'rp'], k: 'upd', r: 1, o: .5 }, { p: ['rp', 'r3', 'c'], k: 'data', r: 1, o: .25 }, { p: ['rp', 'r3', 'c'], k: 'data', r: 1, o: .75 }], hot: ['r1', 'rp'], hl: [1], rib: [['R1   Register → 10.0.0.2 (unicast)', 'best']] },
+    { t: 'Fluxul nativ. RP trimite Join (S,G) spre server. Datele vin acum neîmpachetate, iar RP răspunde cu Register-Stop.', pk: [{ p: ['rp', 'r1'], k: 'ctl', r: 1 }, ...data(['s', 'r1', 'rp', 'r3', 'c'], .1)], hot: ['rp'], hl: [0, 1, 2, 3], rib: [['RP   (10.0.30.5, 239.10.10.10)', 'best'], ['RP → R1  Register-Stop', '']] },
+    { t: 'Scurtătura. La primul pachet, R3 află sursa și trimite Join (S,G) direct spre R1. Fluxul trece pe legătura scurtă.', pk: [{ p: ['r3', 'r1'], k: 'ctl', r: 1 }, ...data(['s', 'r1', 'r3', 'c'], .1)], hot: ['r3'], hl: [0, 3, 4], rib: [['R3   (10.0.30.5, 239.10.10.10)  flags: JT', 'best']] },
+    { t: 'Curățenia. R3 îi spune RP-ului că nu mai vrea fluxul pe acolo. RP rămâne doar punct de întâlnire pentru următorul client.', pk: [{ p: ['r3', 'rp'], k: 'wd', r: 1 }, ...data(['s', 'r1', 'r3', 'c'], .1)], hot: [], hl: [0, 3, 4], rib: [['RP   (S,G)  ieșire: Null  flags: P', 'gone'], ['R3   (S,G)  intrare: spre R1', 'best']] }
+  ];
+  let W = 0, H = 300, step = 0, playing = motion() !== 'off', visible = false, timer = 0, raf = 0, t0 = 0, pks = [];
+  const gL = el('g', {}, svg), gP = el('g', {}, svg), gN = el('g', {}, svg);
+  const P = k => [N[k][0] * W, N[k][1] * H];
+  const lines = [], nodes = {};
+
+  function draw(w) {
+    W = w; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    gL.replaceChildren(); gN.replaceChildren(); lines.length = 0;
+    LK.forEach(([x, y]) => { const [x1, y1] = P(x), [x2, y2] = P(y); lines.push(el('line', { x1, y1, x2, y2, class: 'lk' }, gL)); });
+    const bw = Math.min(96, W * .24), bh = 46;
+    for (const k in N) {
+      const [x, y] = P(k), g = el('g', {}, gN), ww = N[k][3] ? bw : Math.min(84, W * .2), hh = N[k][3] ? bh : 34;
+      nodes[k] = el('rect', { x: x - ww / 2, y: y - hh / 2, width: ww, height: hh, rx: 10, class: 'nb' }, g);
+      if (N[k][3]) { label(g, x, y - 9, N[k][2]); label(g, x, y + 11, N[k][3], { opacity: .75 }); } else label(g, x, y, N[k][2]);
+    }
+    apply();
+  }
+
+  function apply() {
+    const s = S[step], full = motion() === 'full';
+    num.textContent = `Pasul ${step + 1} din ${S.length}`;
+    leg.textContent = s.t;
+    rib.replaceChildren(...s.rib.map(([t, c]) => { const li = D.createElement('li'); li.textContent = t; if (c) li.className = c; return li; }));
+    const hl = s.hl || [];
+    lines.forEach((l, i) => l.setAttribute('class', 'lk ' + (hl.includes(i) ? 'up hot' : 'up')));
+    for (const k in nodes) nodes[k].setAttribute('class', 'nb' + ((s.hot || []).includes(k) ? ' hot' : ''));
+    bNext.disabled = step === S.length - 1;
+    gP.replaceChildren();
+    const seen = new Set();
+    pks = s.pk.map(q => {
+      if (full) return { q, e: el('circle', { r: q.k === 'ctl' ? 4 : 6, class: 'pk-' + q.k }, gP) };
+      if (seen.has(q.p.join())) return null; seen.add(q.p.join());
+      for (let i = 0; i + 1 < q.p.length; i++) {
+        const [x1, y1] = P(q.p[i]), [x2, y2] = P(q.p[i + 1]), a = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+        el('polygon', { points: '-8,-7 8,0 -8,7', class: q.k === 'ctl' ? 'pk-ctl' : 'arrow', transform: `translate(${(x1 + x2) / 2} ${(y1 + y2) / 2}) rotate(${a})` }, gP);
+      }
+      return null;
+    }).filter(Boolean);
+    t0 = performance.now();
+    run();
+  }
+
+  const SEG = 950;
+  function frame(now) {
+    raf = 0;
+    for (const { q, e } of pks) {
+      const segs = q.p.length - 1;
+      const f = ((now - t0) / (SEG * segs) + (q.o || 0)) % 1;
+      const i = Math.min(segs - 1, Math.floor(f * segs)), u = f * segs - i;
+      const [x1, y1] = P(q.p[i]), [x2, y2] = P(q.p[i + 1]);
+      e.setAttribute('transform', `translate(${x1 + (x2 - x1) * u} ${y1 + (y2 - y1) * u})`);
+    }
+    if (pks.length && visible && playing) raf = requestAnimationFrame(frame);
+  }
+
+  function run() {
+    clearTimeout(timer);
+    if (!visible || !playing) { if (raf) cancelAnimationFrame(raf); raf = 0; return; }
+    if (motion() === 'full' && pks.length && !raf) raf = requestAnimationFrame(frame);
+    if (step < S.length - 1) timer = setTimeout(() => { step++; apply(); }, motion() === 'full' ? 5600 : 7000);
+  }
+
+  bPlay.hidden = motion() === 'off';
+  bPlay.addEventListener('click', () => { playing = !playing; bPlay.textContent = playing ? 'Pauză' : 'Continuă'; run(); });
+  bNext.addEventListener('click', () => { if (step < S.length - 1) { step++; apply(); } });
+  bRe.addEventListener('click', () => { step = 0; playing = motion() !== 'off'; bPlay.textContent = 'Pauză'; apply(); });
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; run(); }).observe(box);
+  onResize(svg, draw);
+}
+
+
+/* ---------- cost ---------- */
+{
+  const n = $('#cost-n'), out = $('#cost-out');
+  const go = () => { const N = Number(n.value), u = N * 4; $('#cost-u').style.transform = `scaleX(${N / 1000})`; $('#cost-m').style.transform = 'scaleX(.004)'; out.innerHTML = `Un flux de 4 Mb/s pentru <b>${N}</b> ${N === 1 ? 'spectator' : N % 100 >= 1 && N % 100 <= 19 ? 'spectatori' : 'de spectatori'}: unicast ${u >= 1000 ? (u / 1000).toString().replace('.', ',') + ' Gb/s' : u + ' Mb/s'}, multicast <b>4 Mb/s</b>.`; };
+  n.addEventListener('input', go); go();
+}
+
+/* ---------- grup → MAC ---------- */
+{
+  const inp = $('#mc-in'), out = $('#mc-out'), hx = x => x.toString(16).padStart(2, '0');
+  const go = () => {
+    const p = inp.value.trim().split('.').map(x => /^\d{1,3}$/.test(x) ? Number(x) : NaN);
+    if (p.length !== 4 || p.some(x => !(x <= 255))) { out.innerHTML = 'Scrie o adresă de forma 239.10.10.10.'; return; }
+    if (p[0] < 224 || p[0] > 239) { out.innerHTML = `<b>${p.join('.')}</b> nu e multicast. Primul octet trebuie să fie între 224 și 239.`; return; }
+    const b = p[1] & 127, w = p[0] === 224 && p[1] === 0 && p[2] === 0 ? 'local segmentului, nu e rutat' : p[0] === 232 ? 'interval SSM' : p[0] === 239 ? 'interval privat' : 'interval global';
+    out.innerHTML = `MAC: <b>01:00:5e:${hx(b)}:${hx(p[2])}:${hx(p[3])}</b><br>${w}.<br>` + (p[1] > 127 ? `Primul bit din ${p[1]} s-a pierdut: ${p[1]} − 128 = ${b}. ` : '') + `Același MAC are și ${p[0]}.${p[1] ^ 128}.${p[2]}.${p[3]}.`;
+  };
+  inp.addEventListener('input', go);
+  $$('#mc [data-g]').forEach(b => b.addEventListener('click', () => { inp.value = b.dataset.g; go(); })); go();
+}
+
+/* ---------- IGMP ---------- */
+scen('ig', {
+  j2: ['PC (10.0.10.25) → 239.10.10.10\n  IGMPv2 Membership Report\n  grup: 239.10.10.10', '<b>Raport trimis chiar grupului.</b> Ceilalți membri îl aud și pot să tacă: routerului îi ajunge un singur raport.'],
+  l2: ['PC → 224.0.0.2\n  IGMPv2 Leave Group 239.10.10.10\nR3 → 239.10.10.10\n  Group-Specific Query  (0 s)\n  Group-Specific Query  (1 s)\n(niciun răspuns până la 2 s)', '<b>Routerul verifică înainte să oprească.</b> Dacă un alt client răspunde, fluxul continuă.'],
+  j3: ['PC → 224.0.0.22\n  IGMPv3 Membership Report\n  grup: 232.1.1.1\n  INCLUDE { 10.0.30.5 }', '<b>Grup și sursă.</b> Routerul poate trimite direct Join (S,G). Nu mai are nevoie de RP.'],
+  q: ['R3 → 224.0.0.1\n  IGMP General Query\n  max response time: 10 s\n\nR3# show ip igmp interface Vlan10\n  IGMP querying router is 10.0.10.1 (this system)', '<b>„Mai vrea cineva ceva?”</b> O pune querier-ul, periodic: la 125 s în standard, de obicei la 60 s pe Cisco IOS. Fiecare gazdă răspunde după un timp ales la întâmplare.']
+});
+{
+  const tab = $('#sn-tab'), out = $('#sn-out'), pcs = $$('#sn [data-pc]'); let on = true;
+  const go = () => {
+    const w = pcs.map(b => b.getAttribute('aria-pressed') === 'true');
+    tab.replaceChildren(...w.map((v, i) => { const li = D.createElement('li'), got = on ? v : true; li.textContent = `port ${i + 1} · PC${i + 1} · ${got ? 'primește fluxul' : 'liniște'}${got && !v ? ', deși nu l-a cerut' : ''}`; if (got) li.className = 'best'; return li; }));
+    const waste = on ? 0 : w.filter(v => !v).length;
+    out.innerHTML = on ? 'Fluxul merge doar pe porturile care l-au cerut.' : waste ? `<b>${waste} din 4</b> porturi primesc trafic degeaba.` : 'Aici toți l-au cerut, deci nu se vede diferența.';
+  };
+  pcs.forEach(b => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); go(); }));
+  toggle('#sn [data-m]', 'm', k => { on = k === '1'; go(); });
+}
+
+/* ---------- RPF ---------- */
+{
+  const rt = $('#rp-rt'), inn = $('#rp-in'), pim = $('#rp-pim'), out = $('#rp-out'), v = $('#rp-v');
+  const go = () => {
+    const nb = rt.value === 'Gi0/1' ? '10.0.13.1' : '10.0.23.2';
+    out.textContent = pim.checked ? `R3# show ip rpf 10.0.30.5\nRPF information for ? (10.0.30.5)\n  RPF interface: ${rt.value}\n  RPF neighbor: ? (${nb})\n  RPF type: unicast (ospf 1)` : `R3# show ip rpf 10.0.30.5\nRPF information for ? (10.0.30.5) failed`;
+    v.innerHTML = !pim.checked ? `<b>RPF pică.</b> Rutarea alege ${rt.value}, dar acolo nu e PIM. Pachetul e aruncat, oriunde ar veni.` : rt.value === inn.value ? `<b>Acceptat.</b> A venit pe ${inn.value}, exact interfața spre sursă.` : `<b>Aruncat.</b> A venit pe ${inn.value}, dar drumul spre sursă e prin ${rt.value}.`;
+  };
+  [rt, inn, pim].forEach(e => e.addEventListener('change', go)); go();
+}
+
+/* ---------- arbori ---------- */
+{
+  const svg = $('#tr-svg'), out = $('#tr-out'); let W = 0, k = 's';
+  const N = { s: [.12, .8, 'Server'], r1: [.37, .8, 'R1'], rp: [.5, .2, 'RP'], r3: [.63, .8, 'R3'], c: [.88, .8, 'Client'] };
+  const E = [['s', 'r1', 'st'], ['r1', 'rp', 's'], ['rp', 'r3', 's'], ['r1', 'r3', 't'], ['r3', 'c', 'st']];
+  const X = { s: '<b>(*, 239.10.10.10), rădăcina în RP.</b> O singură intrare, oricâte surse ar fi. Drumul face un ocol prin RP.', t: '<b>(10.0.30.5, 239.10.10.10), rădăcina în sursă.</b> Drumul cel mai scurt, cu câte o intrare pentru fiecare sursă.' };
+  const draw = w => {
+    if (!w) return; W = w; svg.setAttribute('viewBox', `0 0 ${W} 230`); svg.replaceChildren();
+    E.forEach(([a, b, t]) => el('line', { x1: N[a][0] * W, y1: N[a][1] * 230, x2: N[b][0] * W, y2: N[b][1] * 230, class: 'lk' + (t.includes(k) ? ' up hot' : '') }, svg));
+    for (const n in N) { const [x, y, t] = N[n], hw = t.length > 2 ? 32 : 22; el('rect', { x: x * W - hw, y: y * 230 - 17, width: hw * 2, height: 34, rx: 10, class: 'nb' + ((k === 's' ? n === 'rp' : n === 's') ? ' hot' : '') }, svg); label(svg, x * W, y * 230, t); }
+  };
+  toggle('#tr [data-t]', 't', v => { k = v; out.innerHTML = X[k]; draw(W); });
+  onResize(svg, draw);
+}
+
+/* ---------- sparse mode ---------- */
+{
+  const T = ['Client → R3: raport IGMP pentru 239.10.10.10', 'R3 → RP: Join (*,G). Arborele comun e gata.', 'Server → R1: primul pachet de date', 'R1 → RP: Register, cu datele împachetate, unicast', 'RP → R3 → client: datele, pe arborele comun', 'RP → R1: Join (S,G), spre sursă', 'RP → R1: Register-Stop, când fluxul vine nativ', 'R3 → R1: Join (S,G), pe drumul scurt', 'R3 → RP: „nu mai trimite pe aici” (prune)'];
+  const log = $('#sm-log'), b = $('#sm-next'); let n = 1;
+  const go = () => { log.replaceChildren(...T.slice(0, n).map(t => { const li = D.createElement('li'); li.textContent = t; return li; })); b.textContent = n === T.length ? 'De la capăt' : 'Mesajul următor'; };
+  b.addEventListener('click', () => { n = n === T.length ? 1 : n + 1; go(); }); go();
+}
+tester('smq');
+scen('rpc', {
+  s: ['ip pim rp-address 10.0.0.2', '<b>Simplu și previzibil.</b> Aceeași linie pe fiecare router. Dacă RP-ul se mută, le schimbi pe toate. Cu Anycast RP dispare și problema redundanței.'],
+  a: ['! candidat RP\nip pim send-rp-announce Loopback0 scope 16\n! mapping agent\nip pim send-rp-discovery Loopback0 scope 16\n! pe toate, în rețele doar sparse\nip pim autorp listener', '<b>Cisco.</b> Candidații se anunță la 224.0.1.39. Mapping agent-ul alege și publică la 224.0.1.40.'],
+  b: ['! candidat BSR, prioritate 100\nip pim bsr-candidate Loopback0 0 100\n! candidat RP, prioritate 10\nip pim rp-candidate Loopback0 priority 10', '<b>Standard.</b> Lista de candidați circulă din vecin în vecin, în mesaje PIM. Nu cere grupuri speciale și merge între producători.']
+});
+
+/* ---------- moduri ---------- */
+{
+  const M = { sm: [['RP: da', 'stări: (*,G) și (S,G)', 'Register: da', 'IGMP: v2 sau v3'], '<b>PIM-SM.</b> Merge pentru orice, când nu știi dinainte sursele. Cel mai mult de depanat.'], ssm: [['RP: nu', 'stări: doar (S,G)', 'Register: nu', 'IGMP: v3'], '<b>SSM.</b> O sursă, mulți receptori: televiziune, instructaje, cotații. Clientul trebuie să știe adresa sursei.'], bd: [['RP: da', 'stări: doar (*,G)', 'Register: nu', 'IGMP: v2 sau v3'], '<b>Bidir.</b> Mulți la mulți. Datele urcă spre RP prin DF și coboară pe același arbore.'] }, tab = $('#md-tab'), out = $('#md-out');
+  toggle('#md [data-k]', 'k', k => { tab.replaceChildren(...M[k][0].map(t => { const li = D.createElement('li'); li.textContent = t; return li; })); out.innerHTML = M[k][1]; });
+  const n = $('#st-n'), o = $('#st-out');
+  const go = () => { const N = Number(n.value); o.innerHTML = `Un grup cu ${N} ${N === 1 ? 'sursă' : 'surse'}:<br>PIM-SM: <b>${N + 1}</b> stări, (*,G) și câte un (S,G).<br>SSM: <b>${N}</b>, dacă cineva le cere pe toate.<br>Bidir: <b>1</b>.`; };
+  n.addEventListener('input', go); go();
+}
+
+/* ---------- Anycast RP ---------- */
+{
+  const m = $('#ac-m'), u = $('#ac-1'), out = $('#ac-out');
+  const go = () => { out.innerHTML = !u.checked ? '<b>Fluxul ajunge.</b> Ruta spre loopback-ul lui RP1 a dispărut, deci și receptorul folosește RP2, unde e înregistrată sursa. Join-ul se reface după ce converge rutarea.' : m.checked ? '<b>Fluxul ajunge.</b> Sursa se înregistrează la RP2. RP2 trimite un SA lui RP1, iar RP1 cere fluxul cu Join (S,G).' : '<b>Fluxul nu ajunge.</b> Sursa e cunoscută doar de RP2, iar receptorul așteaptă la RP1. Nimeni nu face legătura.'; };
+  [m, u].forEach(e => e.addEventListener('change', go)); go();
+}
+
+/* ---------- show ip mroute ---------- */
+{
+  const X = { star: '<b>Arborele comun.</b> „Orice sursă”, cu RP 10.0.0.2. A fost creat de cererea clientului.', sg: '<b>Arborele scurt.</b> Sursa 10.0.30.5. Pe aici curge de fapt fluxul.', in: '<b>Interfața RPF.</b> La (*,G) duce spre RP (Gi0/2), la (S,G) duce spre sursă (Gi0/1). De aceea diferă.', oil: '<b>Unde se copiază fluxul.</b> Vlan10, pentru că acolo sunt clienții. Null ar însemna că nu îl vrea nimeni.', c: '<b>C, connected.</b> Un client din segmentul direct conectat a cerut grupul prin IGMP.', t: '<b>T, SPT-bit.</b> Au sosit pachete pe arborele scurt. J arată că trecerea a fost cerută.', p: '<b>P, pruned.</b> Lista de ieșire e goală. Nu apare mai sus, dar o vezi pe RP după ce R3 trece pe drumul scurt.' }, out = $('#mr-out');
+  toggle('#mr [data-f]', 'f', k => { out.innerHTML = X[k]; });
+}
+scen('db', {
+  ig: ['R3# show ip igmp groups\nGroup Address   Interface  Uptime    Last Reporter\n224.0.1.40      Vlan10     02:11:04  10.0.10.1', '<b>Clientul nu a cerut grupul.</b> 239.10.10.10 lipsește. Verifică aplicația, VLAN-ul portului și IGMP snooping. RP-ul nu are nicio vină.'],
+  rp: ['R3# show ip pim rp mapping\nGroup(s): 224.0.0.0/4, Static\n    RP: 10.0.0.9 (?)\n\nR1# show ip pim rp mapping\nGroup(s): 224.0.0.0/4, Static\n    RP: 10.0.0.2 (?)', '<b>RP diferit.</b> R3 trimite Join la 10.0.0.9, R1 trimite Register la 10.0.0.2. Nu se întâlnesc niciodată.'],
+  pim: ['R3# show ip pim interface\nAddress      Interface  Ver/Mode  Nbr Count  DR\n10.0.10.1    Vlan10     v2/S      0          10.0.10.1\n10.0.23.3    Gi0/2      v2/S      1          10.0.23.3\n\nR3# show ip route 10.0.30.5\n  * 10.0.13.1, via GigabitEthernet0/1', '<b>Gi0/1 lipsește din listă.</b> Rutarea spre sursă trece pe acolo, dar fără PIM. RPF pică. Adaugă <code>ip pim sparse-mode</code> pe Gi0/1.'],
+  ttl: ['R1# show ip mroute 239.10.10.10\n(nicio intrare (S,G))\n\ncaptură în VLAN-ul serverului:\n10.0.30.5 → 239.10.10.10  UDP  TTL 1', '<b>TTL 1.</b> R1 scade TTL-ul, ajunge la 0 și aruncă pachetul. Mărește TTL-ul în aplicația de streaming.']
+});
+
+/* ---------- copiere ---------- */
+$$('.copy').forEach(b => b.addEventListener('click', () => {
+  const t = $('#' + b.dataset.c).textContent, done = () => { b.textContent = 'Copiat'; setTimeout(() => { b.textContent = 'Copiază'; }, 1500); };
+  const old = () => { const a = D.createElement('textarea'); a.value = t; D.body.append(a); a.select(); try { D.execCommand('copy'); done(); } catch (e) {} a.remove(); };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, old); else old();
+}));
+}
+</script>
+</body>
+</html>

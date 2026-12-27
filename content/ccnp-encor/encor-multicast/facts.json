@@ -1,0 +1,1121 @@
+{
+  "facts": [
+    {
+      "id": "encor-multicast-f-0001",
+      "text": "Modulul acoperă 3.3.d: descrii protocoalele multicast, adică verificarea RPF, PIM sparse mode, IGMP v2 și v3, SSM, bidir și MSDP.",
+      "hide": [
+        "RPF",
+        "PIM sparse mode",
+        "MSDP"
+      ],
+      "detail": "Verbul e „descrie”: ți se cere să știi cine cu cine vorbește și în ce ordine. Configurația ajută la înțelegere.",
+      "tags": [
+        "examen"
+      ],
+      "source": "Cisco 350-401 ENCOR v1.2, exam topics",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0002",
+      "text": "La multicast, sursa trimite fiecare pachet o singură dată, iar routerele îl copiază doar unde drumurile se despart.",
+      "hide": [
+        "o singură dată",
+        "se despart"
+      ],
+      "detail": "Cu unicast, 500 de spectatori înseamnă 500 de fluxuri de la server. Cu multicast, serverul trimite unul.",
+      "tags": [
+        "baza"
+      ],
+      "source": "RFC 1112 și registrul IANA pentru multicast IPv4",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0003",
+      "text": "Traficul multicast merge aproape mereu peste UDP: fără confirmări și fără retransmitere. Aplicația trebuie să suporte pierderi.",
+      "hide": [
+        "UDP",
+        "fără retransmitere"
+      ],
+      "detail": "TCP are nevoie de o pereche de capete. Un grup poate avea mii de receptori.",
+      "tags": [
+        "baza"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0004",
+      "text": "Adresele multicast IPv4 sunt 224.0.0.0/4, adică de la 224.0.0.0 la 239.255.255.255. Un grup apare doar ca destinație, niciodată ca sursă.",
+      "hide": [
+        "224.0.0.0/4",
+        "niciodată ca sursă"
+      ],
+      "detail": "Sursa pachetului e mereu adresa unicast a celui care trimite.",
+      "tags": [
+        "adrese"
+      ],
+      "source": "RFC 1112 și registrul IANA pentru multicast IPv4",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0005",
+      "text": "224.0.0.0/24 e rezervat protocoalelor din același segment. Routerele nu trimit mai departe pachetele spre aceste adrese.",
+      "hide": [
+        "224.0.0.0/24",
+        "nu trimit mai departe"
+      ],
+      "detail": "Exemple: 224.0.0.5 și .6 la OSPF, .10 la EIGRP, .13 la PIM, .22 la IGMPv3.",
+      "tags": [
+        "adrese"
+      ],
+      "source": "RFC 1112 și registrul IANA pentru multicast IPv4",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0006",
+      "text": "239.0.0.0/8 e spațiul privat al multicastului: îl folosești liber în rețeaua ta și îl oprești la margine.",
+      "hide": [
+        "239.0.0.0/8",
+        "privat"
+      ],
+      "detail": "Seamănă cu adresele RFC 1918. La margine se pune ip multicast boundary.",
+      "tags": [
+        "adrese"
+      ],
+      "source": "RFC 1112 și registrul IANA pentru multicast IPv4",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0007",
+      "text": "MAC-ul multicast începe cu 01:00:5e și continuă cu ultimii 23 de biți din adresa grupului. 239.10.10.10 devine 01:00:5e:0a:0a:0a.",
+      "hide": [
+        "01:00:5e",
+        "23"
+      ],
+      "detail": "Al doilea octet pierde primul bit, deci 239.138.10.10 are același MAC.",
+      "tags": [
+        "adrese"
+      ],
+      "source": "RFC 1112 și registrul IANA pentru multicast IPv4",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0008",
+      "text": "La fiecare MAC multicast corespund 32 de adrese de grup, pentru că 5 biți din adresa IP se pierd.",
+      "hide": [
+        "32",
+        "5 biți"
+      ],
+      "detail": "O placă de rețea poate primi un grup străin cu același MAC. Sistemul îl aruncă după ce citește adresa IP.",
+      "tags": [
+        "adrese"
+      ],
+      "source": "RFC 1112 și registrul IANA pentru multicast IPv4",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0009",
+      "text": "IGMP e limba dintre gazde și routerul lor: gazda spune ce grupuri vrea. Între routere se folosește PIM.",
+      "hide": [
+        "dintre gazde și routerul lor",
+        "PIM"
+      ],
+      "detail": "Sursa nu are nevoie de IGMP. Poate trimite spre un grup fără să fie membră.",
+      "tags": [
+        "igmp"
+      ],
+      "source": "RFC 2236 (IGMPv2)",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0010",
+      "text": "La IGMPv2, gazda intră cu un Membership Report trimis chiar la adresa grupului și iese cu un Leave trimis la 224.0.0.2.",
+      "hide": [
+        "Membership Report",
+        "Leave",
+        "224.0.0.2"
+      ],
+      "detail": "IGMPv1 nu avea Leave: routerul afla abia după ce expirau timerele.",
+      "tags": [
+        "igmp"
+      ],
+      "source": "RFC 2236 (IGMPv2)",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0011",
+      "text": "După un Leave, routerul întreabă grupul respectiv dacă a mai rămas cineva. Dacă nu răspunde nimeni în circa 2 secunde, oprește fluxul.",
+      "hide": [
+        "mai rămas cineva",
+        "2 secunde"
+      ],
+      "detail": "Întrebarea se numește group-specific query și se trimite de două ori, la o secundă. Ea apare de la IGMPv2.",
+      "tags": [
+        "igmp"
+      ],
+      "source": "RFC 2236 (IGMPv2)",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0012",
+      "text": "IGMPv3 îi permite gazdei să ceară și sursa, nu doar grupul: INCLUDE (doar de la acestea) sau EXCLUDE (de la oricine, în afară de acestea).",
+      "hide": [
+        "și sursa",
+        "INCLUDE",
+        "EXCLUDE"
+      ],
+      "detail": "Rapoartele merg la 224.0.0.22. SSM are nevoie de IGMPv3.",
+      "tags": [
+        "igmp",
+        "ssm"
+      ],
+      "source": "RFC 3376 (IGMPv3)",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0013",
+      "text": "Pe un segment întreabă un singur router, numit querier: la IGMPv2 și v3, cel cu adresa IP cea mai mică.",
+      "hide": [
+        "querier",
+        "cea mai mică"
+      ],
+      "detail": "Atenție la contrast: la PIM, DR devine routerul cu IP-ul cel mai mare. Pot fi două routere diferite.",
+      "tags": [
+        "igmp"
+      ],
+      "source": "RFC 3376 (IGMPv3)",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0014",
+      "text": "Standardul cere o interogare IGMP generală la 125 de secunde. Pe Cisco IOS valoarea uzuală e 60. Răspunsul poate veni în cel mult 10 secunde.",
+      "hide": [
+        "125",
+        "60",
+        "10 secunde"
+      ],
+      "detail": "Gazdele răspund după un timp ales la întâmplare, ca să nu vorbească toate odată.",
+      "tags": [
+        "igmp"
+      ],
+      "source": "RFC 3376 (IGMPv3)",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0015",
+      "text": "IGMP snooping face switch-ul să asculte rapoartele și să trimită fluxul doar pe porturile interesate. Fără el, multicastul inundă VLAN-ul ca un broadcast.",
+      "hide": [
+        "să asculte",
+        "inundă"
+      ],
+      "detail": "E pornit implicit pe switch-urile Catalyst. show ip igmp snooping groups arată porturile.",
+      "tags": [
+        "igmp",
+        "switch"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0016",
+      "text": "IGMP snooping depinde de interogări regulate. Într-un VLAN fără router multicast, activezi ip igmp snooping querier pe switch.",
+      "hide": [
+        "interogări regulate",
+        "snooping querier"
+      ],
+      "detail": "Simptomul clasic: fluxul pornește, apoi se oprește după câteva minute, când expiră intrările.",
+      "tags": [
+        "igmp",
+        "switch",
+        "depanare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0017",
+      "text": "PIM e independent de protocolul de rutare: folosește tabela de rutare unicast, oricine ar fi completat-o. E protocolul IP 103 și vorbește la 224.0.0.13.",
+      "hide": [
+        "tabela de rutare unicast",
+        "103",
+        "224.0.0.13"
+      ],
+      "detail": "De aici și numele: Protocol Independent Multicast. Nu face schimb de rute.",
+      "tags": [
+        "pim"
+      ],
+      "source": "RFC 7761 (PIM-SM)",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0018",
+      "text": "Vecinii PIM își trimit Hello la 30 de secunde și se uită unul pe altul după 105 secunde.",
+      "hide": [
+        "30",
+        "105"
+      ],
+      "detail": "Hold time-ul e de 3,5 ori intervalul. show ip pim neighbor arată vecinii.",
+      "tags": [
+        "pim"
+      ],
+      "source": "RFC 7761 (PIM-SM)",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0019",
+      "text": "DR-ul PIM al unui segment e routerul cu prioritatea DR mai mare, apoi cu IP-ul mai mare. El înregistrează sursele și trimite Join pentru receptori.",
+      "hide": [
+        "mai mare",
+        "înregistrează sursele",
+        "Join"
+      ],
+      "detail": "Prioritatea implicită e 1. Se schimbă cu ip pim dr-priority.",
+      "tags": [
+        "pim",
+        "sm"
+      ],
+      "source": "RFC 7761 (PIM-SM)",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0020",
+      "text": "Dense mode trimite peste tot, iar cine nu vrea cere oprirea (prune). Sparse mode nu trimite nimic până nu cere cineva.",
+      "hide": [
+        "prune",
+        "până nu cere cineva"
+      ],
+      "detail": "Inundarea din dense mode se reia periodic. De aceea rețelele de azi folosesc sparse mode.",
+      "tags": [
+        "pim"
+      ],
+      "source": "Cisco IP Multicast: PIM Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0021",
+      "text": "Verificarea RPF: un pachet multicast e acceptat doar dacă a venit pe interfața pe care routerul ar folosi-o ca să ajungă la sursă.",
+      "hide": [
+        "interfața",
+        "să ajungă la sursă"
+      ],
+      "detail": "Unicastul întreabă „unde merge?”. Multicastul întreabă întâi „de unde vine?”.",
+      "tags": [
+        "rpf"
+      ],
+      "source": "RFC 7761 (PIM-SM)",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0022",
+      "text": "RPF oprește buclele și duplicatele. Dacă pachetul vine pe altă interfață decât cea așteptată, e aruncat, chiar dacă receptorii există.",
+      "hide": [
+        "buclele",
+        "aruncat"
+      ],
+      "detail": "Regula se aplică și în plan de control: Join-urile urcă tot pe interfața RPF.",
+      "tags": [
+        "rpf"
+      ],
+      "source": "RFC 7761 (PIM-SM)",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0023",
+      "text": "Pentru (S,G), RPF se face spre sursă. Pentru (*,G), RPF se face spre RP.",
+      "hide": [
+        "spre sursă",
+        "spre RP"
+      ],
+      "detail": "Același router poate avea interfețe de intrare diferite pentru cele două intrări ale aceluiași grup.",
+      "tags": [
+        "rpf",
+        "arbori"
+      ],
+      "source": "RFC 7761 (PIM-SM)",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0024",
+      "text": "La mai multe drumuri egale spre sursă, routerul alege implicit un singur vecin RPF: cel cu adresa IP mai mare.",
+      "hide": [
+        "un singur",
+        "mai mare"
+      ],
+      "detail": "ip multicast multipath împarte sursele între drumuri. Un singur flux rămâne însă pe un drum.",
+      "tags": [
+        "rpf"
+      ],
+      "source": "Cisco IP Multicast: PIM Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0025",
+      "text": "RPF pică des când rutarea e asimetrică sau când PIM lipsește de pe interfața aleasă de rutare. show ip rpf arată interfața și vecinul așteptat.",
+      "hide": [
+        "asimetrică",
+        "PIM lipsește",
+        "show ip rpf"
+      ],
+      "detail": "Se repară rutarea, se activează PIM sau se adaugă o rută doar pentru RPF, cu ip mroute.",
+      "tags": [
+        "rpf",
+        "depanare"
+      ],
+      "source": "Cisco IOS XE IP Multicast Command Reference",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0026",
+      "text": "(*,G) descrie arborele comun, cu rădăcina în RP. (S,G) descrie arborele cel mai scurt, cu rădăcina în sursă.",
+      "hide": [
+        "în RP",
+        "în sursă"
+      ],
+      "detail": "Steluța înseamnă „orice sursă”. Se citesc „stea virgulă G” și „S virgulă G”.",
+      "tags": [
+        "arbori"
+      ],
+      "source": "RFC 7761 (PIM-SM)",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0027",
+      "text": "Arborele comun cere puține stări, dar poate ocoli. Arborele cel mai scurt are drum optim, cu câte o intrare pentru fiecare sursă.",
+      "hide": [
+        "puține stări",
+        "drum optim"
+      ],
+      "detail": "Asta e alegerea de design din spatele diferenței dintre SM, SSM și bidir.",
+      "tags": [
+        "arbori"
+      ],
+      "source": "Cisco IP Multicast: PIM Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0028",
+      "text": "RP-ul e locul de întâlnire din sparse mode: receptorii și sursele nu se cunosc, dar ambele părți știu adresa RP-ului.",
+      "hide": [
+        "locul de întâlnire",
+        "adresa RP-ului"
+      ],
+      "detail": "Toate routerele trebuie să aibă același RP pentru același grup.",
+      "tags": [
+        "sm",
+        "rp"
+      ],
+      "source": "RFC 7761 (PIM-SM)",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0029",
+      "text": "Când un client cere un grup, DR-ul lui trimite un Join (*,G) spre RP, din router în router. Așa se construiește arborele comun.",
+      "hide": [
+        "Join (*,G)",
+        "spre RP"
+      ],
+      "detail": "Fiecare router de pe drum adaugă interfața pe care a venit Join-ul în lista de ieșire.",
+      "tags": [
+        "sm"
+      ],
+      "source": "RFC 7761 (PIM-SM)",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0030",
+      "text": "Când o sursă începe să trimită, DR-ul ei împachetează datele în mesaje Register și le trimite unicast la RP.",
+      "hide": [
+        "Register",
+        "unicast"
+      ],
+      "detail": "RP-ul despachetează și trimite datele pe arborele comun, dacă are receptori.",
+      "tags": [
+        "sm"
+      ],
+      "source": "RFC 7761 (PIM-SM)",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0031",
+      "text": "După Register, RP-ul trimite un Join (S,G) spre sursă. Când primește fluxul nativ, trimite Register-Stop, iar DR-ul nu mai împachetează.",
+      "hide": [
+        "Join (S,G)",
+        "Register-Stop"
+      ],
+      "detail": "Fără receptori, RP-ul răspunde direct cu Register-Stop.",
+      "tags": [
+        "sm"
+      ],
+      "source": "RFC 7761 (PIM-SM)",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0032",
+      "text": "Pe Cisco, routerul de lângă receptor trece pe arborele cel mai scurt chiar de la primul pachet și renunță la fluxul venit prin RP.",
+      "hide": [
+        "primul pachet",
+        "renunță"
+      ],
+      "detail": "Pragul implicit e 0. Drumul prin RP e folosit doar ca să afle cine e sursa.",
+      "tags": [
+        "sm",
+        "arbori"
+      ],
+      "source": "Cisco IP Multicast: PIM Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0033",
+      "text": "ip pim spt-threshold infinity ține receptorii pe arborele comun: mai puține stări, dar tot traficul trece prin RP.",
+      "hide": [
+        "infinity",
+        "arborele comun"
+      ],
+      "detail": "Se configurează pe routerele de lângă receptori, nu pe RP.",
+      "tags": [
+        "sm",
+        "config"
+      ],
+      "source": "Cisco IOS XE IP Multicast Command Reference",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0034",
+      "text": "Un Join PIM se repetă la 60 de secunde. Dacă nu mai vine, starea expiră după 210 secunde.",
+      "hide": [
+        "60",
+        "210"
+      ],
+      "detail": "Oprirea se face mai repede, cu un Prune explicit.",
+      "tags": [
+        "pim",
+        "sm"
+      ],
+      "source": "RFC 7761 (PIM-SM)",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0035",
+      "text": "Dacă două routere trimit același flux pe același LAN, un Assert alege unul singur: distanța administrativă mai mică, apoi metrica mai mică, apoi IP-ul mai mare.",
+      "hide": [
+        "Assert",
+        "distanța administrativă",
+        "metrica mai mică"
+      ],
+      "detail": "Metrica e cea spre sursă. Pierzătorul oprește trimiterea pe acea interfață.",
+      "tags": [
+        "pim"
+      ],
+      "source": "RFC 7761 (PIM-SM)",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0036",
+      "text": "ip pim rp-address 10.0.0.2 fixează RP-ul manual. Comanda trebuie pusă la fel pe toate routerele, inclusiv pe RP.",
+      "hide": [
+        "ip pim rp-address",
+        "toate routerele"
+      ],
+      "detail": "Un singur router cu alt RP ajunge ca receptorii lui să nu primească nimic.",
+      "tags": [
+        "rp",
+        "config"
+      ],
+      "source": "Cisco IP Multicast: PIM Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0037",
+      "text": "Auto-RP e Cisco: candidații se anunță la 224.0.1.39, iar mapping agent-ul publică alegerea la 224.0.1.40.",
+      "hide": [
+        "224.0.1.39",
+        "mapping agent",
+        "224.0.1.40"
+      ],
+      "detail": "Cele două grupuri au nevoie de dense mode. În rețele doar sparse, ip pim autorp listener rezolvă problema.",
+      "tags": [
+        "rp"
+      ],
+      "source": "Cisco IP Multicast: PIM Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0038",
+      "text": "BSR e varianta standard: candidații la RP se anunță la routerul bootstrap, iar el împarte lista tuturor routerelor, din vecin în vecin.",
+      "hide": [
+        "standard",
+        "bootstrap"
+      ],
+      "detail": "BSR devine candidatul cu prioritatea mai mare. La RP e invers: câștigă valoarea mai mică.",
+      "tags": [
+        "rp"
+      ],
+      "source": "Cisco IP Multicast: PIM Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0039",
+      "text": "SSM renunță la RP: clientul cere direct (S,G) prin IGMPv3, iar routerul trimite Join spre sursă. Intervalul rezervat e 232.0.0.0/8.",
+      "hide": [
+        "renunță la RP",
+        "(S,G)",
+        "232.0.0.0/8"
+      ],
+      "detail": "Fără RP dispar și Register, arborele comun și MSDP. Clientul trebuie să afle sursa din aplicație.",
+      "tags": [
+        "ssm"
+      ],
+      "source": "RFC 4607 (SSM)",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0040",
+      "text": "La SSM, același grup cu două surse diferite înseamnă două canale separate. O sursă străină nu poate intra în fluxul tău.",
+      "hide": [
+        "două canale",
+        "sursă străină"
+      ],
+      "detail": "Asta îl face potrivit pentru televiziune: o sursă, mulți receptori.",
+      "tags": [
+        "ssm"
+      ],
+      "source": "RFC 4607 (SSM)",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0041",
+      "text": "SSM cere două lucruri: ip pim ssm default pe routere și ip igmp version 3 pe interfețele spre clienți.",
+      "hide": [
+        "ip pim ssm default",
+        "ip igmp version 3"
+      ],
+      "detail": "PIM sparse mode rămâne activ pe interfețe. Pentru alt interval se folosește ip pim ssm range.",
+      "tags": [
+        "ssm",
+        "config"
+      ],
+      "source": "Cisco IP Multicast: PIM Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0042",
+      "text": "Bidir-PIM folosește doar arborele comun (*,G), pe care datele urcă spre RP și coboară spre receptori. Nu există Register și nici (S,G).",
+      "hide": [
+        "doar arborele comun",
+        "urcă",
+        "coboară"
+      ],
+      "detail": "Potrivit când fiecare e și sursă, și receptor: conferințe, tranzacționare. O sursă în plus nu adaugă stare.",
+      "tags": [
+        "bidir"
+      ],
+      "source": "RFC 5015 (BIDIR-PIM)",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0043",
+      "text": "Bidir înlocuiește RPF-ul spre sursă cu un Designated Forwarder: pe fiecare segment, doar routerul cu cea mai bună metrică spre RP trimite traficul în sus.",
+      "hide": [
+        "Designated Forwarder",
+        "spre RP"
+      ],
+      "detail": "DF-ul se alege pentru fiecare RP. Așa se evită buclele fără verificarea obișnuită.",
+      "tags": [
+        "bidir",
+        "rpf"
+      ],
+      "source": "RFC 5015 (BIDIR-PIM)",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0044",
+      "text": "Bidir se pornește cu ip pim bidir-enable pe fiecare router și cu cuvântul bidir la finalul comenzii ip pim rp-address.",
+      "hide": [
+        "ip pim bidir-enable"
+      ],
+      "detail": "Un router fără bidir-enable poate rupe arborele sau poate crea bucle.",
+      "tags": [
+        "bidir",
+        "config"
+      ],
+      "source": "Cisco IP Multicast: PIM Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0045",
+      "text": "MSDP leagă RP-uri între ele: când unul află de o sursă, le spune și celorlalte, printr-un mesaj Source-Active.",
+      "hide": [
+        "RP-uri",
+        "Source-Active"
+      ],
+      "detail": "Un SA conține sursa, grupul și adresa RP-ului care îl trimite.",
+      "tags": [
+        "msdp"
+      ],
+      "source": "RFC 3618 (MSDP)",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0046",
+      "text": "MSDP merge peste TCP, portul 639. Capătul cu adresa IP mai mică deschide conexiunea.",
+      "hide": [
+        "TCP",
+        "639",
+        "mai mică"
+      ],
+      "detail": "Keepalive la 60 s, hold time 75 s. MSDP există doar pentru IPv4.",
+      "tags": [
+        "msdp"
+      ],
+      "source": "RFC 3618 (MSDP)",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0047",
+      "text": "Un mesaj SA e acceptat doar de la vecinul MSDP aflat pe drumul spre RP-ul care l-a creat. Regula se numește peer-RPF și oprește buclele.",
+      "hide": [
+        "peer-RPF",
+        "buclele"
+      ],
+      "detail": "Într-un mesh group, un SA primit de la un membru nu se mai trimite celorlalți membri.",
+      "tags": [
+        "msdp",
+        "rpf"
+      ],
+      "source": "RFC 3618 (MSDP)",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0048",
+      "text": "Anycast RP pune aceeași adresă de loopback pe două RP-uri. Rutarea trimite fiecare router la cel mai apropiat, iar MSDP ține sursele sincronizate.",
+      "hide": [
+        "aceeași adresă",
+        "cel mai apropiat",
+        "MSDP"
+      ],
+      "detail": "Dacă un RP cade, ruta spre loopback-ul lui dispare și toți ajung la celălalt.",
+      "tags": [
+        "msdp",
+        "rp"
+      ],
+      "source": "Cisco IP Multicast: PIM Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0049",
+      "text": "La Anycast RP, sesiunea MSDP se face pe adrese unice, iar ip msdp originator-id pune adresa unică și în mesajele SA.",
+      "hide": [
+        "adrese unice",
+        "originator-id"
+      ],
+      "detail": "Altfel ambele RP-uri ar semna cu aceeași adresă și fiecare ar respinge mesajele celuilalt.",
+      "tags": [
+        "msdp",
+        "config"
+      ],
+      "source": "Cisco IP Multicast: PIM Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0050",
+      "text": "În show ip mroute, fiecare intrare are o interfață de intrare, cu vecinul RPF, și o listă de interfețe de ieșire (OIL).",
+      "hide": [
+        "interfață de intrare",
+        "interfețe de ieșire"
+      ],
+      "detail": "Primul lucru verificat: e corectă interfața de intrare? Al doilea: e goală lista de ieșire?",
+      "tags": [
+        "verificare"
+      ],
+      "source": "Cisco IOS XE IP Multicast Command Reference",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0051",
+      "text": "Litere în show ip mroute: S sparse, C client direct conectat, F sursă înregistrată la RP, T trafic pe arborele scurt, P fără ieșiri (pruned).",
+      "hide": [
+        "client direct conectat",
+        "arborele scurt",
+        "fără ieșiri"
+      ],
+      "detail": "s mic înseamnă SSM, B bidir, D dense, J trecere spre arborele scurt.",
+      "tags": [
+        "verificare"
+      ],
+      "source": "Cisco IOS XE IP Multicast Command Reference",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0052",
+      "text": "Interfața de intrare Null la o intrare (*,G) e normală pe RP: el e rădăcina arborelui comun, deci nu are nimic deasupra.",
+      "hide": [
+        "Null",
+        "rădăcina"
+      ],
+      "detail": "Pe orice alt router înseamnă că nu știe drumul spre RP sau că nu are RP.",
+      "tags": [
+        "verificare",
+        "rp"
+      ],
+      "source": "Cisco IOS XE IP Multicast Command Reference",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0053",
+      "text": "Minimul pe un router: ip multicast-routing global, ip pim sparse-mode pe fiecare interfață de pe drum și un RP.",
+      "hide": [
+        "ip multicast-routing",
+        "ip pim sparse-mode"
+      ],
+      "detail": "Se include și interfața spre clienți: PIM pornește acolo și IGMP.",
+      "tags": [
+        "config"
+      ],
+      "source": "Cisco IP Multicast: PIM Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0054",
+      "text": "Cea mai frecventă greșeală: ip pim sparse-mode lipsește de pe o interfață de pe drum. Rutarea unicast merge, dar RPF și Join-urile se blochează acolo.",
+      "hide": [
+        "lipsește",
+        "Join-urile"
+      ],
+      "detail": "show ip pim interface pe fiecare router găsește repede golul.",
+      "tags": [
+        "depanare",
+        "config"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0055",
+      "text": "Dacă fluxul merge doar în VLAN-ul sursei, verifică TTL-ul: multe aplicații trimit implicit cu TTL 1, iar primul router îl aruncă.",
+      "hide": [
+        "TTL 1",
+        "primul router"
+      ],
+      "detail": "Se schimbă în aplicație. Routerul nu are ce repara.",
+      "tags": [
+        "depanare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0056",
+      "text": "ip igmp join-group face routerul membru al grupului, deci răspunde la ping. ip igmp static-group doar trimite fluxul pe interfață, fără să-l proceseze.",
+      "hide": [
+        "răspunde la ping",
+        "static-group"
+      ],
+      "detail": "join-group e bun pentru teste. Pentru trafic real, static-group nu încarcă procesorul.",
+      "tags": [
+        "config",
+        "verificare"
+      ],
+      "source": "Cisco IOS XE IP Multicast Command Reference",
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0057",
+      "text": "SM folosește ambele tipuri de arbore, SSM doar (S,G), iar bidir doar (*,G). RP-ul lipsește doar la SSM.",
+      "hide": [
+        "ambele",
+        "doar (S,G)",
+        "doar (*,G)"
+      ],
+      "detail": "Trei întrebări ajung la examen: are RP? ce stări ține? câte surse are grupul?",
+      "tags": [
+        "arbori",
+        "ssm",
+        "bidir"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "encor-multicast-f-0058",
+      "text": "Trei intervale multicast îți spun din prima cum se comportă grupul.",
+      "hide": [
+        "Trei"
+      ],
+      "detail": "Restul spațiului se folosește pentru grupuri globale, alocate de IANA.",
+      "tags": [
+        "adrese"
+      ],
+      "source": "RFC 1112 și registrul IANA pentru multicast IPv4",
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "root": "224.0.0.0/4",
+        "items": [
+          {
+            "label": "224.0.0.0/24 local"
+          },
+          {
+            "label": "232.0.0.0/8 SSM"
+          },
+          {
+            "label": "239.0.0.0/8 privat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "encor-multicast-f-0059",
+      "text": "Un MAC multicast acoperă 32 de grupuri diferite.",
+      "hide": [
+        "32"
+      ],
+      "detail": "2 la puterea 5: cei 5 biți din adresa IP care nu încap în MAC.",
+      "tags": [
+        "adrese"
+      ],
+      "source": "RFC 1112 și registrul IANA pentru multicast IPv4",
+      "quote": false,
+      "diagram": {
+        "type": "number",
+        "value": "32",
+        "caption": "grupuri IPv4 cu același MAC"
+      }
+    },
+    {
+      "id": "encor-multicast-f-0060",
+      "text": "Un client pleacă: routerul întreabă de două ori, apoi oprește fluxul.",
+      "hide": [
+        "de două ori"
+      ],
+      "detail": "IGMP snooping poate opri și mai repede, cu immediate-leave, dacă pe port e un singur client.",
+      "tags": [
+        "igmp"
+      ],
+      "source": "RFC 2236 (IGMPv2)",
+      "quote": false,
+      "diagram": {
+        "type": "timeline",
+        "highlight": 3,
+        "items": [
+          {
+            "when": "0 s",
+            "label": "Leave"
+          },
+          {
+            "when": "0 s",
+            "label": "prima întrebare"
+          },
+          {
+            "when": "1 s",
+            "label": "a doua întrebare"
+          },
+          {
+            "when": "2 s",
+            "label": "fluxul se oprește"
+          }
+        ]
+      }
+    },
+    {
+      "id": "encor-multicast-f-0061",
+      "text": "RPF verifică întâi de unde a venit pachetul, abia apoi unde îl trimite.",
+      "hide": [
+        "de unde a venit"
+      ],
+      "detail": "Dacă interfața nu e cea așteptată, pachetul e aruncat înainte să se uite cineva la receptori.",
+      "tags": [
+        "rpf"
+      ],
+      "source": "RFC 7761 (PIM-SM)",
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "sosește pachetul"
+          },
+          {
+            "label": "ruta spre sursă"
+          },
+          {
+            "label": "aceeași interfață?"
+          },
+          {
+            "label": "copiere în OIL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "encor-multicast-f-0062",
+      "text": "Un flux PIM-SM pornește în cinci pași, cu RP-ul la mijloc.",
+      "hide": [
+        "cinci"
+      ],
+      "detail": "Ordinea primilor doi se poate inversa: sursa poate începe înaintea primului receptor.",
+      "tags": [
+        "sm"
+      ],
+      "source": "RFC 7761 (PIM-SM)",
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 4,
+        "items": [
+          {
+            "label": "Join (*,G) spre RP"
+          },
+          {
+            "label": "Register la RP"
+          },
+          {
+            "label": "Join (S,G) spre sursă"
+          },
+          {
+            "label": "Register-Stop"
+          },
+          {
+            "label": "arborele scurt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "encor-multicast-f-0063",
+      "text": "Cele trei moduri diferă prin arborii pe care îi folosesc.",
+      "hide": [
+        "arborii"
+      ],
+      "detail": "Doar SSM nu are RP. Doar bidir lasă datele să urce pe arborele comun.",
+      "tags": [
+        "arbori",
+        "ssm",
+        "bidir"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "root": "Moduri PIM",
+        "items": [
+          {
+            "label": "SM: (*,G) și (S,G)"
+          },
+          {
+            "label": "SSM: doar (S,G)"
+          },
+          {
+            "label": "bidir: doar (*,G)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "encor-multicast-f-0064",
+      "text": "Un router află RP-ul pe trei căi.",
+      "hide": [
+        "trei"
+      ],
+      "detail": "Dacă ai și static, și dinamic, cel dinamic câștigă implicit. override inversează regula.",
+      "tags": [
+        "rp"
+      ],
+      "source": "Cisco IP Multicast: PIM Configuration Guide",
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "root": "Cine e RP?",
+        "items": [
+          {
+            "label": "static"
+          },
+          {
+            "label": "Auto-RP (Cisco)"
+          },
+          {
+            "label": "BSR (standard)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "encor-multicast-f-0065",
+      "text": "Hold time-ul PIM e de 3,5 ori intervalul Hello.",
+      "hide": [
+        "3,5"
+      ],
+      "detail": "Aceeași proporție apare la Join: 60 și 210 de secunde.",
+      "tags": [
+        "pim"
+      ],
+      "source": "RFC 7761 (PIM-SM)",
+      "quote": false,
+      "diagram": {
+        "type": "bars",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "Hello",
+            "value": 30,
+            "display": "30 s"
+          },
+          {
+            "label": "hold time",
+            "value": 105,
+            "display": "105 s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "encor-multicast-f-0066",
+      "text": "O sursă dintr-un domeniu ajunge la receptorii din altul în patru pași.",
+      "hide": [
+        "patru"
+      ],
+      "detail": "După ce RP-ul 2 află sursa, fluxul vine direct pe arborele scurt, nu prin sesiunea MSDP.",
+      "tags": [
+        "msdp"
+      ],
+      "source": "RFC 3618 (MSDP)",
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "Register la RP 1"
+          },
+          {
+            "label": "SA spre RP 2"
+          },
+          {
+            "label": "Join (S,G) spre sursă"
+          },
+          {
+            "label": "flux nativ"
+          }
+        ]
+      }
+    },
+    {
+      "id": "encor-multicast-f-0067",
+      "text": "MSDP folosește TCP, portul 639.",
+      "hide": [
+        "639"
+      ],
+      "detail": "PIM și IGMP merg direct peste IP. MSDP e singurul din modul care folosește TCP.",
+      "tags": [
+        "msdp"
+      ],
+      "source": "RFC 3618 (MSDP)",
+      "quote": false,
+      "diagram": {
+        "type": "number",
+        "value": "639",
+        "caption": "portul TCP al MSDP"
+      }
+    }
+  ]
+}

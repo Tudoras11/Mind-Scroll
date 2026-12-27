@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "encor-multicast",
+  "domainId": "ccnp-encor",
+  "title": "Multicast: IGMP, PIM, MSDP",
+  "subtitle": "CCNP ENCOR 350-401 · obiectivul 3.3.d",
+  "emoji": "📡",
+  "order": 9,
+  "theme": {
+    "palette": {
+      "primary": "#FF9BCE",
+      "accent": "#7EE787",
+      "background": "#0D1117",
+      "surface": "#161B22",
+      "onBackground": "#E6EDF3",
+      "onSurface": "#E6EDF3"
+    },
+    "font": "mono",
+    "background": {
+      "key": "terminal-packets",
+      "speed": 0.9,
+      "density": 1.0
+    },
+    "particle": "bits"
+  },
+  "attribution": [
+    "Cisco 350-401 ENCOR v1.2, exam topics",
+    "RFC 7761 (PIM-SM), RFC 2236 și RFC 3376 (IGMP), RFC 4607 (SSM), RFC 5015 (BIDIR-PIM), RFC 3618 (MSDP)",
+    "Cisco IP Multicast: PIM Configuration Guide"
+  ]
+}
