@@ -28,4 +28,9 @@ class SyncSchedulerTest {
         assertEquals(1, works("content-sync").size)
         assertEquals(0, works("content-sync-start").size)
     }
+
+    @Test fun opening_the_app_syncs_once() {
+        SyncScheduler.syncOnOpen(context)
+        assertEquals(1, works("content-sync-start").size)
+    }
 }

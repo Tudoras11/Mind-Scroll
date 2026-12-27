@@ -33,16 +33,20 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
 }
 
 object SyncScheduler {
+    /** La pornirea procesului, inclusiv când îl pornește WorkManager: doar sync-ul periodic. */
     fun schedule(context: Context) {
-        val wm = WorkManager.getInstance(context)
         val connected = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
-        wm.enqueueUniquePeriodicWork(
+        WorkManager.getInstance(context).enqueueUniquePeriodicWork(
             "content-sync",
             ExistingPeriodicWorkPolicy.KEEP,
-            PeriodicWorkRequestBuilder<SyncWorker>(6, TimeUnit.HOURS).setConstraints(connected).build(),
+            PeriodicWorkRequestBuilder<SyncWorker>(6, TimeUnit.HOURS).setInitialDelay(6, TimeUnit.HOURS).setConstraints(connected).build(),
         )
-        // Fără constrângere de rețea: la prima pornire offline încarcă măcar seed-ul.
-        wm.enqueueUniqueWork("content-sync-start", ExistingWorkPolicy.REPLACE, OneTimeWorkRequestBuilder<SyncWorker>().build())
+    }
+
+    /** Când utilizatorul deschide aplicația. Fără constrângere de rețea: la prima pornire offline încarcă măcar seed-ul. */
+    fun syncOnOpen(context: Context) {
+        WorkManager.getInstance(context)
+            .enqueueUniqueWork("content-sync-start", ExistingWorkPolicy.KEEP, OneTimeWorkRequestBuilder<SyncWorker>().build())
     }
 
     /** „Sincronizează acum” din Setări: offline, așteaptă rețeaua în loc să arate o eroare. */
