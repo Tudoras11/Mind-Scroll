@@ -101,6 +101,41 @@ class Sm2SchedulerTest {
         assertEquals(days(4.0, later), r.dueAt)
     }
 
+    /** Bug: cinci răspunsuri corecte în aceeași zi duceau întrebarea la 56 de zile. */
+    @Test fun correct_again_right_away_keeps_the_plan() {
+        val once = s.next(fresh, Grade.CORRECT, now)
+        assertEquals(once, s.next(once, Grade.CORRECT, now.plusSeconds(60)))
+    }
+
+    /** Bug: un al doilea „știam” ducea faptul de la 14 la 35 de zile. */
+    @Test fun knew_again_right_away_keeps_the_plan() {
+        val once = s.next(fresh, Grade.KNEW_FACT, now)
+        assertEquals(once, s.next(once, Grade.KNEW_FACT, now.plusSeconds(60)))
+    }
+
+    private val tenDays = fresh.copy(intervalDays = 10.0, reps = 3, ease = 2.0, lastReviewedAt = now, dueAt = days(10.0, now))
+
+    @Test fun early_review_grows_only_by_the_time_waited() {
+        val at = days(8.0, now)
+        val r = s.next(tenDays, Grade.CORRECT, at)
+        assertEquals(16.0, r.intervalDays, 1e-9) // 10 × 2 × 8/10
+        assertEquals(4, r.reps)
+        assertEquals(days(16.0, at), r.dueAt)
+    }
+
+    @Test fun early_review_never_shortens_the_interval() {
+        assertEquals(tenDays, s.next(tenDays, Grade.CORRECT, days(2.0, now)))
+    }
+
+    @Test fun wrong_counts_even_when_early() {
+        assertEquals(0.0, s.next(tenDays, Grade.WRONG, days(2.0, now)).intervalDays)
+    }
+
+    @Test fun fact_pulled_forward_and_remembered_returns_to_its_plan() {
+        val pulled = s.pullForward(tenDays, days(1.0, now))
+        assertEquals(tenDays, s.next(pulled, Grade.KNEW_FACT, days(1.0, now).plusSeconds(900)))
+    }
+
     @Test fun pull_forward_brings_due_to_10_minutes() {
         val st = fresh.copy(dueAt = days(30.0, now))
         assertEquals(now.plus(Duration.ofMinutes(10)), s.pullForward(st, now).dueAt)
@@ -119,7 +154,7 @@ class Sm2SchedulerTest {
 
     @Test fun ease_never_above_3_0() {
         var st = fresh
-        repeat(30) { st = s.next(st, Grade.CORRECT, now) }
+        repeat(30) { st = s.next(st, Grade.CORRECT, st.dueAt) }
         assertEquals(3.0, st.ease, 1e-9)
     }
 }

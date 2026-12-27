@@ -4,6 +4,7 @@ import androidx.room.withTransaction
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -46,16 +47,19 @@ class StudyRepository @Inject constructor(
     val topics: Flow<List<TopicEntity>> = content.topics()
 
     /** Itemii activi din [topicIds], ordonați după ordinea topicului, apoi după id; `state == null` ⇒ nou. */
-    fun candidates(topicIds: Set<String>): Flow<List<Candidate>> =
-        combine(content.activeItemsForTopics(topicIds), srs.observeAll(), content.topics()) { items, states, topics ->
-            val stateById = states.associateBy { it.itemId }
+    fun candidates(topicIds: Set<String>): Flow<List<Candidate>> {
+        // Separat de stări: un răspuns schimbă doar starea, deci JSON-ul întrebărilor nu se mai decodează la fiecare card.
+        val items = combine(content.activeItemsForTopics(topicIds), content.topics()) { active, topics ->
             val order = topics.associate { it.id to it.order }
-            val facts = items.facts.map { Candidate(it.id, it.topicId, ItemKind.FACT, stateById[it.id]?.toState(), hasDiagram = it.diagramJson != null) }
-            val questions = items.questions.map {
-                Candidate(it.id, it.topicId, ItemKind.QUESTION, stateById[it.id]?.toState(), it.toQuestion()?.factIds.orEmpty())
-            }
+            val facts = active.facts.map { Candidate(it.id, it.topicId, ItemKind.FACT, state = null, hasDiagram = it.diagramJson != null) }
+            val questions = active.questions.map { Candidate(it.id, it.topicId, ItemKind.QUESTION, state = null, it.toQuestion()?.factIds.orEmpty()) }
             (facts + questions).sortedWith(compareBy({ order[it.topicId] ?: Int.MAX_VALUE }, { it.topicId }, { it.itemId }))
         }
+        return combine(items, srs.observeAll()) { candidates, states ->
+            val stateById = states.associateBy { it.itemId }
+            candidates.map { it.copy(state = stateById[it.itemId]?.toState()) }
+        }.flowOn(Dispatchers.Default)
+    }
 
     /** Topicurile care au curs. */
     val courseTopicIds: Flow<Set<String>> = content.courseTopicIds().map { it.toSet() }

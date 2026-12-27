@@ -21,8 +21,10 @@ class SyncPrefs @Inject constructor(private val store: DataStore<Preferences>) {
     val unsupportedTopics: Flow<List<String>> = store.data.map { it[UNSUPPORTED].orEmpty().sorted() }
     suspend fun setUnsupported(ids: List<String>) { store.edit { it[UNSUPPORTED] = ids.toSet() } }
 
+    /** Topicurile venite prin sync și încă nevăzute în Topicuri. */
     val newTopics: Flow<List<String>> = store.data.map { it[NEW].orEmpty().sorted() }
-    suspend fun setNew(ids: List<String>) { store.edit { it[NEW] = ids.toSet() } }
+    suspend fun addNew(ids: List<String>) { store.edit { it[NEW] = it[NEW].orEmpty() + ids } }
+    suspend fun markSeen(ids: Collection<String>) { store.edit { it[NEW] = it[NEW].orEmpty() - ids.toSet() } }
 
     private companion object {
         val BASE_URL = stringPreferencesKey("base_url")

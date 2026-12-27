@@ -85,6 +85,14 @@ fun FactCard(
     val hidden = remember(fact, seen) { if (seen) hiddenRanges(fact.text, fact.hide) else emptyList() }
     var revealed by rememberSaveable(fact.id) { mutableStateOf(false) }
     val covered = hidden.isNotEmpty() && !revealed
+    // O notă pe card, ca la quiz: la întoarcerea prin scroll, butoanele nu mai notează încă o dată.
+    var graded by rememberSaveable(fact.id) { mutableStateOf(false) }
+    fun once(grade: () -> Unit): () -> Unit = {
+        if (!graded) {
+            graded = true
+            grade()
+        }
+    }
     val colors = MaterialTheme.colorScheme
     Column(modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 12.dp)) {
         CardSurface(
@@ -131,8 +139,8 @@ fun FactCard(
                 PressableButton(stringResource(R.string.show_answer), { revealed = true }, filled = true, Modifier.weight(1f))
             } else {
                 // Același loc pentru „da” și „nu” la prima vedere și la revedere.
-                PressableButton(stringResource(if (seen) R.string.remembered else R.string.knew), onKnew, filled = false, Modifier.weight(1f))
-                PressableButton(stringResource(if (seen) R.string.forgot else R.string.new_for_me), if (seen) onForgot else onNew, filled = true, Modifier.weight(1f))
+                PressableButton(stringResource(if (seen) R.string.remembered else R.string.knew), once(onKnew), filled = false, Modifier.weight(1f), enabled = !graded)
+                PressableButton(stringResource(if (seen) R.string.forgot else R.string.new_for_me), once(if (seen) onForgot else onNew), filled = true, Modifier.weight(1f), enabled = !graded)
             }
         }
     }
@@ -212,7 +220,7 @@ internal fun TopicLabel(topic: TopicUi?) {
 
 /** Micro-animație la apăsare: se strânge puțin, revine cu spring rapid. */
 @Composable
-private fun PressableButton(text: String, onClick: () -> Unit, filled: Boolean, modifier: Modifier) {
+private fun PressableButton(text: String, onClick: () -> Unit, filled: Boolean, modifier: Modifier, enabled: Boolean = true) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val scale = animateFloatAsState(
@@ -228,8 +236,8 @@ private fun PressableButton(text: String, onClick: () -> Unit, filled: Boolean, 
     val padding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
     val label: @Composable RowScope.() -> Unit = { Text(text, textAlign = TextAlign.Center) }
     if (filled) {
-        Button(onClick, m, contentPadding = padding, interactionSource = interaction, content = label)
+        Button(onClick, m, enabled, contentPadding = padding, interactionSource = interaction, content = label)
     } else {
-        OutlinedButton(onClick, m, contentPadding = padding, interactionSource = interaction, content = label)
+        OutlinedButton(onClick, m, enabled, contentPadding = padding, interactionSource = interaction, content = label)
     }
 }

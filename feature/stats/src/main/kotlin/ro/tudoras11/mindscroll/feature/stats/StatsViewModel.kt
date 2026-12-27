@@ -3,6 +3,7 @@ package ro.tudoras11.mindscroll.feature.stats
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -12,6 +13,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import ro.tudoras11.mindscroll.data.StatsPrefs
@@ -105,7 +107,7 @@ class StatsViewModel @Inject constructor(
                 )
             },
         )
-    }.onEach { s ->
+    }.flowOn(Dispatchers.Default).onEach { s ->
         val levels = s.topics.associate { it.id to it.level }
         if (levels != lastSaved) {
             lastSaved = levels

@@ -58,7 +58,7 @@ class ContentSyncer @Inject constructor(
 
         val newTopics = updated.filter { it !in stored }
         prefs.setUnsupported(skipped)
-        prefs.setNew(newTopics)
+        prefs.addNew(newTopics)
         prefs.markSynced(clock.instant())
         return SyncResult(updated, skipped, failed, newTopics)
     }

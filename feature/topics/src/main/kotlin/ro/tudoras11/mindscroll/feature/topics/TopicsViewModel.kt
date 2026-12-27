@@ -76,7 +76,7 @@ fun topicsUiState(
 class TopicsViewModel @Inject constructor(
     study: StudyRepository,
     private val selection: SelectionRepository,
-    syncPrefs: SyncPrefs,
+    private val syncPrefs: SyncPrefs,
     clock: Clock,
 ) : ViewModel() {
     /** Pe topic: (itemi scadenți, stăpânire). */
@@ -95,6 +95,12 @@ class TopicsViewModel @Inject constructor(
         combine(selection.selection, study.domains, study.topics, progress, sync) { sel, domains, topics, (due, mastery), (new, unsupported, courses) ->
             topicsUiState(sel, domains, topics, due, new.toSet(), unsupported, mastery, courses)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** Insignele „nou” arătate acum dispar la următoarea vizită. */
+    fun markNewSeen() {
+        val shown = state.value?.domains.orEmpty().flatMap { it.topics }.filter { it.isNew }.map { it.id }
+        if (shown.isNotEmpty()) viewModelScope.launch { syncPrefs.markSeen(shown) }
+    }
 
     fun update(f: (Selection) -> Selection) {
         viewModelScope.launch { selection.update(f) }
