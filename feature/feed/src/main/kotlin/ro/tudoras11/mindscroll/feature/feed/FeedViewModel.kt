@@ -3,6 +3,7 @@ package ro.tudoras11.mindscroll.feature.feed
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -11,6 +12,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -109,11 +111,13 @@ class FeedViewModel @Inject constructor(
         viewModelScope.launch { syncPrefs.lastSyncAt.collect { t -> _state.update { it.copy(lastSyncAt = t) } } }
         viewModelScope.launch {
             var celebrated: LocalDate? = null
-            combine(study.reviews, statsPrefs.dailyGoal, statsPrefs.goalCelebratedOn, ::Triple).collect { (log, goal, celebratedOn) ->
+            // Tot istoricul, la fiecare răspuns: nu pe firul care desenează.
+            val counts = study.reviews.map { log ->
+                StatsCalculator.dailyCounts(log.map { ReviewEvent(it.itemId, it.topicId, it.at, it.grade) }, ZoneId.systemDefault())
+            }.flowOn(Dispatchers.Default)
+            combine(counts, statsPrefs.dailyGoal, statsPrefs.goalCelebratedOn, ::Triple).collect { (daily, goal, celebratedOn) ->
                 // Ziua se recalculează la fiecare emisie, deci trecerea peste miezul nopții se vede la primul card al zilei.
-                val zone = ZoneId.systemDefault()
-                val today = LocalDate.now(clock.withZone(zone))
-                val daily = StatsCalculator.dailyCounts(log.map { ReviewEvent(it.itemId, it.topicId, it.at, it.grade) }, zone)
+                val today = LocalDate.now(clock.withZone(ZoneId.systemDefault()))
                 val done = daily[today] ?: 0
                 val celebrate = done >= goal && celebratedOn != today && celebrated != today
                 if (celebrate) celebrated = today
