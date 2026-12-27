@@ -1,0 +1,1429 @@
+{
+  "facts": [
+    {
+      "id": "encor-servicii-ip-f-0001",
+      "text": "Modulul acoperă 3.3.a (interpretezi configurații NTP și PTP), 3.3.b (configurezi NAT și PAT) și 3.3.c (configurezi HSRP și VRRP).",
+      "hide": [
+        "NTP și PTP",
+        "NAT și PAT",
+        "HSRP și VRRP"
+      ],
+      "detail": "La timp ți se cere mai ales să citești o configurație. La NAT și la redundanța gateway-ului trebuie să știi și să configurezi.",
+      "tags": [
+        "examen"
+      ],
+      "source": "Cisco 350-401 ENCOR v1.2, exam topics",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0002",
+      "text": "NTP folosește UDP, portul 123, și aduce ceasurile la diferențe de ordinul milisecundelor. Routerele trimit și primesc timpul în UTC.",
+      "hide": [
+        "123",
+        "milisecundelor",
+        "UTC"
+      ],
+      "detail": "Ora locală e doar afișare: clock timezone și clock summer-time. NTP nu transportă fusul orar.",
+      "tags": [
+        "ntp"
+      ],
+      "source": "RFC 5905 (NTPv4)",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0003",
+      "text": "Stratum arată câți pași sunt până la ceasul de referință. Un server legat direct la un GPS sau la un ceas atomic e stratum 1, iar fiecare client are stratum-ul sursei plus 1.",
+      "hide": [
+        "stratum 1",
+        "plus 1"
+      ],
+      "detail": "Dispozitivul de referință însuși se numește stratum 0. El nu vorbește NTP în rețea.",
+      "tags": [
+        "ntp",
+        "stratum"
+      ],
+      "source": "RFC 5905 (NTPv4)",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0004",
+      "text": "Stratum 16 înseamnă nesincronizat. Un router în starea asta nu e o sursă de timp bună pentru nimeni.",
+      "hide": [
+        "16",
+        "nesincronizat"
+      ],
+      "detail": "show ntp status arată atunci „Clock is unsynchronized, stratum 16, no reference clock”.",
+      "tags": [
+        "ntp",
+        "stratum",
+        "depanare"
+      ],
+      "source": "RFC 5905 (NTPv4)",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0005",
+      "text": "ntp server 10.0.0.1 face routerul client: el își ia timpul de la 10.0.0.1, dar niciodată invers.",
+      "hide": [
+        "client",
+        "niciodată invers"
+      ],
+      "detail": "Un router sincronizat răspunde și el altor clienți, fără nicio comandă în plus.",
+      "tags": [
+        "ntp",
+        "config"
+      ],
+      "source": "Cisco IOS Basic System Management Command Reference",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0006",
+      "text": "ntp peer leagă două routere în mod simetric: oricare îl poate sincroniza pe celălalt. Se folosește între dispozitive de același nivel, ca rezervă reciprocă.",
+      "hide": [
+        "mod simetric",
+        "oricare"
+      ],
+      "detail": "Dacă D1 pierde serverul din amonte, poate lua timpul de la D2, și invers. Cu ntp server legătura ar merge într-un singur sens.",
+      "tags": [
+        "ntp",
+        "config"
+      ],
+      "source": "Cisco IOS Basic System Management Command Reference",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0007",
+      "text": "ntp master face din router o sursă de timp bazată pe propriul ceas, implicit cu stratum 8. E o soluție de rezervă pentru o rețea izolată.",
+      "hide": [
+        "propriul ceas",
+        "8"
+      ],
+      "detail": "Un ntp master 1 pus din greșeală poate atrage toată rețeaua spre un ceas greșit, pentru că pare foarte aproape de referință.",
+      "tags": [
+        "ntp",
+        "config"
+      ],
+      "source": "Cisco IOS Basic System Management Command Reference",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0008",
+      "text": "ntp source Loopback0 fixează adresa de pe care pleacă pachetele NTP. Fără ea se folosește adresa interfeței de ieșire, care se schimbă odată cu ruta.",
+      "hide": [
+        "ntp source",
+        "interfeței de ieșire"
+      ],
+      "detail": "O sursă fixă ușurează ACL-urile de pe server și ține asocierea stabilă când cade o legătură.",
+      "tags": [
+        "ntp",
+        "config"
+      ],
+      "source": "Cisco IOS Basic System Management Command Reference",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0009",
+      "text": "În show ntp associations, * e sursa cu care ești sincronizat, + e un candidat bun, x e o sursă respinsă ca falsă, iar ~ înseamnă doar că e configurată.",
+      "hide": [
+        "sincronizat",
+        "candidat",
+        "configurată"
+      ],
+      "detail": "Un rând doar cu ~ nu înseamnă că merge ceva. Caută steluța.",
+      "tags": [
+        "ntp",
+        "verificare"
+      ],
+      "source": "Cisco: Verify NTP Status with show ntp associations",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0010",
+      "text": "reach e un registru de 8 biți afișat în octal: câte un bit pentru fiecare dintre ultimele opt interogări. 377 înseamnă că toate au primit răspuns.",
+      "hide": [
+        "octal",
+        "377"
+      ],
+      "detail": "Bitul cel mai nou e în dreapta. 376 înseamnă că doar ultima interogare a rămas fără răspuns.",
+      "tags": [
+        "ntp",
+        "verificare"
+      ],
+      "source": "Cisco: Verify NTP Status with show ntp associations",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0011",
+      "text": "reach 0 înseamnă că serverul nu a răspuns la niciuna dintre ultimele opt interogări. Verifici ruta, ACL-urile pe UDP 123 și adresa sursă.",
+      "hide": [
+        "0",
+        "UDP 123"
+      ],
+      "detail": "Un server care răspunde, dar e el însuși nesincronizat apare altfel: reach crește, însă st e 16.",
+      "tags": [
+        "ntp",
+        "depanare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0012",
+      "text": "offset e diferența dintre ceasul tău și al serverului, delay e timpul dus-întors, iar dispersion estimează eroarea maximă. Cisco le afișează în milisecunde.",
+      "hide": [
+        "offset",
+        "delay",
+        "dispersion"
+      ],
+      "detail": "Un offset mare imediat după pornire e normal. Unul care rămâne mare arată o sursă proastă sau un drum asimetric.",
+      "tags": [
+        "ntp",
+        "verificare"
+      ],
+      "source": "RFC 5905 (NTPv4)",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0013",
+      "text": "NTP calculează offset-ul din patru momente: plecarea și sosirea cererii, plecarea și sosirea răspunsului. Presupune că dus și întors durează la fel.",
+      "hide": [
+        "patru",
+        "la fel"
+      ],
+      "detail": "offset = ((T2 − T1) + (T3 − T4)) / 2. Dacă drumul e asimetric, jumătate din diferență devine eroare de ceas.",
+      "tags": [
+        "ntp"
+      ],
+      "source": "RFC 5905 (NTPv4)",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0014",
+      "text": "Intervalul de interogare NTP pornește de obicei de la 64 s și ajunge la 1024 s când ceasul e stabil.",
+      "hide": [
+        "64 s",
+        "1024 s"
+      ],
+      "detail": "De aceea o schimbare nu se vede imediat. După configurare, sincronizarea poate dura câteva minute.",
+      "tags": [
+        "ntp",
+        "verificare"
+      ],
+      "source": "Cisco: Verify NTP Status with show ntp associations",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0015",
+      "text": "Autentificarea NTP pe client cere patru comenzi: ntp authenticate, ntp authentication-key, ntp trusted-key și cheia în ntp server … key.",
+      "hide": [
+        "patru",
+        "trusted-key",
+        "ntp authenticate"
+      ],
+      "detail": "Fără ntp trusted-key, cheia există, dar nu e acceptată. E cea mai frecventă omisiune.",
+      "tags": [
+        "ntp",
+        "securitate",
+        "config"
+      ],
+      "source": "Cisco IOS Basic System Management Command Reference",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0016",
+      "text": "Autentificarea NTP îl protejează pe client: acceptă timpul doar de la o sursă cu cheia bună. Nu împiedică alți clienți să ceară ora serverului.",
+      "hide": [
+        "pe client",
+        "Nu împiedică"
+      ],
+      "detail": "Pentru a limita cine întreabă, folosești ntp access-group pe server.",
+      "tags": [
+        "ntp",
+        "securitate"
+      ],
+      "source": "Cisco IOS Basic System Management Command Reference",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0017",
+      "text": "ntp access-group limitează accesul cu ACL-uri: peer permite tot, inclusiv sincronizarea cu celălalt; serve-only permite doar cereri de timp.",
+      "hide": [
+        "peer",
+        "serve-only"
+      ],
+      "detail": "serve permite cereri de timp și interogări de control, fără ca routerul să se sincronizeze cu acel capăt. query-only permite doar interogări de control.",
+      "tags": [
+        "ntp",
+        "securitate"
+      ],
+      "source": "Cisco IOS Basic System Management Command Reference",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0018",
+      "text": "Jurnalele devin comparabile între echipamente abia cu NTP și cu service timestamps log datetime msec.",
+      "hide": [
+        "service timestamps",
+        "msec"
+      ],
+      "detail": "Adaugă localtime și show-timezone dacă vrei ora locală în mesaje. Certificatele și corelarea incidentelor depind tot de un ceas corect.",
+      "tags": [
+        "ntp",
+        "config"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0019",
+      "text": "PTP, standardul IEEE 1588, coboară sub microsecundă, pentru că marchează timpul în hardware, chiar la port. NTP rămâne de obicei la milisecunde.",
+      "hide": [
+        "IEEE 1588",
+        "sub microsecundă",
+        "în hardware"
+      ],
+      "detail": "Audio și video profesional, tranzacții financiare și linii industriale cer PTP. Pentru jurnale ajunge NTP.",
+      "tags": [
+        "ptp"
+      ],
+      "source": "IEEE 1588 (PTP)",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0020",
+      "text": "Într-un domeniu PTP, un singur ceas e grandmaster: sursa de timp a tuturor. Îl alege algoritmul BMCA, din mesajele Announce.",
+      "hide": [
+        "grandmaster",
+        "BMCA",
+        "Announce"
+      ],
+      "detail": "Dacă grandmaster-ul dispare, mesajele Announce se opresc și alegerea se reia automat.",
+      "tags": [
+        "ptp"
+      ],
+      "source": "IEEE 1588 (PTP)",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0021",
+      "text": "BMCA compară în ordine: priority1, clasa, acuratețea, varianța, priority2 și identitatea ceasului. Valoarea mai mică bate la fiecare pas.",
+      "hide": [
+        "priority1",
+        "mai mică"
+      ],
+      "detail": "priority1 și priority2 au implicit 128. Pe Catalyst, priority1 cu valoarea 255 scoate ceasul din cursa pentru grandmaster.",
+      "tags": [
+        "ptp"
+      ],
+      "source": "Cisco Catalyst 9300 Layer 2 Configuration Guide: PTP",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0022",
+      "text": "Un ordinary clock are un singur port PTP. Un boundary clock are mai multe: e slave spre grandmaster și master spre restul. Un transparent clock doar corectează.",
+      "hide": [
+        "ordinary",
+        "boundary",
+        "transparent"
+      ],
+      "detail": "Boundary taie domeniul în bucăți și scade numărul de clienți ai grandmaster-ului.",
+      "tags": [
+        "ptp",
+        "ceasuri"
+      ],
+      "source": "IEEE 1588 (PTP)",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0023",
+      "text": "Un transparent clock nu se sincronizează ca să dea ora: adaugă în mesaj cât a stat pachetul în switch, în câmpul correction.",
+      "hide": [
+        "cât a stat",
+        "correction"
+      ],
+      "detail": "Așa, cozile din switch nu mai strică măsurarea. Fără asta, întârzierea variabilă ar părea o eroare de ceas.",
+      "tags": [
+        "ptp",
+        "ceasuri"
+      ],
+      "source": "IEEE 1588 (PTP)",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0024",
+      "text": "Schimbul PTP end-to-end are patru mesaje: Sync, Follow_Up, Delay_Req și Delay_Resp. Primele două vin de la master, iar slave-ul trimite Delay_Req.",
+      "hide": [
+        "patru",
+        "Delay_Req"
+      ],
+      "detail": "Follow_Up aduce ora exactă la care a plecat Sync. Există doar la ceasurile two-step.",
+      "tags": [
+        "ptp",
+        "mesaje"
+      ],
+      "source": "IEEE 1588 (PTP)",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0025",
+      "text": "PTP peste UDP folosește portul 319 pentru mesajele de eveniment, care se marchează cu timpul, și 320 pentru cele generale. Adresa e 224.0.1.129.",
+      "hide": [
+        "319",
+        "320"
+      ],
+      "detail": "PTP poate merge și direct peste Ethernet, cu EtherType 0x88F7.",
+      "tags": [
+        "ptp",
+        "mesaje"
+      ],
+      "source": "IEEE 1588 (PTP)",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0026",
+      "text": "Pe Catalyst 9300, modul implicit e e2etransparent. ptp mode boundary delay-req îl transformă în boundary clock, cu măsurare end-to-end.",
+      "hide": [
+        "e2etransparent",
+        "ptp mode boundary"
+      ],
+      "detail": "Varianta pdelay-req măsoară întârzierea pe fiecare legătură, între vecini (peer-to-peer).",
+      "tags": [
+        "ptp",
+        "config"
+      ],
+      "source": "Cisco Catalyst 9300 Layer 2 Configuration Guide: PTP",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0027",
+      "text": "În modul transparent, un Catalyst 9000 nu sincronizează ceasuri între VLAN-uri diferite. Pentru asta ai nevoie de boundary clock.",
+      "hide": [
+        "VLAN-uri",
+        "boundary clock"
+      ],
+      "detail": "Domeniul PTP implicit e 0. Ceasurile din domenii diferite se ignoră.",
+      "tags": [
+        "ptp",
+        "config"
+      ],
+      "source": "Cisco Catalyst 9300 Layer 2 Configuration Guide: PTP",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0028",
+      "text": "show ptp clock arată tipul ceasului și prioritățile, show ptp brief starea porturilor, iar show ptp parent grandmaster-ul urmat.",
+      "hide": [
+        "show ptp clock",
+        "show ptp brief",
+        "show ptp parent"
+      ],
+      "detail": "Pe un boundary clock sănătos, un port e SLAVE, iar porturile spre clienți sunt MASTER.",
+      "tags": [
+        "ptp",
+        "verificare"
+      ],
+      "source": "Cisco Catalyst 9300 Layer 2 Configuration Guide: PTP",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0029",
+      "text": "Inside sau outside spune unde se află gazda. Local sau global spune de unde o privești: din rețeaua ta sau din afară.",
+      "hide": [
+        "unde se află",
+        "de unde o privești"
+      ],
+      "detail": "Cu două întrebări recompui toate cele patru denumiri. Nu trebuie să le înveți pe de rost.",
+      "tags": [
+        "nat",
+        "termeni"
+      ],
+      "source": "Cisco IOS XE IP Addressing: NAT Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0030",
+      "text": "Inside local e adresa gazdei tale așa cum se vede în rețeaua ta, de obicei privată. Inside global e adresa sub care o vede internetul.",
+      "hide": [
+        "Inside local",
+        "Inside global"
+      ],
+      "detail": "Exemplu: 10.0.10.25 e inside local, iar 198.51.100.1 e inside global.",
+      "tags": [
+        "nat",
+        "termeni"
+      ],
+      "source": "Cisco IOS XE IP Addressing: NAT Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0031",
+      "text": "Outside global e adresa reală a serverului din internet. Outside local e adresa sub care îl vezi tu; fără NAT pe sursa externă, cele două sunt identice.",
+      "hide": [
+        "Outside global",
+        "Outside local",
+        "identice"
+      ],
+      "detail": "Diferă doar când traduci și sursa externă, cu ip nat outside source, de exemplu la rețele care se suprapun.",
+      "tags": [
+        "nat",
+        "termeni"
+      ],
+      "source": "Cisco IOS XE IP Addressing: NAT Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0032",
+      "text": "NAT are nevoie de ambele roluri: ip nat inside pe interfața spre rețeaua ta și ip nat outside pe cea spre internet. Dacă lipsește unul, nu se traduce nimic.",
+      "hide": [
+        "ip nat inside",
+        "ip nat outside"
+      ],
+      "detail": "La o rețea nouă, SVI-ul sau subinterfața ei trebuie marcată și ea cu ip nat inside.",
+      "tags": [
+        "nat",
+        "config"
+      ],
+      "source": "Cisco IOS XE IP Addressing: NAT Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0033",
+      "text": "ip nat inside source static 10.0.10.10 198.51.100.10 leagă permanent cele două adrese. Merge în ambele sensuri, deci serverul poate fi accesat din internet.",
+      "hide": [
+        "permanent",
+        "ambele sensuri"
+      ],
+      "detail": "Întâi scrii inside local, apoi inside global. Intrarea există în tabelă și fără trafic.",
+      "tags": [
+        "nat",
+        "config"
+      ],
+      "source": "Cisco IOS XE IP Addressing: NAT Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0034",
+      "text": "Static PAT publică un singur port: ip nat inside source static tcp 10.0.10.10 443 198.51.100.1 443. Restul porturilor adresei rămân libere.",
+      "hide": [
+        "un singur port",
+        "static tcp"
+      ],
+      "detail": "Același IP public poate trimite 443 la un server și 25 la altul.",
+      "tags": [
+        "nat",
+        "pat",
+        "config"
+      ],
+      "source": "Cisco IOS XE IP Addressing: NAT Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0035",
+      "text": "NAT dinamic ia adrese dintr-un pool, câte una pentru fiecare gazdă activă. Când pool-ul se golește, gazdele noi nu mai ies.",
+      "hide": [
+        "câte una",
+        "nu mai ies"
+      ],
+      "detail": "Intrarea apare doar când o gazdă din interior trimite trafic. Din exterior nu se poate iniția nimic spre ea.",
+      "tags": [
+        "nat",
+        "config"
+      ],
+      "source": "Cisco IOS XE IP Addressing: NAT Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0036",
+      "text": "PAT, cuvântul cheie overload, pune mii de gazde în spatele unei singure adrese. Le deosebește după protocol și portul sursă.",
+      "hide": [
+        "overload",
+        "portul sursă"
+      ],
+      "detail": "La ICMP nu există porturi, deci se folosește identificatorul cererii.",
+      "tags": [
+        "nat",
+        "pat"
+      ],
+      "source": "Cisco IOS XE IP Addressing: NAT Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0037",
+      "text": "ip nat inside source list NAT interface Gi0/0/0 overload folosește chiar adresa interfeței. E potrivit când ISP-ul îți dă adresa prin DHCP.",
+      "hide": [
+        "adresa interfeței",
+        "overload"
+      ],
+      "detail": "Dacă adresa se schimbă, regula rămâne valabilă. Un pool ar trebui rescris.",
+      "tags": [
+        "nat",
+        "pat",
+        "config"
+      ],
+      "source": "Cisco IOS XE IP Addressing: NAT Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0038",
+      "text": "PAT încearcă întâi să păstreze portul sursă. Dacă e ocupat pe adresa publică, ia primul liber din același interval: 0–511, 512–1023 sau 1024–65535.",
+      "hide": [
+        "păstreze",
+        "primul liber"
+      ],
+      "detail": "Când nu mai e niciun port liber, trece la următoarea adresă din pool. Dacă nu există, pachetul e aruncat.",
+      "tags": [
+        "nat",
+        "pat"
+      ],
+      "source": "Cisco: Network Address Translation (NAT) FAQ",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0039",
+      "text": "ACL-ul din regula NAT alege ce se traduce: permit înseamnă „tradu”, deny înseamnă „lasă neschimbat”. Nu blochează niciun pachet.",
+      "hide": [
+        "tradu",
+        "lasă neschimbat"
+      ],
+      "detail": "Deny se folosește pentru traficul care intră într-un VPN: acolo adresele private trebuie să rămână.",
+      "tags": [
+        "nat",
+        "config"
+      ],
+      "source": "Cisco IOS XE IP Addressing: NAT Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0040",
+      "text": "Din interior spre exterior, routerul rutează întâi și traduce după. ACL-ul de ieșire de pe interfața outside vede deci adresa inside global.",
+      "hide": [
+        "rutează întâi",
+        "inside global"
+      ],
+      "detail": "ACL-ul de intrare de pe interfața inside vede adresa privată, inside local.",
+      "tags": [
+        "nat",
+        "ordine"
+      ],
+      "source": "Cisco: NAT Order of Operation",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0041",
+      "text": "Din exterior spre interior, routerul traduce întâi și rutează după. ACL-ul de intrare de pe outside se scrie cu adresa publică, inside global.",
+      "hide": [
+        "traduce întâi",
+        "inside global"
+      ],
+      "detail": "Ruta căutată după traducere e cea spre adresa privată, deci tabela trebuie să o cunoască.",
+      "tags": [
+        "nat",
+        "ordine"
+      ],
+      "source": "Cisco: NAT Order of Operation",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0042",
+      "text": "O traducere TCP expiră implicit după 24 de ore fără trafic, una UDP după 5 minute. După FIN sau RST, intrarea TCP dispare în 60 de secunde.",
+      "hide": [
+        "24 de ore",
+        "5 minute",
+        "60 de secunde"
+      ],
+      "detail": "Se schimbă cu ip nat translation tcp-timeout și udp-timeout. O valoare mare ține ocupate porturi degeaba.",
+      "tags": [
+        "nat",
+        "verificare"
+      ],
+      "source": "Cisco: Network Address Translation (NAT) FAQ",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0043",
+      "text": "show ip nat translations arată perechile de adrese. Un rând cu --- la protocol e o legătură simplă, fără porturi: NAT static sau dinamic.",
+      "hide": [
+        "show ip nat translations",
+        "fără porturi"
+      ],
+      "detail": "La PAT, fiecare conexiune are rândul ei, cu protocol și porturi.",
+      "tags": [
+        "nat",
+        "verificare"
+      ],
+      "source": "Cisco IOS XE IP Addressing: NAT Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0044",
+      "text": "show ip nat statistics arată interfețele inside și outside, contoarele hits și misses și cât din pool e folosit.",
+      "hide": [
+        "show ip nat statistics",
+        "hits"
+      ],
+      "detail": "E prima comandă bună când „NAT nu merge”: vezi imediat dacă lipsește un rol de pe o interfață.",
+      "tags": [
+        "nat",
+        "verificare",
+        "depanare"
+      ],
+      "source": "Cisco IOS XE IP Addressing: NAT Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0045",
+      "text": "Un pool folosit de traduceri active nu poate fi modificat. Întâi golești tabela cu clear ip nat translation *.",
+      "hide": [
+        "active",
+        "clear ip nat translation"
+      ],
+      "detail": "Comanda întrerupe conexiunile în curs. Intrările statice rămân.",
+      "tags": [
+        "nat",
+        "depanare"
+      ],
+      "source": "Cisco IOS XE IP Addressing: NAT Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0046",
+      "text": "Adresele din pool trebuie să ajungă înapoi la router: ISP-ul are rută spre bloc sau routerul răspunde la ARP pentru ele, dacă sunt în subnetul legăturii.",
+      "hide": [
+        "rută",
+        "ARP"
+      ],
+      "detail": "Simptomul clasic: traducerea apare în tabelă, dar răspunsurile nu vin niciodată.",
+      "tags": [
+        "nat",
+        "depanare"
+      ],
+      "source": "Cisco IOS XE IP Addressing: NAT Configuration Guide",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0047",
+      "text": "NAT strică protocoalele care pun adrese IP în conținut, ca SIP sau FTP activ. Routerul are nevoie de un ALG care să rescrie și conținutul.",
+      "hide": [
+        "în conținut",
+        "ALG"
+      ],
+      "detail": "IPsec AH nu trece prin NAT, pentru că semnează și antetul IP. ESP trece, încapsulat în UDP 4500.",
+      "tags": [
+        "nat"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0048",
+      "text": "Un client are un singur gateway implicit. FHRP îi dă o adresă IP virtuală și un MAC virtual, pe care le preia alt router dacă primul cade.",
+      "hide": [
+        "IP virtuală",
+        "MAC virtual"
+      ],
+      "detail": "Clientul nu observă nimic: aceeași adresă, același MAC în tabela ARP.",
+      "tags": [
+        "fhrp"
+      ],
+      "source": "Cisco First Hop Redundancy Protocols Configuration Guide: HSRP",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0049",
+      "text": "HSRP e protocol Cisco. Un router e Active și duce traficul, unul e Standby și preia, iar celelalte stau în Listen.",
+      "hide": [
+        "Active",
+        "Standby",
+        "Listen"
+      ],
+      "detail": "Doar Active răspunde la ARP pentru adresa virtuală, cu MAC-ul virtual.",
+      "tags": [
+        "fhrp",
+        "hsrp"
+      ],
+      "source": "Cisco First Hop Redundancy Protocols Configuration Guide: HSRP",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0050",
+      "text": "HSRPv1 are grupurile 0–255 și trimite la 224.0.0.2. HSRPv2 are grupurile 0–4095, trimite la 224.0.0.102 și suportă IPv6. Nu lucrează împreună.",
+      "hide": [
+        "0–255",
+        "0–4095",
+        "224.0.0.102"
+      ],
+      "detail": "Versiunea 1 e implicită. standby version 2 schimbă MAC-ul virtual și repornește grupul.",
+      "tags": [
+        "fhrp",
+        "hsrp"
+      ],
+      "source": "Cisco First Hop Redundancy Protocols Configuration Guide: HSRP",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0051",
+      "text": "MAC-ul virtual HSRPv1 e 0000.0c07.acXX, unde XX e grupul în hexazecimal. Grupul 10 are deci 0000.0c07.ac0a. La v2 începe cu 0000.0c9f.f.",
+      "hide": [
+        "0000.0c07.acXX",
+        "hexazecimal"
+      ],
+      "detail": "La v2 grupul ocupă ultimele trei cifre: grupul 10 e 0000.0c9f.f00a.",
+      "tags": [
+        "fhrp",
+        "hsrp"
+      ],
+      "source": "Cisco First Hop Redundancy Protocols Configuration Guide: HSRP",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0052",
+      "text": "Câștigă prioritatea mai mare; implicit e 100, la HSRP și la VRRP. La egalitate decide adresa IP mai mare de pe interfață.",
+      "hide": [
+        "mai mare",
+        "100"
+      ],
+      "detail": "La HSRP intervalul e 0–255. La VRRP poți configura 1–254, iar 255 e rezervat pentru proprietarul adresei.",
+      "tags": [
+        "fhrp",
+        "hsrp",
+        "vrrp"
+      ],
+      "source": "Cisco First Hop Redundancy Protocols Configuration Guide: HSRP",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0053",
+      "text": "La HSRP, preempt e oprit implicit: un router cu prioritate mai mare, întors în rețea, nu își reia rolul. La VRRP e pornit implicit.",
+      "hide": [
+        "oprit",
+        "pornit"
+      ],
+      "detail": "standby 10 preempt îl activează. La VRRP îl oprești cu no preempt.",
+      "tags": [
+        "fhrp",
+        "hsrp",
+        "vrrp"
+      ],
+      "source": "Cisco First Hop Redundancy Protocols Configuration Guide: HSRP",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0054",
+      "text": "standby 10 preempt delay minimum 60 amână preluarea cu 60 de secunde, ca rutarea să aibă timp să conveargă după o repornire.",
+      "hide": [
+        "amână",
+        "conveargă"
+      ],
+      "detail": "Altfel routerul ar deveni Active înainte să aibă rute și ar arunca traficul.",
+      "tags": [
+        "fhrp",
+        "hsrp",
+        "config"
+      ],
+      "source": "Cisco First Hop Redundancy Protocols Configuration Guide: HSRP",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0055",
+      "text": "HSRP trimite hello la 3 s și așteaptă 10 s (hold) până declară Active căzut. Cu standby timers msec, trecerea coboară sub o secundă.",
+      "hide": [
+        "3 s",
+        "10 s"
+      ],
+      "detail": "Routerele care nu sunt Active învață timerele de la Active, dacă sunt în secunde.",
+      "tags": [
+        "fhrp",
+        "hsrp"
+      ],
+      "source": "Cisco First Hop Redundancy Protocols Configuration Guide: HSRP",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0056",
+      "text": "Stările HSRP: Initial, Learn, Listen, Speak, Standby, Active. Hello trimit doar routerele din Speak, Standby și Active.",
+      "hide": [
+        "Learn",
+        "Speak"
+      ],
+      "detail": "Învârtirea continuă prin Speak și Standby arată de obicei hello-uri pierdute.",
+      "tags": [
+        "fhrp",
+        "hsrp"
+      ],
+      "source": "Cisco First Hop Redundancy Protocols Configuration Guide: HSRP",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0057",
+      "text": "standby 10 track 1 decrement 20 scade prioritatea cu 20 când obiectul 1 cade, de exemplu uplink-ul. Fără valoare, scade cu 10.",
+      "hide": [
+        "decrement 20",
+        "10"
+      ],
+      "detail": "Fără tracking, un router cu uplink-ul căzut rămâne Active și aruncă traficul: hello-urile din LAN merg în continuare.",
+      "tags": [
+        "fhrp",
+        "hsrp",
+        "config"
+      ],
+      "source": "Cisco First Hop Redundancy Protocols Configuration Guide: HSRP",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0058",
+      "text": "D1 are 110 și D2 are 100. Un decrement de 10 duce D1 la 100, egal cu D2, deci D2 nu preia. Decrementul trebuie să-l coboare sub celălalt.",
+      "hide": [
+        "egal",
+        "sub celălalt"
+      ],
+      "detail": "D2 are nevoie și de preempt. La priorități egale, HSRP nu schimbă routerul Active, nici dacă D2 are IP-ul mai mare.",
+      "tags": [
+        "fhrp",
+        "hsrp",
+        "depanare"
+      ],
+      "source": "Cisco First Hop Redundancy Protocols Configuration Guide: HSRP",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0059",
+      "text": "Noul router Active trimite un ARP gratuit cu MAC-ul virtual, ca switch-urile să afle imediat pe ce port se află acum.",
+      "hide": [
+        "ARP gratuit",
+        "switch-urile"
+      ],
+      "detail": "Tabela ARP a clienților nu se schimbă. Se mută doar intrarea din tabela MAC a switch-urilor.",
+      "tags": [
+        "fhrp",
+        "hsrp"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0060",
+      "text": "VRRP e standard deschis, protocolul IP 112, spre 224.0.0.18. Doar routerul Active (Master) trimite anunțuri, implicit la 1 secundă.",
+      "hide": [
+        "112",
+        "224.0.0.18",
+        "1 secundă"
+      ],
+      "detail": "RFC 9568 a înlocuit termenul Master cu Active. IOS XE afișează încă MASTER și BACKUP.",
+      "tags": [
+        "fhrp",
+        "vrrp"
+      ],
+      "source": "RFC 9568 (VRRPv3)",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0061",
+      "text": "La VRRP, adresa virtuală poate fi chiar adresa reală a unui router. Acela e proprietarul, are prioritatea 255 și preia mereu.",
+      "hide": [
+        "proprietarul",
+        "255"
+      ],
+      "detail": "La HSRP, adresa virtuală trebuie să fie diferită de cele reale.",
+      "tags": [
+        "fhrp",
+        "vrrp"
+      ],
+      "source": "RFC 9568 (VRRPv3)",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0062",
+      "text": "Un backup VRRP preia după 3 anunțuri pierdute plus skew time = (256 − prioritate) / 256 dintr-un interval. Cu prioritatea 100, circa 3,6 s.",
+      "hide": [
+        "3 anunțuri",
+        "skew time"
+      ],
+      "detail": "Prioritatea mai mare înseamnă skew mai mic, deci cel mai bun backup expiră primul și preia.",
+      "tags": [
+        "fhrp",
+        "vrrp"
+      ],
+      "source": "RFC 9568 (VRRPv3)",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0063",
+      "text": "Un router VRRP oprit controlat trimite un anunț cu prioritatea 0. Backup-ul preia aproape imediat, fără să aștepte cele 3 intervale.",
+      "hide": [
+        "0",
+        "aproape imediat"
+      ],
+      "detail": "Așteaptă doar skew time, adică sub o secundă la timerele implicite.",
+      "tags": [
+        "fhrp",
+        "vrrp"
+      ],
+      "source": "RFC 9568 (VRRPv3)",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0064",
+      "text": "MAC-ul virtual VRRP pentru IPv4 e 0000.5e00.01XX, cu grupul în hexazecimal. Pentru IPv6 e 0000.5e00.02XX.",
+      "hide": [
+        "0000.5e00.01XX",
+        "0000.5e00.02XX"
+      ],
+      "detail": "Dintr-o captură poți spune ce protocol rulează doar după MAC: 0000.0c e HSRP, 0000.5e e VRRP.",
+      "tags": [
+        "fhrp",
+        "vrrp"
+      ],
+      "source": "RFC 9568 (VRRPv3)",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0065",
+      "text": "VRRPv3 se activează global cu fhrp version vrrp v3, apoi pe interfață cu vrrp 10 address-family ipv4 și address 10.0.10.1 primary.",
+      "hide": [
+        "fhrp version vrrp v3",
+        "address-family"
+      ],
+      "detail": "VRRPv3 suportă IPv4 și IPv6. Cât e activ, VRRPv2 nu mai poate fi configurat separat.",
+      "tags": [
+        "fhrp",
+        "vrrp",
+        "config"
+      ],
+      "source": "Cisco First Hop Redundancy Protocols Configuration Guide: VRRPv3",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0066",
+      "text": "La VRRPv3, timers advertise se dă în milisecunde: implicit 1000, între 100 și 40000.",
+      "hide": [
+        "milisecunde",
+        "1000"
+      ],
+      "detail": "Valorile mici grăbesc trecerea, dar un CPU ocupat poate pierde anunțuri și poate provoca schimbări inutile.",
+      "tags": [
+        "fhrp",
+        "vrrp",
+        "config"
+      ],
+      "source": "Cisco First Hop Redundancy Protocols Configuration Guide: VRRPv3",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0067",
+      "text": "HSRP are autentificare în clar, implicit „cisco”, sau MD5. VRRPv3 nu mai are deloc autentificare.",
+      "hide": [
+        "în clar",
+        "MD5"
+      ],
+      "detail": "standby 10 authentication md5 key-string … trebuie pus la fel pe ambele routere. Altfel, fiecare îl ignoră pe celălalt și ambele devin Active.",
+      "tags": [
+        "fhrp",
+        "securitate"
+      ],
+      "source": "Cisco First Hop Redundancy Protocols Configuration Guide: HSRP",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0068",
+      "text": "Două routere Active în același grup înseamnă că nu-și văd hello-urile: VLAN lipsă pe trunk, versiuni diferite, autentificare diferită sau un ACL.",
+      "hide": [
+        "nu-și văd hello-urile",
+        "VLAN lipsă"
+      ],
+      "detail": "Pe fiecare, show standby arată atunci „Standby router is unknown”.",
+      "tags": [
+        "fhrp",
+        "depanare"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0069",
+      "text": "Pentru a folosi ambele routere, fă D1 Active pentru unele VLAN-uri și D2 pentru altele. Potrivește routerul Active cu STP root-ul aceluiași VLAN.",
+      "hide": [
+        "pentru unele VLAN-uri",
+        "STP root-ul"
+      ],
+      "detail": "Altfel traficul face un ocol prin legătura dintre D1 și D2 înainte să ajungă la gateway.",
+      "tags": [
+        "fhrp",
+        "design"
+      ],
+      "source": null,
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0070",
+      "text": "În show standby brief, litera P înseamnă că preempt e configurat. Restul coloanelor: interfața, grupul, prioritatea, starea, Active, Standby și IP-ul virtual.",
+      "hide": [
+        "P",
+        "preempt"
+      ],
+      "detail": "„local” în coloana Active arată că routerul pe care ești e cel activ.",
+      "tags": [
+        "fhrp",
+        "hsrp",
+        "verificare"
+      ],
+      "source": "Cisco First Hop Redundancy Protocols Configuration Guide: HSRP",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0071",
+      "text": "GLBP, tot Cisco, împarte clienții într-un singur grup: routerul AVG răspunde la ARP cu MAC-uri virtuale diferite, câte unul pentru fiecare AVF.",
+      "hide": [
+        "AVG",
+        "AVF"
+      ],
+      "detail": "Cel mult patru routere duc trafic. La HSRP și VRRP, un grup folosește un singur router.",
+      "tags": [
+        "fhrp"
+      ],
+      "source": "Cisco First Hop Redundancy Protocols Configuration Guide: GLBP",
+      "quote": false
+    },
+    {
+      "id": "encor-servicii-ip-f-0072",
+      "text": "Fiecare pas de la ceasul de referință adaugă 1 la stratum.",
+      "hide": [
+        "1"
+      ],
+      "detail": "Stratum mic nu garantează precizie. NTP elimină sursele care nu se potrivesc cu celelalte, oricât de mic le-ar fi stratum-ul.",
+      "tags": [
+        "ntp",
+        "stratum"
+      ],
+      "source": "RFC 5905 (NTPv4)",
+      "quote": false,
+      "diagram": {
+        "type": "layers",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "GPS (referința)"
+          },
+          {
+            "label": "stratum 1"
+          },
+          {
+            "label": "stratum 2"
+          },
+          {
+            "label": "stratum 3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "encor-servicii-ip-f-0073",
+      "text": "Opt răspunsuri din opt se scriu 377 în show ntp associations.",
+      "hide": [
+        "377"
+      ],
+      "detail": "377 în octal e 11111111 în binar. După o singură pierdere devine 376, apoi 375, 373 și tot așa, cât bitul se mută spre stânga.",
+      "tags": [
+        "ntp",
+        "verificare"
+      ],
+      "source": "Cisco: Verify NTP Status with show ntp associations",
+      "quote": false,
+      "diagram": {
+        "type": "number",
+        "value": "377",
+        "caption": "reach când toate cele 8 au răspuns"
+      }
+    },
+    {
+      "id": "encor-servicii-ip-f-0074",
+      "text": "Patru comenzi pornesc autentificarea NTP pe client.",
+      "hide": [
+        "Patru"
+      ],
+      "detail": "Pe server trebuie definită aceeași cheie: același număr, același algoritm, aceeași parolă.",
+      "tags": [
+        "ntp",
+        "securitate"
+      ],
+      "source": "Cisco IOS Basic System Management Command Reference",
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 2,
+        "items": [
+          {
+            "label": "ntp authenticate"
+          },
+          {
+            "label": "authentication-key"
+          },
+          {
+            "label": "trusted-key"
+          },
+          {
+            "label": "server … key"
+          }
+        ]
+      }
+    },
+    {
+      "id": "encor-servicii-ip-f-0075",
+      "text": "BMCA alege grandmaster-ul comparând pe rând; primul câmp care diferă decide.",
+      "hide": [
+        "primul câmp care diferă"
+      ],
+      "detail": "priority1 e primul, deci cu el forțezi alegerea. Identitatea ceasului desparte doar egalitățile perfecte.",
+      "tags": [
+        "ptp"
+      ],
+      "source": "Cisco Catalyst 9300 Layer 2 Configuration Guide: PTP",
+      "quote": false,
+      "diagram": {
+        "type": "layers",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "priority1"
+          },
+          {
+            "label": "clasa"
+          },
+          {
+            "label": "acuratețea"
+          },
+          {
+            "label": "varianța"
+          },
+          {
+            "label": "priority2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "encor-servicii-ip-f-0076",
+      "text": "Patru mesaje PTP îi dau slave-ului cele patru momente de care are nevoie.",
+      "hide": [
+        "Patru"
+      ],
+      "detail": "offset = ((t2 − t1) − (t4 − t3)) / 2. Ca la NTP, se presupune un drum simetric.",
+      "tags": [
+        "ptp",
+        "mesaje"
+      ],
+      "source": "IEEE 1588 (PTP)",
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 2,
+        "items": [
+          {
+            "label": "Sync"
+          },
+          {
+            "label": "Follow_Up"
+          },
+          {
+            "label": "Delay_Req"
+          },
+          {
+            "label": "Delay_Resp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "encor-servicii-ip-f-0077",
+      "text": "Patru denumiri NAT, din două întrebări: unde e gazda și de unde o privești.",
+      "hide": [
+        "Patru"
+      ],
+      "detail": "În show ip nat translations, coloanele sunt în ordinea: inside global, inside local, outside local, outside global.",
+      "tags": [
+        "nat",
+        "termeni"
+      ],
+      "source": "Cisco IOS XE IP Addressing: NAT Configuration Guide",
+      "quote": false,
+      "diagram": {
+        "type": "tree",
+        "root": "Adrese NAT",
+        "items": [
+          {
+            "label": "inside local"
+          },
+          {
+            "label": "inside global"
+          },
+          {
+            "label": "outside local"
+          },
+          {
+            "label": "outside global"
+          }
+        ]
+      }
+    },
+    {
+      "id": "encor-servicii-ip-f-0078",
+      "text": "Spre exterior, traducerea vine după rutare și înainte de ACL-ul de ieșire.",
+      "hide": [
+        "după rutare"
+      ],
+      "detail": "Spre interior e invers: ACL de intrare, traducere, rutare.",
+      "tags": [
+        "nat",
+        "ordine"
+      ],
+      "source": "Cisco: NAT Order of Operation",
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 2,
+        "items": [
+          {
+            "label": "ACL pe inside"
+          },
+          {
+            "label": "rutare"
+          },
+          {
+            "label": "NAT"
+          },
+          {
+            "label": "ACL pe outside"
+          }
+        ]
+      }
+    },
+    {
+      "id": "encor-servicii-ip-f-0079",
+      "text": "Traducerile UDP expiră în 5 minute, iar cele TCP închise în 60 s.",
+      "hide": [
+        "5 minute",
+        "60 s"
+      ],
+      "detail": "O conexiune TCP deschisă și tăcută rămâne în tabelă 24 de ore.",
+      "tags": [
+        "nat",
+        "verificare"
+      ],
+      "source": "Cisco: Network Address Translation (NAT) FAQ",
+      "quote": false,
+      "diagram": {
+        "type": "bars",
+        "highlight": 0,
+        "items": [
+          {
+            "label": "UDP",
+            "value": 300,
+            "display": "300 s"
+          },
+          {
+            "label": "TCP după FIN/RST",
+            "value": 60,
+            "display": "60 s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "encor-servicii-ip-f-0080",
+      "text": "Un router HSRP urcă prin Listen și Speak înainte să devină Standby, apoi Active.",
+      "hide": [
+        "Listen",
+        "Speak"
+      ],
+      "detail": "Cu timerele implicite, drumul până la Active durează circa 20 de secunde: câte un hold time în Listen și în Speak.",
+      "tags": [
+        "fhrp",
+        "hsrp"
+      ],
+      "source": "Cisco First Hop Redundancy Protocols Configuration Guide: HSRP",
+      "quote": false,
+      "diagram": {
+        "type": "steps",
+        "highlight": 4,
+        "items": [
+          {
+            "label": "Learn"
+          },
+          {
+            "label": "Listen"
+          },
+          {
+            "label": "Speak"
+          },
+          {
+            "label": "Standby"
+          },
+          {
+            "label": "Active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "encor-servicii-ip-f-0081",
+      "text": "Cu timerele implicite, VRRP preia în circa 3,6 s, iar HSRP în 10 s.",
+      "hide": [
+        "3,6 s",
+        "10 s"
+      ],
+      "detail": "Ambele coboară sub o secundă cu timere în milisecunde. BFD detectează căderea și mai repede.",
+      "tags": [
+        "fhrp"
+      ],
+      "source": null,
+      "quote": false,
+      "diagram": {
+        "type": "bars",
+        "highlight": 1,
+        "items": [
+          {
+            "label": "HSRP",
+            "value": 10,
+            "display": "10 s"
+          },
+          {
+            "label": "VRRP",
+            "value": 3.6,
+            "display": "3,6 s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "encor-servicii-ip-f-0082",
+      "text": "După ultimul hello, Standby mai așteaptă 10 s, apoi devine Active.",
+      "hide": [
+        "10 s"
+      ],
+      "detail": "Hello-urile pierdute la 3, 6 și 9 secunde nu ajung: decide hold time-ul.",
+      "tags": [
+        "fhrp",
+        "hsrp"
+      ],
+      "source": "Cisco First Hop Redundancy Protocols Configuration Guide: HSRP",
+      "quote": false,
+      "diagram": {
+        "type": "timeline",
+        "highlight": 2,
+        "items": [
+          {
+            "when": "0 s",
+            "label": "ultimul hello"
+          },
+          {
+            "when": "3–9 s",
+            "label": "trei hello lipsă"
+          },
+          {
+            "when": "10 s",
+            "label": "Standby → Active"
+          }
+        ]
+      }
+    }
+  ]
+}

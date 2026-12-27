@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NTP/PTP, NAT și HSRP/VRRP pentru ENCOR — cursul</title>
+<style>
+*{box-sizing:border-box}
+html{background:var(--background);color:var(--on-background);font:17px/1.6 var(--font-body,system-ui,sans-serif);-webkit-text-size-adjust:100%}
+html[data-motion="full"]{scroll-behavior:smooth}
+html[data-motion="off"] *{transition:none!important;animation:none!important}
+html[data-motion="reduced"] *{transition-duration:.15s!important}
+body{margin:0;padding:0 16px 24px;overflow-x:hidden}
+main{max-width:840px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display,system-ui,sans-serif);line-height:1.25}
+h1{font-size:30px;margin:24px 0 4px;color:var(--primary)}
+h2{font-size:22px;margin:0 0 12px;color:var(--primary)}
+h3{font-size:18px;margin:20px 0 8px}
+p{margin:0 0 12px}
+.sub{font-size:15px;opacity:.8;margin:0 0 16px}
+a{color:var(--primary)}
+code,.mono{font-family:var(--font-mono,monospace);font-size:15px}
+code{background:color-mix(in srgb,var(--primary) 14%,transparent);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.card{background:var(--surface);color:var(--on-surface);border:1px solid color-mix(in srgb,var(--primary) 25%,transparent);border-radius:12px;padding:16px;margin:16px 0}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.kpi{background:var(--surface);color:var(--on-surface);border-radius:12px;padding:12px;border:1px solid color-mix(in srgb,var(--primary) 20%,transparent)}
+.kpi b{display:block;font-size:26px;color:var(--accent);font-family:var(--font-mono,monospace);line-height:1.2}
+.kpi span{font-size:14px;line-height:1.35;display:block}
+button,select,input{font:inherit;font-size:15px;color:var(--on-surface)}
+button{min-height:48px;min-width:48px;padding:0 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 55%,transparent);background:color-mix(in srgb,var(--primary) 12%,var(--surface));cursor:pointer;transition:background .2s,opacity .2s}
+button[aria-pressed="true"]{background:var(--primary);color:var(--background);border-color:var(--primary)}
+button:disabled{opacity:.4;cursor:default}
+select,input{min-height:48px;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 45%,transparent);background:var(--background);color:var(--on-background);padding:0 10px;max-width:100%}
+input[type=number]{width:84px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.toc a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:24px;background:var(--surface);color:var(--on-surface);text-decoration:none;font-size:15px;border:1px solid color-mix(in srgb,var(--primary) 30%,transparent)}
+section.ch{padding-top:28px;margin-top:12px;border-top:1px solid color-mix(in srgb,var(--on-background) 15%,transparent)}
+.num{font-family:var(--font-mono,monospace);font-size:14px;color:var(--accent);letter-spacing:.05em}
+.note{border-radius:10px;padding:12px 14px;margin:16px 0;font-size:16px}
+.note b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:2px 0}
+.retine{background:color-mix(in srgb,var(--primary) 12%,var(--surface));border-left:4px solid var(--primary);color:var(--on-surface)}
+.retine b{color:var(--primary)}
+.gresit{background:color-mix(in srgb,var(--accent) 12%,var(--surface));border-left:4px solid var(--accent);color:var(--on-surface)}
+.gresit b{color:var(--accent)}
+.legend{min-height:96px;font-size:16px;margin:8px 0}
+.legend .num{display:block}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:var(--font-mono,monospace);font-size:14px;fill:var(--on-surface)}
+.lk{stroke:color-mix(in srgb,var(--on-surface) 25%,transparent);stroke-width:2;fill:none}
+.lk.up{stroke:var(--primary)}
+.lk.down{stroke:var(--accent);stroke-dasharray:6 6}
+.lk.hot{stroke:var(--accent);stroke-width:4}
+.nb{fill:var(--surface);stroke:var(--primary);stroke-width:1.5}
+.nb.hot{stroke:var(--accent);stroke-width:2.5}
+.pk-ctl{fill:var(--primary)}
+.pk-upd{fill:var(--accent)}
+.pk-data{fill:var(--on-surface)}
+.pk-wd{fill:var(--surface);stroke:var(--accent);stroke-width:2.5}
+.arrow{fill:var(--accent)}
+.dim{opacity:.4}
+ul.rib{list-style:none;padding:0;margin:8px 0 0;font-family:var(--font-mono,monospace);font-size:14px}
+ul.rib li{padding:8px 10px;border-radius:8px;margin:4px 0;background:color-mix(in srgb,var(--on-surface) 6%,transparent)}
+ul.rib li.best{background:color-mix(in srgb,var(--primary) 22%,transparent);outline:1px solid var(--primary)}
+ul.rib li.gone{text-decoration:line-through;opacity:.6}
+.states{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.states span{font-family:var(--font-mono,monospace);font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--on-surface) 25%,transparent)}
+.states span.cur{background:var(--accent);color:var(--background);border-color:var(--accent)}
+.states span.was{border-color:var(--primary);color:var(--primary)}
+ol.log{font-family:var(--font-mono,monospace);font-size:14px;padding-left:24px;margin:8px 0}
+ol.log li{margin:6px 0}
+ol.log li:last-child{color:var(--accent)}
+.fields{display:grid;gap:6px}
+.fields button{text-align:left;font-family:var(--font-mono,monospace);font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 12px}
+.fields button small{font-size:14px;opacity:.75}
+.panel{background:color-mix(in srgb,var(--accent) 10%,var(--surface));border-radius:10px;padding:12px;margin-top:10px;font-size:16px;min-height:72px}
+.flow{display:flex;flex-direction:column;gap:4px;align-items:stretch;font-family:var(--font-mono,monospace);font-size:14px;text-align:center}
+.flow div{padding:10px;border-radius:8px;background:color-mix(in srgb,var(--on-surface) 7%,transparent)}
+.flow .pol{background:transparent;border:1px dashed var(--accent);color:var(--on-surface)}
+.flow i{font-style:normal;opacity:.6;line-height:1}
+.crit{display:grid;gap:6px}
+.cr{border-radius:10px;padding:8px 10px;background:color-mix(in srgb,var(--on-surface) 5%,transparent);transition:opacity .2s}
+.cr .h{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.cr .h em{font-style:normal;font-size:14px;opacity:.8;text-align:right}
+.cr .v{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.cr .v label{display:flex;gap:6px;align-items:center;font-size:14px}
+.cr.win{background:color-mix(in srgb,var(--accent) 20%,transparent);outline:2px solid var(--accent)}
+.cr.after{opacity:.4}
+.verdict{font-size:17px;margin-top:12px;padding:12px;border-radius:10px;background:color-mix(in srgb,var(--primary) 18%,transparent)}
+.verdict b{color:var(--accent)}
+.bar{height:14px;border-radius:7px;background:color-mix(in srgb,var(--on-surface) 12%,transparent);position:relative;overflow:hidden;margin:10px 0}
+.bar i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:transform .4s}
+.bar.prim i{background:var(--primary)}
+.marks{position:relative;height:20px;font-size:14px;font-family:var(--font-mono,monospace)}
+.marks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.tl{position:relative;margin:12px 0 0}
+.tl .axis{position:absolute;left:52px;top:0;bottom:0;width:2px;background:color-mix(in srgb,var(--primary) 50%,transparent)}
+.tl button{position:absolute;left:0;right:0;display:flex;align-items:center;gap:12px;background:transparent;border:0;padding:0;min-height:48px;text-align:left;transform:translateY(-50%)}
+.tl button b{width:44px;text-align:right;font-family:var(--font-mono,monospace);font-size:14px;color:var(--primary)}
+.tl button i{width:14px;height:14px;border-radius:50%;background:var(--primary);flex:none;margin-left:1px}
+.tl button span{font-size:15px}
+.tl button[aria-pressed="true"]{background:transparent;color:var(--accent)}
+.tl button[aria-pressed="true"] i{background:var(--accent)}
+.sticky{position:sticky;top:8px;z-index:2}
+pre{background:var(--background);color:var(--on-background);border:1px solid color-mix(in srgb,var(--primary) 30%,transparent);border-radius:10px;padding:12px;margin:8px 0 0;font-family:var(--font-mono,monospace);font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.cfg h3{margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.map{display:grid;gap:8px}
+.map a{display:block;padding:12px;border-radius:10px;background:var(--surface);color:var(--on-surface);text-decoration:none;border:1px solid color-mix(in srgb,var(--primary) 25%,transparent)}
+.map a b{color:var(--primary);display:block}
+.map a span{font-size:15px}
+.map .link{font-size:14px;text-align:center;color:var(--accent);font-family:var(--font-mono,monospace)}
+#quiz{width:100%;min-height:56px;font-size:18px;background:var(--accent);color:var(--background);border-color:var(--accent);margin:16px 0}
+ol.src li{margin:0;overflow-wrap:anywhere}
+ol.src a{display:block;min-height:48px;padding:12px 0}
+@media (min-width:600px){.kpis{grid-template-columns:repeat(4,1fr)}.map{grid-template-columns:1fr 1fr}}
+/* tabelele show se derulează lateral, nu se rup */
+pre[id$="-out"]{white-space:pre;overflow-x:auto;overflow-wrap:normal}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>NTP/PTP, NAT și HSRP/VRRP pentru ENCOR</h1>
+<p class="sub">CCNP ENCOR 350-401, obiectivele 3.3.a, 3.3.b și 3.3.c: un ceas comun, o adresă publică și un gateway care nu cade.</p>
+<p>Un PC deschide o pagină web. Pachetul pleacă spre un gateway care, de fapt, sunt două switch-uri. Routerul de margine îi schimbă adresa. Dacă ceva nu merge, vei citi jurnalele de pe trei echipamente și vei spera că au același ceas. Modulul urmărește exact acest drum. La final vei ști ce înseamnă <code>reach 377</code>, ce adresă scrii într-un ACL lângă NAT și de ce un decrement de 10 poate să nu schimbe nimic.</p>
+<div class="kpis">
+ <div class="kpi"><b>377</b><span>reach când toate interogările NTP au primit răspuns</span></div>
+ <div class="kpi"><b>overload</b><span>cuvântul care face PAT din NAT</span></div>
+ <div class="kpi"><b>3 / 10 s</b><span>hello și hold la HSRP</span></div>
+ <div class="kpi"><b>≈ 3,6 s</b><span>preluarea la VRRP, cu prioritatea 100</span></div>
+</div>
+</header>
+
+<div class="card" id="hero">
+ <div class="num" id="hero-num"></div>
+ <svg id="hero-svg" height="300" role="img" aria-label="Un PC, switch-urile D1 și D2 cu HSRP, routerul R1 care face NAT și ISP-ul: alegere, trafic, cădere, preluare"></svg>
+ <div class="legend" id="hero-leg" aria-live="polite"></div>
+ <ul class="rib" id="hero-rib"></ul>
+ <div class="row">
+  <button id="hero-play" type="button">Pauză</button>
+  <button id="hero-next" type="button">Pas următor</button>
+  <button id="hero-restart" type="button">De la capăt</button>
+ </div>
+</div>
+
+<nav class="toc" aria-label="Cuprins">
+ <a href="#c1">1 · Obiectivele</a><a href="#c2">2 · NTP</a><a href="#c3">3 · Verificare NTP</a><a href="#c4">4 · Offset</a><a href="#c5">5 · Securitatea NTP</a><a href="#c6">6 · PTP: ceasurile</a><a href="#c7">7 · PTP: mesaje</a><a href="#c8">8 · Cele patru nume</a><a href="#c9">9 · Static, dinamic, PAT</a><a href="#c10">10 · Ordinea și depanarea</a><a href="#c11">11 · HSRP</a><a href="#c12">12 · VRRP</a><a href="#c13">13 · Depanare FHRP</a><a href="#c14">Configurare</a><a href="#c15">Recapitulare</a>
+</nav>
+
+<section class="ch" id="c1">
+<div class="num">CAPITOLUL 1 · OBIECTIVELE 3.3.A, 3.3.B ȘI 3.3.C</div>
+<h2>Trei servicii pe care nimeni nu le observă, până când lipsesc</h2>
+<p>Ceasul, traducerea adreselor și gateway-ul implicit au ceva în comun: când merg, nu se văd. La examen, cerințele diferă puțin între ele. La 3.3.a <b>interpretezi</b> configurații NTP și PTP. La 3.3.b <b>configurezi</b> NAT și PAT. La 3.3.c <b>configurezi</b> protocoale de redundanță a gateway-ului, ca HSRP și VRRP.</p>
+<h3>Rețeaua care ne însoțește</h3>
+<div class="card"><ul class="rib">
+ <li><b>D1 și D2</b>, switch-urile de distribuție: gateway pentru VLAN 10 (10.0.10.0/24), cu adresa virtuală 10.0.10.1.</li>
+ <li><b>R1</b>, routerul de margine, care face NAT. Are 198.51.100.1 spre ISP.</li>
+ <li><b>Serverul web</b> intern, 10.0.10.10, publicat ca 198.51.100.10.</li>
+ <li><b>10.0.0.1</b>, serverul NTP al firmei, stratum 2.</li>
+</ul></div>
+<div class="note retine" data-fact-ids="encor-servicii-ip-f-0001"><b>Reține</b><ul>
+ <li>NTP/PTP: citești și explici. NAT și FHRP: configurezi.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c2">
+<div class="num">CAPITOLUL 2</div>
+<h2>NTP nu spune doar cât e ceasul, ci și cât de departe e sursa</h2>
+<p>NTP merge peste <b>UDP 123</b> și transportă ora în UTC. Fusul orar e o setare locală, de afișare. Distanța până la ceasul de referință se numește <b>stratum</b>: un server legat direct la un GPS e stratum 1, clientul lui e stratum 2 și tot așa. <b>16</b> înseamnă nesincronizat.</p>
+<p>Sunt trei roluri și o setare care le ajută pe toate. Alege.</p>
+<div class="card" id="rol">
+ <div class="row" role="group" aria-label="Rol NTP">
+  <button type="button" data-s="s" aria-pressed="true">ntp server</button>
+  <button type="button" data-s="p" aria-pressed="false">ntp peer</button>
+  <button type="button" data-s="m" aria-pressed="false">ntp master</button>
+  <button type="button" data-s="src" aria-pressed="false">ntp source</button>
+ </div>
+ <pre id="rol-out"></pre>
+ <div class="panel" id="rol-diag" aria-live="polite"></div>
+</div>
+<p>Fără ceas comun, jurnalele de pe două echipamente nu pot fi puse cap la cap. <code>service timestamps log datetime msec localtime show-timezone</code> face ora din mesaje utilă.</p>
+<div class="note retine" data-fact-ids="encor-servicii-ip-f-0002 encor-servicii-ip-f-0003 encor-servicii-ip-f-0004 encor-servicii-ip-f-0005 encor-servicii-ip-f-0006 encor-servicii-ip-f-0007 encor-servicii-ip-f-0008 encor-servicii-ip-f-0018 encor-servicii-ip-f-0072"><b>Reține</b><ul>
+ <li>UDP 123, UTC, precizie de ordinul milisecundelor.</li>
+ <li>stratum client = stratum sursă + 1; 16 = nesincronizat.</li>
+ <li>server: un sens. peer: ambele sensuri. master: propriul ceas, implicit 8.</li>
+ <li>ntp source Loopback0 fixează adresa.</li>
+</ul></div><div class="note gresit"><b>Greșeală frecventă</b>Să pui <code>ntp master</code> „ca să meargă NTP”. Comanda nu sincronizează nimic: declară propriul ceas drept sursă pentru alții.</div>
+</section>
+
+<section class="ch" id="c3">
+<div class="num">CAPITOLUL 3</div>
+<h2>Steluța spune dacă ești sincronizat, iar reach spune dacă serverul răspunde</h2>
+<p>Prima comandă e <code>show ntp associations</code>. Citește întâi simbolul din stânga, apoi <b>reach</b>, apoi <b>st</b>. Alege o situație.</p>
+<div class="card" id="as">
+ <div class="row" role="group" aria-label="Situație">
+  <button type="button" data-s="ok" aria-pressed="true">Sănătos</button>
+  <button type="button" data-s="r0" aria-pressed="false">reach 0</button>
+  <button type="button" data-s="s16" aria-pressed="false">Server nesincronizat</button>
+  <button type="button" data-s="auth" aria-pressed="false">Cheie respinsă</button>
+ </div>
+ <pre id="as-out"></pre>
+ <div class="panel" id="as-diag" aria-live="polite"></div>
+</div>
+<p><b>reach</b> ține minte ultimele opt interogări, câte un bit, și le afișează în octal. Apasă ca să simulezi interogările.</p>
+<div class="card" id="rch">
+ <div class="mono" id="rch-bits" style="font-size:18px;letter-spacing:.1em"></div>
+ <div class="verdict" id="rch-out" aria-live="polite"></div>
+ <div class="row"><button type="button" data-r="1">Răspuns primit</button><button type="button" data-r="0">Fără răspuns</button><button type="button" data-r="x">De la zero</button></div>
+</div>
+<div class="note retine" data-fact-ids="encor-servicii-ip-f-0009 encor-servicii-ip-f-0010 encor-servicii-ip-f-0011 encor-servicii-ip-f-0014 encor-servicii-ip-f-0073"><b>Reține</b><ul>
+ <li>* sincronizat, + candidat, x respins ca fals, ~ doar configurat.</li>
+ <li>377 = opt din opt; 376 = ultima pierdută; 0 = niciun răspuns.</li>
+ <li>Interogarea merge de la 64 s la 1024 s, deci ai răbdare câteva minute.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c4">
+<div class="num">CAPITOLUL 4</div>
+<h2>NTP măsoară patru momente și presupune că drumul e la fel de lung în ambele sensuri</h2>
+<p>Clientul notează când pleacă cererea (T1) și când sosește răspunsul (T4). Serverul notează când a primit cererea (T2) și când a răspuns (T3). Din ele rezultă <b>offset</b>-ul, adică diferența dintre ceasuri, și <b>delay</b>-ul, adică timpul dus-întors.</p>
+<pre>offset = ((T2 − T1) + (T3 − T4)) / 2
+delay  = (T4 − T1) − (T3 − T2)</pre>
+<p>Schimbă drumul și vezi când greșește calculul.</p>
+<div class="card" id="off">
+ <div class="row"><label class="mono" style="font-size:14px">ceasul tău e în urmă cu (ms) <input type="number" id="off-o" value="50" min="-500" max="500"></label></div>
+ <div class="row"><label class="mono" style="font-size:14px">dus (ms) <input type="number" id="off-a" value="10" min="0" max="500"></label><label class="mono" style="font-size:14px">întors (ms) <input type="number" id="off-b" value="10" min="0" max="500"></label></div>
+ <pre id="off-t"></pre>
+ <div class="verdict" id="off-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="encor-servicii-ip-f-0012 encor-servicii-ip-f-0013"><b>Reține</b><ul>
+ <li>offset = cât greșește ceasul; delay = dus-întors; dispersion = eroarea maximă estimată.</li>
+ <li>Drum asimetric: jumătate din diferență devine eroare.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c5">
+<div class="num">CAPITOLUL 5</div>
+<h2>Autentificarea îl protejează pe client, access-group îl protejează pe server</h2>
+<p>Un atacator care îți mută ceasul îți poate strica certificatele și jurnalele. Pe client, autentificarea are patru pași: o activezi, definești cheia, o declari de încredere și o legi de server.</p>
+<pre>ntp authenticate
+ntp authentication-key 1 md5 Fabrica-Ora
+ntp trusted-key 1
+ntp server 10.0.0.1 key 1</pre>
+<p>Asta garantează doar că <b>tu</b> asculți de cine trebuie. Un străin poate cere în continuare ora serverului. Pentru asta există <code>ntp access-group</code>: <code>peer</code> permite tot, <code>serve</code> permite cereri de timp și interogări de control, <code>serve-only</code> doar cereri de timp, iar <code>query-only</code> doar interogări de control.</p>
+<div class="card" id="ntq">
+ <p style="margin-top:0"><b>Situația.</b> Clientul are toate comenzile de mai sus, în afară de <code>ntp trusted-key 1</code>. Serverul are aceeași cheie. Ce se întâmplă?</p>
+ <div class="row">
+  <button type="button" data-x="Nu. Cheia există, dar nu e declarată de încredere, deci nu contează.">Se sincronizează, cheia e aceeași</button>
+  <button type="button" data-ok="1" data-x="Corect. ntp authenticate cere o cheie din lista de încredere, iar lista e goală.">Nu se sincronizează</button>
+  <button type="button" data-x="Nu. Serverul e legat de cheia 1, iar autentificarea e activă.">Se sincronizează fără autentificare</button>
+  <button type="button" data-x="Nu. Serverul răspunde; clientul e cel care refuză ora.">Serverul blochează clientul</button>
+ </div>
+ <div class="panel" id="ntq-out" aria-live="polite">Alege un răspuns.</div>
+</div><div class="note retine" data-fact-ids="encor-servicii-ip-f-0015 encor-servicii-ip-f-0016 encor-servicii-ip-f-0017 encor-servicii-ip-f-0074"><b>Reține</b><ul>
+ <li>Patru comenzi pe client; trusted-key e cea uitată.</li>
+ <li>Autentificarea nu limitează cine întreabă; access-group da.</li>
+ <li>serve-only: doar cereri de timp.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c6">
+<div class="num">CAPITOLUL 6</div>
+<h2>PTP coboară sub microsecundă pentru că marchează timpul la port, nu în procesor</h2>
+<p>NTP e suficient pentru jurnale. Pentru audio și video profesional, tranzacții sau linii industriale e nevoie de <b>PTP</b> (IEEE 1588). Diferența mare e unde se citește ceasul: în hardware, la intrarea și la ieșirea pachetului.</p>
+<p>Un domeniu are un singur <b>grandmaster</b>, ales de <b>BMCA</b>. Algoritmul compară câmpurile pe rând, iar valoarea mai mică bate. Schimbă ceasurile.</p>
+<div class="card" id="bm">
+ <div id="bm-rows"></div>
+ <div class="crit" id="bm-crit"></div>
+ <div class="verdict" id="bm-out" aria-live="polite"></div>
+</div>
+<p>Între grandmaster și clienți stau switch-urile. Rolul lor contează.</p>
+<div class="card" id="clk">
+ <div class="row" role="group" aria-label="Tip de ceas">
+  <button type="button" data-k="o" aria-pressed="true">Ordinary</button>
+  <button type="button" data-k="b" aria-pressed="false">Boundary</button>
+  <button type="button" data-k="t" aria-pressed="false">Transparent</button>
+ </div>
+ <div class="panel" id="clk-out" aria-live="polite"></div>
+</div>
+<div class="note retine" data-fact-ids="encor-servicii-ip-f-0019 encor-servicii-ip-f-0020 encor-servicii-ip-f-0021 encor-servicii-ip-f-0022 encor-servicii-ip-f-0023 encor-servicii-ip-f-0075"><b>Reține</b><ul>
+ <li>PTP = IEEE 1588, marcare în hardware.</li>
+ <li>BMCA: priority1, clasă, acuratețe, varianță, priority2, identitate; mai mic bate.</li>
+ <li>Boundary: slave într-o parte, master în rest. Transparent: corectează timpul petrecut în switch.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c7">
+<div class="num">CAPITOLUL 7</div>
+<h2>Patru mesaje îi dau slave-ului patru momente, iar restul e o scădere</h2>
+<p>Master-ul trimite <b>Sync</b> și apoi <b>Follow_Up</b>, cu ora exactă a plecării (t1). Slave-ul notează sosirea (t2), trimite <b>Delay_Req</b> (t3) și primește <b>Delay_Resp</b>, cu ora la care cererea a ajuns (t4).</p>
+<div class="card" id="msg">
+ <svg id="msg-svg" height="250" role="img" aria-label="Diagrama mesajelor PTP între master și slave: Sync, Follow_Up, Delay_Req, Delay_Resp"></svg>
+ <div class="panel" id="msg-out" aria-live="polite"></div>
+ <div class="row"><button type="button" id="msg-next">Mesajul următor</button></div>
+</div>
+<p>Mesajele de eveniment, cele marcate cu timpul, folosesc UDP <b>319</b>. Cele generale folosesc <b>320</b>. PTP poate merge și direct peste Ethernet. Pe Catalyst 9300, modul implicit e <code>e2etransparent</code>. El nu trece ceasul între VLAN-uri, deci într-un campus rutat ai nevoie de boundary.</p>
+<div class="card" id="pt">
+ <div class="row" role="group" aria-label="Comandă PTP">
+  <button type="button" data-s="c" aria-pressed="true">Configurare</button>
+  <button type="button" data-s="b" aria-pressed="false">show ptp brief</button>
+  <button type="button" data-s="p" aria-pressed="false">show ptp parent</button>
+ </div>
+ <pre id="pt-out"></pre>
+ <div class="panel" id="pt-diag" aria-live="polite"></div>
+</div><div class="note retine" data-fact-ids="encor-servicii-ip-f-0024 encor-servicii-ip-f-0025 encor-servicii-ip-f-0026 encor-servicii-ip-f-0027 encor-servicii-ip-f-0028 encor-servicii-ip-f-0076"><b>Reține</b><ul>
+ <li>Sync, Follow_Up, Delay_Req, Delay_Resp.</li>
+ <li>UDP 319 evenimente, 320 generale.</li>
+ <li>ptp mode boundary delay-req; implicit e2etransparent.</li>
+ <li>brief = porturi, clock = ceasul propriu, parent = grandmaster-ul.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c8">
+<div class="num">CAPITOLUL 8</div>
+<h2>Inside sau outside spune unde e gazda; local sau global spune de unde o privești</h2>
+<p>PC-ul 10.0.10.25 deschide o pagină de pe 203.0.113.80, prin R1, care face PAT cu 198.51.100.1. Atinge o întrebare.</p>
+<div class="card" id="nm">
+ <div class="fields">
+  <button type="button" data-f="il" aria-pressed="true">PC-ul, văzut din rețeaua ta <small>inside local</small></button>
+  <button type="button" data-f="ig">PC-ul, văzut din internet <small>inside global</small></button>
+  <button type="button" data-f="ol">Serverul, văzut din rețeaua ta <small>outside local</small></button>
+  <button type="button" data-f="og">Serverul, văzut din internet <small>outside global</small></button>
+ </div>
+ <div class="panel" id="nm-out" aria-live="polite"></div>
+</div>
+<p>Ca routerul să știe care parte e care, fiecare interfață primește un rol: <code>ip nat inside</code> spre LAN, <code>ip nat outside</code> spre ISP. Fără ambele, nu se traduce nimic.</p>
+<div class="note retine" data-fact-ids="encor-servicii-ip-f-0029 encor-servicii-ip-f-0030 encor-servicii-ip-f-0031 encor-servicii-ip-f-0032 encor-servicii-ip-f-0077"><b>Reține</b><ul>
+ <li>inside/outside = unde e gazda; local/global = de unde o privești.</li>
+ <li>Fără ip nat outside source, outside local = outside global.</li>
+ <li>Ambele roluri, pe interfețe.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c9">
+<div class="num">CAPITOLUL 9</div>
+<h2>Static leagă, dinamic împrumută, PAT împarte</h2>
+<p><b>NAT static</b> leagă permanent două adrese, în ambele sensuri. <b>NAT dinamic</b> dă câte o adresă din pool fiecărei gazde care iese. <b>PAT</b> pune toate gazdele în spatele unei adrese și le deosebește după port. Alege tipul și deschide conexiuni.</p>
+<div class="card" id="nat">
+ <div class="row" role="group" aria-label="Tip de NAT">
+  <button type="button" data-m="st" aria-pressed="true">Static</button>
+  <button type="button" data-m="dy" aria-pressed="false">Dinamic, pool de 2</button>
+  <button type="button" data-m="pa" aria-pressed="false">PAT</button>
+ </div>
+ <div class="row"><button type="button" data-h="25">PC .25 iese</button><button type="button" data-h="26">PC .26 iese</button><button type="button" data-h="27">PC .27 iese</button><button type="button" data-h="10">Serverul .10 iese</button><button type="button" data-h="x">Golește</button></div>
+ <pre id="nat-cfg"></pre>
+ <ul class="rib" id="nat-tab"></ul>
+ <div class="verdict" id="nat-out" aria-live="polite"></div>
+</div>
+<p>PAT încearcă să păstreze portul sursă. Dacă e ocupat, ia primul liber din același interval: 0–511, 512–1023 sau 1024–65535. Cu <b>static PAT</b> publici un singur port: <code>ip nat inside source static tcp 10.0.10.10 443 198.51.100.1 443</code>.</p>
+<p>ACL-ul din regulă doar alege. <code>permit</code> înseamnă „tradu”, <code>deny</code> înseamnă „lasă neschimbat”, util pentru traficul care intră într-un VPN.</p>
+<div class="note retine" data-fact-ids="encor-servicii-ip-f-0033 encor-servicii-ip-f-0034 encor-servicii-ip-f-0035 encor-servicii-ip-f-0036 encor-servicii-ip-f-0037 encor-servicii-ip-f-0038 encor-servicii-ip-f-0039"><b>Reține</b><ul>
+ <li>static: inside local, apoi inside global.</li>
+ <li>Dinamic fără overload: pool gol = pachet aruncat.</li>
+ <li>overload = PAT; interface … overload pentru adresă prin DHCP.</li>
+ <li>ACL: permit traduce, deny lasă neschimbat.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c10">
+<div class="num">CAPITOLUL 10</div>
+<h2>Spre exterior rutezi, apoi traduci; spre interior traduci, apoi rutezi</h2>
+<p>Ordinea explică ce adresă scrii în fiecare ACL. Alege sensul.</p>
+<div class="card" id="ord">
+ <div class="row" role="group" aria-label="Sens">
+  <button type="button" data-d="o" aria-pressed="true">LAN → internet</button>
+  <button type="button" data-d="i" aria-pressed="false">Internet → server</button>
+ </div>
+ <div class="flow" id="ord-flow"></div>
+ <div class="panel" id="ord-out" aria-live="polite"></div>
+</div>
+<p>Când NAT nu merge, <code>show ip nat statistics</code> spune dacă lipsește un rol sau dacă regula nu prinde nimic, iar <code>show ip nat translations</code> arată perechile.</p>
+<div class="card" id="nd">
+ <div class="row" role="group" aria-label="Situație">
+  <button type="button" data-s="ok" aria-pressed="true">Merge</button>
+  <button type="button" data-s="in" aria-pressed="false">Lipsește inside</button>
+  <button type="button" data-s="pool" aria-pressed="false">Pool plin</button>
+  <button type="button" data-s="ret" aria-pressed="false">Fără răspuns</button>
+ </div>
+ <pre id="nd-out"></pre>
+ <div class="panel" id="nd-diag" aria-live="polite"></div>
+</div>
+<p>O traducere TCP fără trafic expiră după 24 de ore, una UDP după 5 minute, iar după FIN sau RST intrarea dispare în 60 de secunde. Protocoalele care pun adrese în conținut, ca SIP sau FTP activ, au nevoie de un ALG.</p>
+<div class="note retine" data-fact-ids="encor-servicii-ip-f-0040 encor-servicii-ip-f-0041 encor-servicii-ip-f-0042 encor-servicii-ip-f-0043 encor-servicii-ip-f-0044 encor-servicii-ip-f-0045 encor-servicii-ip-f-0046 encor-servicii-ip-f-0047 encor-servicii-ip-f-0078 encor-servicii-ip-f-0079"><b>Reține</b><ul>
+ <li>ACL out pe outside: inside global. ACL in pe outside: tot inside global.</li>
+ <li>statistics: roluri, hits, misses, pool.</li>
+ <li>clear ip nat translation * înainte de a schimba un pool.</li>
+ <li>Adresele din pool au nevoie de drum de întoarcere.</li>
+</ul></div><div class="note gresit"><b>Greșeală frecventă</b>Să scrii adresa privată a serverului în ACL-ul de intrare de pe interfața outside. Acolo pachetul are încă adresa publică.</div>
+</section>
+
+<section class="ch" id="c11">
+<div class="num">CAPITOLUL 11</div>
+<h2>Două switch-uri, un singur gateway: adresa și MAC-ul virtual se mută, iar clientul nu află</h2>
+<p>Un client are un singur gateway. <b>HSRP</b> îi dă o adresă virtuală și un MAC virtual. Routerul <b>Active</b> răspunde pentru ele, iar <b>Standby</b> așteaptă. Câștigă prioritatea mai mare (implicit 100), apoi IP-ul mai mare. Dacă Active tace 10 secunde, preia Standby și anunță switch-urile cu un ARP gratuit.</p>
+<p>Trei setări decid ce se întâmplă în practică: <b>prioritatea</b>, <b>preempt</b> (oprit implicit la HSRP) și <b>tracking</b>-ul uplink-ului. Încearcă întâi decrement 10.</p>
+<div class="card" id="hs">
+ <div class="row"><label class="mono" style="font-size:14px">D1 <select id="hs-p1"><option>90</option><option>100</option><option selected>110</option><option>150</option></select></label><label class="mono" style="font-size:14px">D2 <select id="hs-p2"><option>90</option><option selected>100</option><option>110</option></select></label><label class="mono" style="font-size:14px">decrement <select id="hs-dec"><option value="0">fără track</option><option selected>10</option><option>20</option><option>60</option></select></label></div>
+ <label class="row" style="font-size:15px"><input type="checkbox" id="hs-e1" checked style="min-height:24px;width:24px"> preempt pe D1</label>
+ <label class="row" style="font-size:15px"><input type="checkbox" id="hs-e2" checked style="min-height:24px;width:24px"> preempt pe D2</label>
+ <div class="row"><button type="button" id="hs-up" aria-pressed="false">Uplink D1 căzut</button><button type="button" id="hs-down" aria-pressed="false">D1 oprit</button><button type="button" id="hs-re">De la capăt</button></div>
+ <ul class="rib" id="hs-tab"></ul>
+ <div class="verdict" id="hs-out" aria-live="polite"></div>
+</div>
+<p>MAC-ul virtual conține grupul în hexazecimal: <code>0000.0c07.acXX</code> la versiunea 1, <code>0000.0c9f.fXXX</code> la versiunea 2. Cele două versiuni nu lucrează împreună.</p>
+<div class="note retine" data-fact-ids="encor-servicii-ip-f-0048 encor-servicii-ip-f-0049 encor-servicii-ip-f-0050 encor-servicii-ip-f-0051 encor-servicii-ip-f-0052 encor-servicii-ip-f-0053 encor-servicii-ip-f-0054 encor-servicii-ip-f-0055 encor-servicii-ip-f-0056 encor-servicii-ip-f-0057 encor-servicii-ip-f-0058 encor-servicii-ip-f-0059 encor-servicii-ip-f-0080 encor-servicii-ip-f-0082"><b>Reține</b><ul>
+ <li>hello 3 s, hold 10 s; prioritate 100; preempt oprit.</li>
+ <li>v1: 224.0.0.2, grupuri 0–255. v2: 224.0.0.102, grupuri 0–4095, IPv6.</li>
+ <li>Decrementul trebuie să coboare Active <i>sub</i> celălalt, iar celălalt are nevoie de preempt.</li>
+ <li>preempt delay minimum lasă rutarea să conveargă.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c12">
+<div class="num">CAPITOLUL 12</div>
+<h2>VRRP face același lucru, ca standard deschis și cu preempt pornit</h2>
+<p><b>VRRP</b> e protocolul IP 112 și trimite anunțuri la 224.0.0.18, doar de la routerul activ, în fiecare secundă. RFC-ul nou îi spune Active; IOS XE afișează încă MASTER și BACKUP. Adresa virtuală poate fi chiar adresa reală a unui router. Acela e proprietarul și are prioritatea 255.</p>
+<p>Un backup așteaptă trei anunțuri, plus un <b>skew time</b> care depinde de prioritate. Mută cursorul.</p>
+<div class="card" id="vr">
+ <label class="mono" style="font-size:14px;display:block">prioritate <input type="range" id="vr-p" min="1" max="254" value="100" style="width:100%"></label>
+ <label class="mono" style="font-size:14px;display:block">anunț la (ms) <select id="vr-a"><option>100</option><option>500</option><option selected>1000</option></select></label>
+ <div class="verdict" id="vr-out" aria-live="polite"></div>
+</div>
+<div class="card" id="cmp">
+ <div class="fields">
+  <button type="button" data-f="std" aria-pressed="true">Standard <small>Cisco / deschis</small></button>
+  <button type="button" data-f="pre">preempt <small>oprit / pornit</small></button>
+  <button type="button" data-f="tim">Timere <small>3 și 10 s / 1 s</small></button>
+  <button type="button" data-f="mac">MAC virtual <small>0000.0c / 0000.5e</small></button>
+  <button type="button" data-f="ip">IP virtual <small>separat / poate fi real</small></button>
+  <button type="button" data-f="aut">Autentificare <small>MD5 / fără</small></button>
+ </div>
+ <div class="panel" id="cmp-out" aria-live="polite"></div>
+</div>
+<p>În IOS XE, VRRPv3 se pornește global cu <code>fhrp version vrrp v3</code>, apoi se configurează pe interfață, pe familii de adrese. Timerele se dau în milisecunde.</p>
+<div class="note retine" data-fact-ids="encor-servicii-ip-f-0060 encor-servicii-ip-f-0061 encor-servicii-ip-f-0062 encor-servicii-ip-f-0063 encor-servicii-ip-f-0064 encor-servicii-ip-f-0065 encor-servicii-ip-f-0066 encor-servicii-ip-f-0067 encor-servicii-ip-f-0081"><b>Reține</b><ul>
+ <li>IP 112, 224.0.0.18, 1 s, preempt pornit.</li>
+ <li>Preluare: 3 × anunț + skew; cu prioritatea 100, circa 3,6 s.</li>
+ <li>Prioritatea 0 = renunț; 255 = proprietar.</li>
+ <li>fhrp version vrrp v3, apoi vrrp N address-family.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c13">
+<div class="num">CAPITOLUL 13</div>
+<h2>Două routere Active înseamnă aproape mereu că nu se aud</h2>
+<p>Alege o situație și citește întâi starea, apoi cine e Standby.</p>
+<div class="card" id="fh">
+ <div class="row" role="group" aria-label="Situație">
+  <button type="button" data-s="ok" aria-pressed="true">Sănătos</button>
+  <button type="button" data-s="dual" aria-pressed="false">Ambele Active</button>
+  <button type="button" data-s="stay" aria-pressed="false">Nu își reia rolul</button>
+  <button type="button" data-s="trk" aria-pressed="false">Uplink căzut</button>
+ </div>
+ <pre id="fh-out"></pre>
+ <div class="panel" id="fh-diag" aria-live="polite"></div>
+</div>
+<p>Un grup folosește un singur router. Ca să le folosești pe amândouă, fă D1 Active pentru unele VLAN-uri și D2 pentru altele, iar STP root-ul fiecărui VLAN pune-l pe același switch. <b>GLBP</b> împarte clienții chiar în interiorul unui grup: AVG răspunde la ARP cu MAC-uri virtuale diferite.</p>
+<div class="note retine" data-fact-ids="encor-servicii-ip-f-0068 encor-servicii-ip-f-0069 encor-servicii-ip-f-0070 encor-servicii-ip-f-0071"><b>Reține</b><ul>
+ <li>Ambele Active: VLAN pe trunk, versiune, autentificare, ACL.</li>
+ <li>P în show standby brief = preempt.</li>
+ <li>Active aliniat cu STP root, pe VLAN.</li>
+ <li>GLBP: AVG împarte, AVF duc traficul.</li>
+</ul></div>
+</section>
+
+<section class="ch" id="c14">
+<div class="num">CONFIGURARE</div>
+<h2>Rețeaua întreagă, de la ceas la gateway</h2>
+<p>Configurația leagă capitolele: D1 ia ora autentificat, e gateway-ul principal pentru VLAN 10 și cedează rolul dacă pierde uplink-ul. R1 publică serverul și traduce restul.</p>
+<div class="card cfg">
+ <h3>NTP pe D1 <button type="button" class="copy" data-c="cfg-ntp">Copiază</button></h3>
+<pre id="cfg-ntp">clock timezone EET 2
+clock summer-time EEST recurring last Sun Mar 3:00 last Sun Oct 4:00
+service timestamps log datetime msec localtime show-timezone
+!
+ntp authenticate
+ntp authentication-key 1 md5 Fabrica-Ora
+ntp trusted-key 1
+ntp source Loopback0
+ntp server 10.0.0.1 key 1
+ntp peer 10.0.0.12</pre>
+ <h3>NAT pe R1 <button type="button" class="copy" data-c="cfg-nat">Copiază</button></h3>
+<pre id="cfg-nat">interface GigabitEthernet0/0/0
+ description spre ISP
+ ip address 198.51.100.1 255.255.255.0
+ ip nat outside
+interface GigabitEthernet0/0/1
+ description spre D1 și D2
+ ip nat inside
+!
+ip access-list extended NAT
+ deny   ip 10.0.10.0 0.0.0.255 10.9.0.0 0.0.255.255
+ permit ip 10.0.10.0 0.0.0.255 any
+!
+ip nat inside source static 10.0.10.10 198.51.100.10
+ip nat inside source list NAT interface GigabitEthernet0/0/0 overload</pre>
+ <h3>HSRP pe D1 <button type="button" class="copy" data-c="cfg-h1">Copiază</button></h3>
+<pre id="cfg-h1">track 1 interface GigabitEthernet1/0/48 line-protocol
+!
+interface Vlan10
+ ip address 10.0.10.2 255.255.255.0
+ standby version 2
+ standby 10 ip 10.0.10.1
+ standby 10 priority 110
+ standby 10 preempt delay minimum 60
+ standby 10 authentication md5 key-string Fabrica-GW
+ standby 10 track 1 decrement 20</pre>
+ <h3>HSRP pe D2 <button type="button" class="copy" data-c="cfg-h2">Copiază</button></h3>
+<pre id="cfg-h2">interface Vlan10
+ ip address 10.0.10.3 255.255.255.0
+ standby version 2
+ standby 10 ip 10.0.10.1
+ standby 10 preempt
+ standby 10 authentication md5 key-string Fabrica-GW</pre>
+ <h3>Aceeași idee cu VRRPv3 <button type="button" class="copy" data-c="cfg-v3">Copiază</button></h3>
+<pre id="cfg-v3">fhrp version vrrp v3
+!
+interface Vlan10
+ ip address 10.0.10.2 255.255.255.0
+ vrrp 10 address-family ipv4
+  address 10.0.10.1 primary
+  priority 110
+  timers advertise 1000</pre>
+ <h3>Verificare <button type="button" class="copy" data-c="cfg-ver">Copiază</button></h3>
+<pre id="cfg-ver">show ntp status
+show ntp associations
+show ip nat statistics
+show ip nat translations
+show standby brief
+show vrrp brief
+show track 1</pre>
+</div>
+<p>Verifică trei lucruri pe care examenul le schimbă des: decrementul (20 coboară D1 la 90, sub 100-ul lui D2), <code>preempt</code> pe D2 și linia <code>deny</code> din ACL-ul NAT, care lasă netradus traficul spre sediul 10.9.0.0/16.</p>
+</section>
+
+<section class="ch" id="c15">
+<div class="num">RECAPITULARE</div>
+<h2>Cum se leagă totul</h2>
+<p>Fiecare capitol răspunde la o întrebare ridicată de cel dinainte.</p>
+<div class="map">
+ <a href="#c2"><b>NTP</b><span>stratum, server, peer, master.</span></a>
+ <div class="link">↓ cum știu că merge?</div>
+ <a href="#c3"><b>Verificare NTP</b><span>steluța, reach 377, st 16.</span></a>
+ <div class="link">↓ cât de exact?</div>
+ <a href="#c4"><b>Offset</b><span>patru momente, drum simetric.</span></a>
+ <div class="link">↓ cine poate minți?</div>
+ <a href="#c5"><b>Securitatea NTP</b><span>trusted-key pe client, access-group pe server.</span></a>
+ <div class="link">↓ și dacă milisecundele nu ajung?</div>
+ <a href="#c6"><b>PTP</b><span>BMCA, boundary, transparent.</span></a>
+ <div class="link">↓ cum iese pachetul spre internet?</div>
+ <a href="#c8"><b>Cele patru nume</b><span>unde e gazda, de unde o privești.</span></a>
+ <div class="link">↓ cum traduc?</div>
+ <a href="#c9"><b>Static, dinamic, PAT</b><span>leagă, împrumută, împarte.</span></a>
+ <div class="link">↓ ce văd ACL-urile?</div>
+ <a href="#c10"><b>Ordinea</b><span>rutare apoi NAT; NAT apoi rutare.</span></a>
+ <div class="link">↓ și dacă pică gateway-ul?</div>
+ <a href="#c11"><b>HSRP</b><span>prioritate, preempt, track.</span></a>
+ <div class="link">↓ fără Cisco?</div>
+ <a href="#c12"><b>VRRP</b><span>standard, preempt pornit, skew.</span></a>
+</div>
+</section>
+
+<footer>
+<button type="button" id="quiz" hidden>Exersează în Quiz</button>
+<h3>Surse</h3>
+<ol class="src">
+ <li><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf">Cisco – 350-401 ENCOR v1.2, exam topics</a></li>
+ <li><a href="https://www.rfc-editor.org/rfc/rfc5905">RFC 5905 – Network Time Protocol Version 4</a></li>
+ <li><a href="https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-software-releases-110/15171-ntpassoc.html">Cisco – Verify NTP Status with the show ntp associations Command</a></li>
+ <li><a href="https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/26704-nat-faq-00.html">Cisco – Network Address Translation (NAT) FAQ</a></li>
+ <li><a href="https://www.cisco.com/en/US/docs/ios-xml/ios/ipapp_fhrp/configuration/15-0s/fhp-hsrp.html">Cisco – Configuring HSRP</a></li>
+ <li><a href="https://www.rfc-editor.org/rfc/rfc9568">RFC 9568 – VRRP Version 3 for IPv4 and IPv6</a></li>
+</ol>
+</footer>
+</main>
+<script>
+{
+const D = document, R = D.documentElement;
+const $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
+const motion = () => R.getAttribute('data-motion') || 'full';
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = D.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const label = (parent, x, y, s, attrs = {}) => { const t = el('text', { x, y, 'text-anchor': 'middle', 'dominant-baseline': 'middle', ...attrs }, parent); t.textContent = s; return t; };
+const press = (btns, on) => btns.forEach(b => b.setAttribute('aria-pressed', String(b === on)));
+const onResize = (node, fn) => { let w = 0; new ResizeObserver(() => { const nw = node.clientWidth; if (nw && nw !== w) { w = nw; fn(nw); } }).observe(node); };
+/* un grup de butoane cu aria-pressed: la clic apelează fn(valoare) */
+const toggle = (sel, key, fn) => { const bs = $$(sel); bs.forEach(b => b.addEventListener('click', () => { press(bs, b); fn(b.dataset[key]); })); const on = bs.find(b => b.getAttribute('aria-pressed') === 'true') || bs[0]; press(bs, on); fn(on.dataset[key]); };
+/* situații cu output de show și diagnostic */
+const scen = (id, S) => { const out = $('#' + id + '-out'), diag = $('#' + id + '-diag'); toggle('#' + id + ' [data-s]', 's', k => { out.textContent = S[k][0]; diag.innerHTML = S[k][1]; }); };
+const tester = id => { const out = $('#' + id + '-out'), bs = $$('#' + id + ' [data-x]'); bs.forEach(b => b.addEventListener('click', () => { press(bs, b); out.innerHTML = (b.dataset.ok !== undefined ? '<b>✓</b> ' : '<b>✗</b> ') + b.dataset.x; })); };
+
+/* ---------- puntea cu aplicația ---------- */
+const bridge = window.MindScroll;
+const chs = $$('section.ch');
+if (bridge) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) bridge.chapter(chs.indexOf(e.target), chs.length); }), { rootMargin: '-45% 0px -50% 0px' });
+  chs.forEach(c => io.observe(c));
+  const q = $('#quiz'); q.hidden = false; q.addEventListener('click', () => bridge.openQuiz());
+}
+
+/* ---------- animația principală ---------- */
+{
+  const box = $('#hero'), svg = $('#hero-svg'), leg = $('#hero-leg'), rib = $('#hero-rib'), num = $('#hero-num');
+  const bPlay = $('#hero-play'), bNext = $('#hero-next'), bRe = $('#hero-restart');
+  const N = { pc: [.1, .5, 'PC', ''], d1: [.38, .18, 'D1', 'prio 110'], d2: [.38, .82, 'D2', 'prio 100'], r1: [.66, .5, 'R1', 'NAT'], net: [.92, .5, 'ISP', ''] };
+  const LK = [['pc', 'd1'], ['pc', 'd2'], ['d1', 'd2'], ['d1', 'r1'], ['d2', 'r1'], ['r1', 'net']];
+  const data = (path, o0 = 0) => [0, .33, .66].map(o => ({ p: path, k: 'data', r: 1, o: o + o0 }));
+  const S = [
+    { t: 'Alegerea. D1 și D2 schimbă hello-uri HSRP la fiecare 3 secunde. D1 are prioritatea mai mare, deci devine Active și răspunde pentru adresa virtuală 10.0.10.1.', pk: [{ p: ['d1', 'd2'], k: 'ctl', r: 1 }, { p: ['d2', 'd1'], k: 'ctl', r: 1, o: .5 }], hot: ['d1'], hl: [2], rib: [['D1  Active    10.0.10.1  0000.0c9f.f00a', 'best'], ['D2  Standby', '']] },
+    { t: 'Drumul normal. PC-ul trimite spre MAC-ul virtual, deci prin D1. R1 schimbă adresa privată cu cea publică și trimite pachetul la ISP.', pk: data(['pc', 'd1', 'r1', 'net']), hot: ['d1', 'r1'], hl: [0, 3, 5], rib: [['tcp 198.51.100.1:50000  10.0.10.25:50000', 'best']] },
+    { t: 'D1 cade. Hello-urile se opresc. D2 mai așteaptă 10 secunde (hold time), iar traficul PC-ului se pierde.', pk: [{ p: ['pc', 'd1'], k: 'wd', r: 1 }], hot: ['d2'], hl: [], rib: [['D1  fără hello', 'gone'], ['D2  Standby · hold 10 s', '']] },
+    { t: 'D2 preia. Devine Active și trimite un ARP gratuit cu MAC-ul virtual. Switch-urile află noul port; PC-ul nu schimbă nimic.', pk: [{ p: ['d2', 'pc'], k: 'upd', r: 1 }], hot: ['d2'], hl: [1], rib: [['D2  Active    10.0.10.1  0000.0c9f.f00a', 'best']] },
+    { t: 'Traficul curge din nou, prin D2. R1 traduce la fel, pentru că sursa e aceeași. Conexiunea supraviețuiește.', pk: data(['pc', 'd2', 'r1', 'net']), hot: ['d2', 'r1'], hl: [1, 4, 5], rib: [['tcp 198.51.100.1:50000  10.0.10.25:50000', 'best']] }
+  ];
+  let W = 0, H = 300, step = 0, playing = motion() !== 'off', visible = false, timer = 0, raf = 0, t0 = 0, pks = [];
+  const gL = el('g', {}, svg), gP = el('g', {}, svg), gN = el('g', {}, svg);
+  const P = k => [N[k][0] * W, N[k][1] * H];
+  const lines = [], nodes = {};
+
+  function draw(w) {
+    W = w; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    gL.replaceChildren(); gN.replaceChildren(); lines.length = 0;
+    LK.forEach(([x, y]) => { const [x1, y1] = P(x), [x2, y2] = P(y); lines.push(el('line', { x1, y1, x2, y2, class: 'lk' }, gL)); });
+    const bw = Math.min(96, W * .24), bh = 46;
+    for (const k in N) {
+      const [x, y] = P(k), g = el('g', {}, gN), ww = N[k][3] ? bw : Math.min(84, W * .2), hh = N[k][3] ? bh : 34;
+      nodes[k] = el('rect', { x: x - ww / 2, y: y - hh / 2, width: ww, height: hh, rx: 10, class: 'nb' }, g);
+      if (N[k][3]) { label(g, x, y - 9, N[k][2]); label(g, x, y + 11, N[k][3], { opacity: .75 }); } else label(g, x, y, N[k][2]);
+    }
+    apply();
+  }
+
+  function apply() {
+    const s = S[step], full = motion() === 'full';
+    num.textContent = `Pasul ${step + 1} din ${S.length}`;
+    leg.textContent = s.t;
+    rib.replaceChildren(...s.rib.map(([t, c]) => { const li = D.createElement('li'); li.textContent = t; if (c) li.className = c; return li; }));
+    const hl = s.hl || [];
+    lines.forEach((l, i) => l.setAttribute('class', 'lk ' + (hl.includes(i) ? 'up hot' : 'up')));
+    for (const k in nodes) nodes[k].setAttribute('class', 'nb' + ((s.hot || []).includes(k) ? ' hot' : ''));
+    bNext.disabled = step === S.length - 1;
+    gP.replaceChildren();
+    const seen = new Set();
+    pks = s.pk.map(q => {
+      if (full) return { q, e: el('circle', { r: q.k === 'ctl' ? 4 : 6, class: 'pk-' + q.k }, gP) };
+      if (seen.has(q.p.join())) return null; seen.add(q.p.join());
+      for (let i = 0; i + 1 < q.p.length; i++) {
+        const [x1, y1] = P(q.p[i]), [x2, y2] = P(q.p[i + 1]), a = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+        el('polygon', { points: '-8,-7 8,0 -8,7', class: q.k === 'ctl' ? 'pk-ctl' : 'arrow', transform: `translate(${(x1 + x2) / 2} ${(y1 + y2) / 2}) rotate(${a})` }, gP);
+      }
+      return null;
+    }).filter(Boolean);
+    t0 = performance.now();
+    run();
+  }
+
+  const SEG = 950;
+  function frame(now) {
+    raf = 0;
+    for (const { q, e } of pks) {
+      const segs = q.p.length - 1;
+      const f = ((now - t0) / (SEG * segs) + (q.o || 0)) % 1;
+      const i = Math.min(segs - 1, Math.floor(f * segs)), u = f * segs - i;
+      const [x1, y1] = P(q.p[i]), [x2, y2] = P(q.p[i + 1]);
+      e.setAttribute('transform', `translate(${x1 + (x2 - x1) * u} ${y1 + (y2 - y1) * u})`);
+    }
+    if (pks.length && visible && playing) raf = requestAnimationFrame(frame);
+  }
+
+  function run() {
+    clearTimeout(timer);
+    if (!visible || !playing) { if (raf) cancelAnimationFrame(raf); raf = 0; return; }
+    if (motion() === 'full' && pks.length && !raf) raf = requestAnimationFrame(frame);
+    if (step < S.length - 1) timer = setTimeout(() => { step++; apply(); }, motion() === 'full' ? 5600 : 7000);
+  }
+
+  bPlay.hidden = motion() === 'off';
+  bPlay.addEventListener('click', () => { playing = !playing; bPlay.textContent = playing ? 'Pauză' : 'Continuă'; run(); });
+  bNext.addEventListener('click', () => { if (step < S.length - 1) { step++; apply(); } });
+  bRe.addEventListener('click', () => { step = 0; playing = motion() !== 'off'; bPlay.textContent = 'Pauză'; apply(); });
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; run(); }).observe(box);
+  onResize(svg, draw);
+}
+
+
+/* ---------- NTP: roluri și verificare ---------- */
+scen('rol', {
+  s: ['D1(config)# ntp server 10.0.0.1\n\nD1# show ntp status\nClock is synchronized, stratum 3, reference is 10.0.0.1', '<b>Client.</b> D1 ia ora de la 10.0.0.1 (stratum 2) și devine stratum 3. Serverul nu ia niciodată ora de la D1.'],
+  p: ['D1(config)# ntp peer 10.0.0.12\nD2(config)# ntp peer 10.0.0.11', '<b>Simetric.</b> D1 și D2 se pot sincroniza unul pe altul. Dacă D1 pierde serverul din amonte, îl ajută D2.'],
+  m: ['R9(config)# ntp master\n\nR9# show ntp associations\n  address         ref clock   st  when  poll reach\n*~127.127.7.1     .LOCL.       7     3    16   377', '<b>Propriul ceas.</b> Implicit stratum 8 pentru clienți; ceasul local apare cu unul mai puțin. Bun într-un laborator izolat, periculos cu valoarea 1 într-o rețea reală.'],
+  src: ['D1(config)# ntp source Loopback0', '<b>Adresă fixă.</b> Pachetele pleacă mereu de pe Loopback0, oricare ar fi interfața de ieșire. ACL-ul de pe server are nevoie de o singură linie.']
+});
+{
+  const H = 'D1# show ntp associations\n  address     ref clock    st  when  poll reach  offset\n', L = '\n * sys.peer, # selected, + candidate,\n - outlyer, x falseticker, ~ configured';
+  scen('as', {
+    ok: [H + '*~10.0.0.1    192.0.2.50    2    31    64   377   0.412\n+~10.0.0.2    192.0.2.51    2    12    64   377   0.890' + L, '<b>Sincronizat</b> cu 10.0.0.1. 10.0.0.2 e un candidat bun, gata să preia. reach 377: toate cele opt interogări au primit răspuns.'],
+    r0: [H + ' ~10.0.0.1    .INIT.       16     -    64     0   0.000' + L, '<b>Niciun răspuns.</b> Doar ~, reach 0. Verifică ruta, UDP 123 în ACL-uri și adresa sursă pe care o așteaptă serverul.'],
+    s16: [H + ' ~10.0.0.1    .INIT.       16    20    64   377   0.000' + L, '<b>Serverul răspunde, dar nu are oră.</b> reach crește, însă st e 16: 10.0.0.1 e el însuși nesincronizat. Problema e în amonte.'],
+    auth: ['D1# show ntp associations detail\n10.0.0.1 configured, ipv4, insane, invalid, unsynced, stratum 16\n...\n\nD1# show run | include ntp\nntp authenticate\nntp authentication-key 1 md5 Fabrica-Ora\nntp server 10.0.0.1 key 1', '<b>Lipsește ntp trusted-key 1.</b> Cheia e definită, dar nu e de încredere, deci răspunsurile sunt respinse.']
+  });
+}
+{
+  let b = [1, 1, 1, 1, 1, 1, 1, 1];
+  const bits = $('#rch-bits'), out = $('#rch-out');
+  const go = () => {
+    const v = parseInt(b.join(''), 2);
+    bits.textContent = b.slice(0, 2).join('') + ' ' + b.slice(2, 5).join('') + ' ' + b.slice(5).join('');
+    out.innerHTML = `reach = <b>${v.toString(8)}</b>. ` + (v === 255 ? 'Opt din opt.' : v === 0 ? 'Niciun răspuns la ultimele opt interogări.' : `${b.filter(x => x).length} din 8 au primit răspuns; ultima ${b[7] ? 'da' : 'nu'}.`);
+  };
+  $$('#rch [data-r]').forEach(x => x.addEventListener('click', () => { b = x.dataset.r === 'x' ? [0, 0, 0, 0, 0, 0, 0, 0] : [...b.slice(1), Number(x.dataset.r)]; go(); }));
+  go();
+}
+{
+  const o = $('#off-o'), a = $('#off-a'), b = $('#off-b'), t = $('#off-t'), out = $('#off-out');
+  const num = (e, lo) => Math.max(lo, Math.min(500, Number(e.value) || 0));
+  const f = x => String(Math.round(x * 10) / 10).replace('.', ',').replace('-', '−');
+  const go = () => {
+    const O = num(o, -500), A = num(a, 0), B = num(b, 0), T1 = 1000, T2 = T1 + A + O, T3 = T2 + 1, T4 = T1 + A + 1 + B;
+    const off = ((T2 - T1) + (T3 - T4)) / 2, del = (T4 - T1) - (T3 - T2), err = off - O;
+    t.textContent = `T1 = ${f(T1)}   (ceasul tău)\nT2 = ${f(T2)}   (ceasul serverului)\nT3 = ${f(T3)}   (ceasul serverului)\nT4 = ${f(T4)}   (ceasul tău)`;
+    out.innerHTML = `offset calculat: <b>${f(off)} ms</b>, delay: ${f(del)} ms.<br>` + (err === 0 ? 'Drum simetric: rezultatul e exact.' : `Diferența reală e ${f(O)} ms, deci NTP greșește cu <b>${f(Math.abs(err))} ms</b>, jumătate din asimetria de ${f(Math.abs(A - B))} ms.`);
+  };
+  [o, a, b].forEach(e => e.addEventListener('input', go)); go();
+}
+tester('ntq');
+
+/* ---------- PTP ---------- */
+{
+  const F = [['priority1', 'p1', [100, 128, 255]], ['clasa', 'c', [6, 7, 248]], ['acuratețe', 'a', ['100 ns', '1 µs']], ['varianța', 'v', [100, 200]], ['priority2', 'p2', [100, 128]]];
+  const P = { A: { p1: 128, c: 6, a: '100 ns', v: 100, p2: 128 }, B: { p1: 128, c: 248, a: '1 µs', v: 100, p2: 128 } };
+  const rows = $('#bm-rows'), crit = $('#bm-crit'), out = $('#bm-out');
+  ['A', 'B'].forEach(k => {
+    const r = D.createElement('div'); r.className = 'row';
+    r.innerHTML = `<span class="mono" style="font-size:14px;min-width:60px">Ceas ${k}</span>` + F.map(([n, f, vs]) => `<label style="font-size:14px">${n} <select data-p="${k}" data-f="${f}" aria-label="${n}, ceasul ${k}">${vs.map(v => `<option${v === P[k][f] ? ' selected' : ''}>${v}</option>`).join('')}</select></label>`).join('');
+    rows.append(r);
+  });
+  const go = () => {
+    let win = null, at = -1;
+    F.forEach(([, f, vs], i) => { if (!win) { const x = vs.indexOf(P.A[f]), y = vs.indexOf(P.B[f]); if (x !== y) { win = x < y ? 'A' : 'B'; at = i; } } });
+    if (!win) { win = 'A'; at = 5; }
+    crit.replaceChildren(...[...F.map(x => x[0]), 'identitatea ceasului'].map((n, i) => {
+      const d = D.createElement('div'); d.className = 'cr' + (i === at ? ' win' : i > at ? ' after' : '');
+      d.innerHTML = `<div class="h"><span>${i + 1}. ${n}</span><em>${i < at ? 'egal' : i === at ? 'decide: ceasul ' + win : ''}</em></div>`; return d;
+    }));
+    out.innerHTML = P[win].p1 === 255 && P[win === 'A' ? 'B' : 'A'].p1 === 255 ? '<b>Niciun grandmaster.</b> Pe Catalyst, priority1 255 scoate un ceas din cursă.' : `Grandmaster: <b>ceasul ${win}</b>, decis la „${at < 5 ? F[at][0] : 'identitatea ceasului'}”.` + (at === 5 ? ' Aici A are identitatea mai mică.' : '');
+  };
+  $$('#bm-rows select').forEach(s => s.addEventListener('change', () => { const v = s.value; P[s.dataset.p][s.dataset.f] = isNaN(Number(v)) ? v : Number(v); go(); }));
+  go();
+}
+{
+  const X = { o: '<b>Ordinary clock.</b> Un singur port PTP: e grandmaster sau client final. O cameră, un controler, un server.', b: '<b>Boundary clock.</b> Un port e slave spre grandmaster, celelalte sunt master spre clienți. Grandmaster-ul răspunde la mai puțini clienți, iar ceasul trece și între VLAN-uri.', t: '<b>Transparent clock.</b> Mesajele trec mai departe, iar switch-ul adaugă în câmpul correction cât au stat în el. Clienții vorbesc tot cu grandmaster-ul.' }, out = $('#clk-out');
+  toggle('#clk [data-k]', 'k', k => { out.innerHTML = X[k]; });
+}
+{
+  const svg = $('#msg-svg'), out = $('#msg-out'), btn = $('#msg-next');
+  const M = [['Sync', 0, 40, 70, 't1', 't2', '<b>Sync.</b> Pleacă la t1 = 100 și sosește la t2 = 112, după ceasul slave-ului.'], ['Follow_Up', 0, 80, 105, '', '', '<b>Follow_Up.</b> Îi spune slave-ului valoarea exactă a lui t1. Există doar la ceasurile two-step.'], ['Delay_Req', 1, 130, 160, 't3', 't4', '<b>Delay_Req.</b> Slave-ul trimite la t3 = 120; master-ul primește la t4 = 128.'], ['Delay_Resp', 0, 185, 215, '', '', '<b>Delay_Resp.</b> Aduce t4. offset = ((112 − 100) − (128 − 120)) / 2 = <b>2</b>, iar întârzierea pe sens = (12 + 8) / 2 = 10. Slave-ul își dă ceasul înapoi cu 2.']];
+  let n = 1, W = 0;
+  const draw = w => {
+    W = w; svg.setAttribute('viewBox', `0 0 ${W} 250`); svg.replaceChildren();
+    const x = [56, W - 56];
+    label(svg, x[0], 12, 'master'); label(svg, x[1], 12, 'slave');
+    x.forEach(v => el('line', { x1: v, y1: 24, x2: v, y2: 240, class: 'lk' }, svg));
+    M.slice(0, n).forEach(([t, d, y1, y2, a, b], i) => {
+      const s = d ? x[1] : x[0], e = d ? x[0] : x[1], hot = i === n - 1;
+      el('line', { x1: s, y1, x2: e, y2, class: 'lk ' + (hot ? 'hot' : 'up') }, svg);
+      const ang = Math.atan2(y2 - y1, e - s) * 180 / Math.PI;
+      el('polygon', { points: '-10,-5 0,0 -10,5', class: hot ? 'arrow' : 'pk-ctl', transform: `translate(${e} ${y2}) rotate(${ang})` }, svg);
+      label(svg, W / 2, (y1 + y2) / 2 - 12, t);
+      if (a) label(svg, d ? s + 24 : s - 24, y1, a); if (b) label(svg, d ? e - 24 : e + 24, y2, b);
+    });
+    out.innerHTML = M[n - 1][6]; btn.textContent = n === M.length ? 'De la capăt' : 'Mesajul următor';
+  };
+  btn.addEventListener('click', () => { n = n === M.length ? 1 : n + 1; draw(W); });
+  onResize(svg, draw);
+}
+scen('pt', {
+  c: ['D1(config)# ptp mode boundary delay-req\nD1(config)# ptp priority1 128\nD1(config)# interface GigabitEthernet1/0/1\nD1(config-if)# ptp enable', '<b>Boundary, end-to-end.</b> Pentru trafic rutat se adaugă <code>ptp transport ipv4 udp</code> și <code>ptp source</code>.'],
+  b: ['D1# show ptp brief\nInterface              Domain  PTP State\nGigabitEthernet1/0/1        0  SLAVE\nGigabitEthernet1/0/2        0  MASTER\nGigabitEthernet1/0/3        0  MASTER', '<b>Un boundary sănătos.</b> Un singur port SLAVE, spre grandmaster. Restul sunt MASTER, spre clienți.'],
+  p: ['D1# show ptp parent\n PTP PARENT PROPERTIES\n  Grandmaster Clock:\n   Grandmaster Clock Identity: 0x0:1D:C1:FF:FE:0:1:2\n   Priority1: 100\n   Priority2: 128', '<b>Cine conduce.</b> Dacă aici apare alt ceas decât cel așteptat, cineva a câștigat BMCA cu un priority1 mai mic.']
+});
+
+/* ---------- NAT ---------- */
+{
+  const X = { il: '<b>Inside local: 10.0.10.25.</b> Gazda ta, cu adresa ei privată.', ig: '<b>Inside global: 198.51.100.1.</b> Aceeași gazdă, sub adresa publică. Asta vede serverul în jurnalul lui.', ol: '<b>Outside local: 203.0.113.80.</b> Serverul, așa cum îl vezi tu. Ar diferi doar cu ip nat outside source.', og: '<b>Outside global: 203.0.113.80.</b> Adresa reală a serverului.' }, out = $('#nm-out');
+  toggle('#nm [data-f]', 'f', k => { out.innerHTML = X[k]; });
+}
+{
+  const C = { st: 'ip nat inside source static 10.0.10.10 198.51.100.10', dy: 'ip nat pool P 198.51.100.20 198.51.100.21 prefix-length 24\nip nat inside source list NAT pool P', pa: 'ip nat inside source list NAT interface Gi0/0/0 overload' };
+  const tab = $('#nat-tab'), out = $('#nat-out'), cfg = $('#nat-cfg');
+  let m = 'st', rows = [];
+  const draw = msg => { tab.replaceChildren(...(rows.length ? rows : ['tabela e goală']).map((t, i) => { const li = D.createElement('li'); li.textContent = t; if (rows.length && i === rows.length - 1) li.className = 'best'; return li; })); out.innerHTML = msg; };
+  const reset = () => { rows = m === 'st' ? ['---  198.51.100.10  10.0.10.10'] : []; cfg.textContent = C[m]; draw(m === 'st' ? 'Intrarea statică există și fără trafic.' : 'Nicio traducere până nu iese cineva.'); };
+  $$('#nat [data-h]').forEach(b => b.addEventListener('click', () => {
+    const h = b.dataset.h; if (h === 'x') return reset();
+    const ip = '10.0.10.' + h;
+    if (m === 'st') return draw(h === '10' ? '<b>.10 iese ca 198.51.100.10.</b> Și internetul poate iniția conexiuni spre ea.' : `<b>.${h} nu are regulă.</b> Pachetul pleacă netradus, cu adresă privată, iar răspunsul nu se mai întoarce.`);
+    if (m === 'dy') {
+      if (rows.some(r => r.endsWith(ip))) return draw(`.${h} își păstrează adresa cât traducerea e activă.`);
+      if (rows.length === 2) return draw(`<b>Pool gol.</b> Pachetul lui .${h} e aruncat. Cu <code>overload</code> ar fi încăput.`);
+      rows.push(`---  198.51.100.${20 + rows.length}  ${ip}`); return draw(`.${h} a primit o adresă întreagă din pool.`);
+    }
+    const used = rows.map(r => Number(/:(\d+) /.exec(r)[1])); let p = 50000, w = p;
+    if (used.includes(p)) { p = 1024; while (used.includes(p)) p++; }
+    rows.push(`tcp  198.51.100.1:${p}  ${ip}:${w}`);
+    draw(p === w ? `Portul sursă ${w} era liber, deci s-a păstrat.` : `Portul ${w} era ocupat pe adresa publică. PAT a ales primul liber din 1024–65535: <b>${p}</b>.`);
+  }));
+  toggle('#nat [data-m]', 'm', k => { m = k; reset(); });
+}
+{
+  const F = { o: [[['ACL in pe inside', 'sursa 10.0.10.25'], ['rutare', 'destinația 203.0.113.80'], ['NAT', '10.0.10.25 → 198.51.100.1'], ['ACL out pe outside', 'sursa 198.51.100.1']], 'ACL-ul de ieșire de pe outside vede adresa publică. Dacă vrei să filtrezi după PC, pune ACL-ul pe interfața inside.'], i: [[['ACL in pe outside', 'destinația 198.51.100.10'], ['NAT', '198.51.100.10 → 10.0.10.10'], ['rutare', 'destinația 10.0.10.10'], ['ACL out pe inside', 'destinația 10.0.10.10']], 'ACL-ul de intrare de pe outside vede încă adresa publică a serverului. Rutarea are nevoie de drum spre adresa privată.'] };
+  const box = $('#ord-flow'), out = $('#ord-out');
+  toggle('#ord [data-d]', 'd', k => { box.innerHTML = F[k][0].map(([a, b]) => `<div${a === 'NAT' ? ' class="pol"' : ''}><b>${a}</b><br>${b}</div>`).join('<i>↓</i>'); out.textContent = F[k][1]; });
+}
+{
+  const S = (o, i, h, m, x) => `R1# show ip nat statistics\nTotal active translations: ${x}\nOutside interfaces:\n  ${o}\nInside interfaces:\n  ${i}\nHits: ${h}  Misses: ${m}`;
+  scen('nd', {
+    ok: [S('GigabitEthernet0/0/0', 'GigabitEthernet0/0/1', 18422, 311, 47), '<b>Merge.</b> Ambele roluri sunt prezente, iar hits crește.'],
+    in: [S('GigabitEthernet0/0/0', '', 0, 0, 1), '<b>Lipsește ip nat inside.</b> Lista Inside interfaces e goală, deci regula nu e consultată. Singura traducere e cea statică.'],
+    pool: [S('GigabitEthernet0/0/0', 'GigabitEthernet0/0/1', 902, 418, 2) + '\n\n pool P: netmask 255.255.255.0\n  start 198.51.100.20 end 198.51.100.21\n  total addresses 2, allocated 2 (100%), misses 37', '<b>Pool plin.</b> allocated 100%, iar misses pe pool crește. Adaugă <code>overload</code> sau mărește pool-ul.'],
+    ret: ['R1# show ip nat translations\nPro  Inside global        Inside local\ntcp  192.0.2.129:50000    10.0.10.25:50000\n\nR1# show ip route 192.0.2.128\n% Network not in table', '<b>Traducerea e bună, drumul înapoi lipsește.</b> Pool-ul e dintr-un bloc pe care ISP-ul nu îl trimite spre R1. Cere-i o rută spre bloc.']
+  });
+}
+
+/* ---------- HSRP ---------- */
+{
+  const g = s => $('#hs-' + s), tab = g('tab'), out = g('out');
+  let up = false, down = false, act = null;
+  const eff = () => ({ D1: Number(g('p1').value) - (up ? Number(g('dec').value) : 0), D2: Number(g('p2').value) });
+  const go = why => {
+    const e = eff(), before = act; let msg = '';
+    if (!act) act = e.D1 > e.D2 ? 'D1' : 'D2';
+    if (down && act === 'D1') { act = 'D2'; msg = 'D2 nu mai primește hello-uri. După hold time (10 s) devine Active, chiar și fără preempt.'; }
+    else if (!down) {
+      const o = act === 'D1' ? 'D2' : 'D1', pre = g(o === 'D1' ? 'e1' : 'e2').checked;
+      if (e[o] > e[act] && pre) { act = o; msg = `${o} are prioritatea ${e[o]}, mai mare, și preempt. Preia rolul.`; }
+      else if (e[o] > e[act]) msg = `${o} are prioritate mai mare (${e[o]}), dar nu are preempt. <b>${act} rămâne Active.</b>`;
+      else if (e[o] === e[act] && before) msg = `Priorități egale (${e[o]}). HSRP nu schimbă routerul Active la egalitate: <b>${act} rămâne Active.</b>`;
+      else msg = `${act} are prioritatea mai mare` + (before ? ' și rămâne Active.' : ' și câștigă alegerea.');
+      if (!before && e.D1 === e.D2) msg = 'Priorități egale: câștigă D2, care are IP-ul mai mare (10.0.10.3).';
+    } else msg = 'D1 e oprit. D2 duce traficul.';
+    if (up && act === 'D1' && !down) msg += '<br><b>Traficul se pierde:</b> D1 e Active, dar nu mai are uplink.';
+    tab.replaceChildren(...['D1', 'D2'].map(k => { const li = D.createElement('li'); li.textContent = k + '  ' + (k === 'D1' && down ? 'oprit' : `prioritate ${e[k]}  ${act === k ? 'Active' : 'Standby'}`); if (act === k) li.className = 'best'; return li; }));
+    out.innerHTML = msg;
+  };
+  ['p1', 'p2', 'dec', 'e1', 'e2'].forEach(k => g(k).addEventListener('change', () => go()));
+  g('up').addEventListener('click', () => { up = !up; g('up').setAttribute('aria-pressed', String(up)); go(); });
+  g('down').addEventListener('click', () => { down = !down; g('down').setAttribute('aria-pressed', String(down)); go(); });
+  g('re').addEventListener('click', () => { up = down = false; act = null; ['up', 'down'].forEach(k => g(k).setAttribute('aria-pressed', 'false')); go(); });
+  go();
+}
+
+/* ---------- VRRP ---------- */
+{
+  const p = $('#vr-p'), a = $('#vr-a'), out = $('#vr-out'), f = x => (Math.round(x) / 1000).toFixed(2).replace('.', ',');
+  const go = () => { const P = Number(p.value), A = Number(a.value), k = (256 - P) / 256 * A; out.innerHTML = `Prioritatea <b>${P}</b>: skew = (256 − ${P}) / 256 × ${A} ms = ${f(k)} s.<br>Preia după 3 × ${f(A)} + ${f(k)} = <b>${f(3 * A + k)} s</b>.`; };
+  p.addEventListener('input', go); a.addEventListener('change', go); go();
+}
+{
+  const X = { std: '<b>HSRP</b> e Cisco, peste UDP 1985. <b>VRRP</b> e standard IETF, direct peste IP (112), deci merge și între producători diferiți.', pre: '<b>HSRP:</b> oprit, se activează cu standby N preempt. <b>VRRP:</b> pornit, se oprește cu no preempt.', tim: '<b>HSRP:</b> hello 3 s, hold 10 s. <b>VRRP:</b> anunț la 1 s, preluare în circa 3,6 s cu prioritatea 100.', mac: '<b>HSRPv1:</b> 0000.0c07.acXX, <b>v2:</b> 0000.0c9f.fXXX. <b>VRRP:</b> 0000.5e00.01XX pentru IPv4, 0000.5e00.02XX pentru IPv6.', ip: '<b>HSRP:</b> adresa virtuală e diferită de cele reale. <b>VRRP:</b> poate fi adresa unui router, care devine proprietar, cu prioritatea 255.', aut: '<b>HSRP:</b> text în clar (implicit „cisco”) sau MD5. <b>VRRPv3:</b> fără autentificare.' }, out = $('#cmp-out');
+  toggle('#cmp [data-f]', 'f', k => { out.innerHTML = X[k]; });
+}
+{
+  const H = '                     P indicates configured to preempt.\nInterface  Grp  Pri P State    Active     Standby    Virtual IP\n';
+  scen('fh', {
+    ok: ['D1# show standby brief\n' + H + 'Vl10       10   110 P Active   local      10.0.10.3  10.0.10.1', '<b>Sănătos.</b> D1 e Active („local”), D2 (10.0.10.3) e Standby, iar P arată că preempt e configurat.'],
+    dual: ['D1# show standby brief\n' + H + 'Vl10       10   110 P Active   local      unknown    10.0.10.1\n\nD2# show standby brief\n' + H + 'Vl10       10   100 P Active   local      unknown    10.0.10.1', '<b>Nu se aud.</b> Standby e unknown pe ambele. Verifică VLAN 10 pe trunk-ul dintre ele, apoi versiunea, autentificarea și ACL-urile.'],
+    stay: ['D1# show standby brief\n' + H + 'Vl10       10   110   Standby  10.0.10.3  local      10.0.10.1', '<b>Lipsește P.</b> D1 a repornit și are prioritate mai mare, dar fără preempt nu își reia rolul.'],
+    trk: ['D1# show standby vlan 10\nVlan10 - Group 10 (version 2)\n  State is Active\n  Priority 100 (configured 110)\n    Track object 1 state Down decrement 10\n  Standby router is 10.0.10.3, priority 100', '<b>Decrement prea mic.</b> 110 − 10 = 100, egal cu D2. D1 rămâne Active fără uplink. Cu decrement 20 ar fi coborât la 90, iar D2 ar fi preluat.']
+  });
+}
+
+/* ---------- copiere ---------- */
+$$('.copy').forEach(b => b.addEventListener('click', () => {
+  const t = $('#' + b.dataset.c).textContent, done = () => { b.textContent = 'Copiat'; setTimeout(() => { b.textContent = 'Copiază'; }, 1500); };
+  const old = () => { const a = D.createElement('textarea'); a.value = t; D.body.append(a); a.select(); try { D.execCommand('copy'); done(); } catch (e) {} a.remove(); };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, old); else old();
+}));
+}
+</script>
+</body>
+</html>

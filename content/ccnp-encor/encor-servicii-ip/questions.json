@@ -1,0 +1,1252 @@
+{
+  "questions": [
+    {
+      "id": "encor-servicii-ip-q-0001",
+      "type": "mcq",
+      "prompt": "Un router are ntp server 10.0.0.1, iar 10.0.0.1 are stratum 2. Ce stratum va avea routerul după sincronizare?",
+      "options": [
+        "8",
+        "1",
+        "3",
+        "2"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Stratum-ul clientului e al sursei plus 1.",
+      "factIds": [
+        "encor-servicii-ip-f-0003",
+        "encor-servicii-ip-f-0072"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-servicii-ip-q-0002",
+      "type": "fill",
+      "prompt": "Ce stratum afișează un router Cisco nesincronizat? (numărul)",
+      "answers": [
+        "16"
+      ],
+      "explanation": "show ntp status: Clock is unsynchronized, stratum 16, no reference clock.",
+      "factIds": [
+        "encor-servicii-ip-f-0004"
+      ]
+    },
+    {
+      "id": "encor-servicii-ip-q-0003",
+      "type": "mcq",
+      "prompt": "D1 și D2 au câte un server extern și vrei ca fiecare să-l poată ajuta pe celălalt dacă serverul lui cade. Ce configurezi între ele?",
+      "options": [
+        "ntp master 1 pe D1",
+        "ntp broadcast client pe ambele",
+        "ntp server pe ambele, spre loopback-ul propriu",
+        "ntp peer pe ambele"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Modul simetric permite sincronizarea în oricare sens.",
+      "factIds": [
+        "encor-servicii-ip-f-0006",
+        "encor-servicii-ip-f-0005"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0004",
+      "type": "mcq",
+      "prompt": "Cineva pune ntp master 1 pe un switch de acces cu ceasul greșit. Care e riscul?",
+      "options": [
+        "Nimic, ntp master afectează doar switch-ul local",
+        "Switch-ul devine stratum 16",
+        "Switch-ul refuză comanda, 1 e rezervat",
+        "Alte echipamente îl pot prefera, pentru că pare foarte aproape de referință"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "ntp master spune că propriul ceas e o sursă bună. Un stratum mic îl face atrăgător pentru restul rețelei.",
+      "factIds": [
+        "encor-servicii-ip-f-0007"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-servicii-ip-q-0005",
+      "type": "fill",
+      "prompt": "Ce stratum folosește ntp master dacă nu dai nicio valoare? (numărul)",
+      "answers": [
+        "8"
+      ],
+      "explanation": "E destul de mare încât o sursă reală să fie preferată.",
+      "factIds": [
+        "encor-servicii-ip-f-0007"
+      ]
+    },
+    {
+      "id": "encor-servicii-ip-q-0006",
+      "type": "mcq",
+      "prompt": "În show ntp associations vezi *~10.0.0.1 și +~10.0.0.2. Ce înseamnă?",
+      "options": [
+        "Ești sincronizat cu ambele",
+        "10.0.0.2 a fost respins ca sursă falsă",
+        "Ești sincronizat cu 10.0.0.1; 10.0.0.2 e un candidat bun",
+        "10.0.0.1 e doar configurat, 10.0.0.2 e sursa"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "* marchează sursa curentă, + un candidat, ~ doar faptul că e configurat.",
+      "factIds": [
+        "encor-servicii-ip-f-0009"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-servicii-ip-q-0007",
+      "type": "mcq",
+      "prompt": "Un server NTP apare cu ~, st 16 și reach 377. Ce se întâmplă?",
+      "options": [
+        "Serverul răspunde, dar nu e el însuși sincronizat",
+        "Cheia de autentificare lipsește din configurație",
+        "Un ACL blochează UDP 123",
+        "Routerul e sincronizat, dar cu offset mare"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "reach 377 arată că pachetele circulă. Stratum 16 arată că serverul nu are o oră bună de oferit.",
+      "factIds": [
+        "encor-servicii-ip-f-0010",
+        "encor-servicii-ip-f-0011",
+        "encor-servicii-ip-f-0004"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-servicii-ip-q-0008",
+      "type": "mcq",
+      "prompt": "reach e 0 pentru singurul server NTP. Ce verifici întâi?",
+      "options": [
+        "Dacă service timestamps e configurat",
+        "Dacă serverul are stratum mai mare decât al tău",
+        "Dacă UDP 123 trece între adresa sursă și server",
+        "Fusul orar cu show clock detail"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "reach 0 înseamnă zero răspunsuri: rută, ACL sau adresă sursă neacceptată.",
+      "factIds": [
+        "encor-servicii-ip-f-0011",
+        "encor-servicii-ip-f-0008"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0009",
+      "type": "fill",
+      "prompt": "Ce valoare are reach când toate cele opt interogări au primit răspuns? (în octal)",
+      "answers": [
+        "377"
+      ],
+      "explanation": "Opt biți de 1, scriși în octal.",
+      "factIds": [
+        "encor-servicii-ip-f-0010",
+        "encor-servicii-ip-f-0073"
+      ]
+    },
+    {
+      "id": "encor-servicii-ip-q-0010",
+      "type": "mcq",
+      "prompt": "După o interogare pierdută și șapte reușite înaintea ei, ce arată reach?",
+      "options": [
+        "177",
+        "377",
+        "7",
+        "376"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Bitul cel mai nou e în dreapta: 11111110 în binar, adică 376 în octal.",
+      "factIds": [
+        "encor-servicii-ip-f-0010",
+        "encor-servicii-ip-f-0073"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-servicii-ip-q-0011",
+      "type": "mcq",
+      "prompt": "Clientul are ntp authenticate, ntp authentication-key 1 md5 X și ntp server 10.0.0.1 key 1, dar nu se sincronizează. Ce lipsește?",
+      "options": [
+        "ntp trusted-key 1",
+        "ntp source Loopback0",
+        "ntp master",
+        "ntp access-group peer"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cheia trebuie declarată și de încredere. Fără trusted-key, pachetele semnate cu ea nu sunt acceptate.",
+      "factIds": [
+        "encor-servicii-ip-f-0015",
+        "encor-servicii-ip-f-0074"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0012",
+      "type": "mcq",
+      "prompt": "Ai activat autentificarea NTP pe server și pe clienții tăi. Un laptop străin cere ora fără cheie. Ce se întâmplă?",
+      "options": [
+        "Serverul îi cere cheia",
+        "Serverul îl respinge automat",
+        "Serverul se desincronizează",
+        "Primește ora; pentru a-l opri ai nevoie de ntp access-group sau de un ACL"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Autentificarea îi permite clientului să verifice sursa. Nu controlează cine întreabă.",
+      "factIds": [
+        "encor-servicii-ip-f-0016",
+        "encor-servicii-ip-f-0017"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-servicii-ip-q-0013",
+      "type": "mcq",
+      "prompt": "Vrei ca o rețea de clienți să poată doar cere ora. Ce cuvânt folosești în ntp access-group?",
+      "options": [
+        "serve-only",
+        "query-only",
+        "peer",
+        "serve"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "serve-only permite doar cereri de timp. serve permite și interogări de control, iar peer și sincronizarea routerului cu acel capăt.",
+      "factIds": [
+        "encor-servicii-ip-f-0017"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0014",
+      "type": "order",
+      "prompt": "Pune în ordine comenzile de autentificare NTP pe client, de la activare la server:",
+      "items": [
+        "ntp authenticate",
+        "ntp authentication-key 1 md5 …",
+        "ntp trusted-key 1",
+        "ntp server 10.0.0.1 key 1"
+      ],
+      "explanation": "IOS acceptă comenzile în orice ordine; aceasta e succesiunea logică.",
+      "factIds": [
+        "encor-servicii-ip-f-0015",
+        "encor-servicii-ip-f-0074"
+      ]
+    },
+    {
+      "id": "encor-servicii-ip-q-0015",
+      "type": "mcq",
+      "prompt": "Drumul spre serverul NTP durează 10 ms la dus și 30 ms la întors. Ce eroare de offset apare?",
+      "options": [
+        "40 ms",
+        "10 ms",
+        "20 ms",
+        "0 ms"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "NTP presupune drumuri egale, deci jumătate din diferența de 20 ms devine eroare.",
+      "factIds": [
+        "encor-servicii-ip-f-0013",
+        "encor-servicii-ip-f-0012"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-servicii-ip-q-0016",
+      "type": "mcq",
+      "prompt": "Ora din jurnale e corectă, dar cu două ore în urmă față de ceasul de pe perete. Ce lipsește?",
+      "options": [
+        "Un al doilea server NTP",
+        "clock timezone și ora de vară",
+        "ntp master",
+        "ntp authenticate"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "NTP transportă UTC. Fusul orar se configurează local.",
+      "factIds": [
+        "encor-servicii-ip-f-0002",
+        "encor-servicii-ip-f-0018"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0017",
+      "type": "mcq",
+      "prompt": "O fabrică are nevoie de sincronizare sub o microsecundă între controlere. Ce alegi?",
+      "options": [
+        "NTP cu autentificare",
+        "NTP cu stratum 1",
+        "SNTP",
+        "PTP, cu marcare de timp în hardware"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "NTP rămâne de obicei la milisecunde. PTP marchează timpul la port.",
+      "factIds": [
+        "encor-servicii-ip-f-0019"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-servicii-ip-q-0018",
+      "type": "mcq",
+      "prompt": "Ce rol are un boundary clock?",
+      "options": [
+        "E slave pe portul spre grandmaster și master pe celelalte",
+        "Are un singur port PTP",
+        "Trimite mai departe mesajele și adaugă doar timpul de staționare",
+        "Alege grandmaster-ul pentru tot domeniul"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Boundary termină sesiunea PTP și pornește alta. Transparent doar corectează timpul petrecut în switch.",
+      "factIds": [
+        "encor-servicii-ip-f-0022",
+        "encor-servicii-ip-f-0023"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0019",
+      "type": "mcq",
+      "prompt": "Ceasul A are priority1 128 și clasa 6. Ceasul B are priority1 100 și clasa 248. Care devine grandmaster?",
+      "options": [
+        "A, pentru că are priority1 mai mare",
+        "B, pentru că priority1 se compară prima, iar valoarea mai mică bate",
+        "Cel cu identitatea mai mare",
+        "A, pentru că are clasa mai bună"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "BMCA se oprește la primul câmp diferit. Aici, B câștigă deși are un ceas mai slab.",
+      "factIds": [
+        "encor-servicii-ip-f-0021",
+        "encor-servicii-ip-f-0075"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-servicii-ip-q-0020",
+      "type": "order",
+      "prompt": "Pune în ordine câmpurile comparate de BMCA:",
+      "items": [
+        "priority1",
+        "Clasa",
+        "Acuratețea",
+        "Varianța",
+        "priority2",
+        "Identitatea ceasului"
+      ],
+      "explanation": "La fiecare câmp, valoarea mai mică e mai bună.",
+      "factIds": [
+        "encor-servicii-ip-f-0021",
+        "encor-servicii-ip-f-0075"
+      ]
+    },
+    {
+      "id": "encor-servicii-ip-q-0021",
+      "type": "order",
+      "prompt": "Pune în ordine mesajele unui schimb PTP two-step, end-to-end:",
+      "items": [
+        "Sync",
+        "Follow_Up",
+        "Delay_Req",
+        "Delay_Resp"
+      ],
+      "explanation": "Follow_Up aduce momentul exact al plecării lui Sync. Delay_Resp îi spune slave-ului când a ajuns cererea lui.",
+      "factIds": [
+        "encor-servicii-ip-f-0024",
+        "encor-servicii-ip-f-0076"
+      ]
+    },
+    {
+      "id": "encor-servicii-ip-q-0022",
+      "type": "mcq",
+      "prompt": "Un Catalyst 9300 are PTP în modul implicit, iar grandmaster-ul și clienții sunt în VLAN-uri diferite. Clienții nu se sincronizează. Ce faci?",
+      "options": [
+        "Schimbi domeniul PTP pe clienți",
+        "Activezi ntp master",
+        "Treci switch-ul în ptp mode boundary",
+        "Mărești priority1 la 255"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Modul implicit, e2etransparent, nu trece ceasul între VLAN-uri. Boundary o face.",
+      "factIds": [
+        "encor-servicii-ip-f-0027",
+        "encor-servicii-ip-f-0026"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-servicii-ip-q-0023",
+      "type": "mcq",
+      "prompt": "Ce comandă arată ce grandmaster urmează un switch PTP?",
+      "options": [
+        "show ptp parent",
+        "show clock detail",
+        "show ntp associations",
+        "show ptp brief"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "show ptp brief arată starea porturilor, iar show ptp clock datele ceasului propriu.",
+      "factIds": [
+        "encor-servicii-ip-f-0028",
+        "encor-servicii-ip-f-0020"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0024",
+      "type": "fill",
+      "prompt": "Ce port UDP folosesc mesajele de eveniment PTP? (numărul)",
+      "answers": [
+        "319"
+      ],
+      "explanation": "Mesajele generale folosesc 320.",
+      "factIds": [
+        "encor-servicii-ip-f-0025"
+      ]
+    },
+    {
+      "id": "encor-servicii-ip-q-0025",
+      "type": "mcq",
+      "prompt": "PC-ul 10.0.10.25 iese ca 198.51.100.1 și vorbește cu 203.0.113.80. Care e adresa inside global?",
+      "options": [
+        "203.0.113.80",
+        "198.51.100.1",
+        "Nu există la PAT",
+        "10.0.10.25"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Gazda e din interior (inside), privită din exterior (global).",
+      "factIds": [
+        "encor-servicii-ip-f-0030",
+        "encor-servicii-ip-f-0029",
+        "encor-servicii-ip-f-0077"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-servicii-ip-q-0026",
+      "type": "mcq",
+      "prompt": "În același exemplu, ce este 203.0.113.80?",
+      "options": [
+        "Outside global, iar outside local e 198.51.100.1",
+        "Și outside local, și outside global",
+        "Doar inside local",
+        "Doar inside global"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Fără ip nat outside source, serverul are aceeași adresă din ambele perspective.",
+      "factIds": [
+        "encor-servicii-ip-f-0031",
+        "encor-servicii-ip-f-0077"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0027",
+      "type": "mcq",
+      "prompt": "Vrei ca serverul 10.0.10.10 să fie accesibil din internet pe toate porturile, la 198.51.100.10. Ce configurezi?",
+      "options": [
+        "ip nat outside source static 10.0.10.10 198.51.100.10",
+        "ip nat inside source list 10 pool P overload",
+        "ip nat inside source static 10.0.10.10 198.51.100.10",
+        "ip nat inside source static 198.51.100.10 10.0.10.10"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Static, cu inside local întâi, apoi inside global.",
+      "factIds": [
+        "encor-servicii-ip-f-0033"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0028",
+      "type": "mcq",
+      "prompt": "Un pool are 5 adrese, fără overload. 5 gazde au conexiuni active. A șasea trimite trafic. Ce se întâmplă?",
+      "options": [
+        "Primește un port pe prima adresă",
+        "Iese cu adresa interfeței",
+        "Pachetele ei sunt aruncate",
+        "Înlocuiește cea mai veche traducere"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "NAT dinamic dă o adresă întreagă fiecărei gazde. Fără overload nu se împarte nimic.",
+      "factIds": [
+        "encor-servicii-ip-f-0035",
+        "encor-servicii-ip-f-0036"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0029",
+      "type": "fill",
+      "prompt": "Ce cuvânt cheie transformă o regulă NAT dinamică în PAT? (un cuvânt)",
+      "answers": [
+        "overload"
+      ],
+      "explanation": "Traducerile se deosebesc apoi după protocol și port.",
+      "factIds": [
+        "encor-servicii-ip-f-0036"
+      ]
+    },
+    {
+      "id": "encor-servicii-ip-q-0030",
+      "type": "mcq",
+      "prompt": "ISP-ul îți dă prin DHCP o singură adresă, care se schimbă. Ce regulă e potrivită?",
+      "options": [
+        "ip nat inside source static 10.0.10.0 198.51.100.1",
+        "ip nat pool cu adresa de azi, fără overload",
+        "ip nat outside source list NAT interface Gi0/0/0",
+        "ip nat inside source list NAT interface Gi0/0/0 overload"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Regula ia mereu adresa curentă a interfeței.",
+      "factIds": [
+        "encor-servicii-ip-f-0037"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0031",
+      "type": "mcq",
+      "prompt": "Două PC-uri folosesc simultan portul sursă 50000 spre internet, prin PAT cu o singură adresă. Ce face routerul?",
+      "options": [
+        "Alege un port sub 1024 pentru al doilea",
+        "Păstrează 50000 pentru primul și alege alt port liber din 1024–65535 pentru al doilea",
+        "Folosește 50000 pentru ambele",
+        "Aruncă a doua conexiune"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "PAT păstrează portul dacă poate. Altfel caută în același interval.",
+      "factIds": [
+        "encor-servicii-ip-f-0038",
+        "encor-servicii-ip-f-0036"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-servicii-ip-q-0032",
+      "type": "mcq",
+      "prompt": "ACL-ul NAT începe cu deny ip 10.0.10.0 0.0.0.255 10.9.0.0 0.0.255.255. Ce se întâmplă cu traficul spre 10.9.0.0/16?",
+      "options": [
+        "E tradus cu adresa interfeței outside",
+        "Generează o traducere statică",
+        "E blocat",
+        "Trece netradus, de exemplu spre un tunel VPN"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "În NAT, deny înseamnă doar „nu traduce”.",
+      "factIds": [
+        "encor-servicii-ip-f-0039"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0033",
+      "type": "mcq",
+      "prompt": "Pe interfața outside pui un ACL de intrare care permite accesul la serverul web 10.0.10.10, publicat ca 198.51.100.10. Ce destinație scrii?",
+      "options": [
+        "10.0.10.10",
+        "198.51.100.10",
+        "Ambele, NAT le verifică pe rând",
+        "Adresa clientului"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "ACL-ul de intrare se aplică înainte de traducere, deci vede adresa publică.",
+      "factIds": [
+        "encor-servicii-ip-f-0041"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-servicii-ip-q-0034",
+      "type": "mcq",
+      "prompt": "Pe interfața outside vrei un ACL de ieșire pentru traficul lui 10.0.10.25. Ce adresă sursă va vedea ACL-ul?",
+      "options": [
+        "Inside global",
+        "Adresa de loopback",
+        "Outside local",
+        "Inside local"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Spre exterior, traducerea se face înainte de ACL-ul de ieșire.",
+      "factIds": [
+        "encor-servicii-ip-f-0040",
+        "encor-servicii-ip-f-0078"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-servicii-ip-q-0035",
+      "type": "order",
+      "prompt": "Pune în ordine ce i se întâmplă unui pachet din interior spre internet:",
+      "items": [
+        "ACL de intrare pe inside",
+        "Rutare",
+        "Traducere NAT",
+        "ACL de ieșire pe outside"
+      ],
+      "explanation": "Spre exterior: rutare, apoi NAT. Spre interior: NAT, apoi rutare.",
+      "factIds": [
+        "encor-servicii-ip-f-0040",
+        "encor-servicii-ip-f-0078"
+      ]
+    },
+    {
+      "id": "encor-servicii-ip-q-0036",
+      "type": "mcq",
+      "prompt": "NAT nu traduce nimic. show ip nat statistics arată Outside interfaces: Gi0/0/0 și Inside interfaces: gol. Ce repari?",
+      "options": [
+        "Pool-ul, care e prea mic",
+        "ACL-ul, care are deny",
+        "Ruta implicită",
+        "ip nat inside pe interfața spre LAN"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Fără ambele roluri nu există traducere.",
+      "factIds": [
+        "encor-servicii-ip-f-0032",
+        "encor-servicii-ip-f-0044"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0037",
+      "type": "mcq",
+      "prompt": "show ip nat translations arată traducerea corectă, dar răspunsurile nu vin. Adresele pool-ului nu sunt în subnetul legăturii cu ISP-ul. Cauza probabilă?",
+      "options": [
+        "Lipsește overload",
+        "Traducerea a expirat",
+        "ip nat inside e pe interfața greșită",
+        "ISP-ul nu are rută spre blocul din pool"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Traducerea la plecare merge. Problema e drumul de întoarcere.",
+      "factIds": [
+        "encor-servicii-ip-f-0046"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-servicii-ip-q-0038",
+      "type": "mcq",
+      "prompt": "Încerci să modifici un pool și primești un mesaj că e folosit. Ce faci întâi?",
+      "options": [
+        "no ip nat inside pe LAN, apoi write",
+        "reload",
+        "clear ip route *",
+        "clear ip nat translation *"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Traducerile active țin pool-ul ocupat. Comanda întrerupe conexiunile în curs.",
+      "factIds": [
+        "encor-servicii-ip-f-0045"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0039",
+      "type": "mcq",
+      "prompt": "Cât rămâne implicit în tabelă o traducere TCP a unei conexiuni deschise, fără trafic?",
+      "options": [
+        "60 de secunde",
+        "5 minute",
+        "O oră",
+        "24 de ore"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "UDP are 5 minute, iar după FIN sau RST rămân 60 de secunde.",
+      "factIds": [
+        "encor-servicii-ip-f-0042",
+        "encor-servicii-ip-f-0079"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-servicii-ip-q-0040",
+      "type": "mcq",
+      "prompt": "De ce nu trece IPsec AH prin NAT?",
+      "options": [
+        "AH folosește TCP",
+        "NAT blochează protocolul 51 implicit",
+        "AH semnează și antetul IP, iar NAT îl modifică",
+        "AH nu are criptare"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "ESP trece, încapsulat în UDP 4500 (NAT traversal).",
+      "factIds": [
+        "encor-servicii-ip-f-0047"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0041",
+      "type": "mcq",
+      "prompt": "D1 (Active) cade. Ce se schimbă în tabela ARP a unui PC?",
+      "options": [
+        "Gateway-ul devine IP-ul real al lui D2",
+        "Intrarea se șterge și se reface",
+        "MAC-ul gateway-ului devine cel real al lui D2",
+        "Nimic: IP-ul și MAC-ul virtual rămân aceleași"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "MAC-ul virtual se mută cu rolul. Switch-urile află noul port din ARP-ul gratuit.",
+      "factIds": [
+        "encor-servicii-ip-f-0048",
+        "encor-servicii-ip-f-0059"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0042",
+      "type": "mcq",
+      "prompt": "Ce MAC virtual are grupul HSRPv1 numărul 20?",
+      "options": [
+        "0000.0c07.ac14",
+        "0000.0c07.ac20",
+        "0000.0c9f.f014",
+        "0000.5e00.0114"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "20 în hexazecimal e 14. 0000.5e e VRRP, iar 0000.0c9f e HSRPv2.",
+      "factIds": [
+        "encor-servicii-ip-f-0051",
+        "encor-servicii-ip-f-0064"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-servicii-ip-q-0043",
+      "type": "fill",
+      "prompt": "Ce prioritate au implicit HSRP și VRRP? (numărul)",
+      "answers": [
+        "100"
+      ],
+      "explanation": "La egalitate, decide adresa IP mai mare.",
+      "factIds": [
+        "encor-servicii-ip-f-0052"
+      ]
+    },
+    {
+      "id": "encor-servicii-ip-q-0044",
+      "type": "mcq",
+      "prompt": "D1 are HSRP prioritate 150, D2 are 100, fără preempt. D1 repornește. Cine e Active după ce D1 revine?",
+      "options": [
+        "Ambele",
+        "D2",
+        "Niciunul, până la clear standby",
+        "D1"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Fără preempt, prioritatea mai mare nu ajunge ca să reia rolul.",
+      "factIds": [
+        "encor-servicii-ip-f-0053",
+        "encor-servicii-ip-f-0052"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0045",
+      "type": "mcq",
+      "prompt": "Aceeași situație, dar cu VRRP configurat implicit. Cine duce traficul după ce D1 revine?",
+      "options": [
+        "D2",
+        "Cel cu MAC-ul mai mic",
+        "Ambele, pe rând",
+        "D1"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "La VRRP, preempt e pornit implicit.",
+      "factIds": [
+        "encor-servicii-ip-f-0053"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0046",
+      "type": "mcq",
+      "prompt": "D1: priority 110, track 1 decrement 10. D2: priority 100, preempt. Uplink-ul lui D1 cade. Ce se întâmplă?",
+      "options": [
+        "D2 devine Active imediat",
+        "D1 trece în Init",
+        "D2 devine Active după 10 s",
+        "D1 rămâne Active, pentru că prioritățile sunt egale"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "110 − 10 = 100, egal cu D2. Îți trebuie un decrement mai mare de 10.",
+      "factIds": [
+        "encor-servicii-ip-f-0058",
+        "encor-servicii-ip-f-0057"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-servicii-ip-q-0047",
+      "type": "mcq",
+      "prompt": "Ce două condiții trebuie îndeplinite ca D2 să preia când uplink-ul lui D1 cade? (alege două)",
+      "options": [
+        "Decrementul coboară D1 sub prioritatea lui D2",
+        "D1 are preempt configurat",
+        "D2 are preempt configurat",
+        "D2 are adresa IP mai mare"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Hello-urile lui D1 continuă, deci D2 preia doar prin preempt, cu prioritate mai mare.",
+      "factIds": [
+        "encor-servicii-ip-f-0058",
+        "encor-servicii-ip-f-0057",
+        "encor-servicii-ip-f-0053"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-servicii-ip-q-0048",
+      "type": "mcq",
+      "prompt": "show standby pe D1 și pe D2 arată State is Active și Standby router is unknown pe ambele. Cauza probabilă?",
+      "options": [
+        "VLAN-ul lipsește de pe trunk-ul dintre ele",
+        "Prioritățile sunt egale",
+        "preempt lipsește pe D1",
+        "Uplink-ul lui D1 e căzut"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Fiecare se crede singur, pentru că hello-urile nu ajung. La fel ar face o versiune sau o autentificare diferită.",
+      "factIds": [
+        "encor-servicii-ip-f-0068",
+        "encor-servicii-ip-f-0067"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-servicii-ip-q-0049",
+      "type": "mcq",
+      "prompt": "De ce adaugi preempt delay minimum 60 pe routerul principal?",
+      "options": [
+        "Ca să învețe adresa virtuală",
+        "Ca să evite buclele STP",
+        "Pentru că hold time-ul e 60",
+        "Ca OSPF sau BGP să conveargă înainte să preia traficul"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Altfel ar deveni Active fără rute și ar pierde pachetele.",
+      "factIds": [
+        "encor-servicii-ip-f-0054"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0050",
+      "type": "mcq",
+      "prompt": "Ce timere are implicit HSRP?",
+      "options": [
+        "hello 10 s, hold 40 s",
+        "hello 3 s, hold 10 s",
+        "hello 1 s, hold 3 s",
+        "hello 5 s, hold 15 s"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "5/15 sunt timerele EIGRP, iar 10/40 cele OSPF pe Ethernet.",
+      "factIds": [
+        "encor-servicii-ip-f-0055",
+        "encor-servicii-ip-f-0082"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-servicii-ip-q-0051",
+      "type": "fill",
+      "prompt": "La ce adresă multicast trimite HSRP versiunea 2? (adresa IPv4)",
+      "answers": [
+        "224.0.0.102"
+      ],
+      "explanation": "Versiunea 1 folosește 224.0.0.2.",
+      "factIds": [
+        "encor-servicii-ip-f-0050"
+      ]
+    },
+    {
+      "id": "encor-servicii-ip-q-0052",
+      "type": "mcq",
+      "prompt": "D1 are standby version 2, D2 a rămas pe versiunea implicită. Ce vezi?",
+      "options": [
+        "D2 trece automat la v2",
+        "Grupul rămâne în Init pe ambele",
+        "D1 Active, D2 Standby",
+        "Ambele Active: nu-și înțeleg hello-urile"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Versiunile folosesc adrese și formate diferite.",
+      "factIds": [
+        "encor-servicii-ip-f-0050",
+        "encor-servicii-ip-f-0068"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-servicii-ip-q-0053",
+      "type": "mcq",
+      "prompt": "Care afirmație despre VRRP e corectă?",
+      "options": [
+        "preempt e oprit implicit",
+        "Adresa virtuală poate fi adresa reală a unui router, care primește prioritatea 255",
+        "E protocol Cisco",
+        "Toate routerele trimit anunțuri periodic"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Proprietarul adresei are 255. Doar routerul activ trimite anunțuri.",
+      "factIds": [
+        "encor-servicii-ip-f-0061",
+        "encor-servicii-ip-f-0060",
+        "encor-servicii-ip-f-0053"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0054",
+      "type": "fill",
+      "prompt": "Ce număr de protocol IP are VRRP? (numărul)",
+      "answers": [
+        "112"
+      ],
+      "explanation": "HSRP merge peste UDP, portul 1985.",
+      "factIds": [
+        "encor-servicii-ip-f-0060"
+      ]
+    },
+    {
+      "id": "encor-servicii-ip-q-0055",
+      "type": "mcq",
+      "prompt": "Doi backup VRRP au prioritățile 200 și 100. Activul cade brusc. De ce preia cel cu 200?",
+      "options": [
+        "Are hello interval mai mic",
+        "Trimite un anunț cu prioritatea 0",
+        "Proprietarul adresei îl alege",
+        "Are skew time mai mic, deci îi expiră primul timerul"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Skew = (256 − prioritate) / 256: 0,22 s față de 0,61 s.",
+      "factIds": [
+        "encor-servicii-ip-f-0062"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "encor-servicii-ip-q-0056",
+      "type": "mcq",
+      "prompt": "Configurezi vrrp 10 address-family ipv4 pe interfață și comanda nu e acceptată. Ce lipsește?",
+      "options": [
+        "vrrp 10 preempt",
+        "fhrp version vrrp v3, în configurația globală",
+        "ip routing",
+        "standby version 2"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Sintaxa cu address-family există doar în VRRPv3.",
+      "factIds": [
+        "encor-servicii-ip-f-0065"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0057",
+      "type": "mcq",
+      "prompt": "Cum folosești și D1, și D2 ca gateway, cu HSRP?",
+      "options": [
+        "preempt pe ambele, cu timere în milisecunde",
+        "Același IP real pe ambele",
+        "D1 Active pentru unele VLAN-uri, D2 pentru celelalte, aliniat cu STP root",
+        "Aceeași prioritate pe ambele, în același grup"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Un grup HSRP are un singur Active. Împărțirea se face între grupuri.",
+      "factIds": [
+        "encor-servicii-ip-f-0069",
+        "encor-servicii-ip-f-0071"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0058",
+      "type": "mcq",
+      "prompt": "Ce protocol împarte clienții între mai multe routere într-un singur grup?",
+      "options": [
+        "VRRPv3",
+        "HSRPv1",
+        "GLBP",
+        "HSRPv2"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "AVG răspunde la ARP cu MAC-uri virtuale diferite.",
+      "factIds": [
+        "encor-servicii-ip-f-0071"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-servicii-ip-q-0059",
+      "type": "mcq",
+      "prompt": "Un router VRRP e oprit controlat. Cum preia backup-ul?",
+      "options": [
+        "Aproape imediat, pentru că primește un anunț cu prioritatea 0",
+        "După 10 secunde",
+        "După 3 anunțuri pierdute",
+        "Doar după clear vrrp"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Prioritatea 0 înseamnă „renunț”. Backup-ul așteaptă doar skew time.",
+      "factIds": [
+        "encor-servicii-ip-f-0063",
+        "encor-servicii-ip-f-0062"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0060",
+      "type": "order",
+      "prompt": "Pune în ordine stările unui router HSRP care ajunge Active:",
+      "items": [
+        "Initial",
+        "Listen",
+        "Speak",
+        "Standby",
+        "Active"
+      ],
+      "explanation": "Learn apare doar când routerul nu știe încă adresa virtuală.",
+      "factIds": [
+        "encor-servicii-ip-f-0056",
+        "encor-servicii-ip-f-0080"
+      ]
+    },
+    {
+      "id": "encor-servicii-ip-q-0061",
+      "type": "mcq",
+      "prompt": "Cu timerele implicite, cine preia mai repede după o cădere bruscă?",
+      "options": [
+        "HSRP, în 3 s",
+        "HSRP, în circa 1 s",
+        "VRRP, în circa 3,6 s",
+        "La fel, 10 s"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "VRRP: 3 × 1 s plus skew. HSRP: hold time de 10 s.",
+      "factIds": [
+        "encor-servicii-ip-f-0081",
+        "encor-servicii-ip-f-0055",
+        "encor-servicii-ip-f-0062"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0062",
+      "type": "mcq",
+      "prompt": "Ai o singură adresă publică și vrei să publici un server web și unul de mail aflate pe mașini diferite. Ce folosești?",
+      "options": [
+        "Un pool cu o singură adresă",
+        "Două reguli NAT static 1:1 pe aceeași adresă",
+        "NAT dinamic cu overload",
+        "Static PAT, câte o regulă pentru fiecare port"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "ip nat inside source static tcp … 443 și … 25 trimit porturile aceleiași adrese la servere diferite.",
+      "factIds": [
+        "encor-servicii-ip-f-0034",
+        "encor-servicii-ip-f-0033"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0063",
+      "type": "mcq",
+      "prompt": "În show ip nat translations, un rând are --- la protocol și nicio informație despre porturi. Ce fel de traducere e?",
+      "options": [
+        "O sesiune PAT expirată",
+        "O legătură simplă de adrese, statică sau dinamică",
+        "O sesiune ICMP",
+        "O eroare de configurare"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Conexiunile PAT au protocol și porturi pe fiecare rând.",
+      "factIds": [
+        "encor-servicii-ip-f-0043"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0064",
+      "type": "mcq",
+      "prompt": "Ai corectat adresa serverului NTP acum 30 de secunde, iar routerul e încă nesincronizat. Ce faci?",
+      "options": [
+        "Adaugi ntp master 1",
+        "Repornești routerul",
+        "Aștepți câteva minute și urmărești reach",
+        "Ștergi autentificarea"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Prima sincronizare cere mai multe interogări reușite, la 64 s una de alta în mod obișnuit.",
+      "factIds": [
+        "encor-servicii-ip-f-0014",
+        "encor-servicii-ip-f-0010"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0065",
+      "type": "mcq",
+      "prompt": "În show standby brief, rândul lui D1 are litera P. Ce înseamnă?",
+      "options": [
+        "preempt e configurat",
+        "Grupul folosește o parolă",
+        "Prioritatea e cea implicită",
+        "Routerul e în starea Passive"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Fără P, routerul nu își reia rolul după o repornire.",
+      "factIds": [
+        "encor-servicii-ip-f-0070",
+        "encor-servicii-ip-f-0053"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "encor-servicii-ip-q-0066",
+      "type": "mcq",
+      "prompt": "Ce valoare dai comenzii timers advertise din VRRPv3 pentru un anunț la jumătate de secundă?",
+      "options": [
+        "0.5",
+        "500",
+        "5",
+        "50"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "În VRRPv3 valoarea e în milisecunde, între 100 și 40000.",
+      "factIds": [
+        "encor-servicii-ip-f-0066"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "encor-servicii-ip-q-0067",
+      "type": "mcq",
+      "prompt": "Într-un grup HSRP cu patru routere, în ce stare stau cele care nu sunt nici Active, nici Standby?",
+      "options": [
+        "Listen",
+        "Initial",
+        "Speak",
+        "Learn"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ele ascultă hello-urile și intră în joc doar dacă dispare Active sau Standby.",
+      "factIds": [
+        "encor-servicii-ip-f-0049",
+        "encor-servicii-ip-f-0056"
+      ],
+      "difficulty": 2
+    }
+  ]
+}
